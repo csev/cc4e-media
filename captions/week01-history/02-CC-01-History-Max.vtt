@@ -1,0 +1,1091 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.880
+ Hello and welcome to C programming for everybody. This lecture is putting C in a
+
+00:00:05.880 --> 00:00:10.040
+ bit of a historical context. Now if you're watching this lecture you're
+
+00:00:10.040 --> 00:00:13.440
+ probably familiar with some of my other classes. I just want to kind of let you
+
+00:00:13.440 --> 00:00:17.160
+ know that I've been building a lot of classes most of you probably took Python
+
+00:00:17.160 --> 00:00:21.720
+ for everybody available on Coursera, edX and many other platforms but I have a
+
+00:00:21.720 --> 00:00:25.480
+ whole series of classes that are designed what I call the path of the
+
+00:00:25.480 --> 00:00:31.300
+ master programmer where I try to start people that no matter where you start I
+
+00:00:31.300 --> 00:00:34.120
+ want you to be able to learn to be a really good programmer and you follow
+
+00:00:34.120 --> 00:00:38.680
+ along as far as you want. These are all my materials they're all 100% free open
+
+00:00:38.680 --> 00:00:44.000
+ and online and they're really aimed at teaching everybody how to program. I mean
+
+00:00:44.000 --> 00:00:51.440
+ I started doing this back in 2012 with Coursera and I have dedicated myself to
+
+00:00:51.440 --> 00:00:56.000
+ making all my materials free and to create a path that anyone can take
+
+00:00:56.000 --> 00:01:01.120
+ anywhere in the world regardless of economic challenges or other things in
+
+00:01:01.120 --> 00:01:05.240
+ your life. I want everybody to have an opportunity to be a professional
+
+00:01:05.240 --> 00:01:09.600
+ developer so I encourage you and and and frankly if you haven't taken Python yet
+
+00:01:09.600 --> 00:01:12.920
+ like my Python for everybody class this this course is going to be a little bit
+
+00:01:12.920 --> 00:01:18.760
+ difficult. So let's start with a history of C. The book we're looking at the
+
+00:01:18.760 --> 00:01:25.400
+ Kernighan and Ritchie. The C programming language by Brian W.
+
+00:01:25.400 --> 00:01:31.160
+ Kernighan and Dennis M. Ritchie was published in 1978 and the the key thing
+
+00:01:31.160 --> 00:01:38.800
+ is is that it is a moment in history where everything changed and and so we're
+
+00:01:38.800 --> 00:01:42.840
+ looking at this textbook and the text in this textbook and the language itself in
+
+00:01:42.840 --> 00:01:47.800
+ the context of how is impacted history. The C programming language itself has a
+
+00:01:47.800 --> 00:01:52.040
+ long history. There was a language called B and they were using it at AT&T of Bell
+
+00:01:52.040 --> 00:01:57.400
+ Labs to build utilities and operating system stuff but it was a little too
+
+00:01:57.400 --> 00:02:05.240
+ word oriented and so they this language C was as new computer hardware came out
+
+00:02:05.240 --> 00:02:10.120
+ that supported byte addressing and the ability to load a string of bytes and
+
+00:02:10.120 --> 00:02:14.800
+ store a string of bytes rather than a set of words. Words being larger than a
+
+00:02:14.800 --> 00:02:18.000
+ byte and more than one character were packed into words and kind of like the
+
+00:02:18.000 --> 00:02:28.080
+ 60s and early 70s. C wanted to make a character a sort of core low level that
+
+00:02:28.080 --> 00:02:33.320
+ kind of data that the language would happen and from like the mid early and
+
+00:02:33.320 --> 00:02:38.160
+ mid 70s the C and Unix kind of co-evolved. They wanted to build
+
+00:02:38.160 --> 00:02:44.680
+ something that would make Unix work well on a PDP 1120 and at the same time
+
+00:02:44.680 --> 00:02:50.680
+ make it so they could port Unix to other systems but really it was about the PDP
+
+00:02:50.680 --> 00:02:56.160
+ 1120's cool memory architecture having to do with byte addressability and what
+
+00:02:56.160 --> 00:03:01.040
+ happened was is they were they were carefully rewriting Unix in C but then
+
+00:03:01.040 --> 00:03:09.200
+ fixing C laying the groundwork for Unix portability and so by 1978 the this KNRC
+
+00:03:09.200 --> 00:03:15.800
+ book was published and at that point you could think of it as a summary of over a
+
+00:03:15.800 --> 00:03:20.520
+ decade of research in how to build a portable programming language and then
+
+00:03:20.520 --> 00:03:25.760
+ use that portable programming language to build a portable operating system C
+
+00:03:25.760 --> 00:03:33.000
+ and Unix of course. By 1989 the C had become popular and there was a need to
+
+00:03:33.000 --> 00:03:38.320
+ standardize it so there's a variant of C called C89 that is the ANSI and then
+
+00:03:38.320 --> 00:03:44.160
+ that same version was called C90 is ISO ISO the International Organization of
+
+00:03:44.160 --> 00:03:50.040
+ Standards also standardized that and so that was our first version of the C that
+
+00:03:50.040 --> 00:03:55.960
+ we could all agree on the ANSI did not intend to go too far away from what we
+
+00:03:55.960 --> 00:04:01.320
+ call KNRC it but instead it just you know sort of nailed down a few things
+
+00:04:01.320 --> 00:04:07.400
+ that by then were important to nail down and C has continued to evolve from sort
+
+00:04:07.400 --> 00:04:12.480
+ of 1990 to the present and there's a number of major revisions but the key
+
+00:04:12.480 --> 00:04:16.880
+ thing that these revisions don't do in the modern version of C is they do not
+
+00:04:16.880 --> 00:04:23.080
+ attempt to make C easy to use language say like Python or JavaScript and they
+
+00:04:23.080 --> 00:04:29.720
+ C is knows its place in the in the panoply of languages and does a good
+
+00:04:29.720 --> 00:04:38.040
+ job of that so if we look at sort of what's the future C is a difficult
+
+00:04:38.040 --> 00:04:41.600
+ language to use as a general purpose language Python is a is a great general
+
+00:04:41.600 --> 00:04:45.800
+ purpose language but it's not a great systems programming language and the two
+
+00:04:45.800 --> 00:04:50.840
+ things that are missing from C are the lack of really solid dynamic memory
+
+00:04:50.840 --> 00:04:55.240
+ support in the core types and libraries and then there is no safe string type
+
+00:04:55.240 --> 00:04:59.640
+ strings are not there's no string in C it's character arrays and arrays have
+
+00:04:59.640 --> 00:05:03.840
+ sizes and if you start putting stuff beyond the boundary of that array
+
+00:05:03.840 --> 00:05:11.880
+ things just blow up and C++ is to me not the sort of future version of C it's
+
+00:05:11.880 --> 00:05:17.600
+ really a more powerful intricate and flexible version of C for programmers
+
+00:05:17.600 --> 00:05:23.120
+ who are doing really professional intricate systems applications writing
+
+00:05:23.120 --> 00:05:29.560
+ good C++ in some ways is more difficult than writing good C the the language
+
+00:05:29.560 --> 00:05:35.440
+ is that sort of take on in C's mantle in the general purpose are things like Java
+
+00:05:35.440 --> 00:05:41.240
+ JavaScript C sharp or Python the key thing with these languages is they don't
+
+00:05:41.240 --> 00:05:48.080
+ give you sort of strings as just raw byte arrays and they give us a simple
+
+00:05:48.080 --> 00:05:52.600
+ object oriented layer that keeps us away from the metal the goal of C is to get
+
+00:05:52.600 --> 00:05:57.360
+ close to the hardware close to the metal and so Java JavaScript C sharp Python
+
+00:05:57.360 --> 00:06:01.320
+ are all great languages and they're great for what we use them for they're
+
+00:06:01.320 --> 00:06:07.320
+ just not well suited for writing an operating system kernel the most likely
+
+00:06:07.320 --> 00:06:15.680
+ language that is like C like the next C is probably rust the idea of rust is that
+
+00:06:15.680 --> 00:06:21.280
+ it stays close to the metal but then gives us some simple and safe core data
+
+00:06:21.280 --> 00:06:29.080
+ types and recently Linux is starting to accept some rust in Linux and so that
+
+00:06:29.080 --> 00:06:33.460
+ means that rust has to be mature it means that rust can't be like evolving
+
+00:06:33.460 --> 00:06:39.640
+ rapidly I've seen situations where operating systems like Mac OS like
+
+00:06:39.640 --> 00:06:43.680
+ decided depend on Python so there's parts of Mac OS that depend on Python 2
+
+00:06:43.680 --> 00:06:47.600
+ but then they can't really upgrade to Python 2 because their operating system
+
+00:06:47.600 --> 00:06:52.400
+ blah blah blah so to for an operating system to depend on a programming
+
+00:06:52.400 --> 00:06:58.120
+ language like rust it really has to be mature and even more importantly stable
+
+00:06:58.120 --> 00:07:03.440
+ you can't have clever innovations in the programming language causing
+
+00:07:03.440 --> 00:07:08.360
+ regressions in an operating system say like Linux so I look look look for rust
+
+00:07:08.360 --> 00:07:17.480
+ now C is is been around a long time before C call C starting in 72 the book
+
+00:07:17.480 --> 00:07:23.960
+ is published in 78 before C most of us would write a semilanguage or Fortran
+
+00:07:23.960 --> 00:07:30.360
+ some people write wrote PL1 that's not on here Fortran is not really a general
+
+00:07:30.360 --> 00:07:36.080
+ purpose programming language you wouldn't write command like cat in Fortran
+
+00:07:36.080 --> 00:07:40.200
+ Fortran was really for scientific computations and the earliest of
+
+00:07:40.200 --> 00:07:47.440
+ computers in the 50s 60s were either sort of really specialized toward like
+
+00:07:47.440 --> 00:07:52.200
+ payroll and HR systems or they were really specialized to doing computations
+
+00:07:52.200 --> 00:07:57.560
+ and the ones that specialize were science the science ones were used
+
+00:07:57.560 --> 00:08:01.080
+ Fortran because it was just the right language for those computers that were
+
+00:08:01.080 --> 00:08:07.160
+ aimed at doing scientific calculations C as a language was kind of none of the
+
+00:08:07.160 --> 00:08:13.560
+ above in that it was aimed at writing system code a kernel an operating system
+
+00:08:13.560 --> 00:08:19.440
+ and the utilities around it including like other languages and so C is kind of
+
+00:08:19.440 --> 00:08:25.760
+ the mother tongue of all kinds of other derivative languages and things like the
+
+00:08:25.760 --> 00:08:32.600
+ bashell pearl Python PHP C++ JavaScript Java and C sharp and Objective-C just
+
+00:08:32.600 --> 00:08:37.720
+ kind of were derivatives of this beginning of C and that's why you see a
+
+00:08:37.720 --> 00:08:41.680
+ lot of patterns in these other languages that are similar and that's
+
+00:08:41.680 --> 00:08:48.160
+ because JavaScript and Java both inherited their for loop syntax from C
+
+00:08:48.160 --> 00:08:53.000
+ so I've got a couple of videos in this section this is Brian Kernighan and
+
+00:08:53.000 --> 00:08:57.280
+ talking about the C programming language and it's a short video I didn't produce
+
+00:08:57.280 --> 00:09:03.040
+ this video but it's a great little video another video is from the creator of C
+
+00:09:03.040 --> 00:09:06.720
+ plus plus Bjorn Stroestrup this was an interview that I did with IEEE
+
+00:09:06.720 --> 00:09:11.080
+ computer magazine on top of this history of the C language we can look at a brief
+
+00:09:11.080 --> 00:09:17.280
+ history of computers and I have a whole course called internet history
+
+00:09:17.280 --> 00:09:22.080
+ technology and security that really starts in the 1940s with a focus more on
+
+00:09:22.080 --> 00:09:25.600
+ communication rather than computation even though communication and
+
+00:09:25.600 --> 00:09:30.600
+ computation were very much connected throughout the 40s through the even
+
+00:09:30.600 --> 00:09:35.880
+ today in the early 1950s computers were you best think of them as like a
+
+00:09:35.880 --> 00:09:41.060
+ multi-million dollar strategic asset every single computer and a lot of them
+
+00:09:41.060 --> 00:09:45.920
+ were custom-built the first computer at Michigan State University where where I
+
+00:09:45.920 --> 00:09:49.600
+ went to undergrad was built by the electrical engineering students of that
+
+00:09:49.600 --> 00:09:54.680
+ university based on some designs that they borrowed I think from Iowa and so
+
+00:09:54.680 --> 00:10:00.800
+ things like the programming language the operating system you didn't have a lot
+
+00:10:00.800 --> 00:10:05.960
+ of generalization you didn't have a lot of sharing you tended to write code and
+
+00:10:05.960 --> 00:10:10.040
+ put it on a paper tape or later a magnetic tape and load it in run it and
+
+00:10:10.040 --> 00:10:15.000
+ so you were just pretty happy if the code worked you didn't need an operating
+
+00:10:15.000 --> 00:10:19.040
+ system these weren't multiprocessing computers and so the software
+
+00:10:19.040 --> 00:10:24.720
+ environment was very minimalist but in the late 50s and early 60s you saw
+
+00:10:24.720 --> 00:10:28.760
+ companies like IBM and Digital Equipment Corporation began selling
+
+00:10:28.760 --> 00:10:33.240
+ general-purpose computers they just couldn't make them and they and they
+
+00:10:33.240 --> 00:10:37.040
+ started selling them and they still were expensive and they were only in like a
+
+00:10:37.040 --> 00:10:40.520
+ business would have a couple of computers to help them do payroll perhaps
+
+00:10:40.520 --> 00:10:44.360
+ or something like that something that was really really important because the
+
+00:10:44.360 --> 00:10:50.440
+ computers were expensive but in the 60s there we really got to the point where
+
+00:10:50.440 --> 00:10:56.400
+ the computer componentry the chips etc were becoming commodities you could just
+
+00:10:56.400 --> 00:11:00.080
+ go to a place and buy chips and then you could make a computer by buying a bunch
+
+00:11:00.080 --> 00:11:03.680
+ of chips and putting those things together and and because you weren't
+
+00:11:03.680 --> 00:11:08.200
+ building everything from scratch the cost got a lot lower the other thing
+
+00:11:08.200 --> 00:11:11.560
+ that these these less expensive computers were as they were a little
+
+00:11:11.560 --> 00:11:16.200
+ slower but by the end of the 1960s there was a lot of computers there were some
+
+00:11:16.200 --> 00:11:23.600
+ you know super expensive weird one-off you know small production computers there
+
+00:11:23.600 --> 00:11:27.400
+ were computers that had had there was like the previous generation of mini
+
+00:11:27.400 --> 00:11:30.160
+ computer where there were lots of them laying around old computer science
+
+00:11:30.160 --> 00:11:34.240
+ departments or our businesses that they weren't sure what they did with it to do
+
+00:11:34.240 --> 00:11:38.800
+ with them they wanted to buy a new one and then they were just innovative new
+
+00:11:38.800 --> 00:11:47.840
+ low-cost computers coming out and in the 70s in this milieu of just lots of new
+
+00:11:47.840 --> 00:11:53.640
+ and old computer hardware the question was is there a way we can do things with
+
+00:11:53.640 --> 00:11:58.760
+ all of this old hardware and is there sort of one solution and that's where
+
+00:11:58.760 --> 00:12:05.160
+ UNIX NC came and certainly after the 70s we look at the 80s and that's where
+
+00:12:05.160 --> 00:12:08.760
+ microprocessors and personal computers and so we went from computers that were
+
+00:12:08.760 --> 00:12:14.560
+ sizes of refrigerators or or desks to the size of a computer could be on a
+
+00:12:14.560 --> 00:12:20.760
+ single chip and in the beginning those personal computers like the IBM PC or
+
+00:12:20.760 --> 00:12:24.600
+ Commodore PET they had really bad performance but that performance once
+
+00:12:24.600 --> 00:12:28.960
+ you could get everything on a single chip that performance could get faster
+
+00:12:28.960 --> 00:12:33.680
+ very quickly and because personal computers became a mass market item a
+
+00:12:33.680 --> 00:12:39.360
+ lot of money could be invested in personal computers by the 1990s personal
+
+00:12:39.360 --> 00:12:45.480
+ computers continued to grow right and but the need to communicate and talk
+
+00:12:45.480 --> 00:12:49.600
+ and exchange information became important and so in the 1990s we saw
+
+00:12:49.600 --> 00:12:54.240
+ really an increasing focus on connecting computers with the internet and other
+
+00:12:54.240 --> 00:12:58.280
+ kinds of networks and the performance of these computers and the price kept going
+
+00:12:58.280 --> 00:13:02.600
+ down the performance kept going up and then by the time we get to the 2000s
+
+00:13:02.600 --> 00:13:09.320
+ Amazon's AWS was founded in 2002 and it used personal computer microprocessors
+
+00:13:09.320 --> 00:13:14.520
+ like from Intel and produced computing as a commodity right and so and you
+
+00:13:14.520 --> 00:13:17.880
+ don't even buy computers anymore you just go to Amazon and say I'll rent a
+
+00:13:17.880 --> 00:13:26.920
+ computer for $7 a month and so we see in 1978 we see this moment where the we are
+
+00:13:26.920 --> 00:13:31.880
+ going from the computers were becoming more common they're going down in price
+
+00:13:31.880 --> 00:13:34.920
+ and there's getting to be more and more of them and there was a diversity of
+
+00:13:34.920 --> 00:13:41.080
+ computers these days there's actually less diversity if we go back in history
+
+00:13:41.080 --> 00:13:44.880
+ and you take a look at my internet history class you can see the I go to
+
+00:13:44.880 --> 00:13:49.640
+ Bletchley Park and show you some of the earliest computations from the 1940s in
+
+00:13:49.640 --> 00:13:56.360
+ World War two we go to computer history museum in California and visit with
+
+00:13:56.360 --> 00:14:02.320
+ Gordon Bell and talk about the PDP one and he talks a lot about buying the
+
+00:14:02.320 --> 00:14:06.280
+ components and putting the components together and how how sort of the mass
+
+00:14:06.280 --> 00:14:11.480
+ availability of relatively low-cost components really allowed for a rapid
+
+00:14:11.480 --> 00:14:17.160
+ innovation in old computer architecture a computer that I used in my computer
+
+00:14:17.160 --> 00:14:22.320
+ science degree was the control data CDC 6500 and I have a video where we visit
+
+00:14:22.320 --> 00:14:27.720
+ the Living Computer Museum in Seattle Washington and here card readers work
+
+00:14:27.720 --> 00:14:32.120
+ and card punches and if we ever get to the point where everything opens back up
+
+00:14:32.120 --> 00:14:37.520
+ again it's a it's a tremendous visit to go see all the technology that really
+
+00:14:37.520 --> 00:14:41.400
+ through the years except that it in the Living Computer Museum they like to have
+
+00:14:41.400 --> 00:14:45.400
+ everything running. And then you can take a look at a more modern smaller the
+
+00:14:45.400 --> 00:14:49.640
+ Raspberry Pi which the Raspberry Pi is actually not an Intel based system the
+
+00:14:49.640 --> 00:14:56.040
+ Raspberry Pi is based on ARM the processor that really became popular as
+
+00:14:56.040 --> 00:15:00.600
+ a result of the cell phone revolution and so they the Raspberry Pi is to take
+
+00:15:00.600 --> 00:15:06.680
+ what the the technology was advanced both low power and high performance
+
+00:15:06.680 --> 00:15:11.720
+ technology that was advanced because of mobile phone innovations the Raspberry
+
+00:15:11.720 --> 00:15:15.360
+ Pi came out and was a good single board computer. So let's take a look at the
+
+00:15:15.360 --> 00:15:20.320
+ operating system Unix is the operating system that is connected with C. In the
+
+00:15:20.320 --> 00:15:26.320
+ 1960s there was a multi-user operating system called Multics and then in the
+
+00:15:26.320 --> 00:15:30.640
+ 1970s they they wanted to come up with yet another operating system and they
+
+00:15:30.640 --> 00:15:35.160
+ called it eventually called it Unix and the DEC PDP 1120 which was one of these
+
+00:15:35.160 --> 00:15:44.600
+ new commodity part based computers that was coming into the marketplace and so
+
+00:15:44.600 --> 00:15:50.560
+ in 1973 Unix was rewritten in C but it only was there on the PDP 11 although
+
+00:15:50.560 --> 00:15:56.280
+ they had laid the groundwork for portability from the beginning they they
+
+00:15:56.280 --> 00:16:01.760
+ knew they wanted to have everything be portable they just couldn't make it all
+
+00:16:01.760 --> 00:16:06.360
+ portable the first version they just had to make it run on the PDP 11 and then by
+
+00:16:06.360 --> 00:16:12.160
+ 1978 the Unix the second computer that Unix had run on was an Interdata 832 and
+
+00:16:12.160 --> 00:16:15.640
+ that was quite a different computer and so it was good and so they really learned
+
+00:16:15.640 --> 00:16:22.360
+ a lot about making Unix a portable bit of software. In the early 1970s C was
+
+00:16:22.360 --> 00:16:28.100
+ evolving in a way so that the Unix could be ported right so it's like let's we
+
+00:16:28.100 --> 00:16:33.640
+ got this problem between let's just say the PDP 11 and the Interdata and how can
+
+00:16:33.640 --> 00:16:38.080
+ we fix this and we can both change how the operating system works we can change
+
+00:16:38.080 --> 00:16:41.940
+ the operating system code and we can change the C compiler and then we can
+
+00:16:41.940 --> 00:16:47.080
+ rewrite the operating system code to get less and less assembly language and more
+
+00:16:47.080 --> 00:16:51.160
+ and more C language and so the idea was to get to the point where there was a
+
+00:16:51.160 --> 00:16:55.960
+ very very small amount of assembly language in Unix and over the years
+
+00:16:55.960 --> 00:17:02.080
+ that's gotten lower and lower. Unix was rewritten a number of versions came out
+
+00:17:02.080 --> 00:17:07.480
+ in the 70s having to do with their portability so by 1978 the Unix version
+
+00:17:07.480 --> 00:17:11.080
+ 7 could also run on a whole new architecture from DEC called the VAX
+
+00:17:11.080 --> 00:17:17.160
+ systems. University of California Berkeley had their own distribution of
+
+00:17:17.160 --> 00:17:22.560
+ Unix called BSD the Berkeley software distribution and that was really cool
+
+00:17:22.560 --> 00:17:28.920
+ because universities often pushed things like networking TCP/IP ARPANET. BSD
+
+00:17:28.920 --> 00:17:36.280
+ Unix was the first place some of us saw TCP/IP. 1982 a company based solely on
+
+00:17:36.280 --> 00:17:42.480
+ Unix called Sun Microsystems was found. Sun was some work at Stanford some work
+
+00:17:42.480 --> 00:17:46.600
+ at Berkeley all based on Unix and they created what in effect was the Unix
+
+00:17:46.600 --> 00:17:51.080
+ workstation marketplace. At this point you could imagine that the world was
+
+00:17:51.080 --> 00:17:56.920
+ about to just adopt Unix. Unix was the greatest thing ever. Computer science
+
+00:17:56.920 --> 00:18:03.440
+ departments were teaching Unix in their operating systems classes in them in the
+
+00:18:03.440 --> 00:18:09.280
+ mid 80s. The problem became AT&T had never come up really with a business
+
+00:18:09.280 --> 00:18:15.640
+ plan for what the purpose of Unix was and so there was some fits and starts as
+
+00:18:15.640 --> 00:18:23.120
+ to how they could monetize this extremely popular thing and they they
+
+00:18:23.120 --> 00:18:28.120
+ didn't do a great job and it took them a long time to figure out what was going
+
+00:18:28.120 --> 00:18:38.960
+ to be successful and by the time AT&T sort of figured things out the market had
+
+00:18:38.960 --> 00:18:44.680
+ moved on and so Minix is an operating system that was developed in the
+
+00:18:44.680 --> 00:18:49.640
+ Netherlands by Andrew Tannenbaum and he built a completely free and open source
+
+00:18:49.640 --> 00:18:53.960
+ operating system that was used for education. He built a textbook around it
+
+00:18:53.960 --> 00:19:00.840
+ and it was very popular but he didn't want commercialization at least not at
+
+00:19:00.840 --> 00:19:05.720
+ that point in time so he sort of he sort of held on to it too tightly again kind
+
+00:19:05.720 --> 00:19:11.880
+ of an intellectual property mistake and in 1991 a program called Linus Torvalds
+
+00:19:11.880 --> 00:19:16.560
+ decided he was going to build a fresh ground-up implementation of the Unix
+
+00:19:16.560 --> 00:19:21.280
+ kernel that was 100% free so he wasn't going to use Unix he wasn't going to use
+
+00:19:21.280 --> 00:19:25.280
+ Minix he wanted to create another thing and originally it was just like a hobby
+
+00:19:25.280 --> 00:19:30.320
+ I'm gonna try to see how far I can go. By 1992 Linux started to work and it
+
+00:19:30.320 --> 00:19:34.480
+ adopted this license called the the GPL which is called the GNU Public Library
+
+00:19:34.480 --> 00:19:39.880
+ license which is a strongly open source license in the way that it's difficult
+
+00:19:39.880 --> 00:19:45.920
+ to take Linux out of open source which meant that people could then invest in
+
+00:19:45.920 --> 00:19:53.960
+ Linux and so Linux has become Unix right Linux in the modern world is the Unix
+
+00:19:53.960 --> 00:19:58.640
+ like system and Unix tried to hold on for a while but they really really
+
+00:19:58.640 --> 00:20:05.880
+ couldn't and so the the remaining Unix distributions are a tiny tiny fraction
+
+00:20:05.880 --> 00:20:11.160
+ of the marketplace and Linux is the marketplace so we can see some of this
+
+00:20:11.160 --> 00:20:14.720
+ and some of the videos that I've got like Andrew Tannenbaum will tell us the
+
+00:20:14.720 --> 00:20:19.560
+ story of how Minix was created and how Minix how Minix kind of begat Linux and
+
+00:20:19.560 --> 00:20:25.120
+ so that there's some interesting stuff here okay so I'll lay on top of all this
+
+00:20:25.120 --> 00:20:29.200
+ remember that 1978 is this moment in history where I claim like everything
+
+00:20:29.200 --> 00:20:33.360
+ changed now I've been a computer scientist for a very long time I started
+
+00:20:33.360 --> 00:20:40.720
+ in 1975 and in 1975 I learned things like Fortran on a computer that
+
+00:20:40.720 --> 00:20:45.520
+ CDC 6500 computer it ran a special operating system called scope hustler I
+
+00:20:45.520 --> 00:20:52.280
+ knew how to do assembly I needed Fortran and even Pascal so Pascal in the 70s was
+
+00:20:52.280 --> 00:20:57.680
+ one of these languages that and I've got a video for Pascal as well one of these
+
+00:20:57.680 --> 00:21:02.280
+ languages that was sort of like saying look here's the future now Pascal was
+
+00:21:02.280 --> 00:21:08.180
+ really aimed at teaching and so I use Pascal in educational context and I as I
+
+00:21:08.180 --> 00:21:12.400
+ became a professional programmer in the 1980s I was using a bunch of stuff
+
+00:21:12.400 --> 00:21:17.280
+ assembly language cobalt little bit unit Unix and C here it wasn't like by the
+
+00:21:17.280 --> 00:21:21.600
+ early 80s Unix was everywhere at least not in the professional world because
+
+00:21:21.600 --> 00:21:26.360
+ the PC revolution was happening so we had DOS we had early Windows versions I
+
+00:21:26.360 --> 00:21:33.040
+ used things like D base and turbo Pascal I taught classes of the IBM 360 and I
+
+00:21:33.040 --> 00:21:37.760
+ taught assembly language I use the deck vax and I use the VMS not UNIX operating
+
+00:21:37.760 --> 00:21:43.280
+ system and Fortran and I also then taught in the mid 80s on an AT&T Western
+
+00:21:43.280 --> 00:21:48.840
+ I think it's called a GE AT&T 3b2 I taught Unix I taught C and I taught
+
+00:21:48.840 --> 00:21:54.800
+ Fortran and so even though we can trace back to like 1978 is the moment that
+
+00:21:54.800 --> 00:22:00.880
+ everything changed it's not like the market changed the the thing that
+
+00:22:00.880 --> 00:22:05.800
+ happened in the 1990s though is that all these older computers all any older
+
+00:22:05.800 --> 00:22:12.960
+ computers vendors like burrows and unisys and IBM and Cray and control
+
+00:22:12.960 --> 00:22:19.840
+ data as microprocessor speeds increased all these little companies would create
+
+00:22:19.840 --> 00:22:25.280
+ UNIX workstations that were faster and faster and faster and because they could
+
+00:22:25.280 --> 00:22:31.120
+ build new hardware that was fast and then grab the UNIX operating system and
+
+00:22:31.120 --> 00:22:36.240
+ make their operating system work on their new hardware it allowed for some
+
+00:22:36.240 --> 00:22:41.400
+ amazing innovation so I was using Sun Arden Stellar these are all gone now
+
+00:22:41.400 --> 00:22:48.840
+ IBM RS 6000 convex C to 2400 I had a next on my desk I use C but TCP IP Windows
+
+00:22:48.840 --> 00:22:56.400
+ HTTP the web you know and Windows and Mac OS were all kind of in the mix but
+
+00:22:56.400 --> 00:23:02.280
+ the innovation was really happening most rapidly in the UNIX space but by the
+
+00:23:02.280 --> 00:23:07.840
+ 2000s everything that I touched really had some aspect I'm not a Windows
+
+00:23:07.840 --> 00:23:12.600
+ person so everything I touched had some aspect of UNIX in it Mac OS still has
+
+00:23:12.600 --> 00:23:15.880
+ UNIX in it Linux and my languages are sort of
+
+00:23:15.880 --> 00:23:23.560
+ narrowing back down to Java PHP and JavaScript and then in 2010s right
+
+00:23:23.560 --> 00:23:30.960
+ Linux Mac OS Python PHP JavaScript so things really have settled into a world
+
+00:23:30.960 --> 00:23:36.360
+ that my own software development where I'm pretty much using UNIX like systems
+
+00:23:36.360 --> 00:23:43.440
+ all the time and C based or C derived languages because Python Java PHP and
+
+00:23:43.440 --> 00:23:49.040
+ JavaScript are all based on C and that's why it's so important to understand C
+
+00:23:49.040 --> 00:23:54.120
+ I'm not writing C as a profession professional in any way but I am using
+
+00:23:54.120 --> 00:23:59.840
+ all my C knowledge every single day and so that's a sort of a picture of me in
+
+00:23:59.840 --> 00:24:07.000
+ my office that's an IBM PS2 in my office I go I was registering in 1989 I was
+
+00:24:07.000 --> 00:24:11.040
+ registering with punch cards when I first started I was using a line printer
+
+00:24:11.040 --> 00:24:17.200
+ and punch cards and so there there's my history now I think it's important to
+
+00:24:17.200 --> 00:24:22.080
+ acknowledge that as I've shown you all these history documents and the videos
+
+00:24:22.080 --> 00:24:28.360
+ and the oral histories that I've done is there is a preponderance of old white
+
+00:24:28.360 --> 00:24:35.000
+ males in here and I I think that it is important to talk a bit about that and
+
+00:24:35.000 --> 00:24:41.480
+ why that is perhaps and so I would encourage you to take a look at an
+
+00:24:41.480 --> 00:24:47.400
+ article so NPR article it's actually a you can listen to it about what happened
+
+00:24:47.400 --> 00:24:50.520
+ to computer science the title of the article is when women stop coding yeah
+
+00:24:50.520 --> 00:24:55.520
+ all the way up to 1980 computer science was just another field and then it you
+
+00:24:55.520 --> 00:25:01.080
+ know kept going up to sort of 1985 and then it went down and so you know all
+
+00:25:01.080 --> 00:25:06.640
+ these other fields have a pretty good gender mix and the computer science does
+
+00:25:06.640 --> 00:25:11.960
+ not have a gender mix and so I would encourage you to listen to this article
+
+00:25:11.960 --> 00:25:17.400
+ another another area that you can learn something about the diversity in
+
+00:25:17.400 --> 00:25:22.120
+ computer science is this book by Jane Margolis called unlocking the clubhouse
+
+00:25:22.120 --> 00:25:27.920
+ the essence of the book is really talking about how social pressure
+
+00:25:27.920 --> 00:25:34.680
+ advertising pressure in the early 80s made it seem as though computing was a
+
+00:25:34.680 --> 00:25:41.240
+ guy thing and in particular it made it so that young men even in high school
+
+00:25:41.240 --> 00:25:44.880
+ would go fiddle around with computers as a hobby and by the time they got to
+
+00:25:44.880 --> 00:25:49.600
+ college they were pretty skilled and if you weren't skilled the college classes
+
+00:25:49.600 --> 00:25:53.720
+ were designed for people who already knew what programming was and if you
+
+00:25:53.720 --> 00:25:59.840
+ were a woman and you hadn't played with computers in 1980 when you were like 14
+
+00:25:59.840 --> 00:26:03.560
+ years old you came to college at a distinct disadvantage and this is what
+
+00:26:03.560 --> 00:26:09.040
+ led to this fall-off where colleges tended to teach to programmers who
+
+00:26:09.040 --> 00:26:14.740
+ already knew how to program and that really meant that the hobbyist people
+
+00:26:14.740 --> 00:26:18.360
+ who are in their youth before they went to college and played with programming
+
+00:26:18.360 --> 00:26:25.960
+ as a hobby had a tremendous advantage now Jane did her work in the 80s late 80s
+
+00:26:25.960 --> 00:26:33.600
+ and 90s I myself am older than that and I think that to some degree this notion
+
+00:26:33.600 --> 00:26:41.080
+ of the social pressure that said that computing was really for young men and
+
+00:26:41.080 --> 00:26:47.240
+ not young woman it it's actually as much a symptom as it is the cause because I
+
+00:26:47.240 --> 00:26:53.720
+ grew up in a time in the mid 70s where there were women everywhere and this is
+
+00:26:53.720 --> 00:26:58.320
+ a person who's who who had a really large impact in my life her name is
+
+00:26:58.320 --> 00:27:02.200
+ Helen Spence she was a professor at Michigan State University and I show you
+
+00:27:02.200 --> 00:27:10.400
+ a URL to look at her oral history she taught me operating systems so in 1977
+
+00:27:10.400 --> 00:27:15.200
+ or 1978 I don't remember when Helen was my operating systems teacher the
+
+00:27:15.200 --> 00:27:21.560
+ interesting thing about how Helen taught operating systems was she made it fun I
+
+00:27:21.560 --> 00:27:25.520
+ was it was really fun I encountered my first auto grader
+
+00:27:25.520 --> 00:27:31.600
+ in Helen's class she had made a piece of software that she called the HMS 50/50
+
+00:27:31.600 --> 00:27:37.680
+ which itself is both Helen Spence and I think it's her majesty ship at the same
+
+00:27:37.680 --> 00:27:42.120
+ time and what she did was she built a operating system simulator in Fortran
+
+00:27:42.120 --> 00:27:49.760
+ and our job as taking the class was to build functions and subroutines that
+
+00:27:49.760 --> 00:27:53.160
+ would implement the tasks and the algorithms that operating systems need
+
+00:27:53.160 --> 00:27:58.160
+ to do so you'd run your program over and over and over again until you had
+
+00:27:58.160 --> 00:28:02.880
+ written a successful operating system and she wrote a auto grader that would
+
+00:28:02.880 --> 00:28:06.880
+ do things to your program and then measure whether or not you knew how to
+
+00:28:06.880 --> 00:28:13.000
+ build an operating system it was just a natural thing to have females as faculty
+
+00:28:13.000 --> 00:28:19.000
+ members you know and it was just a there was a lot more fun in the field and I
+
+00:28:19.000 --> 00:28:24.680
+ have my own theories that I think complement Jane's theories as well but
+
+00:28:24.680 --> 00:28:30.800
+ I'll leave it here that that's a TED talk for another day as to gender and
+
+00:28:30.800 --> 00:28:34.160
+ computing right now I'm just acknowledging it and giving you some
+
+00:28:34.160 --> 00:28:40.000
+ resources to to to read and and reach your own conclusions if you look at
+
+00:28:40.000 --> 00:28:44.800
+ everything I've done since 2012 in the free online education in MOOC space
+
+00:28:44.800 --> 00:28:49.360
+ you'll notice that every course I've ever created has the words for everybody
+
+00:28:49.360 --> 00:28:53.960
+ and that's not just a marketing thing that's because it's my philosophy if
+
+00:28:53.960 --> 00:28:56.840
+ you've taken some of my classes like Python for everybody or Django for
+
+00:28:56.840 --> 00:29:00.120
+ everybody web applications for every Postgres for everybody and now C
+
+00:29:00.120 --> 00:29:06.040
+ programming for everybody I try to build a course where I spend time thinking
+
+00:29:06.040 --> 00:29:12.600
+ about how not to create the clubhouse that Jane talks about and that is I want
+
+00:29:12.600 --> 00:29:17.240
+ you in the club I want everybody in the club I don't want it just to be a club
+
+00:29:17.240 --> 00:29:22.840
+ for the super geniuses and so part of why I'm building an entire curriculum is
+
+00:29:22.840 --> 00:29:31.320
+ to perhaps just make a new club and that is programming for everybody club and I
+
+00:29:31.320 --> 00:29:34.640
+ think once you become a great programmer I think that's a good time to study
+
+00:29:34.640 --> 00:29:39.200
+ computer science and so perhaps after we teach everybody programming then we can
+
+00:29:39.200 --> 00:29:45.080
+ teach everybody computer science but again that's a TED talk for another day
+
+00:29:45.080 --> 00:29:49.640
+ so on to the course C programming for everybody I'll just say that C is the
+
+00:29:49.640 --> 00:29:53.680
+ most important programming language you're going to ever learn it should
+
+00:29:53.680 --> 00:29:58.400
+ never be the first programming language taught to any students you will likely
+
+00:29:58.400 --> 00:30:05.360
+ never write a line of C in a professional context in your career I'm
+
+00:30:05.360 --> 00:30:09.440
+ not teaching you C so you can go be a professional C programmer I'm teaching
+
+00:30:09.440 --> 00:30:14.120
+ you C so you can be a professional Java programmer really but if you learn C at
+
+00:30:14.120 --> 00:30:19.000
+ the right time in your learning journey it's a necessary step on the path to
+
+00:30:19.000 --> 00:30:23.620
+ becoming a master programmer but it's important step because I can't teach you
+
+00:30:23.620 --> 00:30:31.800
+ Java if I hadn't already taught you C I have to explain how Java works in terms
+
+00:30:31.800 --> 00:30:36.720
+ of what you're going to learn in this class so this class is not just like get
+
+00:30:36.720 --> 00:30:41.360
+ a C certificate and go make lots of money because I don't think that this
+
+00:30:41.360 --> 00:30:45.240
+ certificate is going to make you a lot of money but I do think this certificate
+
+00:30:45.240 --> 00:30:52.840
+ is going to unlock the future of you as a programmer so please be patient with
+
+00:30:52.840 --> 00:30:59.240
+ this material do not rush it's an online class I guarantee that you can search
+
+00:30:59.240 --> 00:31:03.120
+ for solutions to every programming exercise that I create I don't change
+
+00:31:03.120 --> 00:31:07.800
+ them that much so the solutions are out there and if your goal is to game it and
+
+00:31:07.800 --> 00:31:11.320
+ just search for solutions to program go ahead finish the class
+
+00:31:11.320 --> 00:31:17.600
+ congratulations but you you have just taken the opportunity to learn from
+
+00:31:17.600 --> 00:31:23.440
+ yourself right you didn't you didn't trick me I didn't lose anything by you
+
+00:31:23.440 --> 00:31:30.120
+ searching for and just pasting in solutions to programs each exercise from
+
+00:31:30.120 --> 00:31:35.240
+ beginning to end is trying to take you a little tiny step further down your
+
+00:31:35.240 --> 00:31:39.680
+ understanding and the easy exercises in the beginning even if I have a bunch of
+
+00:31:39.680 --> 00:31:43.680
+ them they're there to prepare and strengthen you for something much more
+
+00:31:43.680 --> 00:31:48.240
+ challenging in the course if you start pasting in solutions in the beginning of
+
+00:31:48.240 --> 00:31:53.360
+ the course you have no chance in the end of the course and you're just going to
+
+00:31:53.360 --> 00:31:59.200
+ be pasting in solutions and when you do that you'll have only wasted your time
+
+00:31:59.200 --> 00:32:06.400
+ so I look forward to you taking the rest of this course I'm of course I look
+
+00:32:06.400 --> 00:32:11.920
+ forward to you telling me if if I'm right in my instinct about how important
+
+00:32:11.920 --> 00:32:17.320
+ this is for you especially after you take a few more classes and then find
+
+00:32:17.320 --> 00:32:21.640
+ your way to being a professional
+

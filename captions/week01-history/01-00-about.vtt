@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+ Welcome to C programming for everybody. My name is Charles Severance and I am your instructor for this course.
+
+00:00:05.000 --> 00:00:15.000
+ This course and website is dedicated to learning the classic version of C programming language from the 1978 book written by Brian W. Kernighan and Dennis M. Ritchie.
+
+00:00:15.000 --> 00:00:25.000
+ This book places the reader in the middle of the 1970s transition from a hardware centered computer science to a focus on writing portable and efficient software.
+
+00:00:25.000 --> 00:00:30.000
+ C was used to develop operating systems like UNIX, MINIX and Linux.
+
+00:00:30.000 --> 00:00:36.000
+ Programming languages like Perl, Python, Java and JavaScript and Ruby are all written in C.
+
+00:00:36.000 --> 00:00:42.000
+ Software like early TCP/IP networking stack implementations that made the Internet possible were written in C.
+
+00:00:42.000 --> 00:00:46.000
+ And the first web browsers and web servers were written in C.
+
+00:00:46.000 --> 00:00:52.000
+ Writing software in C enabled major advances in computer architecture and performance.
+
+00:00:52.000 --> 00:01:00.000
+ Operating systems, compilers and utilities could be recompiled to work on a new hardware platform once we had a C compiler for the new hardware.
+
+00:01:00.000 --> 00:01:14.000
+ So much software has been written in C over the past 40 years that there is a very good chance that much of the software that you use every day was either written in C or written in a programming language that was written in C.
+
+00:01:14.000 --> 00:01:21.000
+ So we study C less as a programming language to use on a daily basis and more as the foundation of modern software and computing.
+
+00:01:21.000 --> 00:01:32.000
+ In many ways, C is the technology equivalent of the Rosetta Stone in that it provides a connection between the programming languages of the past and the programming languages of the present.
+
+00:01:32.000 --> 00:01:43.000
+ The name CC4E in www.cc4e.com refers to the original UNIX command CC, which was the command that you used to compile your C program.
+
+00:01:43.000 --> 00:01:51.000
+ CC stood for C compiler and it is featured on the first page of the first chapter of the KNRC book.
+
+00:01:51.000 --> 00:02:03.000
+ Programmers like me from the 1970s and 1980s type CC on UNIX systems like the AT&T 3B2 to compile and run their first Hello World program in C.
+
+00:02:03.000 --> 00:02:11.000
+ This material is being presented under fair use as we are making use of material from a copyrighted work that is out of print and not broadly available in any format.
+
+00:02:11.000 --> 00:02:14.000
+ The book is also not available in any accessible format.
+
+00:02:14.000 --> 00:02:22.000
+ We are making use of this material in a teaching and research context with a focus on studying its contribution to computing history.
+
+00:02:22.000 --> 00:02:44.000
+ The material is available for free and online to anyone who wants to learn about the history of the C language, computing, and computer architecture. Welcome to the course.
+

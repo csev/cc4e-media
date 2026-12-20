@@ -1,0 +1,300 @@
+1
+00:00:00,000 --> 00:00:29,920
+ [Music]
+
+2
+00:00:30,320 --> 00:00:38,640
+ that Bell Labs, bunch of smart people. I call it 1200 PhD level people in Murray Hill in basically
+
+3
+00:00:38,640 --> 00:00:43,040
+ one giant building and so that's a lot of people rubbing up against each other and they're all doing
+
+4
+00:00:43,040 --> 00:00:50,000
+ technical kinds of things and the environment did not tell people what to do. It was go do your
+
+5
+00:00:50,000 --> 00:00:54,160
+ thing and once a year one side of one piece of paper tell us what you did and that will determine
+
+6
+00:00:54,160 --> 00:01:00,640
+ how much money you get next year but it was a very long cycle. The one extra thing is that it was a
+
+7
+00:01:00,640 --> 00:01:06,960
+ problem-rich environment and so there were things that you could work on and there was this I think
+
+8
+00:01:06,960 --> 00:01:13,760
+ very gentle gravitational drift towards doing something that somebody else might care about.
+
+9
+00:01:13,760 --> 00:01:17,200
+ Lots of people you know who cares what other people think I'm going to do my stuff but I think most
+
+10
+00:01:17,200 --> 00:01:25,120
+ people got some reward you know psychic reward from I do something I give it to you and you say
+
+11
+00:01:25,120 --> 00:01:29,760
+ that was great and then you say but and you tell me all the things that aren't yet great but
+
+12
+00:01:29,760 --> 00:01:35,840
+ but that kind of thing was very common at the labs because AT&T at that time basically supplied
+
+13
+00:01:35,840 --> 00:01:41,840
+ telephone service to most of the United States, million people, all kinds of interesting problems
+
+14
+00:01:41,840 --> 00:01:46,160
+ in and around communications and so no matter what you were interested in there'd be some part of
+
+15
+00:01:46,160 --> 00:01:52,960
+ AT&T that could probably make use of that so that was part of it but then there was the external
+
+16
+00:01:52,960 --> 00:01:57,680
+ world as well the research community Bell Labs was just part of the academic research community
+
+17
+00:01:57,680 --> 00:02:02,720
+ so they're both outlets and the labs was perfectly happy to have people do either and so all of that
+
+18
+00:02:02,720 --> 00:02:09,520
+ I think worked out really very well and it helped to have stable funding because basically at that
+
+19
+00:02:09,520 --> 00:02:14,240
+ point if you made a long distance phone call in the United States remember the concept of long
+
+20
+00:02:14,240 --> 00:02:20,880
+ distance right if you made one of those calls a tiny slice of the revenue of that finance Bell
+
+21
+00:02:20,880 --> 00:02:26,720
+ Labs with the charter of make the service better and don't we won't worry about the details of how
+
+22
+00:02:26,720 --> 00:02:31,360
+ you do that so at the time there was a lot of interest in programming languages this all came
+
+23
+00:02:31,360 --> 00:02:36,560
+ out of the Multics experience right where where people at Bell Labs and of course the folks at
+
+24
+00:02:36,560 --> 00:02:42,160
+ MIT were had realized that writing things in a high level language made sense and then the question
+
+25
+00:02:42,160 --> 00:02:48,320
+ is what's what's the high level language and they started with PL 1 which in the abstract
+
+26
+00:02:48,320 --> 00:02:52,960
+ sounded like a good idea and in reality was a horrible idea because it was a horrible language
+
+27
+00:02:52,960 --> 00:02:59,520
+ and and so Martin Richards from Cambridge University of Cambridge had this language
+
+28
+00:02:59,520 --> 00:03:06,400
+ called BCPL and he had spent if I understand it correctly a sabbatical year at MIT planted the
+
+29
+00:03:06,400 --> 00:03:12,960
+ language in some sense and it was much simpler much cleaner much better suited to system programming
+
+30
+00:03:12,960 --> 00:03:18,800
+ kinds of things than any version of PL 1 would have been and so the people at Bell Labs Ken Thompson
+
+31
+00:03:18,800 --> 00:03:25,360
+ Dennis Richie and so on had gotten some experience with high level languages as suitable for writing
+
+32
+00:03:25,360 --> 00:03:31,840
+ lots of different things BCPL wasn't a suitable thing for modern machines because it was typeless
+
+33
+00:03:32,640 --> 00:03:38,720
+ and newer machines clearly were coming on stream that would have types like bytes and integers and
+
+34
+00:03:38,720 --> 00:03:46,160
+ maybe bigger things and so so at some point Ken did a lot of experimenting as Ken Thompson did
+
+35
+00:03:46,160 --> 00:03:52,480
+ a lot of experimenting with simpler versions even of BCPL a particular one called B which was an
+
+36
+00:03:52,480 --> 00:03:58,880
+ interpretive language no compiler and that was again expressive enough that people started to
+
+37
+00:03:58,880 --> 00:04:04,560
+ like it and that's sort of where I started in on this I mean I had written bits of PL 1 it was
+
+38
+00:04:04,560 --> 00:04:13,520
+ awful I'd written Fortran better but the B was sort of nicer to use but it was still typeless
+
+39
+00:04:13,520 --> 00:04:20,320
+ and an interpreter as well so it wouldn't be terribly efficient but with the PDP 11 in the
+
+40
+00:04:20,320 --> 00:04:25,600
+ offing and I don't remember the exact timing here it was clear that a version of something that was
+
+41
+00:04:25,600 --> 00:04:32,400
+ felt sort of like B but which had some mechanism to include types so that you could talk about
+
+42
+00:04:32,400 --> 00:04:38,240
+ characters or integers was going to be the way to go and that's where Dennis picked up and started
+
+43
+00:04:38,240 --> 00:04:44,160
+ developing the C language and the compiler to go with it and so on portability was very much on
+
+44
+00:04:44,160 --> 00:04:49,840
+ people's minds at that time because although the core UNIX work was done on the PDP 11 there were
+
+45
+00:04:49,840 --> 00:04:56,480
+ other machines at the time that were you know in the same equivalence class of interdata had a
+
+46
+00:04:56,480 --> 00:05:04,960
+ couple of 732 832 numbers like that and I think there were probably HP machines as well and etc
+
+47
+00:05:04,960 --> 00:05:11,600
+ and the other thing that was in some ways harder was that there was the big mainframe kind of
+
+48
+00:05:11,600 --> 00:05:16,960
+ computers that were used by the local computer center and these were fundamentally stripped down
+
+49
+00:05:16,960 --> 00:05:22,480
+ versions of the multics machines they were GE 635 kind of things and so those were big clunky
+
+50
+00:05:22,480 --> 00:05:29,760
+ word oriented machines they were you know in fact IBM 7094 is cleaned up a bit and getting something
+
+51
+00:05:29,760 --> 00:05:36,880
+ that would compile sensibly for those machines that really didn't have characters in a language
+
+52
+00:05:36,880 --> 00:05:41,760
+ which had become what it was so it could manipulate characters I think there was a bit of a strain
+
+53
+00:05:41,760 --> 00:05:48,320
+ there but that portability how do you get the same language to work on different computers
+
+54
+00:05:48,320 --> 00:05:53,600
+ and Dennis's original compiler really was targeted at the PDP 11 and Steve Johnson came along with
+
+55
+00:05:53,600 --> 00:06:00,640
+ the portable C compiler which basically separated the front end okay let's recognize the language
+
+56
+00:06:00,640 --> 00:06:07,280
+ let's build some intermediate structure and then let's generate code for different kinds of machines
+
+57
+00:06:08,240 --> 00:06:12,240
+ I had written a tutorial on B because you know I thought it was interesting maybe I can tell other
+
+58
+00:06:12,240 --> 00:06:20,320
+ people how to use it and so when C started to be used and I became somewhat better at using it then
+
+59
+00:06:20,320 --> 00:06:25,920
+ I basically repurposed the B tutorial brought it forward and made the C tutorial out of it
+
+60
+00:06:25,920 --> 00:06:34,000
+ and so I used C for all this essentially all the software that I was writing at that time and you
+
+61
+00:06:34,000 --> 00:06:38,800
+ know kind of liked it it was good it was a nice match for the way people think about computing I
+
+62
+00:06:38,800 --> 00:06:43,680
+ think but also a very nice match for the actual hardware of the time you could imagine what the
+
+63
+00:06:43,680 --> 00:06:50,880
+ compiler was doing all of it was clear so efficient expressive and you know nicely matched
+
+64
+00:06:50,880 --> 00:07:01,680
+ to everything around it and then somewhere in probably 1977 early-ish I coerced Dennis
+
+65
+00:07:01,680 --> 00:07:06,080
+ into writing a book about it first edition came out in 78 and at that point the language is pretty
+
+66
+00:07:06,080 --> 00:07:12,320
+ reasonable the book I think it was right on the cusp of whether structures were fully part of the
+
+67
+00:07:12,320 --> 00:07:18,160
+ language or not a bit of overhang there and I don't remember but I think probably they were
+
+68
+00:07:18,160 --> 00:07:24,560
+ not quite but awful close and since Dennis was doing both compiler and book it was at least a
+
+69
+00:07:24,560 --> 00:07:29,120
+ consistent viewpoint question can you pick up a structure as a unit and pass it around or do you
+
+70
+00:07:29,120 --> 00:07:36,400
+ have to do something special so I think but that's a milestone and then the next one is probably the
+
+71
+00:07:36,400 --> 00:07:42,320
+ 1988 book and the development of the NCC standard the first standard which is essentially again about
+
+72
+00:07:42,320 --> 00:07:52,320
+ the same time and so I think those are the ways I measured and at that point call it 1988 give or
+
+73
+00:07:52,320 --> 00:07:58,560
+ take just before you encountered it of C was probably just fine for anything you might reasonably
+
+74
+00:07:58,560 --> 00:08:05,680
+ want to do and this is probably heresy or something but I don't think that the changes in evolution
+
+75
+00:08:05,680 --> 00:08:28,640
+ since then have bought enough in some sense.
+
