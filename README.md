@@ -21,7 +21,7 @@ cc4e-media/
   README.md
 ```
 
-Retired masters live beside this folder in `cc4e-media-archive/`.
+Retired masters live in `../media-archive/cc4e/`.
 
 `captions/` holds the transcript next to the same relative path (`.vtt`, `.srt`,
 and `.txt`). `whisper/` holds the vocabulary and replacement files. Titles and
