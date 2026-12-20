@@ -1,0 +1,566 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.960
+ So I want to talk about the C++ programming language for just a bit because C++ plays a really,
+
+00:00:06.960 --> 00:00:12.160
+ really important role in the development of object-oriented programming. C of course came
+
+00:00:12.160 --> 00:00:20.160
+ out like '72 through '78 and then C++ came out in '80 and then both C++ and C co-evolved through
+
+00:00:20.160 --> 00:00:28.800
+ the early 1980s and then you see things like C# and Java and Python and PHP all informed heavily
+
+00:00:28.800 --> 00:00:39.760
+ by C++. If we look at how object-oriented was happening kind of before C++, it was like C++
+
+00:00:39.760 --> 00:00:45.680
+ wasn't really appreciated by the typical mainstream procedural programmer of the day
+
+00:00:45.680 --> 00:00:52.720
+ and so things like ALGOL and Simula, it was kind of like there were tribes that liked
+
+00:00:52.720 --> 00:01:00.160
+ procedural and tribes that liked object-oriented but then C++ came along and sort of pretty much
+
+00:01:00.160 --> 00:01:05.680
+ unified it which meant that you know you probably learned Python as your first programming language
+
+00:01:05.680 --> 00:01:10.800
+ and you were using object-oriented programming from the time that you started and C++ is what
+
+00:01:10.800 --> 00:01:18.560
+ sort of unified that and it was the C++ as the quickly number one procedural programming language
+
+00:01:18.560 --> 00:01:26.560
+ and then C++ as the number one object-oriented programming language that kind of brought order
+
+00:01:26.560 --> 00:01:33.360
+ to the notion of procedural object-oriented hybrid etc and sort of everything that kind of came after
+
+00:01:33.360 --> 00:01:42.800
+ 1980 was really strongly influenced and informed by C and C++. So let's take a look at how this
+
+00:01:42.800 --> 00:01:49.440
+ sort of changed over time by looking at some syntactical influence. So C++ which was the
+
+00:01:49.440 --> 00:01:54.720
+ earliest which is a preprocessor plus a compiler it turned into a compiler on its own eventually
+
+00:01:54.720 --> 00:02:01.280
+ but it has this concept of a map that has a separately selectable type of the key type of
+
+00:02:01.280 --> 00:02:09.200
+ the value and it uses the square brackets map open square bracket z closed square bracket equals eight
+
+00:02:09.200 --> 00:02:16.000
+ and that is in effect a put right that's like a insert into the map or update of the key and
+
+00:02:16.000 --> 00:02:23.840
+ it's a pretty succinct syntax and so Python came up with a way Python really didn't want to make a
+
+00:02:23.840 --> 00:02:30.160
+ more complex syntax than C++ so Python worked on its language to make it so that you could just say
+
+00:02:30.160 --> 00:02:35.840
+ d equals d i c t and it was a typeless language and so we don't care the fact that it's going to be
+
+00:02:35.840 --> 00:02:41.600
+ strings mapping to integers because you can map lots of things to lots of things in Python but it
+
+00:02:41.600 --> 00:02:47.520
+ did follow the d sub z equals eight and again you you use this from the beginning when you first
+
+00:02:47.520 --> 00:02:52.080
+ started programming in Python and you thought that was just natural but what's really going on is more
+
+00:02:52.080 --> 00:02:58.000
+ like what Java did in 1995 we're not going to use the square bracket to do put stuff into a map we're
+
+00:02:58.000 --> 00:03:02.320
+ going to be more pure here and we're going to create methods now if you look in under the covers
+
+00:03:02.320 --> 00:03:08.560
+ in Python you see that that is really a method that does that insert of the the key of z and the
+
+00:03:08.560 --> 00:03:14.800
+ value of eight but if you look at Java it says map string integer so we again have this notion of a
+
+00:03:14.800 --> 00:03:22.720
+ generic class capital map map string integer map which is our object variable equals new tree map
+
+00:03:22.720 --> 00:03:28.320
+ string integer which of course is choosing the underlying implementation and then they have the
+
+00:03:28.320 --> 00:03:35.520
+ syntax of a setter style map dot put and then they're giving the key and the value as two
+
+00:03:35.520 --> 00:03:39.520
+ different parameters there's choices that each of these languages are making and I'll try to
+
+00:03:39.520 --> 00:03:46.720
+ highlight them as we go through it I want to talk a little bit about how C++ and its object-oriented
+
+00:03:46.720 --> 00:03:55.600
+ approach and design made it so that a class like the map works almost the same as like a sort of a
+
+00:03:55.600 --> 00:04:01.040
+ low level class like a float or an end and has access in particular to kind of the special
+
+00:04:01.040 --> 00:04:07.040
+ characters or operators like square brackets or plus or minus how that happens and it is that
+
+00:04:07.040 --> 00:04:16.240
+ you can create a specially named method inside of a C++ class that the compiler will consult and call
+
+00:04:16.240 --> 00:04:23.200
+ when it encounters certain what you think of as language syntax meaning that as it's parsing the
+
+00:04:23.200 --> 00:04:28.640
+ language syntax like square brackets it's like oh I've got some code to do some work here this
+
+00:04:28.640 --> 00:04:35.680
+ concept is called operator overloading meaning that the operator the behavior of the operator
+
+00:04:35.680 --> 00:04:41.040
+ is controlled by the writer of the class you are writing a class so in this bit of code here
+
+00:04:41.040 --> 00:04:49.920
+ I've created for no particular reason a a class that I call 10 integers in a row and I have a
+
+00:04:49.920 --> 00:04:55.920
+ array of 10 integer values but that's private so that's something that the outer class can't
+
+00:04:55.920 --> 00:05:03.280
+ talk to right so you can't say 10 in 10 like in the main you 10 dot values is like no you're
+
+00:05:03.280 --> 00:05:10.400
+ not allowed to touch that because it's private but then what I do is I create a public method
+
+00:05:10.400 --> 00:05:17.840
+ which is the square brackets operator method the method to be called when the compiler encounters
+
+00:05:17.840 --> 00:05:25.440
+ square brackets my class name my object name followed by square brackets call me now the
+
+00:05:25.440 --> 00:05:31.920
+ first thing we see is the return type of this operator square bracket operator code is an
+
+00:05:31.920 --> 00:05:37.200
+ integer reference an integer that can either be read or written which means it can be on the
+
+00:05:37.200 --> 00:05:44.960
+ left or right hand side of an assignment statement and the parameter that it's being given is an
+
+00:05:44.960 --> 00:05:50.800
+ integer index which is the thing inside of the square brackets now it is a reference because
+
+00:05:50.800 --> 00:05:55.440
+ of the ampersand but it is a constant reference meaning we are not allowed to change it
+
+00:05:55.440 --> 00:06:03.920
+ inside of this function okay so const means we're leaving it alone which means we're not
+
+00:06:03.920 --> 00:06:09.200
+ allowed to say index equals 42 inside the operator the square bracket operator method
+
+00:06:10.880 --> 00:06:17.200
+ and so what we're returning is that private variable values sub index but we are returning
+
+00:06:17.200 --> 00:06:23.760
+ a reference to it so wherever it appears in the original c++ code in the main what happens is
+
+00:06:23.760 --> 00:06:28.480
+ that reference can be like I said on the left or right side of an assignment state so let's take
+
+00:06:28.480 --> 00:06:34.560
+ a look at how this works in the main code I am going to create a variable called 10 of type 10
+
+00:06:34.560 --> 00:06:43.600
+ int and I say 10 sub 1 equals 40 which means I'm storing 40 in position 1 but when it sees that 10
+
+00:06:43.600 --> 00:06:49.680
+ sub 1 it says oh oh this little class has an operator square bracket operator so I better call
+
+00:06:49.680 --> 00:06:59.040
+ that little method pass the 1 in then that returns a reference to values sub 1 and then into that
+
+00:06:59.040 --> 00:07:06.080
+ reference the 40 is assigned now python doesn't have return a reference and it doesn't have a
+
+00:07:06.080 --> 00:07:13.200
+ call a reference c kind of does but it's very they're pointers and so references and pointers
+
+00:07:13.200 --> 00:07:19.440
+ are different references you'll notice there's no special syntax to dereference a reference
+
+00:07:19.440 --> 00:07:24.000
+ whereas you have when you get a pointer you got to have special syntax to dereference a pointer
+
+00:07:24.000 --> 00:07:32.080
+ so this notion of call by reference and return by reference is like impressive in c++ and allows it
+
+00:07:32.080 --> 00:07:40.000
+ to do a lot of things and allows us to have this seemingly native line of code 10 sub 1 equals 40
+
+00:07:40.000 --> 00:07:46.000
+ which is really just a bunch of method calls amazing and then we immediately say print 10 sub
+
+00:07:46.000 --> 00:07:51.440
+ 1 contains and then 10 sub 1 and again when this is kind of a right hand side of an assignment
+
+00:07:51.440 --> 00:07:57.120
+ statement it's looking it up it calls the method the operator the square bracket operator method
+
+00:07:57.120 --> 00:08:03.840
+ passes one into it and then we return values sub 1 and then that's what gets printed out and so then
+
+00:08:03.840 --> 00:08:14.240
+ we say 10 sub 5 equals 10 sub 1 plus 2 and now we see 10 sub 1 on the right hand side of an assignment
+
+00:08:14.240 --> 00:08:22.160
+ statement which calls that same code in the operator brackets method within the class passes
+
+00:08:22.160 --> 00:08:29.680
+ in the one returning the reference to values sub 1 but then that reference is just 40 and then we
+
+00:08:29.680 --> 00:08:36.080
+ add 2 to it and then we assign it into 10 sub 5 which is again calling the in operator method to
+
+00:08:36.080 --> 00:08:45.520
+ get a reference to values sub 5 and that assignment happens all i really did was kind of faked it but
+
+00:08:45.520 --> 00:08:54.480
+ i i used it to show you this like lovely ability to do operator overloading when i first found my
+
+00:08:54.480 --> 00:09:02.480
+ way into java my greatest disappointment and because i taught a c++ class and then i learned java
+
+00:09:02.480 --> 00:09:09.840
+ i wasn't a wiz at c++ but i really thought it was pretty elegant so for me my brain was so i didn't
+
+00:09:09.840 --> 00:09:15.040
+ learn python first i learned c++ first and i'm like hey that's what object oriented ought to be
+
+00:09:15.040 --> 00:09:21.760
+ and then i'm looking go java and java didn't do that java basically does not want and did not want
+
+00:09:21.760 --> 00:09:30.320
+ as a choice to take values by reference in method calls and even more it did not want to return
+
+00:09:31.040 --> 00:09:37.440
+ references in the return values of method calls that those two things the ampersand in the return
+
+00:09:37.440 --> 00:09:44.880
+ type and the ampersand in the call parameter call those are essential for c++ to accomplish this
+
+00:09:44.880 --> 00:09:52.320
+ and java did not want to return references in particular because it has to do with garbage
+
+00:09:52.320 --> 00:09:56.800
+ collection variables going out of scope etc etc if you return a reference you don't know when it's
+
+00:09:56.800 --> 00:10:07.040
+ out of scope etc these are powerful complex and potentially quite dangerous things right
+
+00:10:07.040 --> 00:10:14.560
+ but the c++ design was hey you are a samurai warrior and you are going to
+
+00:10:14.560 --> 00:10:22.400
+ you are going to use these very wisely and we don't want to take power away from you we want
+
+00:10:22.400 --> 00:10:28.720
+ to give you all the power that you might want and just trust that you're not going to make mistakes
+
+00:10:28.720 --> 00:10:33.600
+ right and so choices that java make and python make are like no no no we don't want you to make
+
+00:10:33.600 --> 00:10:37.360
+ mistakes so we're not even going to give you this kind of thing but there are other ways to do
+
+00:10:37.360 --> 00:10:47.520
+ everything things like tuple returns in c is a good example of kind of an homage to this notion of
+
+00:10:47.520 --> 00:10:56.720
+ returning things is not always just a single thing so but c++ is kind of unique now again python
+
+00:10:56.720 --> 00:11:08.000
+ emulated the c syntax that was quite beautiful that was a result of c's support for operator
+
+00:11:08.000 --> 00:11:15.280
+ overload and here's the here's the thing where like it all comes together so python saw the
+
+00:11:15.280 --> 00:11:21.360
+ beautiful syntax that c++ when you did the right things the compiler would give you this let you
+
+00:11:21.360 --> 00:11:25.920
+ use this beautiful syntax and still call your methods inside the object but they didn't want
+
+00:11:25.920 --> 00:11:34.240
+ to do the call by reference and return by return reference that c++ did and so what they did is
+
+00:11:34.240 --> 00:11:41.840
+ they did basically a syntax transformation if you look python is in a sense very java like in that
+
+00:11:41.840 --> 00:11:47.920
+ everything has to happen through methods but then there's these hidden methods okay let's take a
+
+00:11:47.920 --> 00:11:53.440
+ look at the code so i'll create a dictionary named x and then we say x sub 1 equals 40 and again we
+
+00:11:53.440 --> 00:11:57.280
+ know what this means that means somewhere in the key the key under the key one there's 40
+
+00:11:57.280 --> 00:12:04.240
+ now i can print this out by saying x dot double underscore get item double underscore open
+
+00:12:04.240 --> 00:12:10.160
+ paren one closed paren that's taking the index inside of the square brackets and passing it
+
+00:12:10.160 --> 00:12:19.360
+ to a predefined python understood rule for what get item that the the square brackets turn into
+
+00:12:19.360 --> 00:12:25.840
+ double underscore get item double underscore or the x is the object and the parameter is the syntax
+
+00:12:25.840 --> 00:12:32.000
+ so if we think about it on the right hand side of an assignment statement where we're just reading it
+
+00:12:32.000 --> 00:12:38.000
+ it's just doing the get right it's kind of doing a getter like thing give me item one and then
+
+00:12:38.000 --> 00:12:44.640
+ out comes the 40 and that's how the print of x sub 1 is a 40 that's really what happens under
+
+00:12:44.640 --> 00:12:50.240
+ the covers is there is a class which has underscore underscore get item underscore underscore defined
+
+00:12:50.240 --> 00:12:58.480
+ in it as a method and that's how it loads x sub 1 so if we go down another line and we say x sub 5
+
+00:12:58.480 --> 00:13:04.880
+ equals x sub 1 plus 2 seems simple enough and and literally for years python software developers
+
+00:13:04.880 --> 00:13:10.720
+ don't even need to know that this is miraculously and beautifully complex but what this translates
+
+00:13:10.720 --> 00:13:19.440
+ into at runtime by compiler syntax transformation is the x sub 1 on the right hand side turns into
+
+00:13:19.440 --> 00:13:27.440
+ a x dot get item paren one which pulls up the 40 and then plus 2 gets added to it but then that
+
+00:13:27.440 --> 00:13:34.720
+ expression is passed into x dot set item in position five so the the left hand side of the assignment
+
+00:13:34.720 --> 00:13:41.440
+ statement is the x sub 5 equals part and that's calling set item so if it's doing a square bracket
+
+00:13:41.440 --> 00:13:45.280
+ look up on the right hand side it's calling get item and if it's doing a square bracket on the
+
+00:13:45.280 --> 00:13:50.080
+ left hand side of an assignment statement it's doing a set item so this means that there was no
+
+00:13:50.080 --> 00:13:58.000
+ need to return references no need to process references none of the hoops that c++ went
+
+00:13:58.000 --> 00:14:04.800
+ through and so you see that python did not did not choose to implement the way c++ did
+
+00:14:04.800 --> 00:14:11.840
+ but they supported the very elegant syntax now and then you'll see that java in 1995 takes it
+
+00:14:11.840 --> 00:14:17.840
+ or 94 takes it one step further in that they're not even going to give you that cool syntax they're
+
+00:14:17.840 --> 00:14:25.680
+ like no we're going to say just do x dot put and x dot get and call it good if you if you know that
+
+00:14:25.680 --> 00:14:29.920
+ x is an object and you need to do a get and a put do the get in the put we're not going to do this
+
+00:14:29.920 --> 00:14:36.320
+ little syntax transformation that makes it pretty and we're also not going to give you uh operator
+
+00:14:36.320 --> 00:14:43.520
+ overloading because again operator overloading requires references because it allows the class
+
+00:14:44.800 --> 00:14:47.920
+ to return a thing that can be used on either the left or right hand side
+
+00:14:47.920 --> 00:14:56.720
+ and again java did that because they did not want to make their memory management more complex
+
+00:14:56.720 --> 00:15:00.000
+ so it's
+
+00:15:00.000 --> 00:15:09.040
+ hard to argue but what this kind of shows you is like the amazing
+
+00:15:10.240 --> 00:15:17.120
+ interplay between these languages um bjorn stroestrup went to school in denmark and started
+
+00:15:17.120 --> 00:15:25.680
+ working on c++ in denmark but then was hired to go to bell labs in new jersey where he met and
+
+00:15:25.680 --> 00:15:32.800
+ worked with for a number of years uh bjorn stroestrup and dennis richie and all the folks at bell labs
+
+00:15:32.800 --> 00:15:39.840
+ that gave us unix and c over the decades and so c++ kind of came to the world from bell labs from
+
+00:15:39.840 --> 00:15:45.760
+ murray hill and and gita van rossum who was in netherlands at the time really was just looking
+
+00:15:45.760 --> 00:15:51.760
+ at all this stuff and using all this stuff and an expert in c and c++ and back in those days we
+
+00:15:51.760 --> 00:15:57.120
+ tended to look a lot at like the code that c++ generated and gita was like i'm just gonna i'm
+
+00:15:57.120 --> 00:16:02.240
+ gonna borrow these are really good patterns and so that's how we see so much influence of not just
+
+00:16:02.240 --> 00:16:08.800
+ the syntax but the actual runtime conventions and and like if you if you look at some of the generated
+
+00:16:08.800 --> 00:16:14.240
+ c++ code the concept of private is often done with underscores they use underscores a lot python's
+
+00:16:14.240 --> 00:16:19.040
+ like yeah i'll just borrow that i'll just use double underscore as my signal is as private and
+
+00:16:19.040 --> 00:16:29.440
+ away you go so to show the influence that c++ and c had over python both in the syntax and in
+
+00:16:29.440 --> 00:16:35.200
+ the runtime you can take a quick look at some internal details of how python works and python
+
+00:16:35.200 --> 00:16:42.720
+ turns out to almost identically implemented operator overloading in as as c++ but we don't
+
+00:16:42.720 --> 00:16:48.560
+ see it it's all internal you have to kind of look so on on the left hand side that's the code that
+
+00:16:48.560 --> 00:16:54.400
+ i just got done going through that's the c++ code that has the private values and then the public
+
+00:16:54.400 --> 00:17:00.480
+ operator overload and now if we look on the right hand side we see a class tenant and i'm creating
+
+00:17:00.480 --> 00:17:06.560
+ a double underscore values which is values private as a dictionary and then i'm going to define the
+
+00:17:06.560 --> 00:17:12.480
+ set item so this is like a private method called set item and then private method called get item
+
+00:17:12.480 --> 00:17:19.280
+ python basically has the left side and right side assignment of of a bracket lookup operators
+
+00:17:19.280 --> 00:17:24.320
+ different and the set item is the left hand side and their get item is the right hand side you'll
+
+00:17:24.320 --> 00:17:30.240
+ see that in the set item i'm just taking self values sub index equals value and i'm in the in
+
+00:17:30.240 --> 00:17:36.560
+ the getter i'm returning self underscore values sub index so that's the right hand side so if we
+
+00:17:36.560 --> 00:17:43.200
+ look at the code i see let's make a tenant on the variable 10 10 sub 1 equals 40 now python
+
+00:17:43.200 --> 00:17:52.640
+ transforms that 10 sub 1 syntax into a set item of 10 comma the number 1 comma 40 and then call
+
+00:17:52.640 --> 00:17:59.200
+ set item and you can see of course it worked right the three values are self index and value
+
+00:17:59.200 --> 00:18:07.280
+ well self is 10 which is the object instance the index is the thing inside the square brackets
+
+00:18:07.280 --> 00:18:11.600
+ and the value is the result of the expression on the right hand side it's not just 40 but it's
+
+00:18:11.600 --> 00:18:19.200
+ the expression on the right hand side and so that goes in right we see the print 10 sub 1 well that
+
+00:18:19.200 --> 00:18:26.720
+ is a right hand side reference to 10 sub 1 so that's going to call get item self is 10 and then
+
+00:18:26.720 --> 00:18:32.480
+ index is the 1 and we're going to just return it and that's going to print out a nice little happy
+
+00:18:32.480 --> 00:18:38.720
+ little integer which is exactly the variable 40 so it says 10 sub 1 contains 40 and at this point
+
+00:18:38.720 --> 00:18:43.600
+ it should be obvious what's going on when i say 10 sub 5 equals 10 sub 1 plus 2 well the 10 sub 1
+
+00:18:43.600 --> 00:18:50.960
+ on the right hand side turns into a get item that gives us back the 40 value then the 40 and the
+
+00:18:50.960 --> 00:18:55.120
+ two are added together to finish the right hand side of the expression then we're going to sign
+
+00:18:55.120 --> 00:19:04.000
+ that into 10 sub 5 which then turns into a set item of 10 comma 5 comma 42 and then that stores
+
+00:19:04.000 --> 00:19:12.080
+ 42 in position 5 in our private variable values private values variable and then i printed out
+
+00:19:12.080 --> 00:19:19.040
+ which is the left hand side lookup of 10 sub 5 which calls get item again with self is 10 and
+
+00:19:19.040 --> 00:19:27.920
+ index is 5 and so we get the 42 and so you see how they're so similar inside i mean again like
+
+00:19:27.920 --> 00:19:33.680
+ if you look at generated c++ code from early c++ code compilers you'll see these double underscores
+
+00:19:33.680 --> 00:19:38.960
+ used in various places which means that python in its internal implementation use the same patterns
+
+00:19:38.960 --> 00:19:45.280
+ as c++ did in its internal implementation python chose not to do call by reference and return by
+
+00:19:45.280 --> 00:19:52.000
+ reference java chose not to be not to do call by reference and return by reference and java
+
+00:19:52.000 --> 00:19:59.280
+ chose not to do the fancy syntax transformation but you know who knows maybe maybe one of these days
+
+00:19:59.280 --> 00:20:06.480
+ java could do that syntax transformation and be like whoa java has everything and then to some
+
+00:20:06.480 --> 00:20:14.400
+ degree python has shown the way about how you do this without doing without doing call by reference
+
+00:20:14.400 --> 00:20:19.440
+ and again that ampersand operator and ampersand index on the left hand side that's the like scary
+
+00:20:19.440 --> 00:20:27.360
+ part where language designers are like oh sure i want to go do that because c++ is not a garbage
+
+00:20:27.360 --> 00:20:33.360
+ collected language but python and java are garbage collected languages and that's not the only reason
+
+00:20:33.360 --> 00:20:39.920
+ that's that python and java didn't want to do call by reference but it is one of the reasons that you
+
+00:20:39.920 --> 00:20:46.480
+ kind of just simplifies to know that there when a function is done it's done and there's not like
+
+00:20:46.480 --> 00:20:51.520
+ sneaky little pointers inside that function that need to stay alive so it allows you to throw stuff
+
+00:20:51.520 --> 00:20:59.280
+ away when functions are finished okay enough of that just again i'm just trying to show you in
+
+00:20:59.280 --> 00:21:05.920
+ the simplest possible examples the kinds of design decisions that all these language and library
+
+00:21:05.920 --> 00:21:32.880
+ designers were doing as they built the languages that we know love and use today
+

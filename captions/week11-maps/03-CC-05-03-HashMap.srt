@@ -1,0 +1,640 @@
+1
+00:00:00,000 --> 00:00:04,560
+ so now that we understand what a hash function is we're going to actually build our hash map implementation
+
+2
+00:00:04,560 --> 00:00:11,280
+ but what we're really going to do is make a copy of our list map code and change as few things as
+
+3
+00:00:11,280 --> 00:00:16,400
+ possible you'll be impressed with how easy this really is if you have a bit of working
+
+4
+00:00:16,400 --> 00:00:21,920
+ list map code this is the new constructor and i can call your attention to the changes right remember
+
+5
+00:00:21,920 --> 00:00:27,920
+ we have a number of buckets we have a however many head however many buckets we have we have eight
+
+6
+00:00:27,920 --> 00:00:31,760
+ heads and eight tails so we're going to look at the constructor so we're going to allocate a hash
+
+7
+00:00:31,760 --> 00:00:36,560
+ map it's not that big right you still got it's still got the functions for our encapsulation to
+
+8
+00:00:36,560 --> 00:00:42,000
+ put get size dump and it or that's not changed at all except it's called hash map instead of list
+
+9
+00:00:42,000 --> 00:00:47,120
+ map the buckets is set to eight we're going to initialize all eight buckets to have a head of
+
+10
+00:00:47,120 --> 00:00:52,320
+ null and a tail of null because remember this is just eight linked lists and the count you set to
+
+11
+00:00:52,320 --> 00:00:58,960
+ zero pretty straightforward especially if you understand the hash list and if you don't go back
+
+12
+00:00:58,960 --> 00:01:03,520
+ and watch that lecture don't just like go oh i didn't understand what a hash list was i'll just
+
+13
+00:01:03,520 --> 00:01:11,040
+ keep on not understanding and and use chat gpt it's like well i i don't know what to do if that's
+
+14
+00:01:11,040 --> 00:01:16,640
+ how you're going to go through this assignment but if you have and understand a working hash list
+
+15
+00:01:16,640 --> 00:01:23,680
+ this is easy easy easy we've been using list map find before and all it does is it find a hash map
+
+16
+00:01:23,680 --> 00:01:30,560
+ entry if it's already there and so we send in the whole hash map self which is very you know python
+
+17
+00:01:30,560 --> 00:01:35,040
+ object-oriented pattern where the first parameter is always self we have a key we're looking up
+
+18
+00:01:35,040 --> 00:01:39,760
+ and then we're telling it to start in a particular bucket and that's the real change if you have hash
+
+19
+00:01:39,760 --> 00:01:45,120
+ list find it doesn't have a bucket hash map find has a bucket and so this code is exactly the same
+
+20
+00:01:45,120 --> 00:01:51,280
+ as hash list find except instead of starting at head we're have an array of heads and we use bucket
+
+21
+00:01:51,280 --> 00:01:57,360
+ to figure out the thing and then we loop through it we're in the right bucket something above us
+
+22
+00:01:57,360 --> 00:02:02,160
+ figured out what bucket it go through and so if we look at hash map get which is taking a key
+
+23
+00:02:02,160 --> 00:02:09,040
+ and having it at fault and having a self we say hey compute the bucket from the key and however
+
+24
+00:02:09,040 --> 00:02:13,440
+ many buckets we have which in this case might be eight and then we do a struct hash map star
+
+25
+00:02:13,440 --> 00:02:20,480
+ retval go find it passing in the bucket if the if the return is null from find we return the default
+
+26
+00:02:20,480 --> 00:02:28,480
+ otherwise return the value so again there's one line changed between the code from list map get
+
+27
+00:02:28,480 --> 00:02:34,640
+ to hash map get so let's do a quick review of what we do in map put now this is not the hash map put
+
+28
+00:02:34,640 --> 00:02:40,160
+ this is map put this is our list map put so we call find if we find it then we're just going to
+
+29
+00:02:40,160 --> 00:02:44,880
+ update the value and we're done if we don't find it we allocate the new entry we set it's next to
+
+30
+00:02:44,880 --> 00:02:49,280
+ null and we link it into the list and this is the place where you should be drawing a picture if the
+
+31
+00:02:49,280 --> 00:02:54,000
+ head is null that means we have an empty list then self head is this new thing if the self tail is
+
+32
+00:02:54,000 --> 00:02:58,720
+ not equal to null we've linked it at the end then we're going to update the tail etc so draw these
+
+33
+00:02:58,720 --> 00:03:03,600
+ pictures and these are the parts where you'll mess it up you you will get these wrong and it's
+
+34
+00:03:03,600 --> 00:03:08,800
+ okay to get these wrong put like a print statement in every line here if you're having trouble right
+
+35
+00:03:08,800 --> 00:03:15,680
+ and you got all the cases in this this nice little four lines of code captures the cases okay so
+
+36
+00:03:15,680 --> 00:03:20,160
+ remember we're inserting at the end so what do we do for hash map put we have a bucket we're going
+
+37
+00:03:20,160 --> 00:03:25,200
+ to run a hash computation to figure out which bucket it is then we're going to call hash map
+
+38
+00:03:25,200 --> 00:03:30,560
+ find and we just tell it to find it in the bucket so in the linked list sub three or sub four or
+
+39
+00:03:30,560 --> 00:03:36,720
+ whatever and if we found it we update the value in return otherwise it's time to insert so we
+
+40
+00:03:36,720 --> 00:03:41,200
+ allocate a new one we said it's next to null and then we know which bucket it is so in this
+
+41
+00:03:41,200 --> 00:03:45,680
+ we looked at the previous code it was for one linked list and for this current code there's
+
+42
+00:03:45,680 --> 00:03:49,760
+ eight linked lists but we already know which linked lists we're dealing with and so literally
+
+43
+00:03:49,760 --> 00:03:55,360
+ you can take the word head and change it to head sub bucket everywhere you see head here you can
+
+44
+00:03:55,360 --> 00:04:01,200
+ change it to head sub bucket tail sub bucket and literally when i wrote this code that is exactly
+
+45
+00:04:01,200 --> 00:04:06,880
+ what i did i did it slowly not to mess up and of course the compiler helped me if i forgot something
+
+46
+00:04:06,880 --> 00:04:15,200
+ but that's as simple as it is to transform the put from a list map to a hash map of course the
+
+47
+00:04:15,200 --> 00:04:19,200
+ dump we have to do a little bit differently we want to show all the buckets and so we were showing
+
+48
+00:04:19,200 --> 00:04:24,240
+ what bucket it is the key value pair but other than that it's uh it's really a pretty straightforward
+
+49
+00:04:24,240 --> 00:04:30,240
+ stuff to do the hash map dump remember i told you that writing a debug tool is essential so
+
+50
+00:04:30,960 --> 00:04:34,880
+ you can change your main code to dump dump dump dump dump because you'll mess it up
+
+51
+00:04:34,880 --> 00:04:40,560
+ right you will not write this code perfectly and you need to be able to debug it so now let's take
+
+52
+00:04:40,560 --> 00:04:47,200
+ a bit of a review of the list map iterator so recall that the iterator is its own object we've
+
+53
+00:04:47,200 --> 00:04:53,360
+ got the entry we've got the iterator and we got the map itself and the map iterator is allowed to
+
+54
+00:04:53,360 --> 00:04:57,440
+ do all the internal stuff because the whoever's writing these things writing them in a group so
+
+55
+00:04:57,440 --> 00:05:05,840
+ we can think of as like a protected value and so um really the essence of the map iteration iterator
+
+56
+00:05:05,840 --> 00:05:11,440
+ is a current so we're going to call the public part of it is next and dell and the private part
+
+57
+00:05:11,440 --> 00:05:15,440
+ is what the current thing is because we're going to we don't get to see the current
+
+58
+00:05:15,440 --> 00:05:20,800
+ but we can use next to get the current back and so the idea is is we can call next next next next
+
+59
+00:05:20,800 --> 00:05:26,480
+ next rather than looking at current recall that the way the iterator works is you ask for the
+
+60
+00:05:26,480 --> 00:05:32,800
+ iterator and then you hit the iterator with the next and you go until you're done and when you
+
+61
+00:05:32,800 --> 00:05:38,560
+ find something you print it out we can do the same thing in cc and as well as python if we think
+
+62
+00:05:38,560 --> 00:05:44,720
+ about how to do the iterator for a hash map it's a little different we must move we must start at
+
+63
+00:05:44,720 --> 00:05:50,640
+ generally we start the first bucket and we must move through all the buckets eventually we got
+
+64
+00:05:50,640 --> 00:05:54,880
+ to get to because we got you know eight or four linked lists we got to go through all of them
+
+65
+00:05:54,880 --> 00:06:00,640
+ and we got to go down each of them but if we're looking for the next item and we got to skip
+
+66
+00:06:00,640 --> 00:06:06,160
+ empty buckets so we kind of got a bit of a complex while operation and so one of the things we're
+
+67
+00:06:06,160 --> 00:06:12,080
+ going to do is when we create the map iter we are going to store a reference to the hash map
+
+68
+00:06:12,080 --> 00:06:17,760
+ so when we construct the map hash map iter we're going to know which which bucket is an internal
+
+69
+00:06:17,760 --> 00:06:23,360
+ value current is an internal value and map is an internal value which we're going to use to remember
+
+70
+00:06:23,360 --> 00:06:26,880
+ that map that we're an iterator for then we're going to have a next and a del this is the
+
+71
+00:06:26,880 --> 00:06:32,960
+ constructor and we're saying make an iterator given a hash map we make the iterate structure
+
+72
+00:06:32,960 --> 00:06:38,640
+ we remember a pointer to the map in case we're going to need it later the current bucket we're
+
+73
+00:06:38,640 --> 00:06:46,720
+ going to look at is zero and the current MapEntry is the head of the zero bucket and then next and
+
+74
+00:06:46,720 --> 00:06:52,080
+ del are just capsulated methods basically and then we return it now that first bucket may or
+
+75
+00:06:52,080 --> 00:06:56,720
+ may not be an empty list right so that first but you know there might be just one bucket the third
+
+76
+00:06:56,720 --> 00:07:03,360
+ bucket might have a list in it and zero one and two won't have anything in it so remember but so
+
+77
+00:07:03,360 --> 00:07:10,960
+ we're starting at the top bucket and our current is pointing to the head of the of the first bucket
+
+78
+00:07:10,960 --> 00:07:18,480
+ which may be null the tricky bit is the iter next and we remember we've given the map iter we don't
+
+79
+00:07:18,480 --> 00:07:25,600
+ get map but we've stashed map in underscore map if self current equals null in the old days in a
+
+80
+00:07:25,600 --> 00:07:31,200
+ list map we knew we were done and we could just return null but now we have to go down a bucket
+
+81
+00:07:31,200 --> 00:07:39,680
+ so self this is the iterator's bucket goes from like zero to one so we increment it and if the
+
+82
+00:07:39,680 --> 00:07:45,760
+ self the current bucket we're looking at in the iterator is greater than or equal to the maximum
+
+83
+00:07:45,760 --> 00:07:53,440
+ number of buckets we have now got to the last bucket and we return null and then what we do
+
+84
+00:07:53,440 --> 00:08:00,080
+ is we say okay that must mean we have more buckets so we say self current is equal self map that's
+
+85
+00:08:00,080 --> 00:08:05,520
+ our little stashed version of the map and we're going to go we've already incremented self bucket
+
+86
+00:08:05,520 --> 00:08:10,800
+ and so we're going to grab the next head and then we're going to loop up to the top now at this point
+
+87
+00:08:10,800 --> 00:08:14,720
+ if that bucket is empty we're going to do it again and we're either going to go through this
+
+88
+00:08:14,720 --> 00:08:21,760
+ while loop enough times until we either have exhausted the buckets or we have found a bucket
+
+89
+00:08:21,760 --> 00:08:27,040
+ that has an entry in it then we got to do a little trick grab the current so the only way
+
+90
+00:08:27,040 --> 00:08:33,120
+ we're coming out of this loop is if self current is not null because if self current was null
+
+91
+00:08:33,120 --> 00:08:36,800
+ we would have wild our way through and then return null eventually after we exhausted the
+
+92
+00:08:36,800 --> 00:08:41,840
+ buckets in the while loop above so the retval is self current if self current is not equal to null
+
+93
+00:08:41,840 --> 00:08:47,920
+ we're going to go to the next and then return retval i've given you the code go through it
+
+94
+00:08:47,920 --> 00:08:54,080
+ carefully it's tricky to write what i would do is i would like print these this code out and draw
+
+95
+00:08:54,080 --> 00:09:00,720
+ the picture okay draw the picture so let's take a look at a hash map iterator in action so this is
+
+96
+00:09:00,720 --> 00:09:08,240
+ what it looks like when we just got constructed and we're in the first call to next current is
+
+97
+00:09:08,240 --> 00:09:14,800
+ pointing at the first item in the first link list the link head sub zero will fall through we look
+
+98
+00:09:14,800 --> 00:09:19,520
+ at this self current value and it's not equal to null which is great which means we have something
+
+99
+00:09:19,520 --> 00:09:24,640
+ to return so that so we don't have to go through the sort of scanning across null entries so we
+
+100
+00:09:24,640 --> 00:09:30,080
+ skip the while loop and we simply set retval to self current and if it's not equal to null we
+
+101
+00:09:30,080 --> 00:09:36,720
+ advance that and then we return retval and so at the end it looks like this the current has been
+
+102
+00:09:36,720 --> 00:09:42,080
+ advanced to the to the next thing we're going to return on the second call so the first call returns
+
+103
+00:09:42,080 --> 00:09:49,120
+ f equals 19 that's the retval and the next thing is going to be h equals 17 but now we give it back
+
+104
+00:09:49,120 --> 00:09:58,240
+ to the calling code and away we go so now we come in in the second call it's going to do kind of
+
+105
+00:09:58,240 --> 00:10:04,560
+ the same thing current is going to have pointed to h equals 17 it's not going to it's not null
+
+106
+00:10:04,560 --> 00:10:10,800
+ and so we simply take retval and be self dot current and then we advance it as long as self
+
+107
+00:10:10,800 --> 00:10:15,280
+ current is not equal to null and because it was pointing to h equals 17 is we're going to advance
+
+108
+00:10:15,280 --> 00:10:21,680
+ but now as we exit this second call current is going to be null but we're going to take care of
+
+109
+00:10:21,680 --> 00:10:28,400
+ that on the third call so don't worry about that retval is h equals 17 and current equals null
+
+110
+00:10:29,440 --> 00:10:34,640
+ so now we're done with the second call so now we come into the third call and in this situation
+
+111
+00:10:34,640 --> 00:10:42,880
+ we are pointing at the zero bucket and current is null so the y loop is going to take over
+
+112
+00:10:42,880 --> 00:10:49,040
+ so while self current equals null which is true right now we are going to run the code say self
+
+113
+00:10:49,040 --> 00:10:54,640
+ bucket plus plus which is the bucket number in the iterator and we're going to ask is the bucket
+
+114
+00:10:54,640 --> 00:11:00,000
+ number in the iterator greater than or equal to the number of buckets in the map if we are we're
+
+115
+00:11:00,000 --> 00:11:05,280
+ done we're at the last one but we're not so we're not going to return null we're going to say self
+
+116
+00:11:05,280 --> 00:11:12,000
+ current equals self map head self sub bucket so we're going to go down to bucket sub one now
+
+117
+00:11:12,000 --> 00:11:18,480
+ and we are going to make current point at bucket whatever the head of bucket one is and that's okay
+
+118
+00:11:18,480 --> 00:11:23,040
+ we found an empty bucket because remember i said you got to skip empty buckets but we're still in
+
+119
+00:11:23,040 --> 00:11:29,600
+ the while loop so while goes up says self current is still null i mean i just moved to the next
+
+120
+00:11:29,600 --> 00:11:35,200
+ bucket but self current is still null so i add one to the bucket the bucket becomes two we check
+
+121
+00:11:35,200 --> 00:11:40,160
+ to see if we're done right if it's greater than or equal map buckets return no which it's not
+
+122
+00:11:40,160 --> 00:11:47,760
+ because we are we're at bucket one and self current is equal to self map remember map is our remembered
+
+123
+00:11:47,760 --> 00:11:51,360
+ version of the whole map so we can see all the heads because we've got to work through the heads
+
+124
+00:11:51,360 --> 00:11:57,280
+ so now self current points to b equals 14 and now the while loop goes back up and now self current
+
+125
+00:11:57,280 --> 00:12:03,600
+ is not null because it's pointing to the b equals 14 item so it pops out of that while loop and drops
+
+126
+00:12:03,600 --> 00:12:12,080
+ down and says retval equals self current which was b equals 14 and then it advances self current and
+
+127
+00:12:12,080 --> 00:12:18,880
+ self current becomes null again but that's okay because we're going to return b equals 14 on the
+
+128
+00:12:18,880 --> 00:12:25,840
+ third call so just to review we return f equals 19 on the first call we return h equals 17 on the
+
+129
+00:12:25,840 --> 00:12:32,080
+ second call and return b equals 14 on the third call and now it's going to loop back up and we're
+
+130
+00:12:32,080 --> 00:12:40,720
+ going to see the fourth call and so the fourth call is going to come in and current was d equals
+
+131
+00:12:40,720 --> 00:12:46,880
+ 21 and so it's pretty simple we're not going to run the while loop at this point we're going to
+
+132
+00:12:46,880 --> 00:12:52,400
+ return d equals 21 we're advanced current so current is now pointing to null and now in the
+
+133
+00:12:52,400 --> 00:12:58,400
+ fifth call current is null but now that's going to trigger us working in the while loop we're going
+
+134
+00:12:58,400 --> 00:13:06,160
+ to add one to the bucket the bucket is going to become four and we say if this bucket inside this
+
+135
+00:13:06,160 --> 00:13:12,160
+ iterator is greater than the total buckets in the map return null and we're now done the fifth call
+
+136
+00:13:12,160 --> 00:13:18,880
+ returns null that tells the calling code that we are at the end of the list so if you keep yourself
+
+137
+00:13:18,880 --> 00:13:24,720
+ straight and you draw pictures like this and you think it through this is a surprisingly small
+
+138
+00:13:24,720 --> 00:13:32,560
+ amount of code to build a complete iterator for a hash map i kind of mentioned this in passing but
+
+139
+00:13:32,560 --> 00:13:39,120
+ we still have more work to do a thing called rehashing it's not that hard and feel free to
+
+140
+00:13:39,120 --> 00:13:44,800
+ feel free to try it at some point if these linked lists get too long our performance starts to suffer
+
+141
+00:13:44,800 --> 00:13:49,680
+ and so one of the things that hashes do is in the middle of an insert they'll have something
+
+142
+00:13:49,680 --> 00:13:55,520
+ we call a load factor it's like whoop this these buckets we have each bucket would have a length
+
+143
+00:13:55,520 --> 00:14:00,320
+ and we might check all the bucket lengths and if it got to be like over 10 or 15 or something
+
+144
+00:14:00,320 --> 00:14:05,360
+ we would go from we would have to rehash these things you don't have to reallocate you just have
+
+145
+00:14:05,360 --> 00:14:10,640
+ to make go from four buckets to eight buckets and then you recalculate the hash modulo eight and
+
+146
+00:14:10,640 --> 00:14:15,520
+ figure out which bucket it belongs in and reconstruct all these things and so it's not impossible
+
+147
+00:14:15,520 --> 00:14:22,560
+ to do a rehash doubling the bucket and reducing the average chain length but we are not going to
+
+148
+00:14:22,560 --> 00:14:28,400
+ do that in this particular thing because we're going to keep it simple so the hash map iterator
+
+149
+00:14:28,400 --> 00:14:37,040
+ while complex is surprisingly simple it's really very similar to the list iterator the key thing
+
+150
+00:14:37,040 --> 00:14:42,320
+ is that we've got to have that while loop that sort of skips if we're at the end of one list
+
+151
+00:14:42,320 --> 00:14:48,160
+ it's got to get to the beginning of the next list and it's got to skip empty buckets now this is why
+
+152
+00:14:48,160 --> 00:14:54,880
+ you can see because that the things in the list are in somewhat random order the buckets the mapping
+
+153
+00:14:54,880 --> 00:15:01,920
+ of any key to any bucket is in random order and this is why when you think of python2 we we can
+
+154
+00:15:01,920 --> 00:15:09,760
+ look in python2 and we say oh if you iterate through a map they come out in the same order
+
+155
+00:15:09,760 --> 00:15:14,000
+ but there is no predictable order but if you do it twice you're going to get the same order
+
+156
+00:15:14,000 --> 00:15:18,640
+ and the fact that the order might change if you do inserts or deletes that has to do with the rehashing
+
+157
+00:15:19,840 --> 00:15:25,440
+ so we're we're kind of at the point where we have built the two foundational types of python 2.0
+
+158
+00:15:25,440 --> 00:15:33,280
+ we've built a list and we've built a dictionary python 2.0 next we're going to move like to python
+
+159
+00:15:33,280 --> 00:15:40,160
+ 3.0 and start creating a linked list that maintains sorted order and can be iterated in key order
+
+160
+00:15:40,960 --> 00:15:55,280
+ and so that's going to be our treatment
+

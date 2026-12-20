@@ -1,0 +1,460 @@
+1
+00:00:00,000 --> 00:00:04,000
+ So we're going to take a look at some of these object oriented implementations over time.
+
+2
+00:00:04,000 --> 00:00:10,160
+ I've already talked about the Python inspiration. I flipped Python and C++ in the early days because
+
+3
+00:00:10,160 --> 00:00:19,920
+ at least Python we kind of know. C++ is 1980, Java in '95, JavaScript in '95, PHP in 2000,
+
+4
+00:00:19,920 --> 00:00:26,960
+ and then C# in 2001. So here's the example that I showed you before. I talked about it before.
+
+5
+00:00:26,960 --> 00:00:31,200
+ You have a constructor, double underscore, init, double underscore with self as the first parameter.
+
+6
+00:00:31,200 --> 00:00:39,120
+ Self.x, again, the key thing is self is by convention. Self is not a language construct.
+
+7
+00:00:39,120 --> 00:00:46,320
+ It just so happens that the first parameter of method calls is to the instance and we almost
+
+8
+00:00:46,320 --> 00:00:55,520
+ exclusively use the word self for that. That is a very early 1991 implementation of an object oriented
+
+9
+00:00:55,520 --> 00:01:01,760
+ syntax on top of a mostly procedural language. Now if we take a look at C++, C++ was initially
+
+10
+00:01:01,760 --> 00:01:07,600
+ implemented as a pre-processing pass and it sort of did sort of one for one textual transformations
+
+11
+00:01:07,600 --> 00:01:16,400
+ and so class was not a keyword in the C language. Public, that's not a keyword in the C language.
+
+12
+00:01:16,400 --> 00:01:21,920
+ There was syntactic transformation that kind of transformed it into C and then run it through
+
+13
+00:01:21,920 --> 00:01:27,840
+ the C compiler. And so we say, I mean, and this is pretty elegant and you can absolutely see
+
+14
+00:01:27,840 --> 00:01:38,960
+ how Python was inspired by C++. So class point open curly brace, double x and y are the attributes,
+
+15
+00:01:38,960 --> 00:01:44,560
+ and the constructor by convention is the exact, it's a function that has no type.
+
+16
+00:01:44,560 --> 00:01:50,320
+ The constructor is the exact same name as the class. So in this case, I've got point with an
+
+17
+00:01:50,320 --> 00:01:57,520
+ uppercase P and then the constructor parameters come in. Now the interesting thing is, is you have
+
+18
+00:01:57,520 --> 00:02:03,440
+ to declare as double x and y is the attribute variables and then within the function, you can
+
+19
+00:02:03,440 --> 00:02:08,640
+ think of the double x, y is almost like xtern scope, means they're global across all functions.
+
+20
+00:02:08,640 --> 00:02:12,960
+ So you have this weird thing where you can't have a parameter like you could in Python.
+
+21
+00:02:12,960 --> 00:02:19,040
+ You can't have a parameter of the same name as an instance variable or you'll be confused. And so
+
+22
+00:02:19,040 --> 00:02:24,560
+ you'll notice I called the xc and yc as my parameter variables so that I know that those are
+
+23
+00:02:24,560 --> 00:02:30,240
+ parameters in the constructor. And so I can copy xc into x and yc into y.
+
+24
+00:02:30,240 --> 00:02:36,560
+ And it also means if you look at the dump code, you see like, you don't have to say self.x,
+
+25
+00:02:36,560 --> 00:02:42,640
+ you don't just say x and y because x and y are doubles, they're instance wide xtern variables,
+
+26
+00:02:42,640 --> 00:02:47,280
+ as it were. And the same is true in the origin function that's returning the square root of x
+
+27
+00:02:47,280 --> 00:02:52,560
+ squared plus y squared. You don't have to have self or this or anything else.
+
+28
+00:02:52,560 --> 00:02:59,040
+ So if we take a look at the main program on that first line, point pt open paren four point zero
+
+29
+00:02:59,040 --> 00:03:06,720
+ comma five point zero, we are both allocating a point instance and calling the constructor
+
+30
+00:03:06,720 --> 00:03:12,400
+ and setting it up. Then we use the dot syntax pt dot dump open paren close paren semicolon
+
+31
+00:03:13,280 --> 00:03:19,520
+ to dump it out and then we can call pt dot origin and then that will return us a double.
+
+32
+00:03:19,520 --> 00:03:27,600
+ And so you'll see this sort of dot syntax that that is become pretty common in every
+
+33
+00:03:27,600 --> 00:03:31,440
+ every language that comes afterwards. So let's take a look at Java. Now,
+
+34
+00:03:31,440 --> 00:03:38,320
+ recall that Java was inspired both by C and C++ and really wanted to be like the super language.
+
+35
+00:03:39,280 --> 00:03:45,520
+ And you see that it looks a lot like C++, but it does introduce the concept of this. So that it
+
+36
+00:03:45,520 --> 00:03:51,280
+ scopes the external variables that are the instance variables, you access an instance variable by
+
+37
+00:03:51,280 --> 00:03:56,800
+ saying this dot x and this dot y, rather than just x and y. And I think it's actually more elegant
+
+38
+00:03:56,800 --> 00:04:03,840
+ this way. So we say public class point, and then double x comma y, which are the instance variables,
+
+39
+00:04:03,840 --> 00:04:10,400
+ and then the constructor is using the C++ convention of point with no type, double x
+
+40
+00:04:10,400 --> 00:04:18,080
+ and double y are the two parameters. This dot x equals x and this dot y equals y, close curly
+
+41
+00:04:18,080 --> 00:04:24,560
+ breaks. Now, I like this better because the this using this does not keeps me from having to make
+
+42
+00:04:24,560 --> 00:04:29,760
+ weird function parameter variable names, I can make them what I want to be. And this is the way,
+
+43
+00:04:30,480 --> 00:04:37,440
+ using this is the way that we contextualize that. So if we look at the dump method, we see the use
+
+44
+00:04:37,440 --> 00:04:45,120
+ of this, and this is not just by convention, this is a language element. So this is the pointer,
+
+45
+00:04:45,120 --> 00:04:50,720
+ you'll see, you can see from the output, it actually prints out the class that it is,
+
+46
+00:04:50,720 --> 00:04:58,720
+ and some kind of reference like ID like thing. And so Java actually, if you start printing objects out,
+
+47
+00:04:58,720 --> 00:05:03,840
+ it tells you what its type and what instance it is. It's not necessarily an address, but it probably
+
+48
+00:05:03,840 --> 00:05:08,160
+ is related to the address somehow. But then we print out this dot x and this dot y, and then if
+
+49
+00:05:08,160 --> 00:05:14,480
+ we look at the double origin method, we see it's this dot x times this dot x plus this dot y times
+
+50
+00:05:14,480 --> 00:05:21,040
+ this dot y. So you see the sort of use of this throughout. And if we look at the main program,
+
+51
+00:05:21,040 --> 00:05:29,440
+ we see point PT equals new point 4.0 comma 5.0. This is where we see the use of this new operator,
+
+52
+00:05:29,440 --> 00:05:36,000
+ where you're saying, look, call the constructor, and I like this. I like the sense that you're
+
+53
+00:05:36,000 --> 00:05:41,520
+ calling the constructor on purpose, you're not calling it implicitly, and then you end up with
+
+54
+00:05:41,520 --> 00:05:48,800
+ PT as the instance of this object. And so for me, this feels pretty good. PT.dump is a good example
+
+55
+00:05:48,800 --> 00:05:55,760
+ of calling a method within the instance, and PT.origin is similar. If we take a look at
+
+56
+00:05:55,760 --> 00:06:01,520
+ JavaScript and recall that JavaScript is the weird one. JavaScript did not take its inspiration from
+
+57
+00:06:01,520 --> 00:06:10,720
+ C++. C++'s syntax was kind of influenced by the fact that it was initially a preprocessor to the
+
+58
+00:06:10,720 --> 00:06:16,800
+ language C. And some computer scientists would think that that's a rather impure way to think
+
+59
+00:06:16,800 --> 00:06:24,800
+ about object orientation. And so JavaScript, when it was created, the idea was to be more pure in
+
+60
+00:06:24,800 --> 00:06:31,040
+ object orientation. And so the concept of first class functions, there is, because it has first
+
+61
+00:06:31,040 --> 00:06:38,480
+ class functions, there is no class keyword. The class keyword was really useful when it was a
+
+62
+00:06:38,480 --> 00:06:46,160
+ preprocessor. The thing that JavaScript does take is the concept of this. Now the interesting thing
+
+63
+00:06:46,160 --> 00:06:52,640
+ is if you look at everything on the screen from function point to the closed curly brace, this is
+
+64
+00:06:52,640 --> 00:06:59,600
+ the constructor. The constructor constructs everything. It constructs the attribute variables,
+
+65
+00:06:59,600 --> 00:07:04,400
+ and it actually constructs all of the methods as well. So if we look at the line this.party
+
+66
+00:07:04,400 --> 00:07:11,840
+ equals function openPrin, closedPrin, openCurly brace, we are setting, in a sense, an attribute
+
+67
+00:07:11,840 --> 00:07:17,360
+ variable to source code. This is an anonymous function. There's no name to the function. So
+
+68
+00:07:17,360 --> 00:07:22,080
+ most functions are named, but this function has no name. That's a JavaScript thing. It's a first
+
+69
+00:07:22,080 --> 00:07:27,440
+ class function thing. We are basically not running that function with the two lines of this.x equals
+
+70
+00:07:27,440 --> 00:07:33,360
+ this.x plus one and console.log blah blah blah. Those lines aren't running. They're being compiled,
+
+71
+00:07:33,360 --> 00:07:39,600
+ and then they're being, the code to execute that is being assigned into the attribute variable
+
+72
+00:07:39,600 --> 00:07:46,080
+ party. So it doesn't run it. It reads it and stores it in party. You can literally later print
+
+73
+00:07:46,080 --> 00:07:52,400
+ out this.party, and you will see the source code to that function. And the same is true for this.dump.
+
+74
+00:07:52,400 --> 00:08:00,080
+ It's an assignment statement, and then similarly this.origin. And you see within those methods,
+
+75
+00:08:00,080 --> 00:08:07,520
+ you see this.x and this.y, which is taken directly from job. We also see the concept of new
+
+76
+00:08:08,080 --> 00:08:14,640
+ in pt equals new point 4.0, 5.0. We are explicit, and I like this. I like the idea of saying,
+
+77
+00:08:14,640 --> 00:08:18,960
+ please call the constructor from the point class and pass these two variables in.
+
+78
+00:08:18,960 --> 00:08:25,520
+ And then we see the C++-inspired syntax of pt.dump to call a method in the pt instance,
+
+79
+00:08:25,520 --> 00:08:35,200
+ and pt.origin to call a method in instance. If we look at PHP, now the key to PHP was, as PHP is a
+
+80
+00:08:35,840 --> 00:08:42,560
+ procedural language when it was created in '94, and then it became an object-oriented language in
+
+81
+00:08:42,560 --> 00:08:50,160
+ PHP 4 and then 5. It was late to the party, so it could be inspired by everything, by JavaScript,
+
+82
+00:08:50,160 --> 00:09:00,240
+ by Java, by C++, by Simula, by Scheme, all of those things. And so the PHP object orientation
+
+83
+00:09:00,240 --> 00:09:06,480
+ is kind of pretty as a result of that. Now, one of the things that happens in PHP is it's got some
+
+84
+00:09:06,480 --> 00:09:13,040
+ weird language syntax things in that variables have to start with a dollar sign. Thank you,
+
+85
+00:09:13,040 --> 00:09:21,120
+ Pearl, for that. And the dot operator is used for concatenation in PHP, so we couldn't use the dot
+
+86
+00:09:21,120 --> 00:09:29,600
+ operator to look up instance variable or a method inside of an instance. PHP borrowed the C arrow
+
+87
+00:09:29,600 --> 00:09:33,920
+ operator, which is minus sign, greater than. Now, the interesting thing is, is if you go back to
+
+88
+00:09:33,920 --> 00:09:42,480
+ pointers, the arrow operator is what you do when you have a pointer to a structure. And so in some
+
+89
+00:09:42,480 --> 00:09:47,600
+ ways, that is a throwback to C in a beautiful way, because I think kind of under the covers,
+
+90
+00:09:47,600 --> 00:09:53,440
+ and as we shall see when we are starting to implement object orientation in C ourselves,
+
+91
+00:09:53,440 --> 00:09:59,760
+ we're going to see that pretty much we get pointers to, an instance is a pointer to something rather
+
+92
+00:09:59,760 --> 00:10:06,960
+ than a thing. And so we see this arrow x equals dollar x in the constructor. We see the constructor
+
+93
+00:10:06,960 --> 00:10:13,600
+ is double underscore construct, so that PHP kind of used the single underscore and double underscore
+
+94
+00:10:13,600 --> 00:10:17,600
+ as sort of metadata about the meaning of things, and double underscore are things you're not
+
+95
+00:10:17,600 --> 00:10:22,000
+ supposed to call, they're supposed to be private. And then we have a function dump, and you see the
+
+96
+00:10:22,000 --> 00:10:27,760
+ concepts of this inside of dump and origin, you see this in the main code, you see dollar pt equals
+
+97
+00:10:27,760 --> 00:10:34,800
+ new point 4050. Well, it's following the new from Java and others. And then we call pt arrow dump,
+
+98
+00:10:34,800 --> 00:10:40,240
+ dump, and then dollar pt arrow origin. It pretty much works like most of the other ones, except that
+
+99
+00:10:40,240 --> 00:10:46,800
+ you'd never use dot, because dot is concatenation in PHP. And I'll be honest, I love dot for
+
+100
+00:10:46,800 --> 00:10:51,360
+ concatenation, except for the fact that PHP is different than every other language that I use.
+
+101
+00:10:51,360 --> 00:10:58,560
+ Every other language uses plus for concatenation of strings. Now C# is a 2001, so C# was inspired
+
+102
+00:10:58,560 --> 00:11:06,880
+ kind of by everything. And so you see that C# is clearly a very C++ oriented, but with some
+
+103
+00:11:06,880 --> 00:11:13,840
+ Javaness to it. So you see the double x y in class, which is the two instance variables,
+
+104
+00:11:13,840 --> 00:11:20,640
+ you also see that not there's no use of this. And so you see that we have to name the parameters
+
+105
+00:11:20,640 --> 00:11:27,280
+ differently, because x and y are in effect global across the entire class. And then we have, you
+
+106
+00:11:27,280 --> 00:11:32,080
+ know, void dump there. And then we see that it's just using x and y, no need to use this.
+
+107
+00:11:32,080 --> 00:11:39,680
+ It's it's tough for me to decide which of these two ways I like better. I guess that this is,
+
+108
+00:11:39,680 --> 00:11:46,000
+ this feels more explicit to me. So I like Java and JavaScript in that respect. Self in that I
+
+109
+00:11:46,000 --> 00:11:53,280
+ like self also. If we look at the origin function, we see x star x plus y star y and so we don't use
+
+110
+00:11:53,280 --> 00:12:01,680
+ need to use this. We again see a very Java oriented point PT equals new point open prend 4.0 comma 5.0
+
+111
+00:12:01,680 --> 00:12:06,560
+ the point dot dump. We're using the dot operator to look at instance variables and methods within
+
+112
+00:12:06,560 --> 00:12:12,160
+ the within the class and then point dot origin. So now that we looked at sort of a survey of the
+
+113
+00:12:12,160 --> 00:12:17,680
+ different kinds of object oriented languages that are that are today and we can sort of see how they
+
+114
+00:12:17,680 --> 00:12:23,120
+ derived ideas from one another. Now we're going to actually try to build an object in a non object
+
+115
+00:12:23,120 --> 00:12:29,200
+ oriented language. So we're going to build like a Python object in C.
+

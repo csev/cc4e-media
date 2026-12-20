@@ -1,0 +1,815 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.000
+ Structures. Structures is one of the most beautiful parts of C like pointers. It's a user-defined type that contains sort of one or more types within it.
+
+00:00:13.000 --> 00:00:23.000
+ We call things like X and Y, in this case, members of the structure. X is a member of the struct point and Y is a member of the struct point.
+
+00:00:23.000 --> 00:00:32.000
+ The dot operator allows us to take a variable that is a structure variable that has all these members within it and then access the members of the structure.
+
+00:00:32.000 --> 00:00:43.000
+ So an example, KR0601.C, we have struct point open curly brace, double X semicolon, double Y semicolon, closed curly brace semicolon.
+
+00:00:43.000 --> 00:01:00.000
+ This defines a new type. It doesn't allocate any data. And then we say struct point P1 comma P2 semicolon. And that actually allocates two points, which is four doubles named P1 and each point is P1 and P2.
+
+00:01:00.000 --> 00:01:13.000
+ Then I say P1 dot X equals 3.0 and I say P1 dot Y equals 4.0 and then I say P2 equals P1, which copies all the fields into the corresponding locations in P2.
+
+00:01:13.000 --> 00:01:25.000
+ And then I print them out and I get three and four. And so that's basic structures. Simple, clean, elegant, understand every line of this, memorize it.
+
+00:01:25.000 --> 00:01:32.000
+ When you do a, in a sense, call by value with a structure, the entire structure is placed on the stack.
+
+00:01:32.000 --> 00:01:40.000
+ And so you don't want to make structures too gigantically big. You know, if they're like 10 to 40 bytes of characters, they're not all that bad.
+
+00:01:40.000 --> 00:01:55.000
+ But when we make struct point PM and set X and Y to three and four, and then we call funk with funk, open print, PM, closed print, PM is a structure that is in the scope of the main program.
+
+00:01:55.000 --> 00:02:00.000
+ And then we're calling funk and passing it in. And then we're accepting it as a structure inside of funk.
+
+00:02:00.000 --> 00:02:10.000
+ And the key thing there is at this point, it's a sort of copy of a call by value where the entire structure is allocated on the stack and then passed into funk.
+
+00:02:10.000 --> 00:02:19.000
+ So if we change it inside funk, PF dot X equals 9.0 and PF dot Y equals 8.0, it changes locally and we can print it out.
+
+00:02:19.000 --> 00:02:31.000
+ And then when it returns, the PM that's in the main program is unchanged. And that's because the entire structure, PM, is duplicated into the stack frame for function funk.
+
+00:02:31.000 --> 00:02:35.000
+ Operating inside function funk, we're only messing with the copy that's in our stack frame.
+
+00:02:35.000 --> 00:02:40.000
+ And then when we sort of undo that, it restores PM back to the way it was.
+
+00:02:40.000 --> 00:02:46.000
+ So those are just plain structures, but pointers to structures are where we get a lot more powerful.
+
+00:02:46.000 --> 00:02:50.000
+ So here we have another same struct with a double X and a double Y.
+
+00:02:50.000 --> 00:03:01.000
+ And now we say struct point PT, which is a regular old variable, and then star PP, which is a pointer to a structure, an address of a structure.
+
+00:03:01.000 --> 00:03:08.000
+ And you can take the address of a structure just like you take the address of an integer, a structure is a very fundamental type.
+
+00:03:08.000 --> 00:03:16.000
+ So PP equals ampersand PT copies the address of the actual structure PT into the variable PP.
+
+00:03:16.000 --> 00:03:24.000
+ PT dot X equals 3.0 or open parentheses star PP closed parentheses dot Y equals 4.0.
+
+00:03:24.000 --> 00:03:30.000
+ So if we have a pointer to a structure, we have to use the asterisk to sort of look up the actual structure.
+
+00:03:30.000 --> 00:03:34.000
+ And then we can do structure things with it, like set the dot Y value.
+
+00:03:34.000 --> 00:03:39.000
+ There's a shortcut, take an address, dereference it with the asterisk and then use the dot.
+
+00:03:39.000 --> 00:03:51.000
+ They're combined into kind of what we call the arrow operator, which is PP dash greater than Y, which is the same as open parentheses star PP closed parentheses dot X.
+
+00:03:51.000 --> 00:03:53.000
+ And so this we call it the arrow operator.
+
+00:03:53.000 --> 00:03:57.000
+ And so it's kind of a shorthand and it's used all the time.
+
+00:03:57.000 --> 00:04:02.000
+ And you'll see when we look later at things like PHP, they adopted this arrow operator.
+
+00:04:02.000 --> 00:04:10.000
+ Most other object oriented languages tend to use the dot operator, but others use the arrow operator.
+
+00:04:10.000 --> 00:04:20.000
+ So if we're going to pass a structure by reference, you use the ampersand in the call and the asterisk inside the function.
+
+00:04:20.000 --> 00:04:26.000
+ So we create struct point PM, set X and Y within that to three and four respectively.
+
+00:04:26.000 --> 00:04:35.000
+ Then we print it out and then we call funk. But now we call it with ampersand PM, which says pass in the address of PM.
+
+00:04:35.000 --> 00:04:46.000
+ And then in the function, we take in PP and we declare its type is struct point star PP, which means we are getting as a parameter an address, not the value.
+
+00:04:46.000 --> 00:04:52.000
+ And then we use the arrow operator PP arrow X equals nine PP arrow Y equals eight.
+
+00:04:52.000 --> 00:05:00.000
+ We print that in the function. But because PP just points to PM, it's also changed in the copy that's in the main.
+
+00:05:00.000 --> 00:05:04.000
+ So PM is being changed at the moment that PP is being changed.
+
+00:05:04.000 --> 00:05:10.000
+ And so when it comes back, you see that the value is nine and eight in outside of the function.
+
+00:05:10.000 --> 00:05:16.000
+ So this is simply passing by reference. It almost we better call pass by address.
+
+00:05:16.000 --> 00:05:24.000
+ So if you take a look at the stack frame, what you see is when we're calling funk, open print ampersand PM close print,
+
+00:05:24.000 --> 00:05:32.000
+ we are making a copy of the address and putting that into the stack frame and then passing that stack frame into funk.
+
+00:05:32.000 --> 00:05:41.000
+ And so now funk has an address of something. It happens to not be in its domain, meaning that PM is still in main.
+
+00:05:41.000 --> 00:05:47.000
+ But we can work with the arrow operator and actually make changes in the underlying object.
+
+00:05:47.000 --> 00:05:55.000
+ And so the key there is that you could change PP, but PP arrow X, you're actually changing the single copy that is in PM at that point.
+
+00:05:55.000 --> 00:06:00.000
+ Storage allocation. Now, pretty soon we're going to be dynamically allocating things.
+
+00:06:00.000 --> 00:06:07.000
+ We've always said that, oh, you create a char array of char with open bracket 10. There's 10 things in that.
+
+00:06:07.000 --> 00:06:14.000
+ What if we want more? And we've said you can't reallocate this stuff. But now we have this thing we're going to start allocating.
+
+00:06:14.000 --> 00:06:18.000
+ So it turns out when you're allocating things, you have to know how big they are.
+
+00:06:18.000 --> 00:06:25.000
+ OK. And so there's this size of operator. So size of so we take struct point PT and star PP,
+
+00:06:25.000 --> 00:06:31.000
+ which means we have a structure with two doubles in it and then a pointer to a structure with two doubles of it.
+
+00:06:31.000 --> 00:06:37.000
+ And we simply say, what is the size of the structure? And it's 16 because each double is eight.
+
+00:06:37.000 --> 00:06:44.000
+ And then what is the size of a pointer to a structure? And that is eight because eight is how big addresses are.
+
+00:06:44.000 --> 00:06:49.000
+ The fact that doubles and addresses happen to both be the same thing is not relevant here.
+
+00:06:49.000 --> 00:06:54.000
+ Addresses are on most C systems, eight characters.
+
+00:06:54.000 --> 00:06:58.000
+ You can also, because it's an operator, not just give it a variable, but also give it a type.
+
+00:06:58.000 --> 00:07:03.000
+ So we can say size of open paren struct point close paren.
+
+00:07:03.000 --> 00:07:09.000
+ And that also will be 16 because the size of a struct, if we were going to allocate it, is 16 characters.
+
+00:07:09.000 --> 00:07:15.000
+ So size of returns the size of something in characters.
+
+00:07:15.000 --> 00:07:22.000
+ And so we have this function called malloc. And malloc, you have to include stdlib.h to do it.
+
+00:07:22.000 --> 00:07:27.000
+ And so now what we're going to do is create the structure point again and we're going to create a pointer.
+
+00:07:27.000 --> 00:07:36.000
+ We're going to not actually allocate it. So that struct point star pp allocates an eight character address, not the actual double to doubles.
+
+00:07:36.000 --> 00:07:44.000
+ Now what we do is we say pp equals, and we're casting this, we're casting the returned address from malloc,
+
+00:07:44.000 --> 00:07:53.000
+ paren struct point star paren close paren. That is casting it to a pointer to a struct, a pointer to a point.
+
+00:07:53.000 --> 00:07:59.000
+ And then we say malloc open paren size of struct point close paren close paren.
+
+00:07:59.000 --> 00:08:03.000
+ And so that says malloc 16 because a struct point is 16 characters.
+
+00:08:03.000 --> 00:08:09.000
+ So malloc goes and finds some free memory for us in its pool of free memory and gives us back an address,
+
+00:08:09.000 --> 00:08:15.000
+ which we then convert to a pointer to a point. And then we store that in pp.
+
+00:08:15.000 --> 00:08:23.000
+ And at that point we have data, we have a working structure and we can set the x and the y value just as the normal way,
+
+00:08:23.000 --> 00:08:30.000
+ whether we use the arrow operator or the star and dot operators, we can access that information.
+
+00:08:30.000 --> 00:08:39.000
+ The next thing we're going to talk about is combining all these things, dynamic memory and structures to create lists.
+
+00:08:39.000 --> 00:08:48.000
+ And this is a simple Python program, lines equals list, hand equals open open paren romeo.txt,
+
+00:08:48.000 --> 00:08:54.000
+ then loop through and then append each line after stripping the new lines and then printing them out.
+
+00:08:54.000 --> 00:09:01.000
+ So lines is a list object. Now underneath it, there is a data structure, which by the end of this course,
+
+00:09:01.000 --> 00:09:08.000
+ you're going to get to know really well. But this will print out the four lines from romeo.txt.
+
+00:09:08.000 --> 00:09:19.000
+ And this is kr0607.py. Now we're going to build this list structure and then we can store some data in it.
+
+00:09:19.000 --> 00:09:23.000
+ The entries of the list are going to be stored in dynamically allocated memory
+
+00:09:23.000 --> 00:09:28.000
+ and each list contains some data and then links to other members.
+
+00:09:28.000 --> 00:09:34.000
+ And so we're going to create a thing called struct lnode open paren char star text,
+
+00:09:34.000 --> 00:09:39.000
+ which is a pointer to a list, an array of characters of unknown length,
+
+00:09:39.000 --> 00:09:43.000
+ struct lnode star next semicolon, close curly brace semicolon.
+
+00:09:43.000 --> 00:09:50.000
+ And so if you construct a real live linked list, you need also to have two variables,
+
+00:09:50.000 --> 00:09:53.000
+ struct lnode star head and struct lnode star tail.
+
+00:09:53.000 --> 00:09:59.000
+ And if we end up with a linked list of three things, head points to the first item in the list
+
+00:09:59.000 --> 00:10:04.000
+ and then within that there is the text. The text points to some string. In this case, it's the letter C.
+
+00:10:04.000 --> 00:10:08.000
+ And then the next is an address of the second thing in the list.
+
+00:10:08.000 --> 00:10:13.000
+ In that second thing, text points to is and next points to the third thing in the list.
+
+00:10:13.000 --> 00:10:17.000
+ And then next and the third thing in the list points to a value called null,
+
+00:10:17.000 --> 00:10:23.000
+ which is our indication that it's an address to nowhere. Null and zero are pretty much the same thing.
+
+00:10:23.000 --> 00:10:28.000
+ All addresses are non-zero. So we look for an address of zero and that tells us that we've got to the end.
+
+00:10:28.000 --> 00:10:34.000
+ And then in order to append to this list, we have another value, which is a pointer called tail,
+
+00:10:34.000 --> 00:10:41.000
+ which points to the last element in the list. When we start the list, head and tail both point to null.
+
+00:10:41.000 --> 00:10:46.000
+ And so ultimately what we've done is we've created a dynamically allocable structure
+
+00:10:46.000 --> 00:10:52.000
+ where we can put sort of any number of lines in it. And so it's kind of like a Python list.
+
+00:10:52.000 --> 00:10:58.000
+ So the first line of this, the while statement, reads a value into line, a string value into line,
+
+00:10:58.000 --> 00:11:05.000
+ the next line from the file, right? And so we have a pointer to a character that we pre-allocated above this.
+
+00:11:05.000 --> 00:11:13.000
+ And that points to the variable fun, three characters plus an end of string.
+
+00:11:13.000 --> 00:11:20.000
+ And then the next thing we're going to do is allocate a new string that is the same length plus one.
+
+00:11:20.000 --> 00:11:27.000
+ So we're going to allocate four characters using malloc. Sterling line plus one, which is going to give us four.
+
+00:11:27.000 --> 00:11:31.000
+ Then we're going to get that address back and we're going to cast that to a char star.
+
+00:11:31.000 --> 00:11:40.000
+ And then we are going to assign that to save. So that's the place we're going to save this new item.
+
+00:11:40.000 --> 00:11:47.000
+ The next thing we're going to do is allocate a brand new L node, a brand new node in our list.
+
+00:11:47.000 --> 00:11:53.000
+ And we're going to malloc size of struct L node. And then we're going to cast it to a struct L node star.
+
+00:11:53.000 --> 00:11:58.000
+ And then we're going to assign that into a struct L node star variable named new.
+
+00:11:58.000 --> 00:12:07.000
+ We saved our string and we've got a pointer to that save string and a pointer to a empty at this point L node.
+
+00:12:07.000 --> 00:12:15.000
+ Then what we do is we connect with if tail is not equal to null, tail next equals new.
+
+00:12:15.000 --> 00:12:23.000
+ So we take the about to be second to last item and we connect it to the last item.
+
+00:12:23.000 --> 00:12:34.000
+ And then what we do is we take the text pointer inside of our newly allocated list node and point it at the saved copy of our string in dynamic memory.
+
+00:12:34.000 --> 00:12:45.000
+ And then we point the next to be null and then we simply advance tail so that next time we do this tail is pointing to the new end of the string.
+
+00:12:45.000 --> 00:12:52.000
+ Now we've got one more thing that we've got to do and that is if head is null we have to set head to new.
+
+00:12:52.000 --> 00:12:57.000
+ That's only going to happen on the very first one. And so at this point our list has three entries.
+
+00:12:57.000 --> 00:13:05.000
+ And so we can go back up and read the next line and this sequence of statements we'll figure it out.
+
+00:13:05.000 --> 00:13:08.000
+ So I would just say take your time on this.
+
+00:13:08.000 --> 00:13:14.000
+ One thing that we learn when we're working on linked data structures inside of C is you've got to draw a picture.
+
+00:13:14.000 --> 00:13:21.000
+ I literally can't do this from memory. I just draw the picture and then it's really easy to do.
+
+00:13:21.000 --> 00:13:32.000
+ So sometimes you want to walk through a linked list. So we tend to call this we make a variable called current which is a struct L node star a pointer to an L node.
+
+00:13:32.000 --> 00:13:37.000
+ And so this is the same as looping through a Python list.
+
+00:13:37.000 --> 00:13:41.000
+ We set current to head because that's where we're going to start going through the list.
+
+00:13:41.000 --> 00:13:52.000
+ And then we print out current text which prints C out and then we go to the bottom of the loop and then we advance current to current next.
+
+00:13:52.000 --> 00:13:59.000
+ It's kind of like adding plus one but we just went from the first item in the list to the second item in the list.
+
+00:13:59.000 --> 00:14:08.000
+ And then we do it again and we are printing out the third item of the list and then we current equals current next gets to null.
+
+00:14:08.000 --> 00:14:12.000
+ And so then the list is over and we have printed all of them out.
+
+00:14:12.000 --> 00:14:17.000
+ So in addition to creating linked lists we're going to do many different things with linked lists.
+
+00:14:17.000 --> 00:14:23.000
+ We're going to delete things. We're going to sort things. We're going to find things. We're going to look things up. We're going to change things.
+
+00:14:23.000 --> 00:14:33.000
+ So one of the things that will save you a lot of craziness when working with linked lists is always draw pictures and arrows.
+
+00:14:33.000 --> 00:14:40.000
+ It's just necessary. And frankly those programming exams all they ever tell you is to draw these pictures sometimes.
+
+00:14:40.000 --> 00:14:43.000
+ Draw a picture of a hash map as a good example.
+
+00:14:43.000 --> 00:14:52.000
+ So I'm just going to show you some pictures rather than showing you a bunch of code and then I think you can produce the code later.
+
+00:14:52.000 --> 00:14:57.000
+ So I want to show you how you delete an item from a singly linked list.
+
+00:14:57.000 --> 00:15:02.000
+ So first you got to find it. You got to do the walking of the linked list which I just showed you.
+
+00:15:02.000 --> 00:15:06.000
+ You got to walk through and you got to find the item that you want to delete.
+
+00:15:06.000 --> 00:15:09.000
+ Now if you walk through and you don't find it there's nothing to delete.
+
+00:15:09.000 --> 00:15:13.000
+ So our goal is to delete the line "is".
+
+00:15:13.000 --> 00:15:17.000
+ But you got to handle three cases.
+
+00:15:17.000 --> 00:15:21.000
+ There's the easy one which is where the thing you found is in the middle of the list.
+
+00:15:21.000 --> 00:15:24.000
+ Or if the thing that you found is at the start of the list.
+
+00:15:24.000 --> 00:15:27.000
+ Or if the thing you found is the last item in the list.
+
+00:15:27.000 --> 00:15:37.000
+ And again you got to draw pictures and you may have to draw them separately because we're going to be adjusting head and tail in addition to the next values.
+
+00:15:37.000 --> 00:15:44.000
+ Now it turns out when you're going to do a delete you want to not only track the current item in the list.
+
+00:15:44.000 --> 00:15:46.000
+ You want to track the previous item in the list.
+
+00:15:46.000 --> 00:15:52.000
+ So as you're walking down the list your current moves ahead and prev moves right behind it.
+
+00:15:52.000 --> 00:15:55.000
+ So prev trails current by one item.
+
+00:15:55.000 --> 00:16:01.000
+ You can see that current, the "is" line is the one we're going to delete.
+
+00:16:01.000 --> 00:16:03.000
+ And it's pretty simple.
+
+00:16:03.000 --> 00:16:10.000
+ The only real thing that you've got to change is you take prev_next and you point it at cur_next, right?
+
+00:16:10.000 --> 00:16:19.000
+ So you can see on the right-hand side that the little link from the "c" to the "fun" has just bypassed the "is".
+
+00:16:19.000 --> 00:16:26.000
+ Now you do have to deallocate the struct "l" node and the string, but that's pretty much all you need to do.
+
+00:16:26.000 --> 00:16:28.000
+ And so the middle is really easy.
+
+00:16:28.000 --> 00:16:34.000
+ You find it, you keep track of prev, you have current, and then you just kind of bypass it by moving "next".
+
+00:16:34.000 --> 00:16:36.000
+ So that's the easy one.
+
+00:16:36.000 --> 00:16:40.000
+ The next thing that you got to do is what if it's the first node?
+
+00:16:40.000 --> 00:16:44.000
+ And in this case prev will point at null because we have not really seen more than one.
+
+00:16:44.000 --> 00:16:48.000
+ Prev only goes non-null when we've passed the first one.
+
+00:16:48.000 --> 00:16:52.000
+ So current is pointing at head, let's say we want to delete the line that says "c".
+
+00:16:52.000 --> 00:17:00.000
+ And so we notice that prev is null, and so what we do is we actually just move the head to cur_next.
+
+00:17:00.000 --> 00:17:03.000
+ You can see on the right-hand the head just points.
+
+00:17:03.000 --> 00:17:07.000
+ Now the head has now bypassed that first line.
+
+00:17:07.000 --> 00:17:15.000
+ And that's all we've got to do except clean up the memory of the first entry, both the string and the struct "l" node.
+
+00:17:15.000 --> 00:17:16.000
+ So that's pretty easy.
+
+00:17:16.000 --> 00:17:21.000
+ You detect that by noticing that prev is null because you're catching it in the first time through the loop
+
+00:17:21.000 --> 00:17:27.000
+ and prev trails current by one, and if you have not seen the second one, prev is still null.
+
+00:17:27.000 --> 00:17:29.000
+ So that's a pretty easy one.
+
+00:17:29.000 --> 00:17:31.000
+ But you've got to check it.
+
+00:17:31.000 --> 00:17:37.000
+ So this one is if prev is null, you're sitting at the front, so you mess with head,
+
+00:17:37.000 --> 00:17:41.000
+ and that's all you've got to do other than get rid of the data and free it up.
+
+00:17:41.000 --> 00:17:45.000
+ The last node is perhaps a little bit trickier.
+
+00:17:45.000 --> 00:17:52.000
+ And so if you look and how you know you're on the last node is cur_next is null, right?
+
+00:17:52.000 --> 00:17:56.000
+ Because if you're pointing at the very last node in the list, then the next is null.
+
+00:17:56.000 --> 00:18:03.000
+ So if cur_next is null, then what you're doing is you know you're deleting the last one.
+
+00:18:03.000 --> 00:18:10.000
+ And so you first set prev_next to be null because that's the new last one,
+
+00:18:10.000 --> 00:18:13.000
+ and then you have to update tail to point to prev.
+
+00:18:13.000 --> 00:18:18.000
+ So tail was pointing at cur at the current, and then tail at the end points to prev,
+
+00:18:18.000 --> 00:18:24.000
+ and then you've got to clean up your data of that formerly last item in the list.
+
+00:18:24.000 --> 00:18:27.000
+ So now we're going to talk about doubly linked lists.
+
+00:18:27.000 --> 00:18:32.000
+ And the main purpose to have doubly linked lists is to be able to reverse a list.
+
+00:18:32.000 --> 00:18:37.000
+ Python is easy. There's a method in the list object called reverse.
+
+00:18:37.000 --> 00:18:42.000
+ What we're about to see is exactly how reverse works.
+
+00:18:42.000 --> 00:18:45.000
+ So you just read the lines in, and you say lines.reverse,
+
+00:18:45.000 --> 00:18:48.000
+ and then you print them out, and they come out in backwards order.
+
+00:18:48.000 --> 00:18:55.000
+ Now somebody, probably Gita Van Rossum, who wrote this in the first place in 1991,
+
+00:18:55.000 --> 00:18:58.000
+ he is writing a doubly linked list to make reverse easy.
+
+00:18:58.000 --> 00:19:03.000
+ So if you remember how we did the deleting where we kept track of prev,
+
+00:19:03.000 --> 00:19:08.000
+ well, in a doubly linked list, we actually just have prev in the L node.
+
+00:19:08.000 --> 00:19:11.000
+ And so in addition to the text we're going to store,
+
+00:19:11.000 --> 00:19:15.000
+ we're going to have a prev pointer and a next pointer.
+
+00:19:15.000 --> 00:19:18.000
+ And at the beginning of the list, the prev will be null,
+
+00:19:18.000 --> 00:19:21.000
+ and at the end of the list, next will be null.
+
+00:19:21.000 --> 00:19:25.000
+ It's called a doubly linked list because it has both reverse
+
+00:19:25.000 --> 00:19:28.000
+ and forward chains of pointers, and we keep them working all the time.
+
+00:19:28.000 --> 00:19:33.000
+ So it turns out that making a doubly linked list in terms of code is not that different.
+
+00:19:33.000 --> 00:19:37.000
+ We have another thing in the L node. We now have three things,
+
+00:19:37.000 --> 00:19:43.000
+ struct L node star prev, and as we're linking a new thing onto the end of the list,
+
+00:19:43.000 --> 00:19:47.000
+ we basically take new prev, the new item we're adding,
+
+00:19:47.000 --> 00:19:52.000
+ and we copy tail into that because tail points to the last one.
+
+00:19:52.000 --> 00:19:56.000
+ We're adding a new one to the last one, and the previous one is tail.
+
+00:19:56.000 --> 00:19:59.000
+ And then we do that before we set tail to new.
+
+00:19:59.000 --> 00:20:03.000
+ So we add a new one, and then we set tail to new.
+
+00:20:03.000 --> 00:20:04.000
+ So it's not that hard.
+
+00:20:04.000 --> 00:20:11.000
+ So this is an example of the three item list with all of the previous and next properly shown.
+
+00:20:11.000 --> 00:20:13.000
+ And so it just links together.
+
+00:20:13.000 --> 00:20:17.000
+ Once you draw these things in a picture and you get the understanding of what they're talking about,
+
+00:20:17.000 --> 00:20:18.000
+ they're not too hard.
+
+00:20:18.000 --> 00:20:22.000
+ And section 6.5.1 in the book, which I added actually,
+
+00:20:22.000 --> 00:20:27.000
+ walks through this doubly linked list in some detail, so I won't replicate that here.
+
+00:20:27.000 --> 00:20:33.000
+ Now, let's just say that you have a doubly linked list, and you want to now reverse it.
+
+00:20:33.000 --> 00:20:35.000
+ Well, it's pretty simple.
+
+00:20:35.000 --> 00:20:40.000
+ You set current to tail, same as long as current stays not null,
+
+00:20:40.000 --> 00:20:42.000
+ and then say current equals current prev.
+
+00:20:42.000 --> 00:20:46.000
+ So you're sort of popping back up one at a time.
+
+00:20:46.000 --> 00:20:51.000
+ So the second time through the loop, current has followed the prev from the last item,
+
+00:20:51.000 --> 00:20:52.000
+ and now it's on the second to last item.
+
+00:20:52.000 --> 00:20:55.000
+ And then it does it again, and then it goes to the top,
+
+00:20:55.000 --> 00:21:00.000
+ and then the last time it goes up to the prev of the top one and finds null,
+
+00:21:00.000 --> 00:21:05.000
+ and then the loop finishes because current has become null,
+
+00:21:05.000 --> 00:21:09.000
+ and you printed out the three lines, cool is C, backwards.
+
+00:21:09.000 --> 00:21:15.000
+ So this is just an example in KRO609.c, and I won't walk through it in this lecture.
+
+00:21:15.000 --> 00:21:17.000
+ I'll let you take a look at that.
+
+00:21:17.000 --> 00:21:24.000
+ It's quite common to encode all this stuff in some functions rather than just in straight line code.
+
+00:21:24.000 --> 00:21:26.000
+ It's not all that hard.
+
+00:21:26.000 --> 00:21:34.000
+ You don't want to pass in the list structure and the line -- well, list is passed in by reference,
+
+00:21:34.000 --> 00:21:38.000
+ and so you have to say ampersand my list on this list add function,
+
+00:21:38.000 --> 00:21:45.000
+ and inside the function you do -- you have the list be a pointer to that structure,
+
+00:21:45.000 --> 00:21:49.000
+ and then you have to use the arrow syntax inside of the function.
+
+00:21:49.000 --> 00:21:51.000
+ The next thing I want to talk about is unions.
+
+00:21:51.000 --> 00:21:56.000
+ A union is like a structure, but it reallocates the same memory over and over,
+
+00:21:56.000 --> 00:21:59.000
+ whereas a structure allocates more memory.
+
+00:21:59.000 --> 00:22:04.000
+ This says I'm going to take this same piece of memory and I'm going to view it different ways,
+
+00:22:04.000 --> 00:22:08.000
+ and so it's the same area and you can assign multiple types to it.
+
+00:22:08.000 --> 00:22:17.000
+ This is useful in network protocols and pulling bits out of memory, et cetera.
+
+00:22:17.000 --> 00:22:23.000
+ And so in my current sample, I've got my union sample open curly brace int i semicolon char
+
+00:22:23.000 --> 00:22:30.000
+ ca bracket four bracket semicolon float f semicolon closed curly brace semicolon.
+
+00:22:30.000 --> 00:22:35.000
+ What I have done here is allocated, in a sense, four bytes.
+
+00:22:35.000 --> 00:22:41.000
+ Integers, in this case, are 32 bits, ca four is four bytes, which is four times eight is 32,
+
+00:22:41.000 --> 00:22:44.000
+ and floats are 32-bit floating point numbers.
+
+00:22:44.000 --> 00:22:46.000
+ So that's the same amount of memory.
+
+00:22:46.000 --> 00:22:53.000
+ So instead of being four times three or 12 bytes, this is actually four bytes that I can see it.
+
+00:22:53.000 --> 00:22:59.000
+ I can view it either as an integer or as a character array of four characters or float.
+
+00:22:59.000 --> 00:23:02.000
+ And I've carefully lined them up so that they're the same width.
+
+00:23:02.000 --> 00:23:08.000
+ I allocate union sample u, and then I set the integer version of that four bytes to 42,
+
+00:23:08.000 --> 00:23:13.000
+ and then I print it out, and you can see the hex floating point.
+
+00:23:13.000 --> 00:23:18.000
+ That's a complete failure, 0.000 is like, it's not a very good big floating point number.
+
+00:23:18.000 --> 00:23:24.000
+ And then as a character string, it is an asterisk.
+
+00:23:24.000 --> 00:23:31.000
+ And then I take view.ca, which is viewing that same area of memory as a character array,
+
+00:23:31.000 --> 00:23:38.000
+ and I copy, quote, capital ABC into it, and you'll see that it prints out as a string as ABC.
+
+00:23:38.000 --> 00:23:43.000
+ The floating point number is still zeros, it's still kind of a bad floating point number.
+
+00:23:43.000 --> 00:23:49.000
+ But then I see the hex as 00636241.
+
+00:23:49.000 --> 00:23:53.000
+ Now, this is a little endian computer that I'm running on it.
+
+00:23:53.000 --> 00:23:58.000
+ So the a is the 41, the b is the 62, and the c is the 63.
+
+00:23:58.000 --> 00:24:02.000
+ And the zero is the end of string indicator.
+
+00:24:02.000 --> 00:24:11.000
+ And so that's why I picked it very carefully only copying a three character string into a four character array.
+
+00:24:11.000 --> 00:24:15.000
+ So I could copy that end of string indicator.
+
+00:24:15.000 --> 00:24:21.000
+ Then I take u.f, which is taking that exact same memory and perceiving it as a floating point,
+
+00:24:21.000 --> 00:24:23.000
+ and I put one third into it.
+
+00:24:23.000 --> 00:24:27.000
+ So now when I print that out, it's 0.33. Lovely.
+
+00:24:27.000 --> 00:24:31.000
+ When I print it out as a string, it is pretty bad.
+
+00:24:31.000 --> 00:24:36.000
+ And so it turns out that the first three characters are the string,
+
+00:24:36.000 --> 00:24:40.000
+ but there's no zero at the end of the string, so that greater than isn't there.
+
+00:24:40.000 --> 00:24:49.000
+ And it just keeps on going. It goes into memory, and all that stuff that's greater than @?hk,
+
+00:24:49.000 --> 00:24:57.000
+ that's just random garbage on the stack somewhere because the %s is wandering randomly through memory at this point.
+
+00:24:57.000 --> 00:25:04.000
+ And then if I print that out as hex, and if we wanted to, we could learn something about the IEEE floating point format,
+
+00:25:04.000 --> 00:25:09.000
+ but 3EAAAAB is one third.
+
+00:25:09.000 --> 00:25:13.000
+ And that is a base two repeating one third with an exponent.
+
+00:25:13.000 --> 00:25:18.000
+ And floating point internal formats are not the subject for this course.
+
+00:25:18.000 --> 00:25:22.000
+ I have accomplished everything I wanted you to know about c.
+
+00:25:22.000 --> 00:25:25.000
+ So the next topic is going to be object-oriented programming.
+
+00:25:25.000 --> 00:25:30.000
+ But not just how to use object-oriented programming in Python or whatever.
+
+00:25:30.000 --> 00:25:31.000
+ C doesn't have it.
+
+00:25:31.000 --> 00:25:40.000
+ What I want to do is look at if we were writing Python itself in C, which is what C Python is,
+
+00:25:40.000 --> 00:25:48.000
+ how would we have to build things like a list structure, a list object, a string object, and a dictionary object?
+
+00:25:48.000 --> 00:25:50.000
+ How would we build them?
+
+00:25:50.000 --> 00:25:58.000
+ And we'll take a look at other programming languages that have object-oriented features like C++ and Java and et cetera.
+
+00:25:58.000 --> 00:26:05.000
+ And so really the next bit is going to be about the implementation details for object-oriented programming.
+

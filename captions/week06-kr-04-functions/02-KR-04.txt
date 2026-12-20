@@ -1,0 +1,459 @@
+ Welcome to Chapter Four, Functions and Program Structure.
+ In this chapter, we're going to start digging a little deeper.
+ Part of the goal of this course is to get you to the point where we can talk about how things really work.
+ Eventually, in the next course, we'll even go down to hardware and architecture and gates.
+ And so it's time to start opening things up and looking at how things work.
+ And so this is a good time to do so.
+ And the big thing we're going to learn, among other things, is the concept of a stack.
+ How pass-by reference works, how pass-by value and pass-by reference work, a little bit about recursion.
+ Recursion is a thing that I worry about a lot.
+ Well, we'll get there.
+ And preprocessors. These are all things where we're really starting.
+ It's not so much about just how functions work, but how functions are implemented
+ and how that affects how they work.
+ So the first thing I want to talk to you about is a really nifty computer science concept called a stack.
+ A stack is a data structure that we use, and it has a couple of attributes.
+ The idea of a stack is we start with an empty stack, and we put things on the stack, and then we take things off.
+ We take them off, the last thing we put on is the first thing we get off.
+ They go up and they go down. You can push things onto them and take things off of them.
+ We can approximate this with a Python list.
+ So we start with an empty list, we append the string 1 to it, and the stack has a 1 on it.
+ It's kind of growing up from the bottom, and it's going to shrink from the top.
+ And then we append a 2 to it, and then our stack is now 1 and 2.
+ So the bottom thing in the stack is 1, and the top one is 2.
+ And then we append a 3 to it, and we have 1, 2, 3 on the stack.
+ At that point, we pop.
+ Pop says, "Give me the most recent pushed thing," and then take it off.
+ So we pop off 3, and the stack remains with 1 and 2.
+ Again, this is also known as a last in, first out, or LIFO queue.
+ Queue is like a line of things, and so the last thing in is the first thing you got out.
+ So that's a stack, and we're going to use stacks in function calls.
+ So historically, when we talk about call by value and call by reference,
+ we basically say that call by value means that somehow this value,
+ like in the main program MA with a value 42, ends up being copied into the function.
+ And the parameter OP has got a copy of the 42.
+ It's not the original MA, it's the copy of 42.
+ So 42 gets passed in the function 1, and OP is a copy of 42.
+ Inside the function, we can subtract 10 from it, and then we can see that.
+ But then when we get back in the main function, we see that MA has been unchanged.
+ It's like, oh, we built a little wall around the function,
+ and nothing inside the function happens.
+ The outside world is unaffected by it.
+ And that's a great oversimplification of call by value.
+ Of course, call by reference means the stuff you do in this function
+ can affect outside the function.
+ But let's talk a little bit about how a stack is used to accomplish this.
+ So just to use some terminology,
+ C calls these variables that are allocated inside the function
+ before the function starts as the automatic variables.
+ And frankly, int MA equals 42 in main is an automatic variable inside the main,
+ because main is a function inside a C program
+ that happens to be the one that starts everything out.
+ So if we get to the point where it says int MA equals 42,
+ and then it prints MA being 42, at that point on the stack,
+ the C runtime is allocated one integer, and we've assigned 42 to it.
+ So that's what the stack looks like at that first print statement in main.
+ Then we call the function 1 and pass MA in.
+ And this is where the C runtime library kind of before everything starts out
+ in function 1, it allocates what's called a stack frame.
+ And a stack frame includes the parameters OP
+ and the automatic variables that are inside of that function.
+ And so in this case, we're going to get two variables.
+ We're going to get OP as an integer and TN as an integer.
+ And before the program starts up, the value 42 is copied from MA into OP.
+ And so the stack frame is the context in which that function operates.
+ So when it first starts, you see that OP has 42.
+ You also see we have two copies of the number 42.
+ And we have a parameter OP, and then we have the automatic variable, the TN.
+ Then the next line runs.
+ And at that point, OP is changed. OP equals OP minus TN.
+ And so OP becomes 32, but you'll notice that on the stack, beyond the stack frame,
+ the stack frame is our current execution of the function 1.
+ Beyond the stack frame, the 42 is still there.
+ We can't see it. We're in the function right now.
+ And we're only seeing the top part of the stack.
+ We're not seeing the part of the stack that belongs to the main program.
+ So that's where it prints out 32.
+ So 32 in the function says OP is 32, and that's fine.
+ And then we return, and that's when the C Runtime removes the stack frame,
+ pops those things off the stack.
+ It remembers how much it put on, and it pops all the stuff off the stack that it put on.
+ And then it basically comes back into MA, and the stack frame for the main program
+ has one variable in it, and it's MA, and it has 42.
+ And that's because 1 operated in its stack frame,
+ and now the main program is back to operating in the same stack frame.
+ You can almost think of this as like 1 never happened, right?
+ From main's perspective, it had some variables.
+ 1 ran, and a stack frame was created.
+ Some of the main data was copied into the 1 stack frame.
+ 1 operated in its stack frame, and then the stack frame went away
+ right at the moment that 1 returned.
+ And the return value ends up in the stack frame, too.
+ I just haven't shown you that, and these don't send return value.
+ So the return value comes back from the stack frame.
+ But you can see how main started with a stack with 1 variable on it,
+ and then 1 ran, and all that stuff happened, and then it kind of was undone.
+ And that's where the changed variable just kind of went away.
+ And so the stack, it's as if nothing ever happened, except it went up,
+ and then it went back down.
+ Now, one thing we notice, and in Python we see this, too,
+ where you say everything is called by value, which implies a copy.
+ Except for things like certain objects and calling methods and objects.
+ But if you look at, say, this function zap, and we pass in x,
+ and x starts out as original, and then it calls the zap function,
+ and it passes in, and it's got the original.
+ Then it gets changed inside the zap function, and that change prints out.
+ But then when it comes back, it is back to the original.
+ So x is back to the original in the main code.
+ And you might say, "Oh, that looks right."
+ And that's actually quite intuitive in that Python has made it so a call
+ by value to the zap function happened.
+ Meaning that nothing changed outside of the zap function,
+ and it was a call by value, not a call by reference.
+ Now, I'm not going to go into it, at least not right now,
+ talking about why that really worked.
+ And it's less about call by value and call by reference,
+ and more about the fact that y is really a pointer to an object.
+ And when y equals changed executes inside of zap,
+ the object pointer, it points to a different object,
+ but x never changed.
+ And so Python has a slightly different runtime,
+ but it leads to this notion that seems like a string variable in Python
+ is call by value.
+ Now, if we look at the similar but quite different code inside of C,
+ we see the main has a character array x of unknown length,
+ which is original, and that just unknown length
+ means that it looks like eight characters plus a backslash zero,
+ which is nine characters.
+ And it prints out kind of like a string.
+ It's a character array with a terminator.
+ And then we call zap, pass x in.
+ And then inside of zap, zap takes a character array as its parameter,
+ and it can print out the word original when it starts,
+ and then it copies changed into it.
+ And then it says at the end, y is at the end is changed.
+ But then we come back, and back in the main program, it got changed.
+ So does that mean it was called by reference or what?
+ And the answer is sort of, and this is where it kind of helps.
+ So it turns out that when you are passing an array into a function in C,
+ you're not actually passing the contents of the array.
+ So most of the time, we think of that 42 being copied if it's an integer.
+ If it's just like a scalar thing like a float or an int or a char or something,
+ that's being copied.
+ But when you have an array, that could be gigantic.
+ So it doesn't actually copy in the whole array.
+ So when x is being passed into zap and being received as y,
+ we're not actually passing the string,
+ because that could be a million characters for all we know.
+ So it's not like it makes an extra copy of a million characters.
+ What it's doing is it's passing in the address of the start of the string,
+ not on the stack, but somewhere else.
+ It actually could be on the stack somewhere,
+ but it's not in the stack frame and the word original is not copied into the stack frame.
+ The stack frame only includes a pointer or the address.
+ x is the address of the letter o, and then y is also the address of the letter o,
+ which means when we're calling strcopy, we are overwriting those characters.
+ Oh, and by the way, I carefully made sure that the string changed was shorter than the string original,
+ or my program could have blown up, because this is C and arrays don't get bigger.
+ Python strings get bigger, but arrays don't.
+ In a couple more lectures, we will build a data structure where it's like a Python string,
+ and we can add to it, and you'll see that the code is very complex.
+ A character array is very simple.
+ And so, it's not exactly a pass by reference.
+ It is a pass by location, and if you happen to misuse that location,
+ meaning you write to that location, you write to location.
+ Now, this might have been in like read-only memory something.
+ Your program might have blown up, so you better be sure what you're doing
+ when you start messing inside of a function with an array that's been passed to you.
+ Now, sometimes you're supposed to.
+ Sometimes we tell you to write that.
+ Another thing that you're going to see in this is the reference to register variables.
+ This is another rather historical notion, and in my opinion,
+ it really had to do with convincing really skilled assembly language programmers
+ that they could get the same performance out of C
+ that they were used to getting inside assembly language.
+ And so, what are registers?
+ Well, when you have a central processing unit and you have memory,
+ the data lives in the memory and the registers live in the central processing unit,
+ and depending on the speed of things, a register might be, you know,
+ 40 times faster than regular memory.
+ And so, if you could keep a variable like i in a loop,
+ you could keep that in a register that's faster.
+ And so, what we can do with saying register int x is say,
+ hey, by the way, next few lines, x is a really important variable,
+ and I expect to use it a lot.
+ So, if you can possibly not store this in memory, please do so.
+ And that's why the only kind of weird thing about the register
+ is you can't get the memory address of a register variable.
+ Now, in modern compilers, we have runtime optimizers that are miraculous.
+ I mean, they border on--even the simplest of runtime optimizers
+ that speed the code up at runtime are miraculous,
+ and saying this is a register or that's a register might actually confuse things.
+ So, all the register does is, hey, I am never going to ask you the address of this variable,
+ so don't bother putting it in memory if you don't feel like it, okay?
+ And so, it's probably--but I also think it's kind of fascinating and fun to think about this,
+ think about how early C developers were so deeply connected
+ to their assembly language that is at the runtime.
+ Recursion, recursion, recursion, recursion.
+ When a function calls itself, it's called recursion.
+ It's a powerful, it's a beautiful concept.
+ There is places when if you're given a tree-like structure,
+ like you parse some XML or something and you're reading through the XML,
+ recursion is such a pretty way to write code.
+ I'm about to show you a very simple recursion example that are two things.
+ First, they're really inefficient and silly uses of recursion,
+ and they mislead you as to why you should use recursion.
+ And they misleadingly kind of tell you that, like, recursion is great.
+ Let's use it for something it is not well used for.
+ So, really, in this section, I'm not trying to show you what recursion is used for well.
+ I'm more interested in giving you a really artificial synthetic example
+ to show how the call stack works and how recursion works with the call stack.
+ So, here we have, I mean, some tortured code. It is not pretty code.
+ This is a, I'm writing code that if given a number like 3, adds up 1 plus 2 plus 3.
+ Okay? And gives me 6.
+ There are so many ways to do this.
+ There's even a closed form solution that doesn't even require a loop.
+ That's called algebra.
+ But we're going to use recursion.
+ So, if you look at the int main, I'm going to say sum up 3.
+ That means sum up things 1, 2, 3.
+ So, sum up is being called from main, and then I've got the return value.
+ And I say sup.
+ And you'll notice in the printout that sup is the very last thing that comes out.
+ And so, if you walk through sum up, you see that there is a parameter called above
+ that's coming, I call that above because it's coming from whoever's calling us.
+ There's a parameter below which is we're going to compute a value and send it down
+ to the next copy of ourselves down.
+ And then sum is the sum of the above value and the sum of the below values.
+ And then repval is, I mean, actually sum is just coming back from the call to ourselves.
+ And then repval is adding those two things together.
+ And I do this in exceedingly slow motion with print statements everywhere
+ that just makes this look ugly.
+ So, really the only thing that matters is where it says sum equals sum up below.
+ And what we're doing is we're calling the same function again.
+ So, if you look in main and you see the sum up call, that is going to create a stack frame.
+ And in that stack frame, it's going to have whatever the 3 number is.
+ We're going to make an above variable, copy 3 into the above variable,
+ and allocate it below sum and repval.
+ So, our stack frame is going to have four integers on it.
+ And then the function starts working.
+ And the way the recursion works is there's always got to be a time at which it stops.
+ This is kind of like going down, down, down.
+ And it has to work its way back up.
+ If it goes down forever, that's called a stack overflow.
+ And then your computer runs out of memory and your application blows up.
+ So, you have to have a time at which the stack algorithm stops.
+ So, what we're saying is if we're being told to sum up one or less,
+ well, we define the sum of that as 1.
+ So, we just return the sum of everything up to 1 as 1.
+ And that's our way of stopping the recursion at the bottom.
+ And then what we do is we take below and we subtract 1 from it.
+ So, if we're being called with 3, below becomes 2.
+ And so, you see that over in the lower stack frame.
+ Below is 2, right?
+ Below is 2 and we're about to go down deeper into the call tree.
+ And so, we're going to call sum equals sum up below.
+ So, what happens now is we're passing 2 in to another stack frame.
+ And so, there's not really another copy of the code,
+ but there's another stack frame.
+ And so, now we're calling sum up with 2 as the parameter.
+ That's our below.
+ But then we see the stack frame.
+ And now this is the stack frame that's kind of on the left-hand side there.
+ Above in this stack frame is 2.
+ And then execution begins and we subtract 1 from below.
+ Well, above is not less than 1.
+ We subtract 1 and below becomes 1 because it's 2 minus 1.
+ And we're going to go down.
+ So, it says down 1, which means it's going to again say sum equals sum up below.
+ And below in this case is 1.
+ And so, it makes another stack frame.
+ So, we're actually--there's a maximum of like 3 calls here
+ and then it's going to work its way out.
+ So, then it calls another stack frame that's not shown on the right-hand side.
+ And then it runs with 1 as above and then above is less than or equal to 1.
+ So, it returns 1 and that's why it says in 1.
+ And it doesn't say anything because then it's returned and it returned the value 1.
+ So, now the third stack frame comes off.
+ And now we're in the other stack frame and sum is what the return value of the sum up call was.
+ So, it says back 1.
+ And then it says above.
+ Now we're in the stack frame that's on the right-hand side.
+ So, sum is 1, below is 1, above is 2.
+ And so, we compute retval which is 1 plus 2 and that's 3.
+ And we print that out and that's kind of where we're indicating.
+ And then we return the 3, right?
+ And then it returns retval and it runs some more.
+ It gets 3 back.
+ Then it adds the 3 to it and returns one more time and the stack all pops up.
+ And eventually you get 6.
+ This is a--I mean, you can look at this as long as you like.
+ This code is like a foolish way to make this calculation like most artificial recursion examples.
+ The key thing here is just think about the stack frame, right?
+ Every time you call in, another stack frame happens.
+ Call in, stack frame happens.
+ And then when the return value happens, it goes back to that stack frame.
+ So, the stack frame is a way of pausing execution at the moment.
+ Create a new stack frame, execute in that stack frame.
+ And if you need to, have a yet another stack frame.
+ And so, this idea of creating a stack frame with the parameters and automatic variables
+ each time you call a function, copying the parameters into that stack frame,
+ and then executing the function in that stack frame.
+ We're not making extra copies of the function.
+ We are just creating a new stack frame.
+ That's what the essence of recursion is, is the fact that you have a stack
+ and each call makes a stack frame.
+ And if you recursively call again, you just make another stack frame.
+ And so, it's almost easier in my mind to think through how stack frames work
+ than it is to think through how recursive code works.
+ Now, I want to talk a little bit about the C preprocessor.
+ It's the last thing in this chapter.
+ And it's in some ways orthogonal to functions and program structure.
+ I mean, it is part of program structure.
+ And so, I've talked a lot about how wonderfully the C compiler
+ and eventually Unix solve so many problems of software source code portability.
+ And things like endianess and character arrays and masking and shifting
+ not being necessary, those were awesome.
+ But the problem was is that C has always operated in an environment.
+ The language has changed. In the early days, it wasn't standardized.
+ By '84, it got standardized. ANSI C came out.
+ A lot of people used it outside its original creation.
+ And so, a lot of things got fixed in the first decade of C's use.
+ The language evolved a lot.
+ The language kept evolving.
+ And a lot of the things that would make it evolve are things like
+ integers went from 32 bits in some situations to 64 bits.
+ And then you have to say, well, what is a long?
+ Is long 64 or long 32?
+ Because it started with int being 16 bits and long being 32
+ and then long was 64.
+ Well, for a while then ints were 32 and longs were 32
+ and then ints were 32 and longs were 64.
+ And what would happen if ints were 64?
+ And it had to do with computer architecture, 64 bits, right?
+ And so, sometimes you would have a bit of code
+ and you knew you wanted a 32-bit thing
+ and you weren't sure if an int or a long or a short was going to give you 32.
+ And so, you had to say, you know, I really need different source code.
+ Like if I'm working on a PDP 11, I got one thing.
+ And if I'm working on an Interdata 732, I want another thing
+ because really I want a 32-bit integer.
+ And now there's actually int 32 in some of these things
+ because you do need to know sometimes you're using 32-bit integer.
+ Then libraries changed.
+ There were calling sequences that changed because, again,
+ as computers got bigger and bigger and memory got bigger and disk drives got bigger,
+ you would be in a certain version of an operating system
+ and the calls to reading files might be slightly different.
+ And so, it's not really that the source code was portable.
+ It's that the calling sequences to libraries started to change.
+ Hardware evolved. Operating systems evolved.
+ C started running on non-UNIX because C originally started on UNIX,
+ it quickly went to other operating systems because it was such a powerful concept.
+ But sometimes in these other operating systems,
+ just things were kind of different because they weren't working on UNIX.
+ And so, the preprocessor really was an effective way to patch your source code
+ so that you could say, look, I wrote this source code 10 years ago
+ and it worked on a PDP 11 and now I'm going to run this on an IBM 360 architecture.
+ And I don't want to change that there's a few changes I need to make
+ that have nothing to do with sort of what a for loop looks like,
+ but it has to do with like what library I'm calling or what the return type for that library might be.
+ So, the preprocessor allowed us to put variations in the source code.
+ And the preprocessor, it really feels weird because its syntax is very different
+ because the preprocessor is kind of a line-oriented processor
+ and it has these pound things, right?
+ These like pound if def, pound define, pound else, pound end if, and pound include.
+ That's even a preprocessor.
+ So, what the preprocessor is is not a compiler at all.
+ It is a source code to source code translator.
+ It expands the include files and then it makes changes.
+ So, in the top example where you see pound include stdio.h,
+ you can actually run GCC minus capital E and says just run the preprocessor
+ and shows me what comes out.
+ You take, you know, 10, 12 lines of code on the left
+ and it puts out hundreds and hundreds of lines of code on the right.
+ I'm only showing you a subset of it.
+ But the biggest part is the fact that include stdio.h is literally expanded.
+ And then that is C code without the pound include, okay?
+ So, that's the preprocessor.
+ But then another example here is I'm creating this use_long.
+ This is not really a variable.
+ This is a compile time variable.
+ So, I'm going to create a new string called int_32.
+ And if use_long has been defined, I'm going to make int 32 be a long.
+ Else, I'm going to make int_32 be an int.
+ And again, this could be a thing where I'm compiling for different architectures
+ and I want this variable IP address to be a 32-bit integer.
+ And I need it to work on different operating systems.
+ So, in this case, because use_long is not defined,
+ int 32 as a string substitution, like a macro string substitution
+ before the compiler even does anything, turns int 32 into int.
+ And so, that's what the five lines of pound if def and all that stuff do
+ is it says change this int 32 string in my source code into int.
+ So, what we see on the right is really C code.
+ What we see on the left is kind of C preprocessor plus C code.
+ And so, the preprocessor transforms source code to source code.
+ So, I was looking around at some old code that I happened to have grabbed
+ and put into GitHub, which was some code from 1994 from xMosaic 1.2.
+ And for those of you who took my internet history, technology, and security,
+ you know that xMosaic was the first web browser that was portable
+ across multiple operating systems.
+ And eventually, mosaic ended up on Unix systems with xWindows.
+ That's why it's called xMosaic.
+ And it went to the Mac and went to the PC.
+ And so, it was really many Unixes, Mac, and PC.
+ And what we're seeing here on the right-hand side is actual source code
+ from that, which was written in like 1993, 1994.
+ And what you see is a bunch of if-defs, and if-and-defs, and some comments,
+ and like there's an if-defs, Solaris 9 broken.
+ And it has to do with like where do we find the error messages on this
+ across all these weird operating systems?
+ Because the way they put error messages, sometimes they would use extern,
+ which are global variables defined inside the runtime,
+ and we would just look at those variables.
+ We would make a function call, and it would write into these global variables.
+ But then that global variable might be different.
+ So this is actually from some code that was HTTP and C.
+ That was some early network connections.
+ Now these days, you know, we just do this stuff in like the pound import requests in Python.
+ But in those days, the C libraries for network connections were really different,
+ meaning that they were just, you know, here comes the network.
+ Here's this language C. It's been around by, you know, '89, '90, '91.
+ The network was there, and so we were building libraries,
+ but then how each library worked in each operating system was a little wonky.
+ And so they had to write different C code to compensate for the different operating systems
+ that this C program, a web browser, would be running on.
+ And so all these if-defs mean that one source code with a few predefined constants,
+ compile time constants, could then work on a wide range of operating systems.
+ And so, yes, the C language itself is portable, but we also want to be portable over time.
+ And so sometimes libraries change, operating systems change,
+ and we want to be able to compensate for that.
+ And so this is an important part of C. These days it's less important
+ because a lot of the libraries have stabilized, and they don't change quite so much.
+ And so this code here would probably just be a bit of socket code,
+ and the errors would come back the same way no matter what version.
+ Like, VMS is an operating system that doesn't exist anymore.
+ ThinkC doesn't exist anymore. Next doesn't exist anymore.
+ Solaris doesn't exist anymore. So these are all operating systems that don't even exist anymore.
+ But this code was portable across all those things.
+ And actually I compiled all this, and you can kind of take a look at it.
+ I made a video where I resurrected this code, it's got to be eight or nine years ago,
+ on a Macintosh, which is evolved from Next.
+ I don't know if I could get it to work again, but back then I got it to work on a Macintosh,
+ and I said, defined it as Next.
+ And so I compiled the C code, and there is an X Windows on Macintosh,
+ so I got the X Windows library, got all this stuff working, and I told it,
+ you're a Next, and I recompiled the C code, and eventually something came up.
+ And I made a video about it, because I knew that it would be very difficult
+ to keep this thing working over time.
+ But to go from 1994 to 2014, and recompile something 20 years later,
+ that's still pretty impressive, that Next code would still work.
+ Things like the VMS code, there's no VMS computers that I know of,
+ these days.
+ So it just shows that the idea of portability, some of it is simple and elegant,
+ and was laid down in 1978, but then there are things outside the programming language
+ that were evolving, and still are evolving to this day.
+ And if you are doing C coding today, or C++ coding today,
+ you may be using things that start with pound sign,
+ which are compiler directives rather than C code.
+ So, with that, dive into Chapter 4 and learn about functions.

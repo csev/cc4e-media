@@ -1,0 +1,84 @@
+ so now we're going to talk about a hashed base implementation of our map and this is the answer
+ to the world's most common programming interview question but we're going to do hash maps and then
+ tree maps tree maps are harder so hash maps turn out to be beautifully simple and that's
+ kind of the reason that everyone likes these as interview questions because the interviewer
+ can remember the answer a tree map they might have trouble remembering and so
+ it's the perfect thing in an interview to say draw me a hash map because they know they still
+ remember the answer from when they went to school they'd have to do a little review to get the tree
+ map right so here we go so let's talk a little bit about our hash map implementation it's got
+ a weird order and once you see the data structure internally it'll be clear why there's a weird
+ order it is like a python 2 dictionary and it's like a java hash map it's very similar to both
+ of these things i'm guessing the code we're going to write is very similar to when when ghido made
+ his first dictionary it's going to have extremely fast insert and looked up just like python 2
+ dictionaries and java hash maps it's going to be iterable like javas python 2 dictionaries and javas
+ hash maps and it builds on linked lists surprisingly it's really easy to build a hash lit hash map if
+ you understand linked lists and so it's it's covered in chapter 6.5.1 and 6.6 in Kernighan and richey
+ 6.5.2 is literally the hardest part of the book and that's why we kind of start with 6.6 and then
+ kind of go back to 6.5 okay so let's take a look at our data structures and how we're going to go
+ from the list map to the hash map so our our our list map is pretty simple we've got the entries
+ in the map which are key value which we've decided is going to stay public we've got the
+ prev in the next for the MapEntry which is just you know we're going to link these things together
+ and then the list map itself it's got a head and it's got a tail and maybe a count and a few other
+ things and then the methods etc because we've done encapsulation so the HashMapEntry if you look at
+ it it's pretty much identical and that's because the entries in a hash map are just part of a link
+ list the key to the hash map is there's multiple linked lists and we see that in struct hash map
+ and underscore buckets is how many buckets we have in a more sophisticated hash map implementation
+ we would have the number of buckets grow as size grew and the list got too long but we're going
+ to keep that so that's called rehashing and we're going to keep that out of our conversation
+ so but we're going to have a number of buckets and in this case it's going to be eight so those
+ are called hash buckets and then we're going to have heads plural we're going to have eight of
+ them and tails eight of them but within a particular head and a tail it really is a hash map so as you're
+ writing the code for the hash map go back to the list map i mean literally copy the list map code
+ and then change the singular to plural and you'll see some of the things i show you
+ in the actual code so if we look at how a list map looks it's got a head and it's got a bunch
+ of entries that have previews and next i'm not even showing the previews in the arrows i'm just
+ showing the next but assume there's always previews there because it's a way for us to link things in
+ but if you look at the hash map so you take the actual key you run it through a hash function
+ which creates some big number no matter how but it is just a number no matter how long the key is
+ it can be one character or two thousand characters eventually the hash runs a calculation that gives
+ us back a number sort of a pseudo random number that has you know equally likely and there's a
+ whole science of hashing and then we take a modulo and in this case we have four buckets so we take
+ this hash calculation modulo four and that gives us a number from zero through three and with that
+ number we pick the linked list and then we add it to the linked list just as if we were doing
+ this with a linked list so the moment once we've done the hash and we picked a bucket
+ it really is exactly the same as a linked list so a hash map with four buckets is the same
+ as four linked lists and you pick the linked list by the hash computation and that's computation is
+ deterministic and predictable so wherever we put d it's going to be in bucket one and we can look
+ it up in bucket one we can store it in bucket one etc and so if we're inserting m equals 90
+ that's going to hash into into bucket two and we're going to put it in that that linked list
+ okay so it is beautifully simple now what is a hash calculation this is actually from my
+ postgres for everybody course basically the hash maps large data items to a single a single number
+ basically and these are called hash values so the whole concept of a hash function when used with a
+ modulo in this case i've got 16 modulo 16 in this picture it maps a big string into some fixed number
+ of buckets and often the buckets are power of two but they don't have to be it's really a modulo
+ operation and so there's a whole there's a whole science of hashing and hash functions and it turns
+ out the hashing and hash functions are a big part of security and digital signatures and all that
+ stuff and so there is there are people who spend their whole lives researching how to build good
+ hash functions and so there's this sha 256 compression function you can go look it up
+ you can see what's going on here is like the arrows are shifting and the plus with a circle
+ is exclusive or's and they sort of both show you the shifting and the exclusive or and they
+ give you a diagram of all these things and they shift and exclusive or yada yada and they're taking
+ the pieces of a value it's computed in a loop and updated and what they're showing you is what happens
+ each iteration through the loop and so the idea is is we are going to take a string string array
+ and we're going to take a number of buckets and the idea of a hash is it is just some
+ integer number and we're going to go through each of the items each of the characters in the string
+ that's the four star star star plus plus and we're going to take the current value of hash
+ in this case we're going to shift it three to the left and then we're going to exclusive or
+ with the character we're looking at so you can say shift three exclusive or shift three exclusive
+ or so you can think of it as like an accumulation but the exclusive or is a nice form of accumulation
+ in that it it increases the randomness the pseudo randomness of this thing and so exclusive or just
+ turns out to be a super valuable calculation and so this loop is going to run so many times and so
+ we're going to print it out you're going to see the hex if we're just taking the letters hi you
+ can see kind of the internal hash value growing and changing and you kind of see it going from
+ right to left as it sort of grows and there's new data being put in bitwise it's a bit you know bit
+ exclusive or but at the very end it says return hash percent buckets which takes the modulo
+ operator of the number of buckets and in this case i'm going to be using eight buckets just
+ to run the hash function right give me the bucket for this string so you can see me running different
+ things on the right hand side and getting back the ultimate final bucket so high goes in bucket one
+ hello goes in bucket seven and world goes into bucket four this is this is really inspired by
+ you know the the shifting and the masking but i've simplified it so you can kind of see what's going
+ on and in our particular hash it's it's good enough for our purposes but it's probably going
+ to have collisions when treated against a whole series of random data it's not going to be as
+ good and that's where a fancy hash like shot 256 would be helpful so now that we understand
+ the basic data structures and how hashing functions work let's up next we're going to
+ take a look at actually building a hash map or at least adapting our list map and turning it into a hash map

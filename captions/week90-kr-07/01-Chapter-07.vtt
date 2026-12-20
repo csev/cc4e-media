@@ -1,0 +1,1430 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+ Welcome to C programming for everybody. My name is Charles Severance and this is
+
+00:00:05.500 --> 00:00:09.880
+ my reading of the 1978 C programming book written by Brian Kernighan and
+
+00:00:09.880 --> 00:00:14.520
+ Dennis Ritchi. At times I add my own interpretation of the material from a
+
+00:00:14.520 --> 00:00:22.300
+ historical perspective. Chapter 7 input and output. Input and output facilities
+
+00:00:22.300 --> 00:00:26.720
+ are not part of the C language so we've de-emphasized them in our presentation
+
+00:00:26.720 --> 00:00:31.880
+ thus far. Nonetheless real programs do interact with their environment in much
+
+00:00:31.880 --> 00:00:37.400
+ more complicated ways than those we've shown before. In this chapter we will
+
+00:00:37.400 --> 00:00:41.760
+ describe the standard IO library, a set of functions designed to provide a
+
+00:00:41.760 --> 00:00:46.340
+ standard IO system for C programs. The functions are intended to present a
+
+00:00:46.340 --> 00:00:50.720
+ convenient programming interface yet reflect only operations that can be
+
+00:00:50.720 --> 00:00:55.660
+ provided on most modern operating systems. The routines are efficient
+
+00:00:55.660 --> 00:00:59.880
+ enough that users should seldom feel the need to circumvent them for efficiency
+
+00:00:59.880 --> 00:01:04.440
+ regardless of how critical the application. Finally the routines are
+
+00:01:04.440 --> 00:01:09.320
+ meant to be portable in the sense that they will exist in compatible form on
+
+00:01:09.320 --> 00:01:15.400
+ any system where C exists and that programs which confine themselves to
+
+00:01:15.400 --> 00:01:19.160
+ facilities provided by the standard library can be moved from one system to
+
+00:01:19.160 --> 00:01:24.160
+ another essentially without change. We will not try to describe the entire IO
+
+00:01:24.160 --> 00:01:27.760
+ library here. We are more interested in showing the essentials of writing C
+
+00:01:27.760 --> 00:01:32.960
+ programs that interact with our operating system environment. Section 7.1
+
+00:01:32.960 --> 00:01:38.360
+ access to the standard library. Each source file that refers to the standard
+
+00:01:38.360 --> 00:01:43.800
+ library function must contain the line #include stdio.h near the beginning.
+
+00:01:43.800 --> 00:01:50.680
+ The file stdio.h defines certain macros and variables used by the IO library.
+
+00:01:50.680 --> 00:01:55.520
+ The use of angle brackets, less than and greater than, instead of the usual
+
+00:01:55.520 --> 00:01:59.400
+ double quotes directs the compiler to search for the file in a directory
+
+00:01:59.400 --> 00:02:03.960
+ containing the standard header information. In Unix this is often
+
+00:02:03.960 --> 00:02:09.920
+ somewhere like /user/include. Furthermore it may be necessary when
+
+00:02:09.920 --> 00:02:13.720
+ loading the program to specify the library explicitly. For example on the
+
+00:02:13.720 --> 00:02:19.960
+ PDP 11 Unix system the command to compile a program would be cc source
+
+00:02:19.960 --> 00:02:27.920
+ files etc -ls capital S where -l capital S indicates loading from the
+
+00:02:27.920 --> 00:02:38.080
+ standard library. Section 7.2 standard input and output getchar input char. The
+
+00:02:38.080 --> 00:02:42.600
+ simplest input mechanism is to read a character at a time from the standard
+
+00:02:42.600 --> 00:02:47.880
+ input, generally the user's terminal or keyboard, with getchar. Getchar returns
+
+00:02:47.880 --> 00:02:52.520
+ the next input character each time it's called. In most environments that support
+
+00:02:52.520 --> 00:02:56.720
+ C a file may be substituted for the terminal by using the less than
+
+00:02:56.720 --> 00:03:02.920
+ config convention. If a program prog uses getchar then the command line prog
+
+00:03:02.920 --> 00:03:08.760
+ less than in file causes prog to read in file instead of the terminal or keyboard.
+
+00:03:08.760 --> 00:03:13.080
+ The switching of input is done in such a way that prog is oblivious to the change.
+
+00:03:13.080 --> 00:03:17.760
+ In particular the string less than in file is not included in the command line
+
+00:03:17.760 --> 00:03:23.120
+ arguments in argv. The input switching is also invisible if the input comes from
+
+00:03:23.120 --> 00:03:29.000
+ another program by a pipe mechanism. The command line other prog vertical bar
+
+00:03:29.000 --> 00:03:34.040
+ prog runs two programs other prog and prog and arranges for the standard
+
+00:03:34.040 --> 00:03:40.640
+ input for prog to come from the standard output of other prog. Getchar returns
+
+00:03:40.640 --> 00:03:45.360
+ the value eof when it encounters and a file on whatever input is being read. The
+
+00:03:45.360 --> 00:03:50.920
+ standard library defines the symbolic eof constant to be minus 1 with a pound
+
+00:03:50.920 --> 00:03:57.000
+ defined in the file stdio.h but text should be written in terms of eof not
+
+00:03:57.000 --> 00:04:02.760
+ negative 1 so as to be independent of the specific value. For output putchar
+
+00:04:02.760 --> 00:04:07.680
+ open paren C closed paren puts the character C on the standard output
+
+00:04:07.680 --> 00:04:13.640
+ which is also by default the terminal or screen. The output can be directed to a
+
+00:04:13.640 --> 00:04:19.600
+ file by using greater than. If prog uses putchar prog greater than out file will
+
+00:04:19.600 --> 00:04:24.120
+ write the standard output onto out file instead of the terminal. On the UNIX
+
+00:04:24.120 --> 00:04:29.480
+ system a pipe can also be used. Prog vertical bar another prog puts the
+
+00:04:29.480 --> 00:04:34.960
+ standard output of prog into the standard input of other prog. Again prog
+
+00:04:34.960 --> 00:04:41.880
+ is not aware of the redirection. Output produced by printf also finds its way to
+
+00:04:41.880 --> 00:04:45.960
+ the standard output and calls to putchar and printf may be interleaved. A
+
+00:04:45.960 --> 00:04:50.880
+ surprising number of programs read only one input stream and write only one
+
+00:04:50.880 --> 00:04:56.200
+ output stream. For such programs io with getchar putchar and printf may be
+
+00:04:56.200 --> 00:05:00.480
+ entirely adequate and is certainly enough to get started. This is
+
+00:05:00.480 --> 00:05:04.880
+ particularly true given file redirection in a pipe file for connecting the output
+
+00:05:04.880 --> 00:05:09.440
+ of one program to the input of the next. For example consider the program lower
+
+00:05:09.440 --> 00:05:17.120
+ which maps its input to lowercase. This is an example on page 145 of the textbook
+
+00:05:17.120 --> 00:05:28.180
+ that you can see at www.cc4e.com/code. #include stdio.h #include ctype.h
+
+00:05:28.180 --> 00:05:35.760
+ main open paren close paren open curly brace int C while open paren open
+
+00:05:35.760 --> 00:05:40.280
+ paren C equals getchar open paren closed paren closed paren not equal to eof
+
+00:05:40.280 --> 00:05:48.140
+ closed paren putchar is upper open paren C closed paren question mark to lower
+
+00:05:48.140 --> 00:05:56.280
+ open paren C closed paren colon C closed paren semicolon closed curly brace. The
+
+00:05:56.280 --> 00:06:01.080
+ functions isUpper and toLower are actually macros defined in ctype.h the
+
+00:06:01.080 --> 00:06:05.120
+ macro isUpper tests whether its argument is an uppercase letter returning
+
+00:06:05.120 --> 00:06:09.440
+ non-zero if it is and zero if it's not. The macro toLower converts an uppercase
+
+00:06:09.440 --> 00:06:13.480
+ to lowercase letter. Regardless of how these functions are implemented on a
+
+00:06:13.480 --> 00:06:17.240
+ particular machine their external behavior is the same. So programs that
+
+00:06:17.240 --> 00:06:21.720
+ use them are shielded from the knowledge of their character set. To
+
+00:06:21.720 --> 00:06:27.240
+ convert multiple files you can use a program like the Unix cat to collect
+
+00:06:27.240 --> 00:06:33.840
+ files cat file one file two dot dot dot vertical bar lower greater than output
+
+00:06:33.840 --> 00:06:39.040
+ and thus avoid learning how to access files from a program. The cat example is
+
+00:06:39.040 --> 00:06:44.800
+ presented later as example code in this chapter. As an aside the standard I/O
+
+00:06:44.800 --> 00:06:51.360
+ library functions getchar and putchar can actually be macros and thus avoid
+
+00:06:51.360 --> 00:06:55.320
+ the overhead of a function call per character. We'll show this how this is
+
+00:06:55.320 --> 00:07:03.320
+ done in chapter 8. Section 7.3 formatted output printf. The two routines
+
+00:07:03.320 --> 00:07:07.400
+ printf for output and scanf for input which we do describe in the next
+
+00:07:07.400 --> 00:07:11.560
+ section permit translation to and from character representations of numerical
+
+00:07:11.560 --> 00:07:17.200
+ quantities. They also allow generation or interpretation of formatted lines. We've
+
+00:07:17.200 --> 00:07:21.440
+ used printf informally throughout the previous chapters. Here is a more
+
+00:07:21.440 --> 00:07:27.360
+ complete and precise description. printf open paren control comma arg one comma
+
+00:07:27.360 --> 00:07:33.680
+ arg two etc close paren. printf converts formats and prints its arguments on the
+
+00:07:33.680 --> 00:07:38.280
+ standard output under this under the control of the string control. The
+
+00:07:38.280 --> 00:07:42.280
+ control string contains two type of objects ordinary characters which are
+
+00:07:42.280 --> 00:07:47.560
+ simply copied to the output stream and conversion specifications each of which
+
+00:07:47.560 --> 00:07:53.480
+ causes conversion and printing of the next successive argument to printf. Each
+
+00:07:53.480 --> 00:07:57.920
+ conversion specification is introduced by the character percent sign and ended
+
+00:07:57.920 --> 00:08:02.160
+ by a conversion character. Between the percent and the conversion character
+
+00:08:02.160 --> 00:08:07.940
+ there may be a minus sign which specifies left adjustment of the
+
+00:08:07.940 --> 00:08:13.320
+ converted argument in its field. A digit string specified a minimum field width.
+
+00:08:13.320 --> 00:08:18.040
+ The converted number will be printed in a field at least this wide and wider if
+
+00:08:18.040 --> 00:08:23.120
+ necessary. If the converted argument has fewer characters than the field it will
+
+00:08:23.120 --> 00:08:27.440
+ be padded on the left or right if the left adjustment indicator has been given
+
+00:08:27.440 --> 00:08:33.320
+ to make up the field width. The padding character is normally blank in zero if
+
+00:08:33.320 --> 00:08:38.120
+ the field width is specified with a leading zero. This zero does not imply an
+
+00:08:38.120 --> 00:08:42.800
+ octal field width. A period which separates the field width from the next
+
+00:08:42.800 --> 00:08:48.440
+ digit string. A digit string that specifies the precision which specifies
+
+00:08:48.440 --> 00:08:52.160
+ the maximum number of characters to be printed from a string or the number of
+
+00:08:52.160 --> 00:08:56.000
+ the digits to be printed to the right of the decimal point of a float or a double.
+
+00:08:56.000 --> 00:09:03.120
+ A length modifier the letter L which indicates that the corresponding data
+
+00:09:03.120 --> 00:09:09.600
+ item is a long rather than an int. The conversion characters and their meanings
+
+00:09:09.600 --> 00:09:15.880
+ are D the arguments converted to decimal notation. O the argument is
+
+00:09:15.880 --> 00:09:21.200
+ converted to unsigned octal notation without a leading zero. X the argument is
+
+00:09:21.200 --> 00:09:26.840
+ converted to unsigned hexadecimal notation without the leading 0x. U the
+
+00:09:26.840 --> 00:09:31.920
+ argument is converted to unsigned decimal notation. C the argument is taken
+
+00:09:31.920 --> 00:09:38.040
+ to be a single character. S the argument is a string characters from the string
+
+00:09:38.040 --> 00:09:41.520
+ are printed until a null character is reached or the number of characters
+
+00:09:41.520 --> 00:09:46.680
+ indicated by the precision specification is exhausted. E the
+
+00:09:46.680 --> 00:09:50.680
+ argument is taken to be a float or a double and converted to decimal notation
+
+00:09:50.680 --> 00:09:58.720
+ of the form optional minus sign m dot nnn capital E plus or minus xx where
+
+00:09:58.720 --> 00:10:02.840
+ the length of the string of the ends is specified by the precision. The default
+
+00:10:02.840 --> 00:10:08.240
+ precision is 6. F the argument is taken to be a float or double and converted to
+
+00:10:08.240 --> 00:10:14.720
+ decimal notation of the form optional minus sign mm m dot nnnn where the
+
+00:10:14.720 --> 00:10:19.200
+ length of the string of ends specified by precision. The default precision is
+
+00:10:19.200 --> 00:10:23.680
+ 6. Note that the precision does not determine the number of significant
+
+00:10:23.680 --> 00:10:31.520
+ digits printed in the F format. G says use percent E or percent F which is ever
+
+00:10:31.520 --> 00:10:37.480
+ is shorter and non-significant zeros are not printed. If the character after the
+
+00:10:37.480 --> 00:10:41.880
+ percent is not a conversion character the character is simply printed thus
+
+00:10:41.880 --> 00:10:47.560
+ percent may be printed as percent percent. Most of the format conversions
+
+00:10:47.560 --> 00:10:52.800
+ are obvious and have been illustrated in the earlier chapter. One exception is the
+
+00:10:52.800 --> 00:10:57.360
+ precision field as it relates to strings. The following table shows the
+
+00:10:57.360 --> 00:11:02.320
+ effect of a variety of specifications in printing hello comma world which is 12
+
+00:11:02.320 --> 00:11:08.000
+ characters. We put colons around each field so you can see its actual width.
+
+00:11:08.000 --> 00:11:17.760
+ Colon percent 10s colon colon hello world colon. It's 12 characters long and so we
+
+00:11:17.760 --> 00:11:20.960
+ get 12 characters printed because we haven't really told it to strictly
+
+00:11:20.960 --> 00:11:29.080
+ limit that. Colon percent minus 10s colon colon hello comma world colon no extra
+
+00:11:29.080 --> 00:11:35.360
+ spaces. Again 12 characters are used even though it we said 10 it expands it to 12
+
+00:11:35.360 --> 00:11:38.920
+ and the fact that it's left justified seems our printing more than the width
+
+00:11:38.920 --> 00:11:47.280
+ of the field doesn't make any difference. Colon percent 20s colon colon eight
+
+00:11:47.280 --> 00:11:52.480
+ spaces then hello comma world colon. Eight spaces are put in on the left
+
+00:11:52.480 --> 00:12:01.240
+ because it by default is right justified. Colon percent minus 20s colon prints
+
+00:12:01.240 --> 00:12:06.920
+ colon hello comma world and then eight spaces and then colon. We've told it to
+
+00:12:06.920 --> 00:12:11.560
+ left justify so the eight spaces are added to fill it out to 20 spaces after
+
+00:12:11.560 --> 00:12:20.240
+ hello world. Colon percent 20 dot 10s colon gives us colon and then ten
+
+00:12:20.240 --> 00:12:26.740
+ blanks and then hello comma wor colon. Now in this case we've told it we really
+
+00:12:26.740 --> 00:12:33.980
+ only want ten characters from the string and so the the LD is truncated. Percent
+
+00:12:33.980 --> 00:12:43.400
+ minus 20 dot 10s colon colon hello comma wor and then ten spaces and it's left
+
+00:12:43.400 --> 00:12:49.160
+ justified so the ten spaces are at the end right before the colon. Colon percent
+
+00:12:49.160 --> 00:12:56.720
+ dot 10s colon colon hello comma wor colon. So now the overall field that's
+
+00:12:56.720 --> 00:13:03.800
+ printed is exactly ten characters and it is the leftmost ten characters. Warning
+
+00:13:03.800 --> 00:13:08.680
+ printf uses its first argument to decide how many arguments follow and what their
+
+00:13:08.680 --> 00:13:13.520
+ types are. It will get confused and you will get nonsense answers if there are
+
+00:13:13.520 --> 00:13:20.360
+ not arguments enough arguments or they are of the wrong type. As an aside
+
+00:13:20.360 --> 00:13:25.760
+ formatted output is difficult. The design of C printf was inspired by the earlier
+
+00:13:25.760 --> 00:13:29.520
+ format statement in Fortran and ALCOL. In order to compete with those
+
+00:13:29.520 --> 00:13:34.140
+ languages C needed to ship with solid support for formatted output. The
+
+00:13:34.140 --> 00:13:39.600
+ approach chosen by C percolated into C like languages. PHP and Java simply have
+
+00:13:39.600 --> 00:13:45.360
+ a function called printf that mimics most of the C formats. Python has evolved
+
+00:13:45.360 --> 00:13:50.000
+ its approach to formatted output over the years. An early initial solution had a
+
+00:13:50.000 --> 00:13:54.600
+ syntax that used percent to provide C like formatting. There was also a format
+
+00:13:54.600 --> 00:14:05.780
+ method on the string object. For example X equals 421.34 print open
+
+00:14:05.780 --> 00:14:12.020
+ paren double quote X is percent seven point two F double quote percent open
+
+00:14:12.020 --> 00:14:18.320
+ paren X comma close paren close paren. That uses the percent operator and sends
+
+00:14:18.320 --> 00:14:23.680
+ a tuple but the syntax of percent seven point two F is the same. Another option
+
+00:14:23.680 --> 00:14:31.520
+ is print open paren double quote X is open curly brace Y colon seven point two
+
+00:14:31.520 --> 00:14:38.640
+ F close curly brace double quote dot format open paren Y equals X close
+
+00:14:38.640 --> 00:14:46.640
+ paren close paren. This sends a set of key value pairs and it's a little clunky.
+
+00:14:46.640 --> 00:14:52.120
+ The latest and least clunky way to do it in modern Python is what we call f
+
+00:14:52.120 --> 00:15:02.200
+ strings and the code is print f double quote print open paren f double quote X
+
+00:15:02.200 --> 00:15:08.560
+ is open curly brace X colon seven point two F close curly brace double quote
+
+00:15:08.560 --> 00:15:14.200
+ close paren. But even after all this evolution much of this output formatting
+
+00:15:14.200 --> 00:15:22.200
+ still traces its design inspiration from the C printf capabilities back in 1978.
+
+00:15:22.200 --> 00:15:29.640
+ Formatted input scanf. The function scanf is the input analog of printf
+
+00:15:29.640 --> 00:15:34.080
+ providing many of the same conversion facilities but in the opposite direction.
+
+00:15:34.080 --> 00:15:40.480
+ Scanf open paren control comma arg one comma arg two etc. close paren. Scanf
+
+00:15:40.480 --> 00:15:44.080
+ reads characters from standard input interprets them according to the
+
+00:15:44.080 --> 00:15:48.080
+ format specified in control and stores the results in the remaining arguments.
+
+00:15:48.080 --> 00:15:53.120
+ The control argument is described below the other arguments each of which must
+
+00:15:53.120 --> 00:15:57.840
+ be a pointer indicate where the converting can corresponding converted
+
+00:15:57.840 --> 00:16:03.000
+ input should be stored. The control string usually contains conversion
+
+00:16:03.000 --> 00:16:07.640
+ specifications which are used to direct interpretation of input sequences. The
+
+00:16:07.640 --> 00:16:12.040
+ control string may contain blanks tabs or new lines we call these white space
+
+00:16:12.040 --> 00:16:17.520
+ characters which are ignored. Ordinary characters not percent which are
+
+00:16:17.520 --> 00:16:21.360
+ expected to match the next non-white character space character of the input
+
+00:16:21.360 --> 00:16:26.160
+ string. Conversion specifications consisting of the character percent an
+
+00:16:26.160 --> 00:16:30.200
+ optional assignment suppression character asterisk and an optional
+
+00:16:30.200 --> 00:16:34.840
+ number specifying the maximum field width and a conversion character. A
+
+00:16:34.840 --> 00:16:39.400
+ conversion specification directs the conversion of the next input field.
+
+00:16:39.400 --> 00:16:43.680
+ Normally the result is placed in the variable pointed to by the corresponding
+
+00:16:43.680 --> 00:16:47.960
+ argument. If assignment suppression is indicated by the asterisk character
+
+00:16:47.960 --> 00:16:52.280
+ however the input field is parsed but then simply skipped no assignment is
+
+00:16:52.280 --> 00:16:57.320
+ being made. An input field is defined as a string of non white space characters
+
+00:16:57.320 --> 00:17:01.720
+ extent it extends to either the next white space character or until the field
+
+00:17:01.720 --> 00:17:06.880
+ width if specified is exhausted. This implies that scanf will read across line
+
+00:17:06.880 --> 00:17:12.680
+ boundaries to find its input since new lines are white space. The conversion
+
+00:17:12.680 --> 00:17:16.120
+ character indicates the interpretation of the input field the corresponding
+
+00:17:16.120 --> 00:17:21.080
+ argument must be a pointer as required by the call by value semantics of C. The
+
+00:17:21.080 --> 00:17:26.640
+ following conversion characters are legal. D a decimal integer is expected on
+
+00:17:26.640 --> 00:17:33.200
+ input the corresponding argument should be an integer pointer. O an octal integer
+
+00:17:33.200 --> 00:17:37.240
+ with or without a leading zero is expected on input the corresponding
+
+00:17:37.240 --> 00:17:42.640
+ argument should be an integer pointer. X a hexadecimal integer with or without
+
+00:17:42.640 --> 00:17:47.440
+ the leading zero X is expected in the input. The corresponding argument should
+
+00:17:47.440 --> 00:17:52.960
+ be an integer pointer. H a short integer is expected in the input the
+
+00:17:52.960 --> 00:17:57.840
+ corresponding argument should be the point a pointer to a short integer. C a
+
+00:17:57.840 --> 00:18:01.720
+ single character is expected the corresponding argument should be a
+
+00:18:01.720 --> 00:18:05.760
+ character pointer the next input character is placed at the indicated
+
+00:18:05.760 --> 00:18:10.720
+ spot. The normal skip over white space characters is suppressed in this case. To
+
+00:18:10.720 --> 00:18:18.020
+ read the next non white space character use percent 1 S. S a character string is
+
+00:18:18.020 --> 00:18:22.320
+ expected the corresponding argument should be a character pointer pointing
+
+00:18:22.320 --> 00:18:26.560
+ to an array of characters large enough to accept the string and terminating
+
+00:18:26.560 --> 00:18:33.040
+ backslash zero which will be added. F a floating point number is expected the
+
+00:18:33.040 --> 00:18:36.960
+ corresponding argument should be a pointer to a float. The conversion
+
+00:18:36.960 --> 00:18:42.520
+ character E is a synonym for F. The input formats for floats is an optional sign a
+
+00:18:42.520 --> 00:18:46.840
+ string of numbers possibly containing a decimal point and an optional exponent
+
+00:18:46.840 --> 00:18:51.600
+ field containing an upper or lowercase e followed by possibly a signed integer.
+
+00:18:51.600 --> 00:18:59.360
+ The conversion character D O and X may be preceded by L the letter L to indicate
+
+00:18:59.360 --> 00:19:02.480
+ that a pointer to a long rather than int appears in the argument list.
+
+00:19:02.480 --> 00:19:09.040
+ Similarly the conversion characters E or F may be preceded by the letter L to
+
+00:19:09.040 --> 00:19:14.560
+ indicate that it's a pointer to a double rather than a float in the argument list.
+
+00:19:14.560 --> 00:19:23.920
+ For example the call int I float X char name open square bracket 50 close
+
+00:19:23.920 --> 00:19:30.560
+ square bracket close semicolon scan F open parentheses double quote percent D
+
+00:19:30.560 --> 00:19:37.600
+ space percent F space percent S double quote comma ampersand I comma ampersand
+
+00:19:37.600 --> 00:19:46.480
+ X comma name close parentheses semicolon with the input line 25 space 54 dot 32
+
+00:19:46.480 --> 00:19:55.360
+ E minus 1 space Thompson. We'll assign the value 25 to I the value 5.432 to X
+
+00:19:55.360 --> 00:19:59.560
+ and the string Thompson properly terminated with a set backslash zero to
+
+00:19:59.560 --> 00:20:04.200
+ name. The three input fields may be separated by as many blanks tabs and new
+
+00:20:04.200 --> 00:20:13.320
+ lines as desired. The call int I semicolon float X semicolon char name
+
+00:20:13.320 --> 00:20:18.880
+ open square bracket 50 close square bracket semicolon scan F double quote
+
+00:20:18.880 --> 00:20:28.480
+ percent 2 D space percent F space percent star D space percent 2 S double
+
+00:20:28.480 --> 00:20:34.880
+ quote comma ampersand I comma ampersand X comma name close parentheses with
+
+00:20:34.880 --> 00:20:48.600
+ input 5 6 7 8 9 space 0 1 2 3 space 4 5 a 7 2 we'll assign 56 to I 789.0 to X
+
+00:20:48.600 --> 00:20:57.840
+ skip over 0 1 2 3 and place the string 45 in name. The next call to any input
+
+00:20:57.840 --> 00:21:04.080
+ routine will begin searching at the letter A. In these two examples name is
+
+00:21:04.080 --> 00:21:11.200
+ a pointer and thus must not be preceded by an ampersand. As another example the
+
+00:21:11.200 --> 00:21:15.860
+ rudimentary calculator of chapter 4 can now be written with scan F to do the
+
+00:21:15.860 --> 00:21:20.720
+ input put conversion. This is example code on page 150 the textbook which you
+
+00:21:20.720 --> 00:21:29.320
+ can see at www.cc4e.com/code. Pound include STDIO dot H main open
+
+00:21:29.320 --> 00:21:35.840
+ paren closed paren open curly brace double sum comma V semicolon sum equals
+
+00:21:35.840 --> 00:21:42.840
+ zero while open paren scan F open paren double quote percent LF double quote
+
+00:21:42.840 --> 00:21:49.760
+ comma ampersand V closed parentheses not equal EOF closed parentheses print F
+
+00:21:49.760 --> 00:21:57.120
+ open parentheses double quote backslash T percent dot 2 F backslash N double
+
+00:21:57.120 --> 00:22:02.640
+ quote comma sum plus equals V closed parentheses semicolon closed curly
+
+00:22:02.640 --> 00:22:08.280
+ brace. Scan F stops when it's in when it exhausts its control string or
+
+00:22:08.280 --> 00:22:12.640
+ when some input fails to match the control specification. It returns as its
+
+00:22:12.640 --> 00:22:16.920
+ function residual value the number of successfully matched and assigned input
+
+00:22:16.920 --> 00:22:22.080
+ items. This can be used to decide how many input items were found. On end of
+
+00:22:22.080 --> 00:22:26.920
+ file EOF is returned. Note that this is different from zero which means that the
+
+00:22:26.920 --> 00:22:30.120
+ next input character does not match the first specification in the control
+
+00:22:30.120 --> 00:22:35.040
+ string. The next call to scan F resume resumes searching immediately after the
+
+00:22:35.040 --> 00:22:40.720
+ last character already returned. A final warning the arguments to scan F must be
+
+00:22:40.720 --> 00:22:47.520
+ pointers. By far the most common error is writing scan F open paren double quote
+
+00:22:47.520 --> 00:22:55.240
+ percent D percent comma N closed paren semicolon instead of scan F open paren
+
+00:22:55.240 --> 00:23:02.400
+ double quote percent D double quote comma ampersand N closed paren semicolon.
+
+00:23:02.400 --> 00:23:09.240
+ Section 7.5 in-memory format conversion. The functions scan F and print F have
+
+00:23:09.240 --> 00:23:14.120
+ siblings called S scan F and S print F which perform the corresponding
+
+00:23:14.120 --> 00:23:19.040
+ conversion but operate on a string instead of a file. The general format is
+
+00:23:19.040 --> 00:23:26.400
+ S print F open paren string comma control comma arg 1 comma arg 2 dot dot
+
+00:23:26.400 --> 00:23:32.800
+ dot closed paren. S scan F open paren string comma control comma arg 1 comma
+
+00:23:32.800 --> 00:23:40.600
+ arg 2 etc closed paren. S print F formats the arguments in arg 1 arg 2 etc
+
+00:23:40.600 --> 00:23:45.160
+ according to control as before but it places the result in a string instead of
+
+00:23:45.160 --> 00:23:48.840
+ on the standard output. Of course string had better be big enough to receive the
+
+00:23:48.840 --> 00:23:54.000
+ result. As an example if the name is a character array and N is an integer then
+
+00:23:54.000 --> 00:24:03.000
+ S print F open paren name comma double quote temp percent D double quote comma N closed
+
+00:24:03.000 --> 00:24:09.080
+ paren semicolon creates a string of the form temp NNN name where NNN is
+
+00:24:09.080 --> 00:24:13.640
+ the value for N. S scan F does the reverse conversion it scans the string
+
+00:24:13.640 --> 00:24:17.760
+ according to the format in control and pre places the results in arg 1 arg 2
+
+00:24:17.760 --> 00:24:25.680
+ etc. These arguments must be pointer. The call S scan F open paren name comma
+
+00:24:25.680 --> 00:24:31.240
+ double quote temp percent D double quote comma ampersand N closed parentheses
+
+00:24:31.240 --> 00:24:41.440
+ semicolon sets N to the value of the digits following T EMP in name. Section
+
+00:24:41.440 --> 00:24:48.200
+ 7.6 file access. As an aside the next two sections do a nice job of covering file
+
+00:24:48.200 --> 00:24:52.920
+ input and the notion of the standard error with simple sample code but the
+
+00:24:52.920 --> 00:24:58.120
+ authors are also making a subtle point about Unix and how the design of C makes
+
+00:24:58.120 --> 00:25:04.400
+ it easy to build Unix utilities. By the end of section 7.6 we see a 29 line
+
+00:25:04.400 --> 00:25:09.480
+ program that is pretty much a complete implementation of the core functionality
+
+00:25:09.480 --> 00:25:13.960
+ of the Unix cat command. Part of the philosophy of Unix was to build
+
+00:25:13.960 --> 00:25:17.680
+ commands that are each simple building blocks that can be composed using
+
+00:25:17.680 --> 00:25:22.840
+ standard input standard output redirection as well as pipes. These next
+
+00:25:22.840 --> 00:25:26.880
+ two sections are a gentle celebration of the design principles that underlie the
+
+00:25:26.880 --> 00:25:32.520
+ Unix operating system. Also while we're talking about the linkage between C and
+
+00:25:32.520 --> 00:25:37.160
+ Unix there is a Unix related Easter egg earlier in the chapter. See if you can
+
+00:25:37.160 --> 00:25:45.480
+ find it. Bonus points if you already noticed it. The programs written so far
+
+00:25:45.480 --> 00:25:49.320
+ have all read the standard input and written the standard output which we have
+
+00:25:49.320 --> 00:25:53.400
+ assumed are magically predefined for a program by the local operating system.
+
+00:25:53.400 --> 00:25:57.440
+ The next step in I/O is to write a program that accesses a file which is
+
+00:25:57.440 --> 00:26:02.400
+ not already connected to the program. One program that clearly illustrates the
+
+00:26:02.400 --> 00:26:07.200
+ need for such operations is cat which concatenates a set of name files onto
+
+00:26:07.200 --> 00:26:11.040
+ standard output. Cat is used for printing files on a terminal and is a
+
+00:26:11.040 --> 00:26:14.560
+ general-purpose input collector for programs which do not have the
+
+00:26:14.560 --> 00:26:21.320
+ capability of accessing files by name. For example the command cat x.c y.c
+
+00:26:21.320 --> 00:26:27.000
+ prints the contents of the files x.c and y.c on the standard output. The
+
+00:26:27.000 --> 00:26:31.080
+ question is how to arrange for the named files to be read that is how to connect
+
+00:26:31.080 --> 00:26:34.520
+ the external names that the user thinks of to the statements which
+
+00:26:34.520 --> 00:26:39.440
+ actually read the data. The rules are simple. Before it can be read or written
+
+00:26:39.440 --> 00:26:44.360
+ the file has to be opened by the standard library function fopen. Fopen
+
+00:26:44.360 --> 00:26:49.720
+ takes an external name like x.c or y.c does some housekeeping and negotiating
+
+00:26:49.720 --> 00:26:53.120
+ with the operating system some details of which do not need to concern us and
+
+00:26:53.120 --> 00:26:57.760
+ returns an internal name which then must be used for subsequent reads or rights
+
+00:26:57.760 --> 00:27:03.080
+ of the file. The internal names actually a pointer called the file pointer to a
+
+00:27:03.080 --> 00:27:06.880
+ structure which contains information about the file such as the location of
+
+00:27:06.880 --> 00:27:10.640
+ a buffer, the current character position in the buffer, whether the file is being
+
+00:27:10.640 --> 00:27:15.600
+ read or written and similar. Users don't need to know the details because part of
+
+00:27:15.600 --> 00:27:21.600
+ the standard IO definitions are obtained from stdio.h and it's a structure
+
+00:27:21.600 --> 00:27:26.520
+ definition called file. The only declaration needed for a file pointer is
+
+00:27:26.520 --> 00:27:33.960
+ exemplified by file star fopen open paren close paren comma star fp semical.
+
+00:27:33.960 --> 00:27:40.360
+ That says that fp is a pointer to a file and fopen returns a pointer to a file.
+
+00:27:40.360 --> 00:27:46.160
+ Note that file is a type name like int not a structure tag. It's implemented as
+
+00:27:46.160 --> 00:27:52.320
+ a typedef. Details on how all this works on the Unix system are given in chapter
+
+00:27:52.320 --> 00:28:00.120
+ eight. The actual call to fopen in a program is fp equals fopen open paren
+
+00:28:00.120 --> 00:28:06.480
+ name comma mode close paren semicolon. The first argument of fopen is the name
+
+00:28:06.480 --> 00:28:10.760
+ of the file as a character string. The second argument is the mode also a
+
+00:28:10.760 --> 00:28:15.680
+ character string which indicates how one intends to use the files. Allowable
+
+00:28:15.680 --> 00:28:24.480
+ modes are read r write w or append a. If you open a file which does not exist for
+
+00:28:24.480 --> 00:28:29.500
+ writing or appending it is created if possible. Opening an existing file for
+
+00:28:29.500 --> 00:28:33.880
+ writing causes the old constants to be discarded. Trying to read a file that
+
+00:28:33.880 --> 00:28:38.640
+ does not exist is an error and there may be other causes of error as well like
+
+00:28:38.640 --> 00:28:43.520
+ trying to read a file when you don't have permission. If there is any error fopen
+
+00:28:43.520 --> 00:28:48.160
+ will return the null pointer with a value of null which for convenience is
+
+00:28:48.160 --> 00:28:54.240
+ also defined in stdio.h. The next thing needed is a way to read or write the file
+
+00:28:54.240 --> 00:28:59.140
+ once it is open. There are several possibilities of which getc and putc
+
+00:28:59.140 --> 00:29:04.560
+ are the simplest. Getc returns the next character from a file. It needs the file
+
+00:29:04.560 --> 00:29:12.720
+ pointer to tell what file. Thus c equals getc open paren fp close paren places in
+
+00:29:12.720 --> 00:29:17.320
+ c the next character from the file referenced by fp and eof when it
+
+00:29:17.320 --> 00:29:24.120
+ reaches end of file. Putc is the inverse of getc. Putc open paren c comma fp
+
+00:29:24.120 --> 00:29:30.560
+ close paren puts the character c on the file fp and returns c. Like getchar and
+
+00:29:30.560 --> 00:29:35.860
+ putchar getc and putc may be macros instead of functions. When a program is
+
+00:29:35.860 --> 00:29:40.580
+ started three files are automatically opened and file pointers are provided
+
+00:29:40.580 --> 00:29:45.440
+ for them. These files are the standard input, the standard output, and the
+
+00:29:45.440 --> 00:29:51.120
+ standard error output. The corresponding file pointers are called stdin, stdout,
+
+00:29:51.120 --> 00:29:56.960
+ and stderr. Normally these are all connected to the terminal but
+
+00:29:56.960 --> 00:30:02.080
+ stdin and stdout may be redirected to files or pipes as described in section
+
+00:30:02.080 --> 00:30:09.360
+ 7.2. Getchar and putchar can be defined in terms of getc, putc, stdin, and
+
+00:30:09.360 --> 00:30:16.400
+ stdout as follows. #define getchar open paren close paren, getc open paren
+
+00:30:16.400 --> 00:30:24.120
+ stdin close paren, #define putchar open paren c close paren, putc open
+
+00:30:24.120 --> 00:30:30.000
+ paren c comma stdout close paren. For formatted input or output files the
+
+00:30:30.000 --> 00:30:35.600
+ function fscanf and fprintf may be used. These are identical to scanf and
+
+00:30:35.600 --> 00:30:40.600
+ printf. Save that the first argument is a file pointer that specifies the file to
+
+00:30:40.600 --> 00:30:46.120
+ be read or written. The second argument is the control
+
+00:30:46.120 --> 00:30:51.860
+ string. With these preliminaries out of the way we are now in a position to
+
+00:30:51.860 --> 00:30:56.680
+ write the program cat to concatenate files. The basic design is one that has
+
+00:30:56.680 --> 00:31:01.040
+ been found convenient for many programs. If there are command-like arguments they
+
+00:31:01.040 --> 00:31:04.840
+ are processed in order. If there are no arguments the standard input is
+
+00:31:04.840 --> 00:31:09.840
+ processed. This way the program can be used standalone or part of a larger
+
+00:31:09.840 --> 00:31:18.480
+ process. This example is on page 153 of the textbook and you can see it at
+
+00:31:18.480 --> 00:31:28.600
+ www.cc4e.com/code. #include stdio.h main open paren argc comma argv
+
+00:31:28.600 --> 00:31:35.500
+ close paren int argc semicolon char star argv open square bracket close
+
+00:31:35.500 --> 00:31:43.760
+ square bracket semicolon open curly brace file star fp comma star f open
+
+00:31:43.760 --> 00:31:50.880
+ open paren close paren semicolon. If open paren argc double equals one close
+
+00:31:50.880 --> 00:31:55.400
+ paren there is no standard there's no arguments so we're going to copy the
+
+00:31:55.400 --> 00:32:03.000
+ standard input. File copy open paren stdin close paren semicolon. Else while
+
+00:32:03.000 --> 00:32:10.720
+ open paren minus minus argc greater than zero close paren if open paren open
+
+00:32:10.720 --> 00:32:17.840
+ paren fp equals f open open paren star plus plus argv comma quote are quote
+
+00:32:17.840 --> 00:32:23.880
+ close paren close paren double equals null close paren open curly brace. Print
+
+00:32:23.880 --> 00:32:31.840
+ f open paren double quote cat colon can't open space percent s backslash n
+
+00:32:31.840 --> 00:32:40.360
+ double quote star comma star argv close paren semicolon break semicolon close
+
+00:32:40.360 --> 00:32:46.160
+ curly brace else open curly brace file copy open paren fp close paren semicolon
+
+00:32:46.160 --> 00:32:51.960
+ f close open paren fp close paren semicolon close curly brace or the if
+
+00:32:51.960 --> 00:32:57.600
+ then else and then close curly brace for the main. And now we have the file copy
+
+00:32:57.600 --> 00:33:02.720
+ function. We're going to open read all the contents of a file pointer and send
+
+00:33:02.720 --> 00:33:09.120
+ it to standard output. File copy open paren fp close paren file star fp
+
+00:33:09.120 --> 00:33:16.800
+ semicolon open curly brace int c semicolon while open paren open paren c
+
+00:33:16.800 --> 00:33:23.280
+ equals get c open paren fp close paren close paren not equal eof close paren
+
+00:33:23.280 --> 00:33:32.800
+ put c open paren c comma stdout close paren semicolon close curly brace. The
+
+00:33:32.800 --> 00:33:37.960
+ file pointers std in and std out are predefined in the IO library as the
+
+00:33:37.960 --> 00:33:42.280
+ standard input and the standard output. They may be used anywhere an object of
+
+00:33:42.280 --> 00:33:47.440
+ type file star can be. They are constants, however, not variables, so don't try to
+
+00:33:47.440 --> 00:33:52.320
+ assign to them. The function f close is the inverse of f open. It breaks the
+
+00:33:52.320 --> 00:33:55.440
+ connection between the file pointer and the external name that was established by
+
+00:33:55.440 --> 00:34:00.200
+ f open, freeing the file pointer for another file. Since most operating
+
+00:34:00.200 --> 00:34:04.260
+ systems have some limit on the number of simultaneously open files a program may
+
+00:34:04.260 --> 00:34:08.240
+ have, it's a good idea to free things when they're no longer needed, as we did
+
+00:34:08.240 --> 00:34:13.440
+ above in cat. There's also another reason for f close on an output file. It
+
+00:34:13.440 --> 00:34:18.320
+ flushes the buffer in which put c is collecting output. f close is called
+
+00:34:18.320 --> 00:34:25.840
+ automatically for each open file when a program terminates normally. Section 7.7
+
+00:34:25.840 --> 00:34:32.840
+ error handling stderr and exit. The treatment of errors in the previous
+
+00:34:32.840 --> 00:34:36.800
+ implementation of cat is not ideal. The trouble is that if one of the files
+
+00:34:36.800 --> 00:34:41.560
+ can't be accessed for some reason, the diagnostic is printed at the end of the
+
+00:34:41.560 --> 00:34:46.320
+ concatenated output. That is acceptable if the output is going to a terminal, but
+
+00:34:46.320 --> 00:34:51.280
+ it's really bad if it's going to a file or some other program via pipeline. To
+
+00:34:51.280 --> 00:34:56.560
+ handle this situation better, a second output file called stderr is assigned
+
+00:34:56.560 --> 00:35:03.040
+ to the program in the same way that stdin and stdout are. If at all possible,
+
+00:35:03.040 --> 00:35:08.840
+ output written on stderr appears on the user's terminal, even if the
+
+00:35:08.840 --> 00:35:15.360
+ standard output is redirected. Let's revise cat to write its error messages
+
+00:35:15.360 --> 00:35:22.800
+ onto the standard output file. This is really only a couple of lines of code
+
+00:35:22.800 --> 00:35:28.880
+ different between the example on page 153. This is the example on page 154 of
+
+00:35:28.880 --> 00:35:36.700
+ the textbook, which of course you can see at www.cc4e.com/code.
+
+00:35:36.700 --> 00:35:46.120
+ #include stdio.h, #include stdlib.h, main open paren argc comma argv close paren,
+
+00:35:46.120 --> 00:35:51.720
+ int argc semicolon, char star argv, open square bracket, close square
+
+00:35:51.720 --> 00:35:59.760
+ bracket, semicolon, open curly brace, file star fp, star f open, open paren, close
+
+00:35:59.760 --> 00:36:06.240
+ paren, semicolon, if open paren argc double equal one, close paren, here we
+
+00:36:06.240 --> 00:36:13.720
+ have no arguments, file copy, open paren stdin, close paren, semicolon, else, while
+
+00:36:13.720 --> 00:36:20.400
+ open paren minus minus argc greater than zero, close paren, if open paren open
+
+00:36:20.400 --> 00:36:27.600
+ paren, fp equals f open, open paren, star plus plus argv, comma, double quote r,
+
+00:36:27.600 --> 00:36:32.160
+ double quote, close paren, close paren, double equal null, close paren, open curly
+
+00:36:32.160 --> 00:36:41.880
+ brace, f printf, open paren stderr, comma, double quote, cat colon, can't open
+
+00:36:41.880 --> 00:36:49.080
+ percent s, backslash n, double quote, comma, star argv, close paren, semicolon.
+
+00:36:49.080 --> 00:36:56.120
+ Exit, open paren, one, close paren, semicolon, close curly brace, else, open
+
+00:36:56.120 --> 00:37:03.120
+ curly brace, file copy, open paren, fp, close paren, semicolon, file close, open
+
+00:37:03.120 --> 00:37:08.040
+ paren, fp, close paren, semicolon, close curly brace, to finish the if, and then
+
+00:37:08.040 --> 00:37:14.280
+ exit, open paren, zero, close paren, semicolon, close curly brace, to the
+
+00:37:14.280 --> 00:37:21.400
+ finish the main, and file copy is the same from the previous. So this
+
+00:37:21.400 --> 00:37:26.640
+ program signals errors two ways. The diagnostic output produced by fprintf
+
+00:37:26.640 --> 00:37:31.200
+ goes to stderr, so it finds its way to the user's terminal instead of
+
+00:37:31.200 --> 00:37:35.600
+ disappearing down a pipeline pipeline or into an output file. The program also
+
+00:37:35.600 --> 00:37:40.080
+ uses the standard library function exit, which terminates execution when it's
+
+00:37:40.080 --> 00:37:44.040
+ called. The argument of exit is available to whatever process called this one.
+
+00:37:44.040 --> 00:37:48.520
+ So the success or failure of the program can be tested by another program that
+
+00:37:48.520 --> 00:37:54.120
+ uses this one as a sub process. By convention, return value of zero signals
+
+00:37:54.120 --> 00:38:00.360
+ all as well, and various non-zero values signal abnormal situations. Exit calls
+
+00:38:00.360 --> 00:38:05.440
+ fclose for each open output file to flush any buffered output, then calls
+
+00:38:05.440 --> 00:38:09.440
+ a routine named underscore exit. The function underscore exit causes
+
+00:38:09.440 --> 00:38:13.400
+ immediate termination without any buffer flushing. Of course, it may be called
+
+00:38:13.400 --> 00:38:19.880
+ directly if desired. Section 7.8, line input and output. The standard
+
+00:38:19.880 --> 00:38:23.800
+ library provides a routine fget_s, which is quite similar to the get_line
+
+00:38:23.800 --> 00:38:28.320
+ function we've used throughout the book. The call fget_s, open paren, line,
+
+00:38:28.320 --> 00:38:33.440
+ comma, max line, comma, fp, close paren, reads the next input line, including the
+
+00:38:33.440 --> 00:38:39.320
+ new line, from the file fp into the character array line. At most, max line
+
+00:38:39.320 --> 00:38:44.120
+ minus 1 characters will be read. The resulting line is terminated with
+
+00:38:44.120 --> 00:38:50.320
+ backslash zero. Normally, fget_s returns line. On end of file, it returns null. Our
+
+00:38:50.320 --> 00:38:55.840
+ get_line returns line length and zero for end of file. For output, the function fput_s
+
+00:38:55.840 --> 00:39:01.040
+ writes a string, which need not contain a new line to a file. fput_s, open paren,
+
+00:39:01.040 --> 00:39:06.120
+ line, comma, fp, close paren. To show there's nothing magic about the
+
+00:39:06.120 --> 00:39:11.580
+ functions like fget_s and fput_s, here they are, copied directly from the
+
+00:39:11.580 --> 00:39:19.760
+ Unix standard IO library. This code example is on page 155 of the textbook,
+
+00:39:19.760 --> 00:39:29.480
+ which you can view at www.cc4e.com/code. char *fget_s, open paren, s, comma, n, comma,
+
+00:39:29.480 --> 00:39:38.820
+ iop, close paren, char *s, semicolon, int n, semicolon, register file *iop,
+
+00:39:38.820 --> 00:39:47.480
+ semicolon, open curly brace, register int c, semicolon, register char *cs, semicolon,
+
+00:39:47.480 --> 00:39:55.040
+ cs equals s, semicolon, while open paren minus minus n greater than zero, double
+
+00:39:55.040 --> 00:40:00.760
+ ampersand, open paren, c equals get c, open paren, iop, close paren, close paren, not
+
+00:40:00.760 --> 00:40:08.520
+ equal eof, close paren, if open paren, open paren, star, cs, plus, plus, equals c,
+
+00:40:08.520 --> 00:40:16.520
+ close paren, equal, equal, quote, backslash, and quote, close paren, break, semicolon,
+
+00:40:16.520 --> 00:40:25.800
+ star, cs equals, quote, backslash, zero, quote, semicolon, return, open paren, open
+
+00:40:25.800 --> 00:40:33.860
+ paren, c, double equals eof, and, cs, double equals s, close paren, question
+
+00:40:33.860 --> 00:40:41.900
+ mark, null, colon, s, close paren, semicolon, close curly brace. The function f
+
+00:40:41.900 --> 00:40:49.960
+ put s is as follows. f put s, open paren, s, comma, iop, close paren, register char
+
+00:40:49.960 --> 00:40:58.020
+ *s, register file *iop, semicolon, open curly brace, register int c, semicolon,
+
+00:40:58.020 --> 00:41:06.200
+ while open paren, c equals *s, plus, plus, close paren, put c, open paren, c, comma,
+
+00:41:06.200 --> 00:41:14.240
+ iop, close paren, semicolon, close curly brace. Section 7.9, some
+
+00:41:14.240 --> 00:41:19.040
+ miscellaneous functions. The standard library provides a variety of functions,
+
+00:41:19.040 --> 00:41:23.040
+ a few which stand out as especially useful. We've already mentioned the
+
+00:41:23.040 --> 00:41:30.120
+ string functions, strlen, strcpy, strcat, and strcomp. Here are some others.
+
+00:41:30.120 --> 00:41:36.000
+ Character class testing and conversion. Several macros perform character tests
+
+00:41:36.000 --> 00:41:41.680
+ and conversions. The function is alpha, open paren, c, close paren, returns
+
+00:41:41.680 --> 00:41:47.440
+ non-zero if c is alphabetic, zero if not. The function is upper, open paren, c,
+
+00:41:47.440 --> 00:41:54.240
+ close paren, returns non-zero if c is uppercase, zero if not. Is lower, open
+
+00:41:54.240 --> 00:41:59.720
+ paren, c, close paren, is non-zero if c is lowercase, zero if not. Is digit,
+
+00:41:59.720 --> 00:42:05.440
+ open paren, c, close paren, is non-zero if c is a digit, zero if not. Is space,
+
+00:42:05.440 --> 00:42:11.000
+ open paren, c, close paren, is non-zero if c is blank, tab or new line, zero if
+
+00:42:11.000 --> 00:42:17.400
+ not. To upper, open paren, c, close paren, converts c to uppercase. To lower,
+
+00:42:17.400 --> 00:42:23.040
+ open paren, c, close paren, converts c to lowercase. Those all worked on single
+
+00:42:23.040 --> 00:42:29.640
+ characters. ungetc. The standard library provides a rather restricted version of
+
+00:42:29.640 --> 00:42:35.880
+ the function ungetch, which we wrote in chapter 4. It's called ungetc. ungetc,
+
+00:42:35.880 --> 00:42:42.520
+ open paren, c, fp, close paren, pushes the character c back onto the file fp.
+
+00:42:42.520 --> 00:42:49.120
+ Only one character of pushback is allowed per file. ungetc may be used with any of
+
+00:42:49.120 --> 00:42:55.520
+ the input functions in macros like scanf, getc, or getchar. System call. The
+
+00:42:55.520 --> 00:43:00.560
+ function system, open paren, s, close paren, executes the command in the
+
+00:43:00.560 --> 00:43:05.760
+ character string s, then resumes the execution of the current program. The
+
+00:43:05.760 --> 00:43:10.820
+ contents of s depend strongly on the local operating system. As a trivial
+
+00:43:10.820 --> 00:43:16.880
+ example, on Unix, the line system, open paren, double quote, date, double quote,
+
+00:43:16.880 --> 00:43:22.280
+ close paren, semicolon, causes the date program to be run. It prints the time and
+
+00:43:22.280 --> 00:43:30.080
+ date of the day on Unix. Storage management. The function calloc is
+
+00:43:30.080 --> 00:43:35.120
+ rather like the alloc we have used in previous chapters. calloc, open paren, n,
+
+00:43:35.120 --> 00:43:41.360
+ comma, size of, open paren, object, close paren, close paren, returns a pointer to
+
+00:43:41.360 --> 00:43:46.200
+ enough space for n objects of the specified size or null if the request
+
+00:43:46.200 --> 00:43:50.640
+ cannot be satisfied. The storage is initialized to zero. The pointer has the
+
+00:43:50.640 --> 00:43:54.200
+ proper alignment for the object in question, but it should be cast to the
+
+00:43:54.200 --> 00:44:20.280
+ appropriate type, as in char, star, calloc, open paren, close paren, semicolon, int, star, ip, semicolon, ip equals open paren, int, star, close paren, calloc, open paren, n, comma, size of, open paren, int, close paren, close paren, semicolon. C free, open paren, p, close paren, free space, point to two by p.
+
+00:44:20.280 --> 00:44:25.680
+ Where p is originally obtained by a call to calloc. There are no restrictions on
+
+00:44:25.680 --> 00:44:30.560
+ the order in which space is freed, but it is a ghastly error to free something
+
+00:44:30.560 --> 00:44:36.840
+ not obtained by calling calloc. Chapter eight shows the implementation of a
+
+00:44:36.840 --> 00:44:41.560
+ storage allocator like calloc in which the allocated blocks may be freed in any
+
+00:44:41.560 --> 00:44:49.560
+ order. This work is based on the 1978 C programming book written by Brian W.
+
+00:44:49.560 --> 00:44:54.280
+ Kernighan and Dennis M. Ritchie. Their book is copyright all rights reserved by
+
+00:44:54.280 --> 00:44:59.680
+ AT&T, but is used in this work under fair use because of the book's historical
+
+00:44:59.680 --> 00:45:04.200
+ and scholarly significance, its lack of availability, and the lack of an
+
+00:45:04.200 --> 00:45:08.440
+ accessible version of the book. The book is augmented in places to help understand
+
+00:45:08.440 --> 00:45:13.320
+ its right place in a historical context amidst the major changes of the 1970s
+
+00:45:13.320 --> 00:45:18.760
+ and 1980s as computer science evolved from a hardware-first, vendor-centered
+
+00:45:18.760 --> 00:45:22.600
+ approach to a software-centered approach where portable operating systems and
+
+00:45:22.600 --> 00:45:28.360
+ applications written in C could run on any hardware. This is not the ideal book
+
+00:45:28.360 --> 00:45:33.120
+ to learn C programming because the 1978 edition does not reflect the modern C
+
+00:45:33.120 --> 00:45:37.880
+ language. Using an obsolete book gives us an opportunity to take students back in
+
+00:45:37.880 --> 00:45:42.920
+ time and understand how the C language was evolving as it laid the groundwork
+
+00:45:42.920 --> 00:45:47.200
+ for a future with portable applications.
+
+00:45:48.760 --> 00:46:01.760
+ [Music]
+

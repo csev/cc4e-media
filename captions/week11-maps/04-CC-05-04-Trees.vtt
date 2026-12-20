@@ -1,0 +1,317 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.480
+ So up to now we've done all the easy stuff. So it's time to do the linked tree map, which really is kind of a modern flexible key value store.
+
+00:00:11.480 --> 00:00:17.000
+ This is a nice key value store that you would want to use if you were a software developer.
+
+00:00:18.440 --> 00:00:34.320
+ Our linked tree map is ordered like Python ordered dictionaries. It stays sorted, meaning that not only does it stay in order, it stays in sorted order. We insert things and they go in an order like a Java tree map.
+
+00:00:34.920 --> 00:00:50.320
+ You can be iterated like a C++ map or an ordered dictionary, but not a Java tree map. This just boggles my mind why you can't, well, we'll talk about actually why they didn't do it, but it's not that hard, why they, so.
+
+00:00:50.320 --> 00:01:01.200
+ And we're going to have fast lookup. So the problem with a list map is it's got a lot of nice features and we can make a sorted list map and we're going to in this section.
+
+00:01:03.440 --> 00:01:13.240
+ But the problem with the list map is lookup is slow and so we're going to actually pretty much use the tree part to do fast lookup and you can see this in 6.5.2 of the textbook.
+
+00:01:13.240 --> 00:01:19.480
+ So we are going to do something that's pretty common in data structures and that is we're going to maintain two
+
+00:01:19.960 --> 00:01:34.200
+ whatever the entries and they're going to maintain simultaneously a sorted linked list up through the entries and a binary tree and so we're going to look at them separately and then we're ultimately going to find them together, we're going to put them together.
+
+00:01:34.200 --> 00:01:46.360
+ So let's talk about what a tree is. A tree is a structure that the TreeMapEntry you see has a left and a right.
+
+00:01:47.040 --> 00:02:03.960
+ So the things to the left are things where the key is lower than the current right so H equals 42. The question is where would A go? Well A goes to the left. Where would T go? Well T goes to the right. So the idea of the tree
+
+00:02:03.960 --> 00:02:14.120
+ is that whatever entry you're in there's a key in that in the entry and then you can either go left or right based on the comparison of the key.
+
+00:02:14.880 --> 00:02:25.080
+ And instead of having a head and a tail there is just a root. So the root is the top entry of this tree and then there's a series of left and right choices that you make.
+
+00:02:25.080 --> 00:02:34.800
+ And each entry has a left and a right and the TreeMapEntry has a key value pair and we're going to keep key and value as
+
+00:02:35.600 --> 00:02:45.400
+ public because it's just an entry. But now there is no next. This is why we are using abstraction because we're not even going to give them a next.
+
+00:02:45.400 --> 00:02:59.920
+ We're going to have a left and a right. And we're not going to show that. We're not going to let people see that. We're just going to give them a set of methods to mess with our tree map and we're going to deal with all this stuff and we need a left and a right to do it.
+
+00:03:00.560 --> 00:03:15.240
+ So just taking a look at how it works is let's just say we're going to in this current tree that I've sort of built. They're not always balanced. I happen to balance it just because it looks better on PowerPoint slides. But let's just say we're going to insert in this tree
+
+00:03:16.960 --> 00:03:35.560
+ G equals 25. So it's got a key of G and a value of 25. So what you do is you start at the root and you compare it and you say oh G is less than H. So we're going to go down the left hand side. So you can think of it as you're walking down the left hand side.
+
+00:03:35.960 --> 00:03:51.400
+ Then you are encountering D equals 8. And then you're like okay G is greater than D. So we got to take the, it's like driving a car, turn right at intersection D.
+
+00:03:52.400 --> 00:04:08.720
+ And so we do. Now we're working our way down and now we have, we're looking at intersection F and we've really got to go left to right. And so F G. G is greater than F and so we're going to go to the right, not the left. So we do.
+
+00:04:09.200 --> 00:04:27.560
+ And so that basically is the path that we took. And so to insert G into the tree, we find the greatest value less than, which is F. And you're kind of inserting it if you think about it between F and H.
+
+00:04:28.000 --> 00:04:44.680
+ Right? So it's, the next higher one in the tree is H and the next lower one in the tree is F. And that was the trip we did. I like to think of this sort of trickling down the tree and making these decisions as almost like a pachinko machine.
+
+00:04:46.200 --> 00:05:02.560
+ Where you hit the balls, they go ding ding ding ding ding ding ding. It's not random, of course. It's very precise. But it is kind of like you stop at the top and you make a bunch of, you know, binary left right decisions and eventually you find yourself somewhere at the bottom.
+
+00:05:02.560 --> 00:05:10.360
+ And so if we kind of look at the tree map put and we're going to start at the root.
+
+00:05:10.360 --> 00:05:13.240
+ And then we're going to do a comparison.
+
+00:05:14.360 --> 00:05:20.760
+ And if we find it, the comparison is going to be zero. We update the value.
+
+00:05:20.760 --> 00:05:37.040
+ And if we don't find it and it's less than, we're going to go left. And if it's greater than, we're going to go right. And so this is basically the idea. This while loop will trickle down the tree going left and going right. And it will either
+
+00:05:38.080 --> 00:05:50.880
+ find the value if there's a match. Like if we're looking for F, we'd have found it and we'd have stopped and we would have returned. If we're looking for G, we won't find it, but we will find where we're supposed to insert it.
+
+00:05:50.880 --> 00:05:59.560
+ Okay, so the last thing that we talked to, which G will find its way down to the right of F, we will find
+
+00:06:00.200 --> 00:06:14.840
+ where to put it. So as long as the tree is correctly maintained, you will either find a match or you will find the right place to insert it and the tree will, it's not guaranteed, it's not guaranteed to be balanced. There's further algorithms that can make the tree balanced.
+
+00:06:15.320 --> 00:06:44.880
+ But the key thing is, is that the order will be right. Okay, so by inserting, following these rules, following this algorithm, the order will be right and you will always find the right place to put it. Or you will find a matching place. And think about how dictionaries work, right? You say X sub hello equals something. Well, there's either going to be a hello key in there or not. If there's not, we're going to put it in.
+
+00:06:45.720 --> 00:06:49.760
+ If there is, we're going to update it. And that's what this code does.
+
+00:06:49.760 --> 00:07:02.280
+ We're going to create a new tree map. We're going to put H equals 22. And then we're going to do H equals 42, which replaces H, right? Then we're going to do D equals eight.
+
+00:07:02.280 --> 00:07:10.320
+ Then we do B equals 123. And then we're going to do F equals six. It turns out I'm kind of doing this in order so it doesn't get too long on the page.
+
+00:07:10.720 --> 00:07:30.880
+ And then I'm going to do a dump. And remember how important a debug is. When I first wrote this code, you can darn well bet you that I had map, dump. It was map, put, map, dump, map, put, map, dump, map, put, map, dump. So I could see what it does. And so the map, the dump, if you look at the dump, then we put in K and M and J and then we dump it again.
+
+00:07:31.480 --> 00:07:43.240
+ And so what I've done is, if you look at the map output, you see that the map output has these H equals 42. And then it's kind of trying to give you some sense of the tree-ness of it.
+
+00:07:43.760 --> 00:08:10.360
+ Okay, meaning that the B equals 123, F equals six, and D equals eight, the number of vertical bars tell you how deep in the tree you are. And so you can see that the immediate child nodes of H and the second dump are D and K. And the child nodes of K are J and M. So you can draw this all up. And so the idea of my dump code is I'm trying to sort of draw you a tree.
+
+00:08:10.960 --> 00:08:32.520
+ So here is the dump code. Now, this is very, very different. And literally, this is the first time, well, I talked about recursions and functions, talked about stack frames and stuff like that. But if you go all the way back to Python for everybody, I delay talking about recursion until there's a real value for it.
+
+00:08:33.040 --> 00:08:52.280
+ And it turns out, this is a beautiful use of recursion. And if you didn't write this recursively, you'd probably have to write your own stack. And that would be like a bummer. We're going to recursively go down the tree, and we're going to keep track of the depth. And the idea of the depth is it tells me how many vertical bars to print.
+
+00:08:52.720 --> 00:09:07.800
+ So we come in and we're pointed at a particular place in the tree, maybe the root, maybe the top one, and depth is going to be zero. And so if cur is null, we're done. A key thing to recursion is you've got to have a way to get out.
+
+00:09:08.320 --> 00:09:22.560
+ So if we get to the end of some tree, subtree, and we get to a null, we go left or right, and that it's a null, don't print anything out, just you're done. You've gone one beyond the leaf of the tree, and cur is null, so just return.
+
+00:09:23.560 --> 00:09:42.800
+ Then what we do is we have a for loop, depending on depth, that prints vertical bar space. That spaces it over, and we're going to go down the left tree, and then we're going to come back, and we're going down the right tree. And this is what's called a depth first search for those computer science nerds.
+
+00:09:43.200 --> 00:10:00.840
+ Right? And so we're going to go down the left. And you'll notice that when we go down the left, if the left is not equal to null, we are going to dump the tree on the left with depth equals depth plus one. And so if we start with a depth of zero, that's going to become one.
+
+00:10:00.840 --> 00:10:15.360
+ And then if we recursively go down further, then it's going to be two. And then when that recursion comes back, if cur right is not equal to null, we're going to dump the tree on the right.
+
+00:10:15.360 --> 00:10:26.000
+ So what you see is dump the tree on the left recursively, which means go all the way down the left, then come back up, then dump the right node, then come back up, go up again, and dump the right node.
+
+00:10:26.000 --> 00:10:52.840
+ And so you see this like how the order this is a depth first search of H. We're going down past D, then we're going even further past B, and then we're coming up from B, and we're going back down from D to F, coming up from F, then we come up from D, then we go across H, and then we go down to K, but then we go to the left of K, which is J.
+
+00:10:52.840 --> 00:11:00.080
+ We go back up, and then we go to the right of K, which is M, and then we go back up, go back up, and we're done.
+
+00:11:00.080 --> 00:11:07.520
+ So the calling sequence to this is tree map, dump tree, self root with a depth of zero.
+
+00:11:07.520 --> 00:11:12.600
+ I will say this, when I wrote this code the first time, I had printfs all over the place.
+
+00:11:12.600 --> 00:11:28.960
+ Now, I pretty much know how to do a depth first search of a tree, but still, in a debugging, sometimes you make your tree incorrectly, and your debugging is like, huh, that doesn't look like what I thought it was going to be.
+
+00:11:28.960 --> 00:11:36.960
+ And so don't be ashamed if you have to put print statements in all over the place.
+
+00:11:36.960 --> 00:11:44.040
+ First, get your dump working. Just make sure your dump works, because then you can debug everything else with the dump.
+
+00:11:44.040 --> 00:11:50.000
+ The get's pretty simple, and we've got the default, we've got the key, and we've got the tree.
+
+00:11:50.000 --> 00:11:55.720
+ So we're going to start a while loop where we're going to go down left, right, left, right, left, right, right?
+
+00:11:55.720 --> 00:12:01.520
+ So we're going to start at the root, we're going to compare the key to the key we're searching for, the current key.
+
+00:12:01.520 --> 00:12:05.200
+ If they're the same, then return the value.
+
+00:12:05.200 --> 00:12:10.600
+ We could do this recursively, but you don't do recursion if you don't need to.
+
+00:12:10.600 --> 00:12:20.400
+ If the key we're looking for is less than the key we found, we're going to go down the left, and if the current key, otherwise, we're going to go down the right.
+
+00:12:20.400 --> 00:12:29.120
+ And so you can see this thing is just going to pachinko its way down, ding, ding, ding, ding, ding, to the right spot, and if it gets to null, then we return the default.
+
+00:12:29.120 --> 00:12:34.560
+ Remember, this is like a dictionary. If the key's not there on a get, we return the default.
+
+00:12:34.560 --> 00:12:51.360
+ You can see why Guido van Rossum in Christmas 1987 created a function called get, which looked for a key and took a default value.
+
+00:12:51.360 --> 00:12:57.200
+ Because this code is what you write when I'm going to return null and then I have an if statement.
+
+00:12:57.200 --> 00:13:03.120
+ Heck no. Just pass in a default. If you get to the bottom of the tree and you haven't found it, return the default.
+
+00:13:03.120 --> 00:13:15.600
+ If I want it to be null, I can make the default null, right? Away we go. So this is beautiful. This is beautiful.
+
+00:13:15.600 --> 00:13:24.560
+ So from that beauty, both the dump are beautiful and the get is beautiful.
+
+00:13:24.560 --> 00:13:31.200
+ Iterator is a pain. You just can't easily build an iterator for a pure tree.
+
+00:13:31.200 --> 00:13:39.040
+ If you have nothing more than that tree. So a list map can support an ordered iterator.
+
+00:13:39.040 --> 00:13:49.680
+ We saw before a hash map can support an unordered iterator, but a tree map cannot support an iterator without building some kind of a stack.
+
+00:13:49.680 --> 00:14:03.520
+ The problem is that the concept of current is just so complex. When we're doing recursion, the concept of current is just so implicit.
+
+00:14:03.520 --> 00:14:12.400
+ It's actually in the call stack, the notion of current. Because there's really, when you're doing the dump, you have a call stack of currents.
+
+00:14:12.400 --> 00:14:17.280
+ And then when you go back up the call stack, you're getting a different current. So you're switching back.
+
+00:14:17.280 --> 00:14:24.480
+ So you either have to make your own stack of currents. You could build an iterator for a tree, but you have to build a stack.
+
+00:14:24.480 --> 00:14:31.120
+ So a lot of folks sort of don't want to do that. We could build a stack, but we're not going to.
+
+00:14:31.120 --> 00:14:38.800
+ So what we're going to do is we're going to do a technique for our iterator that is a common technique.
+
+00:14:38.800 --> 00:14:47.440
+ When you have a data structure that almost does what you want, and then you have another data structure that does what you want, you combine them.
+
+00:14:47.440 --> 00:14:56.160
+ So if you look at this tree, there's a lot of nice things for searching, for replacing, for inserting, and it does all that very fast.
+
+00:14:56.160 --> 00:15:04.240
+ Because it's actually log n, because the height of the tree is log base 2 of the width of the tree, the number of items in the tree.
+
+00:15:04.240 --> 00:15:12.160
+ So it's log base 2-ish. So it's super fast. All my trees are small. But if these trees get big, they're super fast.
+
+00:15:12.160 --> 00:15:18.320
+ It goes down, it pachinko's its way down to the bottom really fast. But I can't easily build an iterator.
+
+00:15:18.320 --> 00:15:23.280
+ So what I'm going to do is I'm going to add to this a linked list.
+
+00:15:23.280 --> 00:15:30.960
+ But I'm going to have the linked list simultaneously working with the tree.
+
+00:15:30.960 --> 00:15:36.720
+ So each of these items is going to have a next and a prev and a left and a right.
+
+00:15:36.720 --> 00:15:44.160
+ And we're going to almost write the code mentally independently for the tree code and the linked list code.
+
+00:15:44.160 --> 00:15:47.840
+ OK, so we're ultimately going to combine these things together.
+
+00:15:47.840 --> 00:15:56.000
+ There's not a separate linked list and a separate tree. It looks like this in a linked tree map.
+
+00:15:56.000 --> 00:16:01.120
+ So think of each one of these things having a next and a prev and a left and a right.
+
+00:16:01.120 --> 00:16:07.680
+ And we maintain them in such a way when we're doing inserts that everything works perfectly.
+
+00:16:07.680 --> 00:16:14.080
+ So we're going to simultaneously maintain with the same entries a tree and a list.
+
+00:16:14.080 --> 00:16:17.680
+ But we're only going to use the list to build the iterator.
+
+00:16:17.680 --> 00:16:21.680
+ And we're going to make this a sorted list because these things are in order.
+
+00:16:21.680 --> 00:16:27.440
+ The tree is helping us quickly find the place to put it, but also where to put it in order.
+
+00:16:27.440 --> 00:16:29.520
+ So let's take advantage of that.
+
+00:16:29.520 --> 00:16:35.040
+ So this is a sorted, ordered dictionary in Python lingo.
+
+00:16:35.040 --> 00:16:41.840
+ OK, so just remember that these entries, these list tree map entries,
+
+00:16:41.840 --> 00:16:49.360
+ are simultaneously participating in a tree and at the same time in another layer, as it were,
+
+00:16:49.360 --> 00:16:52.240
+ participating in a linked list.
+
+00:16:52.240 --> 00:16:58.720
+ The tree map, which is the tree map structure, has a head and a root.
+
+00:16:58.720 --> 00:17:04.560
+ Because at the same time, tree map is both a tree and a linked list.
+
+00:17:04.560 --> 00:17:10.640
+ And the MapEntry is going to have a next and a left and a right.
+
+00:17:10.640 --> 00:17:16.080
+ And again, you just almost keep these things separate, right, in your mind.
+
+00:17:16.080 --> 00:17:19.120
+ When we're doing tree things, we're going to use left and right and root.
+
+00:17:19.120 --> 00:17:22.240
+ And when we're doing list things, we're going to use head and next.
+
+00:17:22.240 --> 00:17:26.960
+ And these are things now by now that should be sort of familiar to you.
+
+00:17:26.960 --> 00:17:31.360
+ So this is the structure that we're going to build and maintain.
+
+00:17:31.360 --> 00:17:39.600
+ And up next, we're going to build the put code, or this combined two-layer data structure
+
+00:17:39.600 --> 00:17:56.000
+ that has a tree and a sorted linked list all at the same time.
+

@@ -1,0 +1,141 @@
+ so now we're going to dive into the notion of abstractions we're going to take an interface
+ and kind of compare it across a number of different languages we're going to call this
+ abstraction a map a map is a common term that we use kind of abstractly to describe key value
+ collections and each different language tends to have a different name for that c++ they actually
+ call it a map python calls it a dictionary java also calls it a map but with an uppercase
+ and a php we call it arrays and in javascript they're actually objects and then we're going to
+ look at the iterator pattern as an abstraction for looping across multiple implementations
+ so let's take a look at some sample python code that's playing with a dictionary class so we
+ created dictionary at the very beginning then we filled up with some key value pairs and so
+ you'll notice that like d sub z equals eight and d sub z equals one that's got to be a replacement
+ so so there's no eight in there after that second uh replacement we then print it then we do a get
+ of z to see if it's there and then we do a get of x and it's not there so we see x equals 42 when
+ it executes then we say give me an iterator of the items in this dictionary and so what that
+ basically is going to do is an is the iterator itself is not a list an earlier version like python
+ 2 when you asked for the items you tended to get a fully filled out list but that's a waste of memory
+ so the iterator is simply a data structure that is keeping track of where in the list we are and then
+ we call it next over and over and over to advance through the iterator so we don't have to make
+ complete copy of all the data we just have a little pointer that advances through so items
+ is a relatively small data structure i mean it doesn't include all the data in the dictionary it
+ just is itself a pointer to something it's all internal remember abstraction is like hey i can
+ give you the next thing internally there's pointers and all kinds of crazy things inside these
+ iterators which we shall soon see so if you print out items you will see that it's like an item
+ iterator for dictionaries that's what that class dict item iterator is telling us but then we can
+ call the next function which is built into python and say hey iterator do your job and hand me back
+ the next thing or if we've let reach the end of the dictionary false now come in any order these
+ have any order dictionaries of course but we get back the entry or we get back false so we say while
+ entry then we print the entry and then we say hey give me the next one and then loop up to the top
+ and when it becomes false we're all done and so what you see because this is an order dictionary
+ is you see z1 x9 b3 a4 and then it finishes so this we've not we don't know about next
+ arrow next we don't know even in this case we're just getting a tuple back so we do know that
+ but if we take a look at this same kind of concept in php we make an array and we fill it up
+ z gets to be eight z gets to be one and that's an overwrite and then we put three more things in
+ and we can print them out we see that it's kind of an order dictionary as it were x z y ba
+ and then we do a get and we're using the null coalesce operator which is the double question
+ mark so we say give me a sub z and if that doesn't exist and give me back 42 so it's kind of like a
+ get but that's a that's a php seven and later so we look up x and we don't get it so we see x equals
+ 42 and then we run through an iterator and again there again there's structures inside of arrays
+ but we know nothing about how php implemented the arrays we just know that if we say for each a
+ as key is assigned a value we can print out k and v and so this is a very abstract way of saying
+ i want to go through all of them i want the keys and values give those back to me but i don't care
+ how you do it whether you make extra copies of data etc so that's another iterator pattern
+ now in c the data structure we create is a map and if you read this you'll see that talks about
+ how the implementations work etc etc etc but this c plus plus equivalent of a dictionary is in effect
+ a map and so this is some c plus plus code the first thing we see is we're going to create a map
+ and in this less than greater than syntax you're seeing that the map is mapping a string to an
+ integer so the key in this case is a string and the value is an integer the previous two languages
+ didn't care so much about types and so that's that's why they but now we're in c plus plus
+ which cares greatly about types and so now we say mp sub z equals eight then mp sub z equals one
+ which again is a replace operator then y b and a are set to two three and four respectively and
+ and then we do like a get operation and this one is a little funky and see why they didn't give us
+ a get operation i do not know but what this is using as a ternary operation is saying mp count
+ how many z keys are inside this thing and if it's greater than zero we print out mp sub z and if it's
+ if it's not greater than zero effort zero then we print out 42 which functions like a python get on
+ a dictionary so this syntax is funky you can go like google it there's just no it's like there's
+ two ways you can do it and neither of them makes me particularly happy because i think that for a
+ map-like object a get a get with the default is pretty valuable the notion of running through
+ and counting means you found it or didn't find it and if you found it why don't you give it back to
+ me but they just don't have a get but now we see an iteration so it says for auto auto is a type
+ but it's an automatic type and it knows that this mp is a map string int and so it creates this
+ current pointer which is a pointer to not exactly a max map string it's a MapEntry but we don't
+ have to care about that there's a there's actually a type curr the variable curr has a type whatever
+ the mp begin is going to give us back as a type and it knows that based on the map string int
+ and it makes curr the right type so this is like whatever type you want but it is not
+ any type it's a very precise type and that's a that's a sort of a hallmark of c++ is all the
+ types are very very precise so it's a for loop you see the three semicolons the initial initialization
+ clause auto curr equals mp begin says hey we've got our iterator get me started begin go to the
+ beginning of it and give me the first one and as long as curr is not equal to mp end the the the
+ end there are no more that's kind of like they're null and then plus plus curr so we're incrementing
+ curr and then there's a key and a value and they don't call them key and value they call them first
+ and second that's the thing coming back from mp begin has a attribute first and attribute second
+ and we call the c underscore str to convert that to a c string so i can use printf so i don't have
+ to use c out just because i don't know why i didn't want to use c out in this one but you see an
+ abstraction where the first and the second are known but because this is a key and a value
+ it's not such a big deal okay and so that's doing the same thing in c++ in java they have a interface
+ and you see the word interface here an interface named map less than greater than k comma v
+ and and just like in c++ this is saying a map is a key and a value but what we're putting in here is
+ the type of the key and the type of the value so we're going to make a map that has a string key
+ and an integer value you might say why didn't i do string string and that's because it makes it just
+ easier when i'm writing so much c code um it it also will be fun when we actually count things
+ if you remember from a long time ago we did count it but map is the class and string integer there's
+ that um this is kind of polymorphism where it can be a map that maps strings to integers or
+ integers to strings or strings to strings or who knows what to who knows what else meaning this map
+ is exceedingly flexible and it doesn't care what kind of type it's it's using as long as the type
+ meets some basic criteria so here's a bit of java code that does the same thing that we've been
+ doing and so we see that we're going to make this variable map lowercase is of type map map of strings
+ to integers and we're going to create a new tree map of strings to integers and the new creates a
+ new object now the difference between a map and a tree map is a map is an interface and a tree map
+ is an implementation the tree map says we're going to build this key value store but we're going to
+ store our data in a tree and that says to a computer scientist that it's going to have a
+ certain performance and memory footprint trees are a great way to store key value data um but they
+ they're they take a little bit more memory than a linked list as we will later see um and so we're
+ choosing an implementation the other thing where it says tree map that you might use is what's
+ called a hash map which is a simpler map implementation but doesn't keep things in order
+ so you can choose the map doesn't change but you can say i'd like this to be a tree map
+ or a hash map they're both key value stores one is an ordered key value store and a hash map is
+ an unordered key value store and they both have different performance behaviors and internal
+ implementation details but it doesn't matter because they're both maps and this code that we
+ write we could literally change tree map to hash map and the code will work exactly the same
+ but the order of the key value pairs might be a little bit different now you'll notice that when
+ we're putting stuff in we call we call a method map.put so everything we've seen so far says like
+ map open bracket quote z quote close bracket equals eight java chose not to do what's called
+ operator overloading and so it really does everything in a method so the kind of things
+ that you think are going to be done with an assignment statement or some other syntax tend
+ to be done it's like okay we're going to do everything with methods and parameters now map
+ is the object instance that's being worked on and z where that's basically saying map sub z equals
+ eight and we're doing a put of z one which is going to overwrite you'll see i'm doing the same
+ thing in each one of these things and then put in y b and a with two three and four respectively
+ i can print it out and if you look at the printout it looks a lot like what it looks like in python
+ there's this thing called get or default map dot get or default which is you know if the key z is
+ in there give it to the value or just give me 42 as a default and in the first case z is there and
+ the second case x is not there so you see x is 42 that's not a bad name for it it's a little more
+ verbose than get it's pretty much the same as what we do in python and then we have an iterator and
+ now you see in this for loop you see kind of the notion of the fact that the iteration variable is
+ has a type so we don't have this auto later versions of java may have an auto but now i'm
+ explicitly showing you it's not a map string integer it's a map dot entry which is an entry
+ inside of a map it's an abstract interface to the entry inside of a map each entry that's got to
+ match the string integer that's in the map and so there's a map string integer which is the whole
+ map and then there's a MapEntry which is one of the entries but this MapEntry is also kind of an
+ iterator right so we're going to iterate and move forward so it's not just the key and the value
+ it's really the key and the value in the position but we don't see the position all we know is we
+ keep we use this for syntax which is kind of like a for in in python and we call map dot entry set
+ which is i want a set of all the entries and that MapEntry set does not construct a giant in memory
+ list and then go through it that actually creates a single MapEntry with the key and the value of
+ the first one and then you hit it again and it gives you the second one hit again is third one
+ and pretty soon it gives you null which means that the loop is going to stop and the entry itself
+ does have a key and a value now key and value are known in the MapEntry interface so you say entry
+ dot get key and entry dot get value now that they're using methods to give us back the key
+ and the value versus in previous things you saw attributes being used in the iterators and that's
+ because java's obsessed with preferring to use access accessor methods like getters and setters
+ versus just grabbing attributes and the key thing is is they can add just a little bit of business
+ logic if they want rather than having to do something and have the key and the value already
+ completely computed sitting in an attribute for you to use entry get key sometimes it just grabs
+ something that's already got computed or it might actually go do something or do some work and so
+ by putting these things in what they what java calls getters and setters in this case we're not
+ seeing a we're not seeing a setter so much but making it so that instead of it being entry dot
+ key it's entry dot get key open paren close paren and that's a very java way of thinking about this
+ so we started by talking about a simple python dictionary where we fill it up we use get then
+ we create an iterator and then we abstractly loop through that iterator and that's what we wanted
+ to accomplish in this section just to see how that is done in a wide range of different languages
+ because the map abstraction is kind of like this thing that we use as software developers
+ and then it's a kind of a sealed thing and then underneath it all the magic happens

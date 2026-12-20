@@ -1,0 +1,563 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:29.800
+ Where in the Python 001 did you start building the objects, and where did the objects come
+
+00:00:29.800 --> 00:00:36.880
+ first, and then a syntax came, or did you build a syntax and then the objects?
+
+00:00:36.880 --> 00:00:49.760
+ I think in my head I had both, because I was building a stripped down version of ABC, and
+
+00:00:49.760 --> 00:00:58.400
+ I had sort of, I was very familiar with how ABC implemented its data structures, and I
+
+00:00:58.400 --> 00:01:08.820
+ had pretty well developed ideas about how I would do it instead of the ABC way, both
+
+00:01:08.820 --> 00:01:13.440
+ for the syntax and for the data structures.
+
+00:01:13.440 --> 00:01:24.420
+ So for the syntax actually, my main gripe about ABC was that it used uppercase letters
+
+00:01:24.420 --> 00:01:27.340
+ for the keywords of the language.
+
+00:01:27.340 --> 00:01:35.580
+ They had a reason for that, but I didn't think it was a good reason, and it just looked horrible
+
+00:01:35.580 --> 00:01:39.880
+ to a Unix hacker like myself.
+
+00:01:39.880 --> 00:01:44.200
+ So that's what I wanted to change for the syntax.
+
+00:01:44.200 --> 00:01:51.340
+ But I knew that I wanted to do the indentation, and I had already participated in the parser
+
+00:01:51.340 --> 00:01:53.920
+ for ABC, so I knew how to do that stuff.
+
+00:01:53.920 --> 00:01:59.880
+ I had some of my own ideas, but I knew what I wanted.
+
+00:01:59.880 --> 00:02:09.040
+ I literally actually started with a parser, and actually, I started with a lexer and a
+
+00:02:09.040 --> 00:02:10.320
+ parser.
+
+00:02:10.320 --> 00:02:17.040
+ Those were actually the first bits of the language that I wrote, but before I started,
+
+00:02:17.040 --> 00:02:25.600
+ I knew I had very specific ideas on how the primitive data types would be implemented.
+
+00:02:25.600 --> 00:02:34.360
+ I would use the same reference count mechanism that I knew well from ABC.
+
+00:02:34.360 --> 00:02:40.120
+ I would implement integers in a similar way, because I wanted--
+
+00:02:40.120 --> 00:02:50.060
+ That would be an easy choice not to put in the object field.
+
+00:02:50.060 --> 00:02:52.880
+ I wanted everything to be an object.
+
+00:02:52.880 --> 00:02:58.240
+ That was also a thing I approved of about ABC.
+
+00:02:58.240 --> 00:03:04.640
+ I think I have to take it back about the arbitrary precision integers.
+
+00:03:04.640 --> 00:03:11.920
+ Those came quickly, but I don't think that they came immediately.
+
+00:03:11.920 --> 00:03:15.280
+ There was an integer type, which was 32 bits.
+
+00:03:15.280 --> 00:03:21.600
+ There was a separate long type, which survived until the end of Python 2, which was arbitrary
+
+00:03:21.600 --> 00:03:25.520
+ precision, and there was a flow type.
+
+00:03:25.520 --> 00:03:36.240
+ Then for the more complex data structures, the numeric types were not all that different
+
+00:03:36.240 --> 00:03:41.720
+ or interesting, not that different from ABC.
+
+00:03:41.720 --> 00:03:52.480
+ For the rest, I had seen what ABC did, which was that everything was implemented as a tree,
+
+00:03:52.480 --> 00:03:55.080
+ even strings.
+
+00:03:55.080 --> 00:04:02.080
+ I did not like that, because I wanted to interface with system calls and C libraries.
+
+00:04:02.080 --> 00:04:12.000
+ I said, "I want strings to be arbitrary length, but I want them to be a linear buffer."
+
+00:04:12.000 --> 00:04:21.880
+ Too bad if a long string requires allocating a large buffer at once.
+
+00:04:21.880 --> 00:04:23.640
+ Most strings aren't that long.
+
+00:04:23.640 --> 00:04:30.680
+ I'll make sure that it works for any size, but I'll optimize for the short strings that
+
+00:04:30.680 --> 00:04:37.160
+ are the bread and butter of so many programs I imagine would be written in Python.
+
+00:04:37.160 --> 00:04:43.840
+ That is a brilliant choice, but not automatic or intuitive that that would be the right
+
+00:04:43.840 --> 00:04:44.840
+ answer.
+
+00:04:44.840 --> 00:04:51.560
+ Having sort of written a lot of C code and knowing that I wanted Python to be extensible
+
+00:04:51.560 --> 00:04:56.940
+ with C, that was also one of the very early choices.
+
+00:04:56.940 --> 00:05:07.440
+ I wanted to sort of link back to C code in a natural way, so the import system was part
+
+00:05:07.440 --> 00:05:08.440
+ of that.
+
+00:05:08.440 --> 00:05:15.240
+ When Python was a month old, or maybe two months old, if you were appending to a string
+
+00:05:15.240 --> 00:05:21.840
+ and a loop, was it basically extending, reallocating, and copying?
+
+00:05:21.840 --> 00:05:30.480
+ Strings were always immutable, so yes, it was calculating the size of the result, allocating
+
+00:05:30.480 --> 00:05:36.160
+ a new string object, and then copying the two originals into that.
+
+00:05:36.160 --> 00:05:44.440
+ There is a string resize internal operation that is sort of intended to be only used when
+
+00:05:44.440 --> 00:05:49.280
+ you're building up a string before you've shown it to anyone else.
+
+00:05:49.280 --> 00:05:56.880
+ I needed that because I was envisioning an I/O system where you say, "Oh, I'm going
+
+00:05:56.880 --> 00:06:00.920
+ to read a line, and I don't know how long that line is going to be, or maybe I'm going
+
+00:06:00.920 --> 00:06:06.800
+ to slurp an entire file into a single string, and I don't know how long that file is."
+
+00:06:06.800 --> 00:06:14.000
+ I'm allocating a large enough buffer, I'm reading into that buffer, and then if it turns
+
+00:06:14.000 --> 00:06:20.380
+ out that I allocated 1,000 bytes, but what I read was only 15 bytes, I reallocated to
+
+00:06:20.380 --> 00:06:24.880
+ give the remaining 85 or whatever, 900 bytes.
+
+00:06:24.880 --> 00:06:31.080
+ Are we talking about your thinking before you released the very first version of Python,
+
+00:06:31.080 --> 00:06:36.920
+ meaning at some point you came back from vacation and you handed it to somebody at work?
+
+00:06:36.920 --> 00:06:42.560
+ This is your thinking when there's only one person before even the 0.01?
+
+00:06:42.560 --> 00:06:45.240
+ Oh yeah, yeah.
+
+00:06:45.240 --> 00:06:52.360
+ I wanted strings to be done that way, including the little detail that if you have a string
+
+00:06:52.360 --> 00:07:01.480
+ of, say, 10 bytes, you allocate 11 bytes and you put a null byte at the end, just so that
+
+00:07:01.480 --> 00:07:11.040
+ if you happen to want to pass that string to a C library function that expected zero-terminated
+
+00:07:11.040 --> 00:07:15.760
+ strings, null byte terminated strings, you wouldn't have to copy it.
+
+00:07:15.760 --> 00:07:22.880
+ There might be a null byte in the middle, so things might still go wrong, but if you
+
+00:07:22.880 --> 00:07:30.200
+ sort of knew or trusted that that wasn't the case, you wouldn't have to make a copy with
+
+00:07:30.200 --> 00:07:33.560
+ one extra byte just to make sure that that null byte was there.
+
+00:07:33.560 --> 00:07:40.120
+ The null byte is part of the data structure, only of course visible on the C side.
+
+00:07:40.120 --> 00:07:42.480
+ For lists, I had a similar idea.
+
+00:07:42.480 --> 00:07:54.000
+ Again, lists in ABC were a tree structure that was sort of super efficient, even if
+
+00:07:54.000 --> 00:08:00.480
+ you grew a very large list from small ones, and I thought that tree structure was way
+
+00:08:00.480 --> 00:08:06.760
+ too complicated, so I said, okay, a list is a mutable data structure.
+
+00:08:06.760 --> 00:08:10.200
+ That was sort of a concept that didn't really exist in ABC.
+
+00:08:10.200 --> 00:08:14.320
+ In ABC, everything was immutable.
+
+00:08:14.320 --> 00:08:20.400
+ I thought, well, pragmatically speaking, I prefer my larger data structures, meaning
+
+00:08:20.400 --> 00:08:26.680
+ lists and dictionaries, to be mutable, and so the list was, the implementation was always
+
+00:08:26.680 --> 00:08:32.940
+ just a pointer to a buffer that could be reallocated.
+
+00:08:32.940 --> 00:08:40.480
+ We call it a list in Python, it really is an array that is just an array of pointers,
+
+00:08:40.480 --> 00:08:42.640
+ and each pointer points to an object.
+
+00:08:42.640 --> 00:08:47.920
+ We know how long that array is, that's in the object header, and so if there's no room,
+
+00:08:47.920 --> 00:08:54.720
+ we reallocate it, and if we throw something away from the middle, then we shift everything
+
+00:08:54.720 --> 00:08:58.600
+ over and we also reallocate it.
+
+00:08:58.600 --> 00:09:05.400
+ The only improvement that happened to that data structure in the last, well, let's say
+
+00:09:05.400 --> 00:09:13.760
+ 34 years, is that the original implementation did not have over allocation.
+
+00:09:13.760 --> 00:09:20.520
+ I was relying on realloc doing some kind of chunking, so if you realloc something from
+
+00:09:20.520 --> 00:09:29.320
+ 1,000 bytes to 1,004 bytes, I imagine, well, internally realloc probably aligns everything
+
+00:09:29.320 --> 00:09:36.300
+ in chunks of 16 bytes or more, and so it's not going to move that memory, and that sort
+
+00:09:36.300 --> 00:09:42.200
+ of, eventually that was shown to be either false or just inefficient.
+
+00:09:42.200 --> 00:09:48.120
+ You assumed realloc would do it as well as you would have done it, but eventually it
+
+00:09:48.120 --> 00:09:49.120
+ didn't.
+
+00:09:49.120 --> 00:09:50.120
+ It didn't, yeah.
+
+00:09:50.120 --> 00:09:57.320
+ So eventually, there are sort of internally, there are two sizes that are held in the list
+
+00:09:57.320 --> 00:09:59.280
+ object header.
+
+00:09:59.280 --> 00:10:06.960
+ One tells you what the length of the list is to the Python user, and the other one tells
+
+00:10:06.960 --> 00:10:12.680
+ you how much space there is in the array, and the second is always larger than the first,
+
+00:10:12.680 --> 00:10:15.880
+ and then- I'm shocked that it wasn't a linked list.
+
+00:10:15.880 --> 00:10:16.880
+ Oh, really?
+
+00:10:16.880 --> 00:10:17.880
+ Yeah, I'm shocked.
+
+00:10:17.880 --> 00:10:18.880
+ Oh, I'm sorry.
+
+00:10:18.880 --> 00:10:27.480
+ It was a linked list, but okay, I get what you're doing.
+
+00:10:27.480 --> 00:10:32.400
+ So then talk through as you built the earliest dictionary structure.
+
+00:10:32.400 --> 00:10:35.440
+ What's different between that?
+
+00:10:35.440 --> 00:10:45.120
+ So again, in ABC, dictionaries were trees, and in the case of dictionaries, they were
+
+00:10:45.120 --> 00:10:47.360
+ kept in sorted order by the key.
+
+00:10:47.360 --> 00:10:52.120
+ The key was always some orderable object.
+
+00:10:52.120 --> 00:11:00.240
+ Well, I think in ABC, everything was comparable, but at least two things of the same type.
+
+00:11:00.240 --> 00:11:10.160
+ So ABC, and again, I thought that was too complex, and I had skimmed at least Knuth
+
+00:11:10.160 --> 00:11:17.920
+ Volume 3, which explains the concept of hash tables, and I was familiar with hash tables
+
+00:11:17.920 --> 00:11:27.120
+ in Perl, where I think they're called hashes, and so I just sort of- I leafed through the
+
+00:11:27.120 --> 00:11:35.120
+ table of contents of Knuth Volume 3, and I picked a hashing algorithm and sort of a hash
+
+00:11:35.120 --> 00:11:38.320
+ table organization that felt right.
+
+00:11:38.320 --> 00:11:50.560
+ And so I chose open hashing instead of sort of having separate linked lists for buckets.
+
+00:11:50.560 --> 00:11:56.440
+ And the original hash algorithm for strings, at least, was something- I don't know if I
+
+00:11:56.440 --> 00:12:00.920
+ picked the hash function out of Knuth also, but I probably did.
+
+00:12:00.920 --> 00:12:10.240
+ Between Python 3.7 and Python 3.8, dictionaries kept their order.
+
+00:12:10.240 --> 00:12:11.900
+ Like what happened?
+
+00:12:11.900 --> 00:12:14.020
+ Was it the revenge of ABC?
+
+00:12:14.020 --> 00:12:16.920
+ You know, meaning that- No.
+
+00:12:16.920 --> 00:12:20.380
+ So it's a different kind of order.
+
+00:12:20.380 --> 00:12:23.080
+ In ABC, the keys were sorted.
+
+00:12:23.080 --> 00:12:34.680
+ So if you have numeric keys, if you have the 1, 12, and 500 in your dictionary, in ABC
+
+00:12:34.680 --> 00:12:42.280
+ at least, the keys are ordered 1, 12, 500, or 1, 2, 3, or whatever.
+
+00:12:42.280 --> 00:12:47.640
+ And if you insert 11, it gets inserted between 1 and 12.
+
+00:12:47.640 --> 00:12:57.520
+ On the other hand, in the newer Python dictionaries that preserve order, it is insertion order.
+
+00:12:57.520 --> 00:13:07.120
+ So it is not made- because the sort of- Python dictionaries don't require that the key type
+
+00:13:07.120 --> 00:13:09.500
+ is sortable, is comparable.
+
+00:13:09.500 --> 00:13:12.680
+ It only needs to be hashable.
+
+00:13:12.680 --> 00:13:21.240
+ And so we can- well, and of course, it needs to be- you need to have an equality comparison.
+
+00:13:21.240 --> 00:13:23.120
+ Is this string equal to that string?
+
+00:13:23.120 --> 00:13:29.520
+ But you don't need- you never need to look at, is this string less than that string?
+
+00:13:29.520 --> 00:13:34.520
+ So what did you do to make it keep insertion order?
+
+00:13:34.520 --> 00:13:43.160
+ So that was in a time when I had long relinquished or delegated development of most of the basic
+
+00:13:43.160 --> 00:13:45.200
+ data types.
+
+00:13:45.200 --> 00:13:54.720
+ I think we had a developer in Japan who sort of, for years, had been improving the efficiency
+
+00:13:54.720 --> 00:13:57.920
+ of the dictionary type.
+
+00:13:57.920 --> 00:14:04.680
+ And sort of one of the problems of the original design with open hashing that I picked from
+
+00:14:04.680 --> 00:14:09.300
+ Knuth is that it's pretty space inefficient.
+
+00:14:09.300 --> 00:14:16.640
+ Because if you have- let's see if I can reconstruct.
+
+00:14:16.640 --> 00:14:24.820
+ For each key value pair, you have to have a pointer to the key.
+
+00:14:24.820 --> 00:14:28.020
+ Let's be old fashioned and say that's four bytes.
+
+00:14:28.020 --> 00:14:31.520
+ You have a pointer to the value, that's another four bytes.
+
+00:14:31.520 --> 00:14:35.780
+ Then you have the hash, which is another four bytes.
+
+00:14:35.780 --> 00:14:44.320
+ So now the hash table is an array of structs that are each 12 bytes long.
+
+00:14:44.320 --> 00:14:50.860
+ And for the hash table algorithm to- the lookup and insertion and deletion algorithm to work
+
+00:14:50.860 --> 00:14:58.640
+ at all, you can't have the table be more than two thirds full.
+
+00:14:58.640 --> 00:15:06.760
+ So that means that if you have an array of a thousand entries, you can store at most
+
+00:15:06.760 --> 00:15:10.680
+ six or seven hundred key value pairs.
+
+00:15:10.680 --> 00:15:19.560
+ And so you have three or four hundred times 24 bytes wasted space.
+
+00:15:19.560 --> 00:15:30.440
+ And so our Japanese core dev figured out a way to have separate tables where the sort
+
+00:15:30.440 --> 00:15:38.000
+ of the hash table only contained one thing.
+
+00:15:38.000 --> 00:15:47.000
+ And the actual key value pairs and hashes were kept in a table that had no holes in
+
+00:15:47.000 --> 00:15:48.000
+ it.
+
+00:15:48.000 --> 00:15:51.720
+ So that's basically like kind of growing, filling, remembering.
+
+00:15:51.720 --> 00:15:54.680
+ Everything is remembering where things are laid out.
+
+00:15:54.680 --> 00:16:04.760
+ And so first he stumbled upon sort of- I think he refined the algorithm a few times having
+
+00:16:04.760 --> 00:16:07.160
+ these separate arrays.
+
+00:16:07.160 --> 00:16:14.160
+ And then he stumbled upon the property that, oh, hey, it happens to preserve insertion
+
+00:16:14.160 --> 00:16:15.160
+ order.
+
+00:16:15.160 --> 00:16:17.720
+ In the second table for sure, right?
+
+00:16:17.720 --> 00:16:18.720
+ Exactly.
+
+00:16:18.720 --> 00:16:24.240
+ In the second table because the sort of the table in which you jump around based on the
+
+00:16:24.240 --> 00:16:33.440
+ hash value now just has an index into the other table.
+
+00:16:33.440 --> 00:16:40.640
+ And so there is an additional space saving because if your hash table has less than 256
+
+00:16:40.640 --> 00:16:48.560
+ bytes, that array only needs to have one byte for the index.
+
+00:16:48.560 --> 00:16:53.440
+ And so there's like all kinds of cleverness there.
+
+00:16:53.440 --> 00:16:57.680
+ It comes as a surprise to me that you don't do linked lists.
+
+00:16:57.680 --> 00:16:58.680
+ Really?
+
+00:16:58.680 --> 00:17:02.440
+ I could have told you that 10 years ago.
+
+00:17:02.440 --> 00:17:03.760
+ That it doesn't do linked lists.
+
+00:17:03.760 --> 00:17:10.640
+ I mean, I guess, and that has probably to do with your desire to interoperate the seed
+
+00:17:10.640 --> 00:17:16.600
+ kind of just percolates through about blocks of things that can be extended and then filled
+
+00:17:16.600 --> 00:17:21.200
+ in seem to be better than generic linked lists.
+
+00:17:21.200 --> 00:17:28.840
+ What I didn't know at the time that that's also a good architecture for modern hardware
+
+00:17:28.840 --> 00:17:31.640
+ because you have better cache locality.
+
+00:17:31.640 --> 00:17:32.640
+ Exactly.
+
+00:17:32.640 --> 00:17:33.980
+ I would have thought.
+
+00:17:33.980 --> 00:17:42.000
+ Which is not a concept that I think I even knew existed in '89.
+
+00:17:42.000 --> 00:17:48.320
+ So I think I just avoided linked lists because I didn't like them for some other reason.
+
+00:17:48.320 --> 00:17:49.320
+ That's cool.
+
+00:17:49.320 --> 00:17:51.920
+ That's exactly, well, it's not exactly what I hoped you'd say.
+
+00:17:51.920 --> 00:17:56.200
+ I'd hope you'd list over and over and over again because I just have assumed all my life
+
+00:17:56.200 --> 00:17:59.880
+ that linked lists were the, you know, linked lists and hash maps and linked lists on top
+
+00:17:59.880 --> 00:18:04.160
+ of hash maps and linked lists, linked lists, linked lists because computer science thinks
+
+00:18:04.160 --> 00:18:05.580
+ about linked lists all the time.
+
+00:18:05.580 --> 00:18:12.960
+ There are plenty of pointers in Python, but sort of the classic linked list is not used
+
+00:18:12.960 --> 00:18:13.320
+ much.
+
+00:18:29.880 --> 00:18:30.380
+ [MUSIC]
+

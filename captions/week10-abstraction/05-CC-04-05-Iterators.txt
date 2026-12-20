@@ -1,0 +1,117 @@
+ so now we come to the last section of this module and that is iterators it's all been building up to
+ iterators and this is a situation where you might say wow i don't like iterators iterators seem like
+ a more complex way to write loops than just looking at like head and next and sneaking in
+ and violating the abstraction boundary but as you'll see in the overall next module you're going to
+ have to have very different underlying data structures and we want to be able to write the
+ same code over and over again so at some level what we're doing here is we're building a map
+ implementation that can be a linked list a hash map list i mean a hash based map a list based map
+ or a tree based map and what we want is this code right here this code should not change we should
+ say hey give me a map we got a MapEntry we got a map iterator those are all part of the contract
+ that we have with the object be it a linked list tree or map our hash we're going to do a put
+ put put put dump get get now we're going to iterate the hash won't even have like a
+ it doesn't have a head and the next it's not going to work right so we're going to have to say hey
+ there's this abstraction give me an iterator for your map okay and we don't know what's in
+ the iterator we don't need to know what's in the iterator the only thing we need to know
+ is it has a method called next that's it so we're basically saying let's get started give me an
+ iterator from the map call the iterator method passing the map instance as a parameter and give
+ me back iterator and then we write a while loop and we say hey iterator give me the next thing it
+ is up to the iterator to start at the beginning and then advance and move down and when we get
+ null we break if not we print key and value from the curr now curr is of type MapEntry there's a
+ map iter iter next and then curr is what we get back from iterator so we get from iter iter next
+ we get back a MapEntry and so if you recall key and value are public in the MapEntry so we we
+ could i could have had you hide those behind sort of getters and get key and whatever and name those
+ underscore but we're just going to leave them public attributes for now if we were really going
+ to be the if we were implementing java i mean right now we're kind of hard coding this string
+ key integer throughout so it's going to be okay and then of course we call the destructor on
+ the iterator once we're kind of done with that loop and then we call the destructor on the overall
+ map and this code should be roughly the same when we go from linked lists hashes to trees
+ this is the moment and it's this iteration pattern so i'm going to do a bunch of pictures and so
+ i just want to we've i've been drawing some pretty complex pictures on these things but by now the
+ whole pattern of what next means and prev and these things being null a doubly linked list and
+ that key pointing to another little uh you know a char star key which points to another little
+ statically allocated thing and the head points to the tail and head and the tail and all that stuff
+ i'm just gonna for this section really simplify these pictures it's to say look there's a variable
+ called head somewhere and it points to a z equals 22 then it points to a w equals 42 and then that's
+ the last one and that points to the next there points to null and so i'm going to really use a
+ succinct representation of linked lists uh going forward forward if we review what we don't want
+ to do right we do not want our call and code to know about count we do not want it to know about
+ head we don't even want it to know about next within the entries right we don't want to know
+ that we do want to know about key and value and so the calling code where map arrow number underscore
+ head current underscore next no no no no no that's not allowed right those are private so in our
+ calling code if we're if we're looking at things have underscores technically we could do it because
+ there's nothing in c that's stopping us right we create those things right so we don't want to call
+ head or count because then if we change when we're doing a map head's not there anymore i mean a hash
+ head's not there next doesn't work i mean we've got to hide that we got to like wrap it we got
+ to create a strong abstraction around this notion of starting a loop and then iterating one iteration
+ of a loop and then ending the loop we have to abstract that away this is the concept of
+ separation of concerns our calling code does not need to be concerned about how the object can
+ be looped through right so we need a generic notion of looping so you can think of the
+ iterator object itself as a thing you create and it sort of starts at the beginning and then you
+ hit it next give me another one give me another one give me another one and inside the iterator
+ the state is changing it's like advancing and it just gives them to you one at a time you can't
+ ask it for the same one once it's been given to you it's sort of like ratcheted down to the next
+ one so if we look at this python code we uh well we'll start with a dictionary a maps to one b to
+ two c to three and we print it and there's the dictionary and we say oh let's convert that to a
+ list and that list is the keys which is abc and then say give me an iterator from that dictionary
+ we print that out and we print the type of it it is of type dict underscore key iterator object
+ and so the iterator itself is not the entire dictionary it is not a list of all the keys
+ it is an internal structure that python is going to maintain and then we're going to poke it
+ by calling next next next now the whole next thing that's probably calling an internal method like
+ under double underscore next double underscore so next is part is is part of the python language
+ so if you look at the while loop it's a while true loop you say item equals next so that means
+ give me the next available item in the iterator and then advance it and if we're past the end
+ return me false then i say if item is false break and otherwise i print the item and so i'm getting
+ the item is a b and c but the key thing here in python just we're using python to keep it as
+ simple as possible is we the iterator is something that's created the iterator doesn't contain all
+ the data the iterator contains pointers inside of it so that it knows what what to do next
+ and we repeatedly probe the iterator with the next call to get the next thing and that both
+ advances returns and indicates when we have run out of things so
+ it's weird because we're so used to say like for blah in blah or for this that but
+ that's that's not how iterators work iterators want this next thing to happen let's see code
+ to do the iterator you create it you loop next through and the c1 is going to look pretty much
+ the same as the python one so if we look at the map iter structure it is going to have the kind
+ of things that we we've needed we just are going to pull them in so the concept of current like
+ we've used the variable current the pass for these loops is in the map iter structure and
+ it's private so we've moved that from a sort of a variable that was in the main scope to inside this
+ and made it private the only public things we have are a next method and a dell method
+ and so now what we have is a simple contract you can see our our kind of outside contract for this
+ class is it's not it's created by the map class but once it's constructed next and dell are the
+ only thing that you can do with this and that's that and then we get to decide inside this class
+ and so when we construct it we're basically going to start it we're going to allocate the right size
+ we're going to take the current and point it at the first item pulling from the head of the linked
+ list and then we're going to set the two methods next and dell based on the address of the
+ implementations of the functions that implement it and then we're done right and so because we're
+ inside of the map and that's map iter so this is what you get when you go map arrow iter you get
+ this code and so we're totally allowed to do everything private with map because again the
+ developer of the map class is the same person or team that's developing map iter and if we wanted
+ to change head to you know x we could because we would just go inside all our code and change it
+ but head is not exposed to the calling code so they wouldn't notice that change again that's
+ that's the key at the moment the constructor is called before the first call to next this is what
+ the map iter looks like current is pointing to the first item in our linked list then the while loop
+ starts and it calls head now you'll notice that it's kind of got this weird thing where it grabs the
+ current and that's because current starts at we could have implemented this differently but the
+ way i did it was current is pointing ahead and i have to for the return it's got to return at the
+ first call to next i grab current and then i advance current so at the moment that it returns
+ the return value is b equals 14 and current now points at 21 d equals 21 preparing for the next
+ call to the next function okay so then it comes in and retval grabs 21 and that's what we return
+ and then we advance to 19 and you can kind of see retval and current chase each other down this
+ linked list so the we return f equals 19 and then current points to null and then we notice that
+ current is null and then we return null to tell our calling code that we are finished so to start
+ the iteration to prime the iteration we call the map object and say hey give me an iterator for the
+ map and we get that back and we're going to store that in our variable iterator then we're going to
+ start an infinite loop that says while one or while true uh cur equals it or next give me the next one
+ which the first time too is going to give me the first one then if i got a null i'm done with a loop
+ otherwise i print the key and the value of the one i got and then i go up and i iterate to the next
+ one print it up print up print up print oh i got a null and then i delete the iterator and this is
+ super equivalent to what we do in python where we say x equal give me the iterator for the dictionary
+ x in the variable it then while true we advance to the advanced next of it otherwise give me false
+ if we got a false we're done and otherwise we printed it so these two are very very parallel
+ and you'll notice that java and c++ don't do iterators the same thing but i wrote this c code
+ to mimic python's way of doing this so it's been quite a long journey we really focused on
+ abstraction and encapsulation and we've done it with iterators and all we've done now is we've laid
+ the groundwork for multiple implementations of the map we shouldn't have to change our main code
+ anymore we should be able to put a we build a list map a list map and then we're going to build a
+ hash map and we're going to build a tree map those have increasing complexity and improved
+ performance characteristics and now you really are going to start seeing why we say have abstraction
+ so that we can fool around underneath the abstraction and accomplish really cool things
+ and get closer to what python really does underneath of the dictionary implementation

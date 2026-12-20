@@ -1,0 +1,1276 @@
+1
+00:00:00,000 --> 00:00:06,400
+ So welcome to another code walkthrough for C programming for everybody. This is another in
+
+2
+00:00:06,400 --> 00:00:13,280
+ our epilogue code where we're comparing and contrasting the way I taught dictionaries,
+
+3
+00:00:13,280 --> 00:00:20,320
+ lists, and strings in the Kernighan and Riitchie chapter 6 with how Guido van Rossum actually
+
+4
+00:00:20,320 --> 00:00:25,440
+ implemented dictionaries, lists, and strings, and we're going to look at dictionaries here.
+
+5
+00:00:26,000 --> 00:00:33,200
+ So I've got two tabs open in my text editor. I've got one that's p1dict.c, which is the
+
+6
+00:00:33,200 --> 00:00:40,480
+ Python 1 implementation, which is my approximation of Guido's approach and my simplification of
+
+7
+00:00:40,480 --> 00:00:46,800
+ Guido's approach, and then I have the krdict, which is the version that I wrote, kind of cleaned up
+
+8
+00:00:46,800 --> 00:00:56,880
+ and adapted for this, the version that I wrote as we covered it in Kernighan and Riitchie chapter 6, and
+
+9
+00:00:56,880 --> 00:01:04,800
+ if we look at the very allocation, and I mean the structures at the top, we have a D node,
+
+10
+00:01:04,800 --> 00:01:12,720
+ a dictionary node, and we have in the dictionary node in my implementation is got a next pointer,
+
+11
+00:01:13,360 --> 00:01:17,760
+ and so it's got a key and a value, we're going to have character, we're going to have string,
+
+12
+00:01:17,760 --> 00:01:23,600
+ keys, and integer values just to keep our mallocs down, but the difference between the dictionary
+
+13
+00:01:23,600 --> 00:01:29,760
+ node in my code is that I am going to, every one is going to be part of a linked list, because if
+
+14
+00:01:29,760 --> 00:01:37,440
+ you recall in my code in Kernighan and Riitchi, as it's described, it is an array of linked lists,
+
+15
+00:01:37,440 --> 00:01:43,680
+ and so in this case I just have four heads and four tails that point to the head of a linked list,
+
+16
+00:01:43,680 --> 00:01:51,280
+ and so that means that every D node has got to be either the beginning, middle, or end of a linked
+
+17
+00:01:51,280 --> 00:01:57,040
+ list, and so it's got to have, the D nodes have to have a star next in them. So let's go compare and
+
+18
+00:01:57,040 --> 00:02:01,840
+ contrast that with how Guido did it. So Guido still has a D node, because now we're in dictionaries,
+
+19
+00:02:01,840 --> 00:02:11,200
+ and so you need a key and a value, and so in my KR dict I made the value be integers just to simplify
+
+20
+00:02:11,200 --> 00:02:16,960
+ it, but I'm going to make the keys be, the values be strings in my Python code to be a little closer
+
+21
+00:02:16,960 --> 00:02:24,080
+ to, you know, what Guido did. But then the change happens when we start allocating the actual
+
+22
+00:02:24,080 --> 00:02:30,080
+ dictionary object itself. So if we look at what I allocated, I have a number of buckets, and I have
+
+23
+00:02:30,080 --> 00:02:36,640
+ a count for my struct KR dict, but then I have an array of four heads, an array of four tails,
+
+24
+00:02:36,640 --> 00:02:42,320
+ which is basically a way to make four linked lists that I will select among the linked lists
+
+25
+00:02:42,320 --> 00:02:50,640
+ based on the hash function, but that's not what Guido did. In P1 dict we got an allocation and a
+
+26
+00:02:50,640 --> 00:03:00,160
+ length, but then we also just have an array, seriously, an array of pointers to D nodes that
+
+27
+00:03:00,160 --> 00:03:06,240
+ we'll call items. Now the fun thing is, if you look at this, let me go ahead and show you a little
+
+28
+00:03:06,240 --> 00:03:14,880
+ bit different. If I look at the P1 list, and I compare and contrast, a P1 list has an allocation,
+
+29
+00:03:14,880 --> 00:03:24,720
+ a length, and a pointer to an array of pointers to strings. In my P1 dictionary it's an array of
+
+30
+00:03:24,720 --> 00:03:30,960
+ pointers to key value pairs, but the alloc length and then an array of pointers to something is a
+
+31
+00:03:30,960 --> 00:03:38,480
+ very similar approach, and you'll see when we get to the Python 3 stuff that the, there's almost a
+
+32
+00:03:38,480 --> 00:03:45,920
+ duality in in Guido's mind between the dictionary and the list. The dictionary is like just a
+
+33
+00:03:45,920 --> 00:03:56,960
+ slightly improved list having to do with indexing, and again it was a surprise to me, but the
+
+34
+00:03:56,960 --> 00:04:03,760
+ similarity, again, when we get to Python, the 3 Python, Python 3.7 version of the dictionary
+
+35
+00:04:03,760 --> 00:04:10,000
+ here is going to be like, oh I see what you're going on there, but so just for now remember the
+
+36
+00:04:10,000 --> 00:04:20,960
+ approximate duality between dictionaries and lists in Python 1.0. Okay, so again we have our
+
+37
+00:04:20,960 --> 00:04:24,800
+ linked list nodes that have a pointer to a key, pointer to a value, that'll be a dynamically
+
+38
+00:04:24,800 --> 00:04:30,720
+ allocated pointer, a pointer to a dynamically allocated and saved string, and then we have a
+
+39
+00:04:30,720 --> 00:04:40,800
+ dictionary which is then a one-dimensional array of pointers to those D nodes, and if we
+
+40
+00:04:40,800 --> 00:04:56,000
+ look, so the key thing here is we need to know which entries in this array of D nodes are
+
+41
+00:04:57,120 --> 00:05:02,400
+ empty and available and which ones are used. So the constructor is a little more complex. If we
+
+42
+00:05:02,400 --> 00:05:09,280
+ look at p1 dict underscore new, of course we allocate the kind of object itself. We set the
+
+43
+00:05:09,280 --> 00:05:15,520
+ length because there's nothing in it, and we're going to allocate two slots just like we did in
+
+44
+00:05:15,520 --> 00:05:22,240
+ the p1 list. That forces us to reallocate so that we don't have to write too big of a code to cause
+
+45
+00:05:22,240 --> 00:05:27,840
+ reallocation, and we can debug our reallocation, and then we basically create an array of D nodes,
+
+46
+00:05:27,840 --> 00:05:34,160
+ right, so we're like two times the size of struct D node, and the size of struct D node is
+
+47
+00:05:34,160 --> 00:05:42,560
+ two 64-bit pointers, and then what we're going to do is we're going to mark them as empty. We need
+
+48
+00:05:42,560 --> 00:05:49,200
+ to know that these items are empty, and so we're going to set the key which is a pointer in the
+
+49
+00:05:49,200 --> 00:05:58,080
+ value for each of them to null. So you've created a two long array of D nodes with keys and values
+
+50
+00:05:58,080 --> 00:06:06,080
+ of null, and again we need to remember which ones are empty and are not, and so then let's
+
+51
+00:06:06,080 --> 00:06:13,520
+ look at the main code. So that's the constructor, that's the data structures and the constructor.
+
+52
+00:06:14,800 --> 00:06:20,560
+ So what we're going to do is we're, oh man, I thought I deleted that line.
+
+53
+00:06:20,560 --> 00:06:27,040
+ Yeah, let's delete this line
+
+54
+00:06:27,040 --> 00:06:33,520
+ because we're printing it. We've added some stuff in the print. That makes it a little simpler.
+
+55
+00:06:33,520 --> 00:06:39,840
+ Okay, let's hope it still runs. That would be cool. Let's run it. Just keep, like, change the code.
+
+56
+00:06:43,680 --> 00:06:51,200
+ Yay, it works! Okay, it's simpler. I like simple. So we create a dictionary calling p1 dict new.
+
+57
+00:06:51,200 --> 00:06:59,360
+ We print it. It's going to be empty. Then we put under the key of z the string catchphrase
+
+58
+00:06:59,360 --> 00:07:06,800
+ and print it. Then we put the key, we put w in. That should be a replacement. And then we put the
+
+59
+00:07:06,800 --> 00:07:13,760
+ string Sakai in. Sakai equals b, basically. Sally equals c, basically. And then a equals d. And then
+
+60
+00:07:13,760 --> 00:07:21,040
+ we say how many things do we have in there? And then we do a get, like a .get in a Python dictionary.
+
+61
+00:07:21,040 --> 00:07:25,520
+ We're looking for the key z and we're looking for the key x. Well, key x isn't going to be in there.
+
+62
+00:07:25,520 --> 00:07:32,560
+ And then we delete it. So let's go ahead and run this code, which we just did. And so what this
+
+63
+00:07:32,560 --> 00:07:37,360
+ print does, I've added some stuff to it. So you see the first print is just curly break, open and
+
+64
+00:07:37,360 --> 00:07:44,800
+ close curly brace, empty. And it's also printing out the length and alloc. And so basically what
+
+65
+00:07:44,800 --> 00:07:53,200
+ it's saying is there is a length of zero and we have two spaces alloc. So then what we do is we
+
+66
+00:07:53,200 --> 00:08:04,720
+ put z in and that z equals catchphrase and that ends up in position zero in the array. And then
+
+67
+00:08:04,720 --> 00:08:12,480
+ we have a length of one because we've got one thing in there, an alloc of two. Then if you recall,
+
+68
+00:08:12,480 --> 00:08:19,760
+ we replace z equals w. Now because z hashes to the same spot, and we'll talk about how that happens
+
+69
+00:08:19,760 --> 00:08:26,560
+ in a second, that hashes to position zero in the array. And then it just replaces it. And so it
+
+70
+00:08:26,560 --> 00:08:33,120
+ just replaced the value in that case. And so we still have only one item in there and an allocation
+
+71
+00:08:33,120 --> 00:08:42,000
+ of two. Okay. And so then what we're doing is we're inserting a new, like sacai equals b.
+
+72
+00:08:42,880 --> 00:08:52,800
+ I should probably put some more print statements in there. Let's do that. Let's do the underscore
+
+73
+00:08:52,800 --> 00:09:06,720
+ put and let's put a print statement in here. Printf insert percent s equals percent s
+
+74
+00:09:08,000 --> 00:09:18,880
+ backslash n comma key comma value. Oops. It'll be just easier for us to debug this.
+
+75
+00:09:18,880 --> 00:09:31,920
+ Okay. Okay. So we insert z equals catchphrase. That goes in hashed slot zero. We have one item
+
+76
+00:09:32,480 --> 00:09:39,040
+ and a length of two. We insert z equals, I want to call that put. I want to call that put because
+
+77
+00:09:39,040 --> 00:09:49,200
+ it's not insert. So then we put z equals w and then it uses the hashing and the lookup and all
+
+78
+00:09:49,200 --> 00:09:54,560
+ that stuff to find that that's in position zero. And so we simply replace the value. So we didn't,
+
+79
+00:09:54,560 --> 00:10:00,240
+ we don't, we didn't extend it at all. And now it's trying to put sacai equals b in there.
+
+80
+00:10:01,280 --> 00:10:06,880
+ And with the hashing, hashing of sacai finds its way to position one in our two item array.
+
+81
+00:10:06,880 --> 00:10:12,640
+ And when we're done, we've got our two item array happens to be insert order,
+
+82
+00:10:12,640 --> 00:10:16,400
+ but that doesn't necessarily mean because it's just my hash function is terrible.
+
+83
+00:10:16,400 --> 00:10:24,000
+ And then we have two items in and two items out, two items in there and two items allocated.
+
+84
+00:10:24,000 --> 00:10:30,320
+ Now we're trying to insert sally equals c and now the hashing algorithm, which I'll show you in a
+
+85
+00:10:30,320 --> 00:10:36,400
+ bit, looks through and says, wait a sec, there's no space here. Usually it, that hashing algorithm
+
+86
+00:10:36,400 --> 00:10:44,400
+ says, if it's above 60% full, then we declare it no space. And so we're going to do what's called
+
+87
+00:10:44,400 --> 00:10:50,640
+ rehashing. So we reallocate and then we re-add the thing. So we're making the space so it doubles it
+
+88
+00:10:50,640 --> 00:10:58,240
+ in size. So when it's all said and done, sacai ends up in position one and z ends up in position two
+
+89
+00:10:58,240 --> 00:11:05,360
+ and sally ends up in position three. And we have three items in any four long array.
+
+90
+00:11:05,360 --> 00:11:10,400
+ Now here's an interesting thing. You will see here, when we go through the rehashing,
+
+91
+00:11:10,400 --> 00:11:19,040
+ z in the two long array, z was in position zero, but in the four long array, z is in position two,
+
+92
+00:11:19,040 --> 00:11:24,960
+ because this is rehashing. Now what happens is that's because whatever the hash value for z was,
+
+93
+00:11:25,680 --> 00:11:36,560
+ modulo two is zero, but modulo four is two. And so the positions don't change, right? It wasn't
+
+94
+00:11:36,560 --> 00:11:44,160
+ going to end up in position one, but modulo two and modulo four are multiples of each other.
+
+95
+00:11:44,160 --> 00:11:51,840
+ But you'll see, you see in this case here, sacai, z, sally, the position of z moved. And so again,
+
+96
+00:11:51,840 --> 00:11:57,360
+ if you're writing an iterator that's going through this and you just inserted one and it reallocated
+
+97
+00:11:57,360 --> 00:12:06,320
+ in that, that's why Python 1 dictionaries and literally any hash based dictionary that's truly
+
+98
+00:12:06,320 --> 00:12:13,840
+ using hash. We'll see how it worked in Python 3 in a second. But when we reallocate things,
+
+99
+00:12:13,840 --> 00:12:21,040
+ stuff gets shuffled around. So the order is different. So we made space for sally and then
+
+100
+00:12:21,040 --> 00:12:29,120
+ we put a equals d in. Now the thing we're triggering is if it's greater than 60% full one,
+
+101
+00:12:29,120 --> 00:12:33,520
+ when you have one and you got two, that's 50% full. And that's why the sacai equals b did not
+
+102
+00:12:33,520 --> 00:12:42,800
+ trigger reallocation. But if we have three items in a four slots, that's above 60%. And so we're
+
+103
+00:12:42,800 --> 00:12:48,320
+ going to reallocate. So even though we could have snuck it in that last spot, that's not good for
+
+104
+00:12:48,320 --> 00:12:53,600
+ hashing. So we're going to say, you know what, it's time to make this bigger again. So we're
+
+105
+00:12:53,600 --> 00:12:58,640
+ going to make so a equals d, we're going to make space for a, and they're going to double the size
+
+106
+00:12:58,640 --> 00:13:05,440
+ of the array to be eight. And let's see, we got sacai equals b in position one, we got z equals w
+
+107
+00:13:05,440 --> 00:13:13,440
+ in position two, we got sally equals c in position three, and a equals d in position four. And we're
+
+108
+00:13:13,440 --> 00:13:19,120
+ half full at this point. So we're done now. We have a length of four. And we say, hey,
+
+109
+00:13:19,120 --> 00:13:25,680
+ let's look up z. And yes, we get w and let's look up x. And the answer is there is no x.
+
+110
+00:13:25,680 --> 00:13:33,680
+ And so our code is working doing, you know, our little unit test, our little unit test is kind of
+
+111
+00:13:33,680 --> 00:13:44,000
+ doing dictionary things. So let's take a look at put, okay. Let's take a look at print,
+
+112
+00:13:44,000 --> 00:13:50,560
+ because print's easier. Let's take a look at print, because print teaches us a little bit about
+
+113
+00:13:50,560 --> 00:13:57,760
+ the data structure. Okay, so I'll come back, come back, come back. So in p one dict underscore
+
+114
+00:13:57,760 --> 00:14:02,960
+ print, the whole little first equals one, that's just there so that we put the comma out. But
+
+115
+00:14:04,480 --> 00:14:12,560
+ the nice thing is, it's a for loop for i equals zero, i less than self alloc. Now,
+
+116
+00:14:12,560 --> 00:14:23,600
+ if we look at the p one list, let's go look at p one list. The p one list, the array is i equals
+
+117
+00:14:23,600 --> 00:14:29,440
+ zero, i less than self length. And that's because in the list, we just append in the beginning of
+
+118
+00:14:29,440 --> 00:14:34,240
+ the array, the sub zero, sub one, sub two, sub three. That's how lists work. But because we're
+
+119
+00:14:34,240 --> 00:14:42,560
+ using hashing, our array is like sparse in that it starts out empty and we start using slots,
+
+120
+00:14:42,560 --> 00:14:49,360
+ but we don't use every slot in order. So we've got to go through all the slots to iterate
+
+121
+00:14:49,360 --> 00:14:58,160
+ through a dictionary array. And if it's null, remember if self items sub i dot key equal equal
+
+122
+00:14:58,160 --> 00:15:06,960
+ null continue, which means skip empty slots, skip empty slots. So this array could have a hundred
+
+123
+00:15:06,960 --> 00:15:13,440
+ things in it. And if we only put one, where the thing is inserted, which we're going to see in a
+
+124
+00:15:13,440 --> 00:15:18,560
+ second with insert, is dependent on the hash function, because we're not just inserting them
+
+125
+00:15:18,560 --> 00:15:25,200
+ linearly, we're inserting them based on hash function using open hashing. And so we have to
+
+126
+00:15:25,200 --> 00:15:30,800
+ skip the empty items, but after that, it's okay. We just print them. And so we're iterating through
+
+127
+00:15:30,800 --> 00:15:40,400
+ this array of pointers, skipping empty entries and printing out the entries that exist
+
+128
+00:15:40,400 --> 00:15:47,520
+ every time we're doing an underscore print. And so we're seeing them in the order that they got
+
+129
+00:15:47,520 --> 00:15:54,640
+ spread out using the hashing function. Okay. And so you can see that it prints the key and
+
+130
+00:15:54,640 --> 00:16:01,280
+ it prints the value and then it prints the eye, the position. And so that leads to, you know,
+
+131
+00:16:01,280 --> 00:16:05,360
+ very, very pretty stuff. And then we print the length and the alloc. And so this is great for
+
+132
+00:16:05,360 --> 00:16:14,800
+ debugging, great for debugging for us. Okay. So that kind of reviews that the items is a sparse
+
+133
+00:16:14,800 --> 00:16:23,040
+ array with nulls being our way of marking emptiness. Okay. So, and again, if you go back to the
+
+134
+00:16:23,040 --> 00:16:33,280
+ the underscore new, we allocated it and we set everything to null. Okay. So let's go look at the
+
+135
+00:16:33,280 --> 00:16:37,760
+ underscore put, cause that's where all the good stuff happens. It's, it's a bit of work.
+
+136
+00:16:37,760 --> 00:16:46,640
+ Can I get it all on one screen? No, I can't get it all on one screen. Okay.
+
+137
+00:16:48,960 --> 00:16:57,920
+ So we'll just work through it. So the first thing we have to do is we have to figure out
+
+138
+00:16:57,920 --> 00:17:07,920
+ which of the slots in this array, the key belongs in, which of the slots in the array does the key
+
+139
+00:17:07,920 --> 00:17:14,480
+ belong in. So we're going to use a utility thing. We write, we wrote called P one dict underscore
+
+140
+00:17:14,480 --> 00:17:25,600
+ find to say, find me the entry in the array that is the right entry for this particular key.
+
+141
+00:17:25,600 --> 00:17:37,520
+ Okay. So now I've got to go look at that. P one dict find. Okay. So this is pretty straightforward.
+
+142
+00:17:38,880 --> 00:17:47,200
+ And so this is open hashing. And so the way open hashing works is it starts by doing a hash
+
+143
+00:17:47,200 --> 00:17:58,480
+ computation to figure out a position in this array of items and get bucket.
+
+144
+00:17:58,480 --> 00:18:06,160
+ You've seen this in other code that I wrote, get bucket is just a crappy little hash function
+
+145
+00:18:07,520 --> 00:18:14,320
+ that does a shift and an exclusive or repeatedly going through the entire string with the idea of
+
+146
+00:18:14,320 --> 00:18:20,240
+ creating a pseudo random number that is deterministic based on the string that I can then take the
+
+147
+00:18:20,240 --> 00:18:26,080
+ modulo of the number of buckets. So this ends up with a relatively large integer that in long
+
+148
+00:18:26,080 --> 00:18:36,000
+ strings might even overflow. And again, hashing computing hash functions is a research area unto
+
+149
+00:18:36,000 --> 00:18:41,600
+ itself. This is a terrible hashing function, but I've used it over and over and over again,
+
+150
+00:18:41,600 --> 00:18:46,560
+ because it's short and gives me some random, some pseudo randomness, but it's probably a
+
+151
+00:18:46,560 --> 00:18:55,760
+ highly collision resistant. So the whole idea is if I have two buckets, this gives me a deterministic
+
+152
+00:18:55,760 --> 00:19:04,640
+ number between zero and two, but not including two. Okay. So let's go back to the find operation.
+
+153
+00:19:06,000 --> 00:19:14,720
+ So we get the bucket and that bucket might be, let's say it's bigger. Let's say we've got
+
+154
+00:19:14,720 --> 00:19:25,520
+ 16 slots and they're all empty. The way it works is bucket will say, okay, hopefully you're slot
+
+155
+00:19:25,520 --> 00:19:33,680
+ five. The problem is then there's what's called collision resolution. And if slot five is already
+
+156
+00:19:33,680 --> 00:19:43,680
+ filled, you've got to find another slot. But you got to find another slot in a way that later
+
+157
+00:19:43,680 --> 00:19:51,440
+ after it's in there, you can find it again, find the key again. And so we do linear hashing,
+
+158
+00:19:51,440 --> 00:19:59,920
+ we do linear collision resolution, which means if we find ourselves hashing to position five and
+
+159
+00:19:59,920 --> 00:20:05,040
+ position five is full, we say, oh, well, let's just linearly go forward. Let's look at six,
+
+160
+00:20:05,040 --> 00:20:10,960
+ let's look at seven, then eight, nine, whatever. And then when we get to the end, we go zero,
+
+161
+00:20:10,960 --> 00:20:16,240
+ one, two, three, four, five. And if we get to the point where we have checked all the slots and
+
+162
+00:20:16,240 --> 00:20:22,400
+ they're all full, then we kind of have to blow up. And that's where it says print F could not find
+
+163
+00:20:22,400 --> 00:20:27,600
+ slot for key. That would be like throwing an exception. We'll just print it out here because,
+
+164
+00:20:27,600 --> 00:20:33,440
+ but that'd be like, uh, something went wrong because you're never supposed to 100% allocate
+
+165
+00:20:33,440 --> 00:20:41,760
+ a hash. About 60 or 70% is when you're supposed to quit and double it or extend it in some other
+
+166
+00:20:41,760 --> 00:20:51,360
+ way. So let's look at the code that hunts for a starting at position five hunts for a free position.
+
+167
+00:20:53,040 --> 00:20:58,880
+ And so we say offset equals zero offset less than self-alloc offset plus plus. So that's going to
+
+168
+00:20:58,880 --> 00:21:04,640
+ go, if we have like eight entries, that's going to go from zero to seven, but we really want to start
+
+169
+00:21:04,640 --> 00:21:12,000
+ that iterator in five and then wrap around when we get to eight. Okay. And so I just, I call it
+
+170
+00:21:12,000 --> 00:21:21,680
+ offset, but then I calculate the position in the, in the, um, array as offset plus the number of
+
+171
+00:21:21,680 --> 00:21:28,240
+ buckets. I mean, offset plus the bucket, which is five and then modulo self-alloc. So if we got eight
+
+172
+00:21:28,240 --> 00:21:34,720
+ offsets going to go from zero through seven and if offs and a bucket is five, that's going to go from
+
+173
+00:21:34,720 --> 00:21:43,120
+ five through seven and then zero through four. Okay. So I is the circular look. So we're,
+
+174
+00:21:43,120 --> 00:21:47,760
+ we're doing a circular lookup in an array starting at five. We're going to look through every, if
+
+175
+00:21:47,760 --> 00:21:54,720
+ necessary, every single position in that array is going to be checked. So we're starting at like five
+
+176
+00:21:54,720 --> 00:22:01,680
+ where the hash function told us to go. And if self items sub five dot key is null, it's a great
+
+177
+00:22:01,680 --> 00:22:08,240
+ spot. That means that the hash function pointed us to a available entry and we're done. So we return
+
+178
+00:22:08,240 --> 00:22:18,480
+ the address ampersand self arrow items sub I, otherwise we might have found something that's
+
+179
+00:22:18,480 --> 00:22:24,160
+ full and we don't know right now if we're going to replace this value or not, but if the key matches
+
+180
+00:22:24,160 --> 00:22:30,880
+ what we're looking for, we actually found the right one. And so we return self, the address of self
+
+181
+00:22:30,880 --> 00:22:39,520
+ items. I, and if we didn't find an empty one and, and we didn't find one that was full with the
+
+182
+00:22:39,520 --> 00:22:46,560
+ matching key, then what we've got to do is go back up into the for loop and go down one. So if we were
+
+183
+00:22:46,560 --> 00:22:53,360
+ at five and we, it was full, but the key didn't match, then we would go to six. And if six was
+
+184
+00:22:53,360 --> 00:22:59,760
+ full and the key didn't match, we go to seven. If seven was empty, then we're done. So we say, oh,
+
+185
+00:22:59,760 --> 00:23:03,840
+ seven is where we're going to go. And so you can see if you think about this for a little while,
+
+186
+00:23:03,840 --> 00:23:11,120
+ and you can go read the, the lecture slide on open hashing. You can see that as long as there's space
+
+187
+00:23:11,120 --> 00:23:17,520
+ in this array and it's not completely full, eventually we're going to find a place, okay?
+
+188
+00:23:17,520 --> 00:23:21,280
+ We're either going to find a place that matches the key or we're going to find an empty place.
+
+189
+00:23:21,280 --> 00:23:27,520
+ And that's what finds job is to do. And again, as long as resize is working and we never let it get
+
+190
+00:23:27,520 --> 00:23:35,200
+ to be above 70%, you can always find a slot for the key. Okay. So this, again, when we say printf
+
+191
+00:23:35,200 --> 00:23:41,120
+ could not find slot for key, that's really trace back time. Cause that means that the thing above
+
+192
+00:23:41,120 --> 00:23:48,000
+ us, which we're going to look at now is going to be going to blow up. Okay. So let's look at underscore
+
+193
+00:23:48,000 --> 00:24:00,400
+ put again. So come underscore put. So a lot of work it's done in underscore find where we hash
+
+194
+00:24:00,400 --> 00:24:10,080
+ the key and then we do the linear, we do the linear lookup. If it, we do the linear lookup
+
+195
+00:24:11,120 --> 00:24:18,080
+ for collision resolution. And we either have an empty entry or we have the actual entry.
+
+196
+00:24:18,080 --> 00:24:24,480
+ And so the first if statement we have afterwards is if old is not null and the key is not null,
+
+197
+00:24:24,480 --> 00:24:30,960
+ that means we just found it, which means all we got to do is replace the value. We don't have to
+
+198
+00:24:30,960 --> 00:24:36,160
+ add any entries. The index is great. The array is great. So we just free the old value and we
+
+199
+00:24:36,160 --> 00:24:43,920
+ alloc the new value and then we just string copy it in and away we go. So that's, that's when we did
+
+200
+00:24:43,920 --> 00:24:50,960
+ the, that's when we did the Z equals W. That was the code that ran to basically say, Oh, well we
+
+201
+00:24:50,960 --> 00:24:55,840
+ found Z. So we just have to change, we have to free the original string and the original string
+
+202
+00:24:55,840 --> 00:25:02,480
+ is catchphrase and the second string is W. So we're replacing catchphrase with W and this little
+
+203
+00:25:02,480 --> 00:25:10,160
+ bit of code right after the underscore find is the thing that does, here we found it. Okay. But so
+
+204
+00:25:10,160 --> 00:25:16,320
+ that's, that's the second one. Let's go back to Z equals catchphrase because Z equals catchphrase
+
+205
+00:25:16,320 --> 00:25:23,360
+ is not found because we're starting with an empty array. So that means that old key, we're going to
+
+206
+00:25:23,360 --> 00:25:30,000
+ get an old because the hash will find a slot and that slot will be empty and it'll give us back to
+
+207
+00:25:30,000 --> 00:25:38,640
+ us. But old key is going to be no, which means this one is available, which is cool. Okay. Now
+
+208
+00:25:38,640 --> 00:25:48,320
+ actually this to do is no to do, not a to do anymore. Right now it's going to be an ignore.
+
+209
+00:25:48,320 --> 00:25:55,280
+ So this is the bit. Okay. I'll come back to this. Okay. This is the tricky bit.
+
+210
+00:25:56,800 --> 00:26:04,000
+ Now I never did this in Kernighan and Ritchie. I don't think I have to check, but this is called
+
+211
+00:26:04,000 --> 00:26:12,320
+ rehashing and this is when our length is greater than or equal to 70% of our allocation, which
+
+212
+00:26:12,320 --> 00:26:20,080
+ means this array is more than 70% full. That's when we're going to do this reallocation. Okay.
+
+213
+00:26:20,960 --> 00:26:28,800
+ But I'm going to ignore that whole if statement for now. I'll come back. So we're processing Z
+
+214
+00:26:28,800 --> 00:26:35,600
+ equals catchphrase here and Z ends up, we can even look, ends up in sub zero of the array.
+
+215
+00:26:35,600 --> 00:26:44,320
+ And so if it's time to insert, this part is really easy. So it's time to insert.
+
+216
+00:26:44,320 --> 00:26:53,120
+ We're going to allocate the key, the value, malloc the value and malloc the key and string copy them
+
+217
+00:26:53,120 --> 00:27:00,400
+ in. The old already exists. Old is a pointer into an entry, into an array that's got a key and a
+
+218
+00:27:00,400 --> 00:27:09,040
+ value. Okay. So there's an array of key value pairs. And so we don't have to allocate the old
+
+219
+00:27:09,040 --> 00:27:13,760
+ itself because the old is already in the array, but we do have to allocate the strings that we've
+
+220
+00:27:13,760 --> 00:27:20,720
+ been passed as parameters and then we add one to the length. And so that's basically how it ran
+
+221
+00:27:20,720 --> 00:27:26,640
+ when we're doing Z equals catchphrase. At the end, we had Z in position zero. We had a length of one
+
+222
+00:27:26,640 --> 00:27:38,880
+ and an alloc of two. Okay. So now we're going to look at where we've got, and you'll notice in my
+
+223
+00:27:38,880 --> 00:27:44,480
+ 0.7, let's go back to that now because we're going to look at that. This is kind of tricky.
+
+224
+00:27:44,480 --> 00:27:54,160
+ Okay. So this whole self length greater than or equal to alloc 0.7, I kind of, it allowed me,
+
+225
+00:27:54,160 --> 00:27:59,600
+ because it was only two items, it allowed me to fill it up completely because one item is only
+
+226
+00:27:59,600 --> 00:28:08,320
+ 0.5. And so when I put sacai equals b in, I didn't trigger the reallocation. So I just put it in
+
+227
+00:28:08,320 --> 00:28:18,960
+ position one. I don't know if sacai did go into position one. So, but now we're doing C and it's
+
+228
+00:28:18,960 --> 00:28:32,160
+ like, I could not find a slot for key sally. And so that means could not find slot for key sally.
+
+229
+00:28:32,160 --> 00:28:37,360
+ So that means that it searched, let's go back to find, I guess this is not really a traceback.
+
+230
+00:28:37,360 --> 00:28:45,600
+ This is just a fact. So it went and looked at hash. What's the key on that again? Sally,
+
+231
+00:28:45,600 --> 00:28:53,440
+ that key is sally. It hashed the sally, found a starting point with bucket. That hash just found
+
+232
+00:28:53,440 --> 00:28:58,960
+ a bucket. And where did sally want to go? Sally ends up well in three, but it probably would have
+
+233
+00:28:58,960 --> 00:29:05,280
+ been a one. It would have been bucket one before it got expanded. And then it looked through the
+
+234
+00:29:05,280 --> 00:29:10,640
+ whole thing, which in this case was only two, and it couldn't find either an empty one or one that
+
+235
+00:29:10,640 --> 00:29:19,120
+ matched sally. And so we say, can't find it, return null. Okay. And so now we get back to put.
+
+236
+00:29:19,120 --> 00:29:27,520
+ So we're doing sally now and we find old is actually null. So this code doesn't run.
+
+237
+00:29:27,520 --> 00:29:34,720
+ So we didn't find an entry. Old key is not even allowed. We're not even allowed to say old arrow
+
+238
+00:29:34,720 --> 00:29:42,400
+ key because old is null. And now find, didn't find it, which could be bad, but we're going to fix it.
+
+239
+00:29:42,400 --> 00:29:49,680
+ Come back, come back. We're going to fix it. So we're coming through here and we're saying,
+
+240
+00:29:49,680 --> 00:29:56,240
+ if self length is too full, greater than 70% full, then we're going to make space.
+
+241
+00:29:56,240 --> 00:30:03,040
+ So you can see here in the output, it says we are making space for sally. We're still in the middle
+
+242
+00:30:03,040 --> 00:30:14,240
+ of the put of sally equals C, right? And so we're going to grab a copy of the old allocation number
+
+243
+00:30:14,240 --> 00:30:19,680
+ and the old items. Those are just integers. And then what we're going to do is we're going to make
+
+244
+00:30:19,680 --> 00:30:28,800
+ a brand new empty items. And so we are going to double the size of our array. And then we're going
+
+245
+00:30:28,800 --> 00:30:35,760
+ to set the new items. That's why I had to store old items here. We're going to set the new items to be
+
+246
+00:30:35,760 --> 00:30:43,360
+ four D nodes. It's an array of four D nodes. Now we've got to be really careful. This is
+
+247
+00:30:43,360 --> 00:30:48,080
+ kind of like a constructor for that items. We're going to set the key and the value of the newly
+
+248
+00:30:48,080 --> 00:30:54,240
+ allocated four items in that array to null because they start empty. You'll see in a sec
+
+249
+00:30:54,240 --> 00:31:00,320
+ that we got to re-add them. So we're kind of creating an empty array that's twice as big.
+
+250
+00:31:00,320 --> 00:31:07,040
+ And now what we got to do, and this is why we call this rehashing, is we got to go through the old
+
+251
+00:31:07,040 --> 00:31:15,360
+ array and find all those items. And then we got to add them in the right spot. And this is where
+
+252
+00:31:16,000 --> 00:31:25,040
+ you'll notice that z was in position 0 and z ends up in the reallocated rehashed array in position 2.
+
+253
+00:31:25,040 --> 00:31:31,040
+ So you really have to rehash it because all the rules in the new one have to be followed. The
+
+254
+00:31:31,040 --> 00:31:39,360
+ initial hash, the linear resolution of conflicts, of collisions, etc. So you really think of this
+
+255
+00:31:39,360 --> 00:31:45,360
+ items as a brand new one. And we've got the old items sitting there, not much longer, but we're
+
+256
+00:31:45,360 --> 00:31:53,200
+ going to go through them all and we're going to just add them again. Okay, now, yeah. So we're
+
+257
+00:31:53,200 --> 00:32:00,240
+ going through all of the old items. If the key is null, that's one of the empty slots in old items.
+
+258
+00:32:00,240 --> 00:32:06,240
+ Continue. Then we're going to call find again. And the key thing there is that's why we made
+
+259
+00:32:06,240 --> 00:32:11,280
+ self items be the new thing is so we could call find. So that's the first time it's being called
+
+260
+00:32:11,280 --> 00:32:19,600
+ in this loop. The new items is completely empty. But old items i sub key is the key. And then,
+
+261
+00:32:19,600 --> 00:32:26,080
+ and so let's see what we got here.
+
+262
+00:32:26,080 --> 00:32:37,840
+ Yeah, so new item, if new item is null, that means it didn't find space. Now we just doubled
+
+263
+00:32:37,840 --> 00:32:45,680
+ the space, so that shouldn't happen. And given that the keys in old items are already unique,
+
+264
+00:32:45,680 --> 00:32:54,800
+ because this is a dictionary, we should never find in the new empty the key twice. So that
+
+265
+00:32:54,800 --> 00:32:58,560
+ basically, that basically says, oh, it's already in there. And the answer is, wait, wait, wait,
+
+266
+00:32:58,560 --> 00:33:05,840
+ we started with an empty one. So new item key not equals null is a bad thing. But it should never
+
+267
+00:33:05,840 --> 00:33:11,680
+ happen. Because we're going we have a unique, each key is unique, there are no duplicates.
+
+268
+00:33:11,680 --> 00:33:18,960
+ And so as we're inserting them again into a new hash map array, that we should never get it. So
+
+269
+00:33:18,960 --> 00:33:24,480
+ that's why it says very bad news. That means that we either couldn't find space because I don't know
+
+270
+00:33:24,480 --> 00:33:30,400
+ why. Or it's already in there, which I don't know why either. That means that this is like trace back
+
+271
+00:33:30,400 --> 00:33:36,160
+ time. This is like, the runtime library is not well formed. And we made a bug in our runtime library.
+
+272
+00:33:36,160 --> 00:33:44,000
+ So then that means that new item should be non null, and it should be empty, which means we can
+
+273
+00:33:44,000 --> 00:33:48,480
+ just like copy. Now this is just a pointer copy. It's not actually the stuff because we're taking
+
+274
+00:33:48,480 --> 00:33:53,760
+ the key is the pointer to the key, the string array and the value is the pointer to the string
+
+275
+00:33:53,760 --> 00:33:59,440
+ array. So we say new item key equals old item sub i dot key, and the same thing for value.
+
+276
+00:33:59,440 --> 00:34:06,240
+ And so now what we've done is we've copied all of the old items and we've positioned them correctly
+
+277
+00:34:06,240 --> 00:34:12,720
+ in the new items. So at this point, we're done. And the free here is simpler. Because we're not
+
+278
+00:34:12,720 --> 00:34:21,680
+ freeing the strings, because we just copied those. We are freeing the array. Okay. So we're freeing
+
+279
+00:34:21,680 --> 00:34:30,560
+ the old array. Free old underscore items frees the old array. Now what we need to do
+
+280
+00:34:30,560 --> 00:34:35,920
+ is we need to search for the position because we're going back to
+
+281
+00:34:35,920 --> 00:34:45,360
+ put sally equal c. And so sally is the key that we're putting in. So we just made space for sally.
+
+282
+00:34:47,600 --> 00:34:52,400
+ Now again, if sally was already in there, this code would have run and we'd be done.
+
+283
+00:34:52,400 --> 00:34:59,920
+ And so we have to re-look in the new, the newly expanded array. We got to find the right spot.
+
+284
+00:34:59,920 --> 00:35:05,520
+ And again, if sally was already in there, this code would have been run and we'd never be down here.
+
+285
+00:35:05,520 --> 00:35:11,760
+ So we have to redo this and say, okay, where is sally? In this case, we really, where should
+
+286
+00:35:11,760 --> 00:35:19,440
+ sally be long? Because we just made more space. And so old equals null would mean we don't have,
+
+287
+00:35:19,440 --> 00:35:24,080
+ we still don't have space for sally, even though we doubled the darn thing. Or yeah, we doubled it.
+
+288
+00:35:24,080 --> 00:35:30,240
+ And old key not equal null, that means that sally's already in there. Oh, wait a second.
+
+289
+00:35:30,240 --> 00:35:36,560
+ If sally was in there, we'd not even come down here. So again, the sally old key not equal,
+
+290
+00:35:36,560 --> 00:35:43,840
+ again, you put out these kind of trace-backy very, very bad news. That is like somebody, our code,
+
+291
+00:35:43,840 --> 00:35:51,200
+ our code, we're the library writer, our code is messing up. So old is really supposed to find,
+
+292
+00:35:51,200 --> 00:35:57,200
+ no matter what, we're adding sally to the dictionary. Old got to find a slot for us,
+
+293
+00:35:57,200 --> 00:36:04,880
+ or we just, or our code is broken. So this is me debugging and leaving this in, you know,
+
+294
+00:36:04,880 --> 00:36:08,720
+ just to make sure like, oh man, that is impossible, should never happen. But I'm going to say,
+
+295
+00:36:08,720 --> 00:36:16,640
+ very bad news. So it finds a slot, and then we just copy the key and the value and increment the
+
+296
+00:36:16,640 --> 00:36:23,040
+ length. And so this whole Realloc thing is kind of new. I don't think I did this when I did the
+
+297
+00:36:23,040 --> 00:36:28,560
+ Kernighan-Ritchie, because the way Kernighan-Ritchie does it, you can just keep extending those linked
+
+298
+00:36:28,560 --> 00:36:33,600
+ lists. Like if you look, so if we look at the underscore put in the Kernighan-Ritchie code,
+
+299
+00:36:34,240 --> 00:36:42,560
+ you'll see I do a get bucket, right? And I find the bucket. And if I, if it matches,
+
+300
+00:36:42,560 --> 00:36:49,040
+ there's always a bucket in this one, because it's the buckets are pointers to link list. So there's
+
+301
+00:36:49,040 --> 00:36:55,920
+ always a bucket. There's no resolution by linear collision resolution. So old is, oh, if we find it,
+
+302
+00:36:55,920 --> 00:37:01,920
+ we just copy the value. And this I had integer values. And then otherwise, you just append
+
+303
+00:37:02,800 --> 00:37:09,200
+ to the end of the tail of the bucket using, you know, self-head sub bucket equals all new.
+
+304
+00:37:09,200 --> 00:37:16,240
+ And then it's just, at that point, this is just semantic and P in a KR dict. We don't have to
+
+305
+00:37:16,240 --> 00:37:22,960
+ reallocate. Now you would want to reallocate at some point, because then these chains get too long.
+
+306
+00:37:22,960 --> 00:37:28,160
+ And that's, and so it's not like you don't have to reallocate with these chains. I didn't write it.
+
+307
+00:37:28,160 --> 00:37:34,960
+ So the reallocation would be sort of in the middle of put, and it'd be very complex code.
+
+308
+00:37:34,960 --> 00:37:40,480
+ And it would be actually probably about the same complexity, maybe a little bit more complex than
+
+309
+00:37:40,480 --> 00:37:50,080
+ what the Python 1 implementation was. And so with that, I think I pretty much have covered the
+
+310
+00:37:50,080 --> 00:37:58,560
+ essential differences between the Kernighan and Ritchie dictionary code that I wrote and the basic
+
+311
+00:37:58,560 --> 00:38:08,640
+ approach, you know, the basic approach using an array of denode items. And if we look at find
+
+312
+00:38:08,640 --> 00:38:16,320
+ a linear collision resolution and the linear collision resolution, let's do this. I'll put a
+
+313
+00:38:16,320 --> 00:38:30,560
+ comment in here. Linear and underscore find. I can't, I gotta figure out how to spell collision.
+
+314
+00:38:30,560 --> 00:38:40,240
+ Well, the version you see will have, how many S's? No, how many L's?
+
+315
+00:38:45,440 --> 00:38:50,080
+ Okay, I'll fix that for you. And so this linear collision resolution, and that, that's tricky
+
+316
+00:38:50,080 --> 00:38:58,720
+ stuff. And so you want to take a look at that and understand that very carefully. So I hope that you
+
+317
+00:38:58,720 --> 00:39:05,200
+ found this lecture useful. I think the next thing we're going to talk about is how dictionaries
+
+318
+00:39:05,200 --> 00:39:12,320
+ changed from Python 1 through 3.6 all the way up through Python 3.7, because the dictionaries did
+
+319
+00:39:12,320 --> 00:39:27,520
+ change and got a lot better. So we'll talk about that soon. Cheers.
+

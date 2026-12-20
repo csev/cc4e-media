@@ -1,0 +1,254 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.840
+ so now we're going to talk about a hashed base implementation of our map and this is the answer
+
+00:00:05.840 --> 00:00:10.480
+ to the world's most common programming interview question but we're going to do hash maps and then
+
+00:00:10.480 --> 00:00:15.760
+ tree maps tree maps are harder so hash maps turn out to be beautifully simple and that's
+
+00:00:15.760 --> 00:00:21.840
+ kind of the reason that everyone likes these as interview questions because the interviewer
+
+00:00:21.840 --> 00:00:25.680
+ can remember the answer a tree map they might have trouble remembering and so
+
+00:00:26.720 --> 00:00:32.000
+ it's the perfect thing in an interview to say draw me a hash map because they know they still
+
+00:00:32.000 --> 00:00:35.840
+ remember the answer from when they went to school they'd have to do a little review to get the tree
+
+00:00:35.840 --> 00:00:41.440
+ map right so here we go so let's talk a little bit about our hash map implementation it's got
+
+00:00:41.440 --> 00:00:45.600
+ a weird order and once you see the data structure internally it'll be clear why there's a weird
+
+00:00:45.600 --> 00:00:51.760
+ order it is like a python 2 dictionary and it's like a java hash map it's very similar to both
+
+00:00:51.760 --> 00:00:57.280
+ of these things i'm guessing the code we're going to write is very similar to when when ghido made
+
+00:00:57.280 --> 00:01:03.200
+ his first dictionary it's going to have extremely fast insert and looked up just like python 2
+
+00:01:03.200 --> 00:01:09.200
+ dictionaries and java hash maps it's going to be iterable like javas python 2 dictionaries and javas
+
+00:01:09.200 --> 00:01:17.280
+ hash maps and it builds on linked lists surprisingly it's really easy to build a hash lit hash map if
+
+00:01:17.280 --> 00:01:25.040
+ you understand linked lists and so it's it's covered in chapter 6.5.1 and 6.6 in Kernighan and richey
+
+00:01:25.040 --> 00:01:34.400
+ 6.5.2 is literally the hardest part of the book and that's why we kind of start with 6.6 and then
+
+00:01:34.400 --> 00:01:40.880
+ kind of go back to 6.5 okay so let's take a look at our data structures and how we're going to go
+
+00:01:40.880 --> 00:01:47.520
+ from the list map to the hash map so our our our list map is pretty simple we've got the entries
+
+00:01:47.520 --> 00:01:52.880
+ in the map which are key value which we've decided is going to stay public we've got the
+
+00:01:52.880 --> 00:01:58.560
+ prev in the next for the MapEntry which is just you know we're going to link these things together
+
+00:01:58.560 --> 00:02:03.840
+ and then the list map itself it's got a head and it's got a tail and maybe a count and a few other
+
+00:02:03.840 --> 00:02:10.240
+ things and then the methods etc because we've done encapsulation so the HashMapEntry if you look at
+
+00:02:10.240 --> 00:02:16.320
+ it it's pretty much identical and that's because the entries in a hash map are just part of a link
+
+00:02:16.320 --> 00:02:23.280
+ list the key to the hash map is there's multiple linked lists and we see that in struct hash map
+
+00:02:23.280 --> 00:02:28.480
+ and underscore buckets is how many buckets we have in a more sophisticated hash map implementation
+
+00:02:28.480 --> 00:02:33.920
+ we would have the number of buckets grow as size grew and the list got too long but we're going
+
+00:02:33.920 --> 00:02:39.760
+ to keep that so that's called rehashing and we're going to keep that out of our conversation
+
+00:02:39.760 --> 00:02:43.360
+ so but we're going to have a number of buckets and in this case it's going to be eight so those
+
+00:02:43.360 --> 00:02:49.040
+ are called hash buckets and then we're going to have heads plural we're going to have eight of
+
+00:02:49.040 --> 00:02:56.480
+ them and tails eight of them but within a particular head and a tail it really is a hash map so as you're
+
+00:02:56.480 --> 00:03:02.800
+ writing the code for the hash map go back to the list map i mean literally copy the list map code
+
+00:03:02.800 --> 00:03:06.800
+ and then change the singular to plural and you'll see some of the things i show you
+
+00:03:06.800 --> 00:03:12.720
+ in the actual code so if we look at how a list map looks it's got a head and it's got a bunch
+
+00:03:12.720 --> 00:03:16.480
+ of entries that have previews and next i'm not even showing the previews in the arrows i'm just
+
+00:03:16.480 --> 00:03:21.040
+ showing the next but assume there's always previews there because it's a way for us to link things in
+
+00:03:21.040 --> 00:03:27.680
+ but if you look at the hash map so you take the actual key you run it through a hash function
+
+00:03:27.680 --> 00:03:34.640
+ which creates some big number no matter how but it is just a number no matter how long the key is
+
+00:03:34.640 --> 00:03:39.520
+ it can be one character or two thousand characters eventually the hash runs a calculation that gives
+
+00:03:39.520 --> 00:03:44.800
+ us back a number sort of a pseudo random number that has you know equally likely and there's a
+
+00:03:44.800 --> 00:03:49.920
+ whole science of hashing and then we take a modulo and in this case we have four buckets so we take
+
+00:03:49.920 --> 00:03:57.840
+ this hash calculation modulo four and that gives us a number from zero through three and with that
+
+00:03:57.840 --> 00:04:06.080
+ number we pick the linked list and then we add it to the linked list just as if we were doing
+
+00:04:06.080 --> 00:04:10.880
+ this with a linked list so the moment once we've done the hash and we picked a bucket
+
+00:04:10.880 --> 00:04:19.120
+ it really is exactly the same as a linked list so a hash map with four buckets is the same
+
+00:04:19.120 --> 00:04:25.680
+ as four linked lists and you pick the linked list by the hash computation and that's computation is
+
+00:04:25.680 --> 00:04:31.440
+ deterministic and predictable so wherever we put d it's going to be in bucket one and we can look
+
+00:04:31.440 --> 00:04:36.720
+ it up in bucket one we can store it in bucket one etc and so if we're inserting m equals 90
+
+00:04:36.720 --> 00:04:41.760
+ that's going to hash into into bucket two and we're going to put it in that that linked list
+
+00:04:41.760 --> 00:04:48.480
+ okay so it is beautifully simple now what is a hash calculation this is actually from my
+
+00:04:49.200 --> 00:04:58.400
+ postgres for everybody course basically the hash maps large data items to a single a single number
+
+00:04:58.400 --> 00:05:04.880
+ basically and these are called hash values so the whole concept of a hash function when used with a
+
+00:05:04.880 --> 00:05:13.440
+ modulo in this case i've got 16 modulo 16 in this picture it maps a big string into some fixed number
+
+00:05:13.440 --> 00:05:18.240
+ of buckets and often the buckets are power of two but they don't have to be it's really a modulo
+
+00:05:18.240 --> 00:05:25.200
+ operation and so there's a whole there's a whole science of hashing and hash functions and it turns
+
+00:05:25.200 --> 00:05:31.280
+ out the hashing and hash functions are a big part of security and digital signatures and all that
+
+00:05:31.280 --> 00:05:38.880
+ stuff and so there is there are people who spend their whole lives researching how to build good
+
+00:05:38.880 --> 00:05:44.720
+ hash functions and so there's this sha 256 compression function you can go look it up
+
+00:05:45.360 --> 00:05:50.800
+ you can see what's going on here is like the arrows are shifting and the plus with a circle
+
+00:05:50.800 --> 00:05:56.880
+ is exclusive or's and they sort of both show you the shifting and the exclusive or and they
+
+00:05:56.880 --> 00:06:01.840
+ give you a diagram of all these things and they shift and exclusive or yada yada and they're taking
+
+00:06:01.840 --> 00:06:09.840
+ the pieces of a value it's computed in a loop and updated and what they're showing you is what happens
+
+00:06:11.040 --> 00:06:18.240
+ each iteration through the loop and so the idea is is we are going to take a string string array
+
+00:06:18.240 --> 00:06:25.520
+ and we're going to take a number of buckets and the idea of a hash is it is just some
+
+00:06:25.520 --> 00:06:31.120
+ integer number and we're going to go through each of the items each of the characters in the string
+
+00:06:31.120 --> 00:06:37.840
+ that's the four star star star plus plus and we're going to take the current value of hash
+
+00:06:37.840 --> 00:06:43.360
+ in this case we're going to shift it three to the left and then we're going to exclusive or
+
+00:06:43.360 --> 00:06:49.120
+ with the character we're looking at so you can say shift three exclusive or shift three exclusive
+
+00:06:49.120 --> 00:06:55.360
+ or so you can think of it as like an accumulation but the exclusive or is a nice form of accumulation
+
+00:06:55.360 --> 00:07:03.680
+ in that it it increases the randomness the pseudo randomness of this thing and so exclusive or just
+
+00:07:03.680 --> 00:07:10.640
+ turns out to be a super valuable calculation and so this loop is going to run so many times and so
+
+00:07:10.640 --> 00:07:15.680
+ we're going to print it out you're going to see the hex if we're just taking the letters hi you
+
+00:07:15.680 --> 00:07:21.200
+ can see kind of the internal hash value growing and changing and you kind of see it going from
+
+00:07:21.200 --> 00:07:28.880
+ right to left as it sort of grows and there's new data being put in bitwise it's a bit you know bit
+
+00:07:28.880 --> 00:07:35.200
+ exclusive or but at the very end it says return hash percent buckets which takes the modulo
+
+00:07:35.200 --> 00:07:40.000
+ operator of the number of buckets and in this case i'm going to be using eight buckets just
+
+00:07:40.000 --> 00:07:45.680
+ to run the hash function right give me the bucket for this string so you can see me running different
+
+00:07:45.680 --> 00:07:51.760
+ things on the right hand side and getting back the ultimate final bucket so high goes in bucket one
+
+00:07:51.760 --> 00:07:59.120
+ hello goes in bucket seven and world goes into bucket four this is this is really inspired by
+
+00:07:59.120 --> 00:08:04.400
+ you know the the shifting and the masking but i've simplified it so you can kind of see what's going
+
+00:08:04.400 --> 00:08:10.320
+ on and in our particular hash it's it's good enough for our purposes but it's probably going
+
+00:08:10.320 --> 00:08:15.200
+ to have collisions when treated against a whole series of random data it's not going to be as
+
+00:08:15.200 --> 00:08:23.600
+ good and that's where a fancy hash like shot 256 would be helpful so now that we understand
+
+00:08:23.600 --> 00:08:29.520
+ the basic data structures and how hashing functions work let's up next we're going to
+
+00:08:29.520 --> 00:08:48.560
+ take a look at actually building a hash map or at least adapting our list map and turning it into a hash map
+

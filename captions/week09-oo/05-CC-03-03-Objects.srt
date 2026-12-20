@@ -1,0 +1,360 @@
+1
+00:00:00,000 --> 00:00:04,000
+ So now what we're going to do is we're going to try to build objects in C.
+
+2
+00:00:04,000 --> 00:00:08,000
+ C doesn't have object-oriented support, so in a sense we're going to do it by writing functions
+
+3
+00:00:08,000 --> 00:00:13,000
+ and using structures and pointers, etc. So we're kind of answering the question about
+
+4
+00:00:13,000 --> 00:00:20,000
+ how was Python's object-oriented layer layered on top of a C structure?
+
+5
+00:00:20,000 --> 00:00:25,000
+ So we can kind of put ourselves in the position of Guido van Rossum as he was building
+
+6
+00:00:25,000 --> 00:00:31,000
+ Python in 1991 and say how are we going to make this syntax work?
+
+7
+00:00:31,000 --> 00:00:37,000
+ How are we going to, in C, which is underneath all of this, how can we make this syntax work?
+
+8
+00:00:37,000 --> 00:00:41,000
+ And so this is just review, you know, we've got class point, we've got a constructor,
+
+9
+00:00:41,000 --> 00:00:47,000
+ takes two parameters, self is our instance pointer, and we've got dump and we've got origin,
+
+10
+00:00:47,000 --> 00:00:52,000
+ and then if we look at the main program, we create a new point, call the constructor,
+
+11
+00:00:52,000 --> 00:00:58,000
+ we can see that point.dump, that is the function name dump inside a point,
+
+12
+00:00:58,000 --> 00:01:03,000
+ but then we've also got to pass the instance in, or the shortcut syntax,
+
+13
+00:01:03,000 --> 00:01:12,000
+ and so the pt.origin() that is kind of paying more homage to the way C++ would have called methods,
+
+14
+00:01:12,000 --> 00:01:15,000
+ and then of course the del operator at the end.
+
+15
+00:01:15,000 --> 00:01:25,000
+ So let's build ourselves some code in C. We are building, in effect, a point object in C.
+
+16
+00:01:25,000 --> 00:01:30,000
+ So we're going to just start with a structure, and the structure is going to be point,
+
+17
+00:01:30,000 --> 00:01:36,000
+ and there's some instance variables, we're going to just allocate a double x and a double y inside of it.
+
+18
+00:01:36,000 --> 00:01:42,000
+ But then the methods are kind of weird. We are going to take the del method, the dump method,
+
+19
+00:01:42,000 --> 00:01:47,000
+ and the origin method, and we're going to define them as pointers to functions.
+
+20
+00:01:47,000 --> 00:01:55,000
+ So void open paren star del close paren open paren construct point star self close paren semicolon.
+
+21
+00:01:55,000 --> 00:02:02,000
+ The void is the return type of this function. Star del means a function named del that the code is not here,
+
+22
+00:02:02,000 --> 00:02:08,000
+ but this points to a function somewhere else, and then the construct point star self,
+
+23
+00:02:08,000 --> 00:02:14,000
+ that's the first parameter. And so construct point star self is the fact we're going to have one parameter,
+
+24
+00:02:14,000 --> 00:02:18,000
+ it's going to be named self, and it is a pointer to a structure.
+
+25
+00:02:18,000 --> 00:02:25,000
+ And we've got something similar to dump. The origin is pretty much the same, except it's got a return value.
+
+26
+00:02:25,000 --> 00:02:31,000
+ And so that now is a structure. This is C, so the structure is going to allocate one double,
+
+27
+00:02:31,000 --> 00:02:37,000
+ two doubles, which should be eight bytes each, and then three pointers, which is eight bytes each,
+
+28
+00:02:37,000 --> 00:02:42,000
+ so we've got eight times five, that's going to be 40 bytes. It's not a dynamic structure,
+
+29
+00:02:42,000 --> 00:02:47,000
+ it is exactly 40 bytes of allocation, because C structures are just memory.
+
+30
+00:02:47,000 --> 00:02:52,000
+ And so it's not like you can sort of throw more stuff in there. You've got to define it,
+
+31
+00:02:52,000 --> 00:02:55,000
+ you've got to define what type it is, and it's going to allocate space.
+
+32
+00:02:55,000 --> 00:03:01,000
+ We are going to use a naming convention for now, and we're going to create the dump function.
+
+33
+00:03:01,000 --> 00:03:07,000
+ And the dump function is going to take a self parameter, and we're going to name it point underscore dump.
+
+34
+00:03:07,000 --> 00:03:13,000
+ That's just a naming convention. And we're going to name the first parameter as it comes into our function,
+
+35
+00:03:13,000 --> 00:03:20,000
+ self, just like Python. We're going to print out object, point, at, and then percent P,
+
+36
+00:03:20,000 --> 00:03:26,000
+ which is the way we print a pointer out. So self is a pointer. X equals percent F, Y equals percent F.
+
+37
+00:03:26,000 --> 00:03:31,000
+ And then we're going to print out self, and self arrow X and self arrow Y.
+
+38
+00:03:31,000 --> 00:03:38,000
+ Now remember, that kind of looks like PHP, because self is a pointer to a structure, not a structure itself,
+
+39
+00:03:38,000 --> 00:03:46,000
+ so we use the arrow operator to both dereference self and then look up the attribute variable X.
+
+40
+00:03:46,000 --> 00:03:52,000
+ So if you look at the output, you see it's object, point, at, big long hex number for the address,
+
+41
+00:03:52,000 --> 00:03:59,000
+ and X equals four, Y equals five. And then we have the void point del, which is very similar.
+
+42
+00:03:59,000 --> 00:04:03,000
+ Construct point star self, so the first parameter to del is self.
+
+43
+00:04:03,000 --> 00:04:09,000
+ And all of the first parameters are always going to be self when we create these functions that we're going to treat as methods.
+
+44
+00:04:09,000 --> 00:04:14,000
+ And then we're going to free. All that's going to do is call free on the pointer where we originally allocated it.
+
+45
+00:04:14,000 --> 00:04:19,000
+ Then we're going to create the origin method, and again, take a single parameter self,
+
+46
+00:04:19,000 --> 00:04:25,000
+ and we're going to return the square root of self X times self X plus self Y times self Y,
+
+47
+00:04:25,000 --> 00:04:30,000
+ and that's going to have return value. And then we're going to go and do the constructor.
+
+48
+00:04:30,000 --> 00:04:36,000
+ And the constructor is going to return a pointer to a point, and it's called point new.
+
+49
+00:04:36,000 --> 00:04:41,000
+ We're going to sort of follow the new convention, and it's going to take two parameters, an X and a Y.
+
+50
+00:04:41,000 --> 00:04:49,000
+ So the first thing we've got to do is we've got to allocate the 40 bytes size of star P, which is a double, a double,
+
+51
+00:04:49,000 --> 00:04:54,000
+ two doubles and two pointers to functions, which I think I've got it right, it's 40 characters.
+
+52
+00:04:54,000 --> 00:04:58,000
+ And then we're going to set the, we'll get that address of 40 characters back,
+
+53
+00:04:58,000 --> 00:05:03,000
+ and we're going to set the X value to be X from the constructor, the Y value to Y from the constructor call.
+
+54
+00:05:03,000 --> 00:05:09,000
+ And then we're going to set the dump pointer to ampersand point dump.
+
+55
+00:05:09,000 --> 00:05:14,000
+ Now this is done on purpose where point dump is defined earlier in the file,
+
+56
+00:05:14,000 --> 00:05:19,000
+ and then put P origin is the same thing, point ampersand point origin.
+
+57
+00:05:19,000 --> 00:05:27,000
+ So in each object that we're creating, we are going to record the address of three in effect global functions, right?
+
+58
+00:05:27,000 --> 00:05:32,000
+ They're named point underscore, but these are just regular old functions in the global function namespace.
+
+59
+00:05:32,000 --> 00:05:35,000
+ Right now we're, you know, we don't have namespaces.
+
+60
+00:05:35,000 --> 00:05:42,000
+ We're in C, folks. We can't sort of do that fancy stuff, so we just use a naming convention to accomplish it.
+
+61
+00:05:42,000 --> 00:05:49,000
+ And then when we're done with the constructor, we do return P so that whatever is calling us gets their instance back.
+
+62
+00:05:49,000 --> 00:05:56,000
+ So P is the instance, but we are in the constructor allocating and filling the instance up with data.
+
+63
+00:05:56,000 --> 00:06:01,000
+ And it's just a struct. It's just 40 bytes of memory with some labels.
+
+64
+00:06:01,000 --> 00:06:10,000
+ So in the main code, we say struct point star PT equals point underscore new and then paren 4.0 comma 5.0.
+
+65
+00:06:10,000 --> 00:06:14,000
+ And this looks a lot like OO code, except it's not.
+
+66
+00:06:14,000 --> 00:06:18,000
+ We're using a struct, a pointer to a structure, and we're calling a global function called point new.
+
+67
+00:06:18,000 --> 00:06:23,000
+ We just happen to have named it in a way that looks a lot like object orientation.
+
+68
+00:06:23,000 --> 00:06:34,000
+ And so now what we can do is we can say PT arrow dump, which means go look up the dump variable inside the point object that's pointed to by PT and then call it.
+
+69
+00:06:34,000 --> 00:06:39,000
+ But we still have to pass in PT as that first parameter because that is self.
+
+70
+00:06:39,000 --> 00:06:48,000
+ That is the instance. So all these functions, dump, del, origin, all need to have as their first parameter self.
+
+71
+00:06:48,000 --> 00:06:55,000
+ And so PT dump looks up dump, but then we still have to put PT in as a parameter.
+
+72
+00:06:55,000 --> 00:07:02,000
+ And that syntax is going to do the same thing for PT arrow origin, open paren, PT close paren, and then to clean things up.
+
+73
+00:07:02,000 --> 00:07:08,000
+ And in this case, we need to, well, the program is done, but, you know, you need to free up allocated memory.
+
+74
+00:07:08,000 --> 00:07:12,000
+ So the memory is allocated in the constructor, 40 bytes is allocated in the constructor,
+
+75
+00:07:12,000 --> 00:07:18,000
+ and then those same 40 bytes are deallocated by calling free in the destructor.
+
+76
+00:07:18,000 --> 00:07:25,000
+ And so we, for all intents and purposes, there is, other than conceptually, there is no objects involved in this.
+
+77
+00:07:25,000 --> 00:07:28,000
+ There's structs, there's pointers, and there's functions.
+
+78
+00:07:28,000 --> 00:07:32,000
+ The fact that you can get a pointer to a function means that we've kind of imitated it.
+
+79
+00:07:32,000 --> 00:07:44,000
+ And again, I look at this as how Guido van Rossum actually was like facing this and thought to himself, how am I going to figure this out?
+
+80
+00:07:44,000 --> 00:07:48,000
+ How am I going to make it look like this is object orientation?
+
+81
+00:07:48,000 --> 00:07:54,000
+ So this is kind of probably some of the code looked a lot like this in the early days of Python.
+
+82
+00:07:54,000 --> 00:08:03,000
+ And then there was kind of a simple syntactic transformation layer in the Python sort of parsing to call these things with naming conventions.
+
+83
+00:08:03,000 --> 00:08:06,000
+ So you can do a lot of object orientation with naming conventions.
+
+84
+00:08:06,000 --> 00:08:11,000
+ And if you recall, C++ started as a language preprocessor.
+
+85
+00:08:11,000 --> 00:08:16,000
+ And so, again, you could almost look at this as how did C++ get built?
+
+86
+00:08:16,000 --> 00:08:26,000
+ Right? C++ had some OO syntax that then transformed the OO syntax into C code that looks a lot like this.
+
+87
+00:08:26,000 --> 00:08:29,000
+ Which is, oh, we got some functions. The functions have naming conventions.
+
+88
+00:08:29,000 --> 00:08:35,000
+ And we create a struct, and that struct has data in it, but it also has pointers to function in it.
+
+89
+00:08:35,000 --> 00:08:44,000
+ And we'll call the data the attributes, and we'll call the pointers to the functions the methods, and voila, we have object oriented programming.
+
+90
+00:08:44,000 --> 00:08:51,000
+ So up next, we're going to actually implement the Python string class, or at least a little bit of the Python string class.
+

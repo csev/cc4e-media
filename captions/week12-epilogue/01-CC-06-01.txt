@@ -1,0 +1,88 @@
+ Hello and welcome to the lecture in C programming for everybody that I call the epilogue and that's
+ because this lecture happened after the course was completely finished. I have a saying in my life
+ that basically says that when you think you are finished with a journey often that's when you
+ finally know where the journey actually begins and that applies in C programming for everybody
+ because C programming for everybody for me was a four and a half year project to create the book,
+ create the auto graders, create the lectures, get it up on Coursera, get it out on the internet,
+ etc. And so I just was going through the class and at some point I ran into chapter six of
+ Kernighan and Riitchi and I'm like what will some good examples to use, what are some good examples
+ that I can use that will be relevant to the students who perhaps have taken Python for
+ everybody and I'm like well why don't we just implement some Python classes we'll see how
+ complex they get and if they get if what works out well it talks about the concept of interfaces
+ and implementations you know and so so I think it worked out really really well and so as we
+ are going through chapter six of Kernighan and Riitchi I built us a Python string class and you
+ can go back and you can watch those other ones as an extendable character array with some chunking
+ where it would allocate some space and then fill that space up and as that space filled up it would
+ extend it and I made a list class and I used the linked list from Kernighan and Riitchi chapter
+ six if you recall I made an extra little bonus section 6.5.1 where I talked about linked list
+ explicitly because in the original Kernighan and Riitchi 1978 book and I believe it's the
+ same in the 84 and but I'm like I'm going to show you linked list first and so I added this little
+ piece to the the cannon the Kernighan and Riitchi cannon I added that I implemented the Python
+ dictionary using the technique of Kernighan and Riitchi 6.6 pretty much straight on when I built
+ the Python string class you'll notice that there's a structure that has a length and an alloc and the
+ alloc is how many characters we allocated and the length is how many of those we've used and we're
+ putting automatically a zero byte at the end of it as you add things together eventually you get
+ the length to be nine with a zero byte and the alloc is 10 which means we can't add the letter d
+ and so we realloc use realloc to extend it and make it be 20 and then we have space to put both
+ the letter d and the end of string we built the Python list class it was it was so natural to
+ just make it be a linked list and linked list has two structs one is the linked list itself that has
+ a head pointer and a tail pointer and a number of items that like lets us give back len when we
+ need to give len back but then every node we're going to just have a list of character strings or
+ character arrays and so we have a pointer to some to a character array and then we have a
+ pointer to the next and so when we sort of do our constructor we allocate the object and then we set
+ the head and the tail to null to indicate that the list is currently empty and set the count to zero
+ and we're done and then as we add things to the list right we have these pointers and we point to
+ the head to the beginning of the list the tail to the last item that we added and we store using
+ malloc the strings so that we get a pointer to a string that the list owns rather than the parameter
+ which doesn't belong to us and then we hook the next up and there's a little tricky stuff right if
+ the string is empty which means head is null then we just point head at the newly allocated node if
+ the tail is not null we take the last thing and point it to the one we just made and set tail to
+ new and then we allocate the string and then copy the text from the parameter into text and then we
+ store that as a pointer and then we update our count like if we add another one you have to
+ kind of graph the new one in beyond the tail so the tail instead of being null now points to the
+ one we just created the fun and then we update tail to point to that and then the next on that
+ one is zero because that's our way of ending the list and if we're going to iterate through
+ this list we start at the head look at the item then we go to next and then we'll look at that
+ item and then go to next and look at that item and go to next and it's null and we're done
+ again we were able to build a quite competent python list object from that and as you might
+ expect when we switch to building the dictionary class we just go into section 6.6 and go in and
+ make a hash table with buckets and it's uh literally the the hash the bucket based hash
+ map is probably the most common programming interview question it perhaps is less common
+ now because every no everyone knows that it's a programming interview question right and so you
+ know i i just figured of course the dictionary is going to be a set of buckets that are a set of
+ pointers to lists you know recall that hashes are some function that takes the key and creates a
+ large pseudo random number which means it's deterministic but it's widely distributed with
+ the idea of to limit collisions so john smith and joe smith hopefully will hash differently even
+ though they're very close right and so the way we did this again following kernegan and richey is
+ we use the key computed a hash which is a large integer generally but then we modulo it based on
+ the number of buckets and so the buckets are in a sense four linked lists and if we wanted to write
+ this code in a way we could have kind of used the list object and said here and and and and be a
+ little bit less repetitive but we just implemented the whole thing so if you look we start with a
+ struct kr dict which has a number of buckets it has four heads and four tails and a count
+ and so it's just heads and tails of the way you do link lists and if you look at the node we're
+ going to do key and value and i'm going to make it be a string key and an integer value again to
+ simplify right and the and the char star key is a pointer to a key that we're going to save and if
+ we look at the new operation we allocate the actual dictionary object we decide how many buckets we're
+ going to have the way i define struct kr dict it's just a four element array then we set them all to
+ null so that we know that they're empty because it's important to know if the heads and tails are
+ each of the link lists are are empty now one thing is this is doesn't have any expansion mechanism
+ and so i just wanted to keep it really simple to show you the data structure so i kind of like
+ punted on rehashing an expansion and then we set the count to zero and then we return it as we're
+ inserting things in right we use the hash to figure it out and then we simply have four link lists so
+ if you were to compare the kr list code to the kr dict code you would see that a lot of it looks
+ the same except we're starting with a head that has been chosen by a hash computation along with
+ modulo based on the number of buckets as i finished all that up and i finished the class up
+ i wondered i began to really wonder i looked i started looking at it less from a c and a knr
+ kerning and richey perspective and more from a python perspective and i'm like did i just
+ inadvertently do exactly what geeto van rossum did did geeto van rossum read this book like
+ most of us did in the 70s and 80s and did he just say you know what i'm going to make a list object
+ and it's going to be a linked list and i'm going to make a hash object and it's going to be a set
+ of buckets linked lists and buckets like everybody would do so i decided i would ask geeto if i could
+ come out to him and see him and talk to him about the influence that kerning and richey chapter six
+ had on his design of python and in particular was my guess because i didn't look at the python code
+ to do this i was really teaching kerning and richey chapter six and so up next we have the
+ first of two interviews with geeto asking about how he built his structures and whether or not
+ my structures that i had just guessed and assumed were even close and so we started the interview
+ with me handing him a copy of the kerning and richey c book which was signed and i left it with him
+ and saying you know skim through chapter six and tell me how chapter six affected
+ how you built the original version of python

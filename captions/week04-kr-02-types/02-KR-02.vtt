@@ -1,0 +1,953 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+ Welcome to Chapter 2, Types, Operators and Expressions.
+
+00:00:04.000 --> 00:00:08.000
+ So again, I'm not going to tell you everything. The book, I want you to read the book.
+
+00:00:08.000 --> 00:00:12.000
+ The book does a great job. I'm just going to call your attention to some things that
+
+00:00:12.000 --> 00:00:16.000
+ might seem a little bit weird if you're coming from a language like Python or
+
+00:00:16.000 --> 00:00:20.000
+ JavaScript or even PHP where things are objects
+
+00:00:20.000 --> 00:00:24.000
+ and you don't even notice it. You've been using objects your whole career and you didn't even
+
+00:00:24.000 --> 00:00:28.000
+ realize it. So we're going to talk about data types and storage allocation.
+
+00:00:28.000 --> 00:00:32.000
+ One of the things that you just got a part of what I love about teaching this
+
+00:00:32.000 --> 00:00:36.000
+ historical view on C is that we have to talk about storage allocation.
+
+00:00:36.000 --> 00:00:40.000
+ Float and Double worked out pretty well. Partly because
+
+00:00:40.000 --> 00:00:44.000
+ in the early days of C they did them all in software so they just made them easy and they made them work
+
+00:00:44.000 --> 00:00:48.000
+ well. They weren't expected to be fast. The things that
+
+00:00:48.000 --> 00:00:52.000
+ they wanted to be super fast were like the integer and byte data,
+
+00:00:52.000 --> 00:00:56.000
+ character data. Type conversion and then
+
+00:00:56.000 --> 00:01:00.000
+ there's a story that connects integer division in Python 2 and all that
+
+00:01:00.000 --> 00:01:04.000
+ pain of Python 3 and how division changed and why it was the way it was
+
+00:01:04.000 --> 00:01:08.000
+ and how that worked and again it has to do with performance and simple decisions that got
+
+00:01:08.000 --> 00:01:12.000
+ made sadly. Bitwise logical operations, we'll talk
+
+00:01:12.000 --> 00:01:16.000
+ about them. You're probably not going to use them but it's really important
+
+00:01:16.000 --> 00:01:20.000
+ in a historical context to understand why they were so thorough
+
+00:01:20.000 --> 00:01:24.000
+ and it really had to do with the fact that because of
+
+00:01:24.000 --> 00:01:28.000
+ word oriented computers switching to character oriented computers
+
+00:01:28.000 --> 00:01:32.000
+ all of us programmers were thinking in words and if we didn't see shifting and
+
+00:01:32.000 --> 00:01:36.000
+ masking and bitwise stuff we'd be like I can't program in this thing because a lot of our
+
+00:01:36.000 --> 00:01:40.000
+ work in those word oriented computers was masking and shifting and so
+
+00:01:40.000 --> 00:01:44.000
+ it's like we had to have it. We didn't use it as much
+
+00:01:44.000 --> 00:01:48.000
+ as we could have thought. So let's start with
+
+00:01:48.000 --> 00:01:52.000
+ division.
+
+00:01:52.000 --> 00:01:56.000
+ In the good old days we were
+
+00:01:56.000 --> 00:02:00.000
+ not worried too much about doing division and
+
+00:02:00.000 --> 00:02:04.000
+ if you were doing division and you cared about the division
+
+00:02:04.000 --> 00:02:08.000
+ you were probably doing it in floating point because you were doing scientific computing and you did that
+
+00:02:08.000 --> 00:02:12.000
+ on supercomputers. You didn't do that on general purpose computers. Unixer is really
+
+00:02:12.000 --> 00:02:16.000
+ designed for general purpose computers and in general purpose computers
+
+00:02:16.000 --> 00:02:20.000
+ you thought to yourself why is division that important?
+
+00:02:20.000 --> 00:02:24.000
+ I'm sure they made some decision somewhere. I do not know why.
+
+00:02:24.000 --> 00:02:28.000
+ It probably had to do with one of the computers they were working with had truncating division
+
+00:02:28.000 --> 00:02:32.000
+ in hardware and non-truncating division in software.
+
+00:02:32.000 --> 00:02:36.000
+ I don't know. Or rounding division or whatever. A lot of those
+
+00:02:36.000 --> 00:02:40.000
+ computers didn't even have fast floating point so some of the computers they were working on did all
+
+00:02:40.000 --> 00:02:44.000
+ the floating point in software and maybe they even did integer division in software
+
+00:02:44.000 --> 00:02:48.000
+ with loops and stuff. But we don't know.
+
+00:02:48.000 --> 00:02:52.000
+ I don't exactly know but they made this decision
+
+00:02:52.000 --> 00:02:56.000
+ to do integer division truncating.
+
+00:02:56.000 --> 00:03:00.000
+ And this was one of the biggest things of going from Python 2
+
+00:03:00.000 --> 00:03:04.000
+ to Python 3 that was the most painful. So Python 2
+
+00:03:04.000 --> 00:03:08.000
+ was like over 25 years old
+
+00:03:08.000 --> 00:03:12.000
+ and it wasn't that long after C that Python 2 was written.
+
+00:03:12.000 --> 00:03:16.000
+ Python 2 was written in C.
+
+00:03:16.000 --> 00:03:20.000
+ Python 2 to Python 3 transition was a big deal. It took a long time.
+
+00:03:20.000 --> 00:03:24.000
+ It took 12 years to get there. But Python 2 was like the greatest
+
+00:03:24.000 --> 00:03:28.000
+ thing ever except for a few things.
+
+00:03:28.000 --> 00:03:32.000
+ Because Python 2 was so related to C the strings in Python 2 natively were
+
+00:03:32.000 --> 00:03:36.000
+ ASCII not Unicode which meant it couldn't even do like
+
+00:03:36.000 --> 00:03:40.000
+ Spanish characters let alone Asian characters.
+
+00:03:40.000 --> 00:03:44.000
+ Print was part of the language and the programmers got a lot of help.
+
+00:03:44.000 --> 00:03:48.000
+ Like they got an automated code converter and syntax checkers
+
+00:03:48.000 --> 00:03:52.000
+ and they did all kinds of things where they would take certain libraries like the print function
+
+00:03:52.000 --> 00:03:56.000
+ and they would put it in Python 3 then we backported to Python 2 so you could
+
+00:03:56.000 --> 00:04:00.000
+ like switch from using the print statement to the print function. And there were lots
+
+00:04:00.000 --> 00:04:04.000
+ of things that made this transition as easy as possible. The one thing
+
+00:04:04.000 --> 00:04:08.000
+ that they really never could crack and we just had to
+
+00:04:08.000 --> 00:04:12.000
+ bite the bullet and get used to it was Python 2
+
+00:04:12.000 --> 00:04:16.000
+ turns integer and the division is truncated.
+
+00:04:16.000 --> 00:04:20.000
+ So if you do 3 divided by 4 is 0 in Python 2.
+
+00:04:20.000 --> 00:04:24.000
+ And in Python 3 is
+
+00:04:24.000 --> 00:04:28.000
+ integer 3 divided by integer 4 becomes floating point 0.75
+
+00:04:28.000 --> 00:04:32.000
+ because that's what calculators do.
+
+00:04:32.000 --> 00:04:36.000
+ And the Python 2 division truncated because it didn't seem like it mattered much
+
+00:04:36.000 --> 00:04:40.000
+ back in the 80s and C integer division truncated.
+
+00:04:40.000 --> 00:04:44.000
+ So three quarters in C was 0
+
+00:04:44.000 --> 00:04:48.000
+ and integer three quarters was 0 in C and so it was in Python
+
+00:04:48.000 --> 00:04:52.000
+ and 20 plus years later that was the one thing we couldn't
+
+00:04:52.000 --> 00:04:56.000
+ auto convert and Python 3 does it the way
+
+00:04:56.000 --> 00:05:00.000
+ Python does. So it's less of a problem
+
+00:05:00.000 --> 00:05:04.000
+ in C because C is actually a strongly typed language which means if I wanted to
+
+00:05:04.000 --> 00:05:08.000
+ say 3 over 4 I knew whether it was integers
+
+00:05:08.000 --> 00:05:12.000
+ or floats and I could force that.
+
+00:05:12.000 --> 00:05:16.000
+ In Python you just, what's the variable?
+
+00:05:16.000 --> 00:05:20.000
+ And so it imputes the variable type from the result of that expression.
+
+00:05:20.000 --> 00:05:24.000
+ Where C has got to declare X as a float or a double or an int
+
+00:05:24.000 --> 00:05:28.000
+ so when a C programmer writes a division they need to know, they know already
+
+00:05:28.000 --> 00:05:32.000
+ that they have to cast the values or use float constants to trigger type conversion
+
+00:05:32.000 --> 00:05:36.000
+ and expressions. So as you're looking through the chapters seeing these type conversions
+
+00:05:36.000 --> 00:05:40.000
+ and casting that's the kind of problem that was
+
+00:05:40.000 --> 00:05:44.000
+ solved but then Python simplified it and then made it really
+
+00:05:44.000 --> 00:05:48.000
+ kind of yucky and then they had to fix it.
+
+00:05:48.000 --> 00:05:52.000
+ It's better in Python 3 and most of you have just learned Python 3
+
+00:05:52.000 --> 00:05:56.000
+ so consider yourself lucky. So another
+
+00:05:56.000 --> 00:06:00.000
+ thing they talk about a lot and it has to do with as we start thinking about
+
+00:06:00.000 --> 00:06:04.000
+ storage allocation on a bit by bit basis
+
+00:06:04.000 --> 00:06:08.000
+ we tend to need to know how to represent and print things out
+
+00:06:08.000 --> 00:06:12.000
+ not just in base 10 and it really has to do with the fact that
+
+00:06:12.000 --> 00:06:16.000
+ base 8 and base 16 are better at printing out binary
+
+00:06:16.000 --> 00:06:20.000
+ data, raw data. 10 is the number like where
+
+00:06:20.000 --> 00:06:24.000
+ how many pizzas do you want? I want 16 pizzas or 22 pizzas.
+
+00:06:24.000 --> 00:06:28.000
+ It's our natural, the way we think, the way humans think. So to talk about
+
+00:06:28.000 --> 00:06:32.000
+ bases let's start by just reviewing what base 10 means. There is
+
+00:06:32.000 --> 00:06:36.000
+ the ones place and the tens place and of course later there's hundreds and thousands but
+
+00:06:36.000 --> 00:06:40.000
+ the 4 in 42 represents
+
+00:06:40.000 --> 00:06:44.000
+ 4 tens. So you can think of it as 4 times 10 which is 40
+
+00:06:44.000 --> 00:06:48.000
+ and then the ones place is 2 more. So 42
+
+00:06:48.000 --> 00:06:52.000
+ is 40 plus 2 which is kind of redundant. We do that
+
+00:06:52.000 --> 00:06:56.000
+ instinctively. So now let's take a look at base 8.
+
+00:06:56.000 --> 00:07:00.000
+ So 42 in base 10 is 52
+
+00:07:00.000 --> 00:07:04.000
+ in base 8. And what base 8 is really doing is it means that
+
+00:07:04.000 --> 00:07:08.000
+ the digits in the two places means something different. Meaning the
+
+00:07:08.000 --> 00:07:12.000
+ 5 and 52 represents an 8.
+
+00:07:12.000 --> 00:07:16.000
+ So there's 5/8 in this number that we're dealing with and 2/1s
+
+00:07:16.000 --> 00:07:20.000
+ and so 5 times 8 is 40 and 2 times 1 is
+
+00:07:20.000 --> 00:07:24.000
+ 2. And so converting from 52 base 8
+
+00:07:24.000 --> 00:07:28.000
+ to 52 base 10 we get to 42. And we used
+
+00:07:28.000 --> 00:07:32.000
+ base 8 and again base 8 lines up perfectly with base 2 because
+
+00:07:32.000 --> 00:07:36.000
+ 3 base 2 digits equals 1 base 8 digit.
+
+00:07:36.000 --> 00:07:40.000
+ And I did a lot of base 8 in the early days but base 16
+
+00:07:40.000 --> 00:07:44.000
+ is really the way we tend to do it now because it's a little more dense. The right most place
+
+00:07:44.000 --> 00:07:48.000
+ is still the ones. The next place is the 16s. So the 2 in the 16s
+
+00:07:48.000 --> 00:07:52.000
+ place represents 2 times 16 or 32. And then what's left
+
+00:07:52.000 --> 00:07:56.000
+ over is 10 which we represent with an A. And
+
+00:07:56.000 --> 00:08:00.000
+ 10 plus 32 is 42. Now the problem is, is we only
+
+00:08:00.000 --> 00:08:04.000
+ have digits 0 through 9. So by convention
+
+00:08:04.000 --> 00:08:08.000
+ 10 is A, 11 is B, 12 is C, 13 is D,
+
+00:08:08.000 --> 00:08:12.000
+ 14 is E, and 15 is F. F is all the 1s.
+
+00:08:12.000 --> 00:08:16.000
+ It's 4 1s. I know that. I just like 4 1s.
+
+00:08:16.000 --> 00:08:20.000
+ So I can convert hex from hex to base 2
+
+00:08:20.000 --> 00:08:24.000
+ like very, very quickly. And if I need to look at some
+
+00:08:24.000 --> 00:08:28.000
+ dump of some memory, I can dump it in hex and then I can, when I need to, I can
+
+00:08:28.000 --> 00:08:32.000
+ convert it to base 2. So just converting back and
+
+00:08:32.000 --> 00:08:36.000
+ forth between base 16 and base 2 is a bit of a trick.
+
+00:08:36.000 --> 00:08:40.000
+ And I don't really care if you do much of this. You can grab this
+
+00:08:40.000 --> 00:08:44.000
+ sample code and play with it. This is a conversion from base 10,
+
+00:08:44.000 --> 00:08:48.000
+ a base number like 1, 2, 3, 4, to base 8 and then base 16.
+
+00:08:48.000 --> 00:08:52.000
+ And the way this one does it is
+
+00:08:52.000 --> 00:08:56.000
+ it converts the number, in effect, from the left,
+
+00:08:56.000 --> 00:09:00.000
+ the rightmost number, up to the low digit, up to the
+
+00:09:00.000 --> 00:09:04.000
+ high digit. And so what you do is you use the modulo function.
+
+00:09:04.000 --> 00:09:08.000
+ And so you take your number, 1, 2, 3, 4, and you take it modulo 8,
+
+00:09:08.000 --> 00:09:12.000
+ and what's left over's remainder is 2. So that's the
+
+00:09:12.000 --> 00:09:16.000
+ far right number in the new one. And then you chop it off with
+
+00:09:16.000 --> 00:09:20.000
+ integer division. You chop that off and see
+
+00:09:20.000 --> 00:09:24.000
+ what's left. And that's 154. And you're accumulating the 2
+
+00:09:24.000 --> 00:09:28.000
+ in the converted number. And then you take the modulo of 154,
+
+00:09:28.000 --> 00:09:32.000
+ modulo 8, and you get 2. And then you chop off the next 8
+
+00:09:32.000 --> 00:09:36.000
+ with integer divide by 4 and you get 19.
+
+00:09:36.000 --> 00:09:40.000
+ So now your bottom two digits are 2, 2. And then you do
+
+00:09:40.000 --> 00:09:44.000
+ 19 modulo 8 and you get 3. And that next digit from the right is
+
+00:09:44.000 --> 00:09:48.000
+ a 3. Then you divide by 8, integer divide by 8, to get what's left over.
+
+00:09:48.000 --> 00:09:52.000
+ And that's below 8 and so that the fourth digit from the right
+
+00:09:52.000 --> 00:09:56.000
+ is a 2. So 1, 2, 3, 4 in base 8 is
+
+00:09:56.000 --> 00:10:00.000
+ 2, 3, 2, 2. And you can do the exact
+
+00:10:00.000 --> 00:10:04.000
+ same thing. The difference is you gotta look up the digits because
+
+00:10:04.000 --> 00:10:08.000
+ the base 16 needs the A, B, C, D, E, F. And so I make a little
+
+00:10:08.000 --> 00:10:12.000
+ string. Now we're talking Python here. And so we do
+
+00:10:12.000 --> 00:10:16.000
+ repeatedly modulo 16, integer divide by 16, modulo 16,
+
+00:10:16.000 --> 00:10:20.000
+ integer divide by 16, modulo 16, integer divide by 16.
+
+00:10:20.000 --> 00:10:24.000
+ And so we take 1, 2, 3, 4. And when we convert it to base 16,
+
+00:10:24.000 --> 00:10:28.000
+ it kind of comes up from the bottom as 2d4,
+
+00:10:28.000 --> 00:10:32.000
+ which we read 4d2. So that's just an algorithm that converts
+
+00:10:32.000 --> 00:10:36.000
+ these. You tend to use this modulo and that's how we can
+
+00:10:36.000 --> 00:10:40.000
+ convert from one base to another. Now it's not critical in
+
+00:10:40.000 --> 00:10:44.000
+ this class. We're not gonna spend a lot of time converting bases. But we just
+
+00:10:44.000 --> 00:10:48.000
+ need to be aware that because there was so much
+
+00:10:48.000 --> 00:10:52.000
+ awareness of how bits were stored,
+
+00:10:52.000 --> 00:10:56.000
+ we tended to print a lot of stuff out in hexadecimal or in base 8. And so
+
+00:10:56.000 --> 00:11:00.000
+ I just want you to know what those things are. So if you look, for
+
+00:11:00.000 --> 00:11:04.000
+ example, at the ASCII chart that we've already seen, you see that it shows us
+
+00:11:04.000 --> 00:11:08.000
+ that the letter A is 65, and in hex it's 41,
+
+00:11:08.000 --> 00:11:12.000
+ and in octal it's 101, and in base 2, or binary,
+
+00:11:12.000 --> 00:11:16.000
+ it's one and a bunch of zeros and a one. And so this is
+
+00:11:16.000 --> 00:11:20.000
+ just something that's making, you know, in the old days you had to be just much more aware
+
+00:11:20.000 --> 00:11:24.000
+ of the real bits inside the computer, and hex
+
+00:11:24.000 --> 00:11:28.000
+ and base 8, hex and octal, were better ways to sort of
+
+00:11:28.000 --> 00:11:32.000
+ know what the bits were. So there you go.
+
+00:11:32.000 --> 00:11:36.000
+ Now another thing that C
+
+00:11:36.000 --> 00:11:40.000
+ really was one of the early innovative language was byte addressable
+
+00:11:40.000 --> 00:11:44.000
+ computers, right? And so we don't
+
+00:11:44.000 --> 00:11:48.000
+ think much. Everything's a string, and we can look at the characters in the string.
+
+00:11:48.000 --> 00:11:52.000
+ But in the old days, before C
+
+00:11:52.000 --> 00:11:56.000
+ and the generation of computers that kind of triggered C,
+
+00:11:56.000 --> 00:12:00.000
+ we didn't have characters. You couldn't in the hardware
+
+00:12:00.000 --> 00:12:04.000
+ load a character. You could only load a word, and then you had to find the character within the
+
+00:12:04.000 --> 00:12:08.000
+ word. And the language that really was the immediate precursor
+
+00:12:08.000 --> 00:12:12.000
+ to C was the B language. And the difference was, is the B language was a
+
+00:12:12.000 --> 00:12:16.000
+ really cool low-level word-oriented language,
+
+00:12:16.000 --> 00:12:20.000
+ and then the C language came from B and became a byte-oriented language. And so
+
+00:12:20.000 --> 00:12:24.000
+ C sort of like said, we're going to do byte addressing.
+
+00:12:24.000 --> 00:12:28.000
+ So if I take a look at the way I had to do character
+
+00:12:28.000 --> 00:12:32.000
+ support in a CD6-6500, which is the
+
+00:12:32.000 --> 00:12:36.000
+ computer I was using in like 1975, 1976,
+
+00:12:36.000 --> 00:12:40.000
+ it was a scientific computer. It barely
+
+00:12:40.000 --> 00:12:44.000
+ cared about printing characters. It didn't even have lowercase.
+
+00:12:44.000 --> 00:12:48.000
+ It had 60-bit words and packed 6-bit uppercase characters
+
+00:12:48.000 --> 00:12:52.000
+ into those words. And it used a series of zeros
+
+00:12:52.000 --> 00:12:56.000
+ to fill it up. And so if I put the word "hello world"
+
+00:12:56.000 --> 00:13:00.000
+ into the CDC6500, it took two
+
+00:13:00.000 --> 00:13:04.000
+ words, and "hello" space W-O-R-L
+
+00:13:04.000 --> 00:13:08.000
+ was packed into the first word, and D was in the second one, and then we did
+
+00:13:08.000 --> 00:13:12.000
+ what was called zero-filling. The rest of those characters were all zeros,
+
+00:13:12.000 --> 00:13:16.000
+ the integer zero, zero, zero, zero, zero, zero, zero, zero.
+
+00:13:16.000 --> 00:13:20.000
+ And if I wanted to know what the fifth character of this two-word
+
+00:13:20.000 --> 00:13:24.000
+ string was, like the O, for example,
+
+00:13:24.000 --> 00:13:28.000
+ you would create a mask. And in that mask you would have zeros
+
+00:13:28.000 --> 00:13:32.000
+ where you wanted to get rid of stuff and ones where you wanted to copy stuff. So you
+
+00:13:32.000 --> 00:13:36.000
+ would take "hello world" and you'd run it through this mask with the bits in the
+
+00:13:36.000 --> 00:13:40.000
+ right position. And then you would get the O and all zeros
+
+00:13:40.000 --> 00:13:44.000
+ in the rest of the word. And then you would have to shift it half the way
+
+00:13:44.000 --> 00:13:48.000
+ down, because there were 10 characters, so you had to shift it five characters
+
+00:13:48.000 --> 00:13:52.000
+ to the right. And then you would have the letter O
+
+00:13:52.000 --> 00:13:56.000
+ in the bottom six bits of that word. And then I could write
+
+00:13:56.000 --> 00:14:00.000
+ an if statement. That's how I would say if the fifth character
+
+00:14:00.000 --> 00:14:04.000
+ is the letter O, I had to extract the fifth character by
+
+00:14:04.000 --> 00:14:08.000
+ hand. So you can imagine how happy I
+
+00:14:08.000 --> 00:14:12.000
+ was when I began to see programming languages that allowed me to use more of an
+
+00:14:12.000 --> 00:14:16.000
+ array syntax and say, "String sub five."
+
+00:14:16.000 --> 00:14:20.000
+ Or even in this case, zero, one, two, three, four, "String sub four." But I could treat
+
+00:14:20.000 --> 00:14:24.000
+ characters as an array. The notion of a character array for me in
+
+00:14:24.000 --> 00:14:28.000
+ 1977 was, "What? Why would you
+
+00:14:28.000 --> 00:14:32.000
+ you know, you couldn't do that, right?" And so we
+
+00:14:32.000 --> 00:14:36.000
+ you know, a whole generation
+
+00:14:36.000 --> 00:14:40.000
+ of programmers went, go through their entire career without
+
+00:14:40.000 --> 00:14:44.000
+ having to do any masking and shifting. So this chapter is going to talk to you about it.
+
+00:14:44.000 --> 00:14:48.000
+ And you might say, "Well, if C was so good at doing it for you
+
+00:14:48.000 --> 00:14:52.000
+ why did they show it?" And that is that people like me would not have
+
+00:14:52.000 --> 00:14:56.000
+ had respect for this language if it weren't for the fact that they had a good
+
+00:14:56.000 --> 00:15:00.000
+ masking and shifting because we were doing that all the time in these
+
+00:15:00.000 --> 00:15:04.000
+ word-oriented computers and word-oriented languages.
+
+00:15:04.000 --> 00:15:08.000
+ And just as C and Unix were making the world safe for
+
+00:15:08.000 --> 00:15:12.000
+ characters, then we had this other problem. And I'm only going to talk
+
+00:15:12.000 --> 00:15:16.000
+ a little bit about this. Just don't worry about
+
+00:15:16.000 --> 00:15:20.000
+ it. The concept of endianess. So
+
+00:15:20.000 --> 00:15:24.000
+ if you're loading words, do you
+
+00:15:24.000 --> 00:15:28.000
+ load them with the least significant digits first
+
+00:15:28.000 --> 00:15:32.000
+ or the most significant digits first? And
+
+00:15:32.000 --> 00:15:36.000
+ most computers
+
+00:15:36.000 --> 00:15:40.000
+ were big endian. And big endian to us
+
+00:15:40.000 --> 00:15:44.000
+ software developers made the most sense because that's how we thought it would lay out.
+
+00:15:44.000 --> 00:15:48.000
+ But it turns out that a few processors wanted to load
+
+00:15:48.000 --> 00:15:52.000
+ if they were going to do an add, they wanted to load the low end of the integer
+
+00:15:52.000 --> 00:15:56.000
+ first so they could start the addition while they're bringing in the high end. And they could overlap
+
+00:15:56.000 --> 00:16:00.000
+ the load and the add. And then
+
+00:16:00.000 --> 00:16:04.000
+ Intel, which in those days wasn't all that popular,
+
+00:16:04.000 --> 00:16:08.000
+ but they were so interested in the microprocessor performance that
+
+00:16:08.000 --> 00:16:12.000
+ they became little endian so that their loading and addition were fast.
+
+00:16:12.000 --> 00:16:16.000
+ And so we've been stuck with a lot of little endian microprocessors since
+
+00:16:16.000 --> 00:16:20.000
+ then and big endian and little endian. It's one of the harder
+
+00:16:20.000 --> 00:16:24.000
+ things to solve, really. It really is. And so I'm going to show you some code.
+
+00:16:24.000 --> 00:16:28.000
+ I really, all
+
+00:16:28.000 --> 00:16:32.000
+ I want you to do is feel sorry for those of us who had to figure out
+
+00:16:32.000 --> 00:16:36.000
+ little endian and big endian. And let me just give you an outline of what this
+
+00:16:36.000 --> 00:16:40.000
+ code is doing. I'm not going to walk through it in detail. It just
+
+00:16:40.000 --> 00:16:44.000
+ is kind of scary. And you're not even going to
+
+00:16:44.000 --> 00:16:48.000
+ understand most of this code until chapter 5. It's just
+
+00:16:48.000 --> 00:16:52.000
+ let's just talk a little bit about the bits and how masking and shifting
+
+00:16:52.000 --> 00:16:56.000
+ would have worked if we didn't have character arrays.
+
+00:16:56.000 --> 00:17:00.000
+ So what I'm doing in this program is I'm creating a character array.
+
+00:17:00.000 --> 00:17:04.000
+ The length of this character array is hello world plus 1 for the
+
+00:17:04.000 --> 00:17:08.000
+ terminator. H-E-L-L-O space W-O-R-L-D.
+
+00:17:08.000 --> 00:17:12.000
+ So 11 plus 1 should be 12 characters or
+
+00:17:12.000 --> 00:17:16.000
+ allocated. And then what I'm doing in this next line that says int
+
+00:17:16.000 --> 00:17:20.000
+ star S-I is I'm actually saying I want to take the same storage
+
+00:17:20.000 --> 00:17:24.000
+ and pretend it's an integer array. And so that's what that line
+
+00:17:24.000 --> 00:17:28.000
+ is. It takes the address of the beginning of the first character
+
+00:17:28.000 --> 00:17:32.000
+ and convert it from a pointer to a character
+
+00:17:32.000 --> 00:17:36.000
+ which is char S is a pointer to a character and have it be a pointer
+
+00:17:36.000 --> 00:17:40.000
+ to an integer. And again I'm sort of like jumping ahead in chapter 5. So I'm not
+
+00:17:40.000 --> 00:17:44.000
+ expecting to understand all this. I'm just making you aware of it.
+
+00:17:44.000 --> 00:17:48.000
+ So in those first two lines I've got
+
+00:17:48.000 --> 00:17:52.000
+ a character array and an integer
+
+00:17:52.000 --> 00:17:56.000
+ array. And this is a
+
+00:17:56.000 --> 00:18:00.000
+ 32 bit integer and so that means that
+
+00:18:00.000 --> 00:18:04.000
+ the characters are stuck into 32 bit integers
+
+00:18:04.000 --> 00:18:08.000
+ in a little endian way. And so
+
+00:18:08.000 --> 00:18:12.000
+ if you look that means that if you just look at
+
+00:18:12.000 --> 00:18:16.000
+ memory from left to right that the
+
+00:18:16.000 --> 00:18:20.000
+ lowest of the first four which is 32 bits
+
+00:18:20.000 --> 00:18:24.000
+ the first character that comes out is the L.
+
+00:18:24.000 --> 00:18:28.000
+ And you can see the little endian which in
+
+00:18:28.000 --> 00:18:32.000
+ your mind thinks it should be shifted but that's because this is running on a little endian computer.
+
+00:18:32.000 --> 00:18:36.000
+ And different computers will give you different results. And this is a little endian
+
+00:18:36.000 --> 00:18:40.000
+ example. And so you can see
+
+00:18:40.000 --> 00:18:44.000
+ with masking and shifting where
+
+00:18:44.000 --> 00:18:48.000
+ I'm going to try to get the E out which would normally
+
+00:18:48.000 --> 00:18:52.000
+ be the second character but it's kind of the second from the bottom of the first integer.
+
+00:18:52.000 --> 00:18:56.000
+ And so what I do is I make a mask and
+
+00:18:56.000 --> 00:19:00.000
+ I'm going to print this out. I take FF which is
+
+00:19:00.000 --> 00:19:04.000
+ 8 bits of 1s and then I shift it up 8 characters to the left
+
+00:19:04.000 --> 00:19:08.000
+ and you can see that in the printout. And then I mask out
+
+00:19:08.000 --> 00:19:12.000
+ that character which is the E. But then
+
+00:19:12.000 --> 00:19:16.000
+ it's in the wrong position and then I have to take that masked result and I have to
+
+00:19:16.000 --> 00:19:20.000
+ shift it back down 8 so that it's in the bottom part.
+
+00:19:20.000 --> 00:19:24.000
+ So now I can check to see what that letter is. This is how I would pull
+
+00:19:24.000 --> 00:19:28.000
+ out the second character of a string so I could check to see if it's an E.
+
+00:19:28.000 --> 00:19:32.000
+ Because I can't compare directly the second character of string.
+
+00:19:32.000 --> 00:19:36.000
+ And Python you're like why are we doing this? And that's why
+
+00:19:36.000 --> 00:19:40.000
+ you build a string class instead of use a character array for this.
+
+00:19:40.000 --> 00:19:44.000
+ And I've made it even worse by like starting with taking a character array
+
+00:19:44.000 --> 00:19:48.000
+ and viewing it as an integer array and then playing with the integers.
+
+00:19:48.000 --> 00:19:52.000
+ So
+
+00:19:52.000 --> 00:19:56.000
+ you don't have to understand this. Just
+
+00:19:56.000 --> 00:20:00.000
+ be thankful that you use Python and if
+
+00:20:00.000 --> 00:20:04.000
+ you don't use Python you use C and whether it's a big endian or a little endian
+
+00:20:04.000 --> 00:20:08.000
+ machine you can treat an array of characters as an array of characters
+
+00:20:08.000 --> 00:20:12.000
+ and you can get the third one or the fifth one with
+
+00:20:12.000 --> 00:20:16.000
+ a square bracket notation.
+
+00:20:16.000 --> 00:20:20.000
+ Storage allocation, storage allocation, storage allocation.
+
+00:20:20.000 --> 00:20:24.000
+ So a summary of this lecture is we talked about number base conversion.
+
+00:20:24.000 --> 00:20:28.000
+ We talked a little bit about division. Why the Python 2 integer division happened.
+
+00:20:28.000 --> 00:20:32.000
+ I don't really have a really good answer for that. Concept of
+
+00:20:32.000 --> 00:20:36.000
+ integers and words and bytes and masking and shifting and characters.
+
+00:20:36.000 --> 00:20:40.000
+ Just because these topics are covered in this chapter and they will feel very foreign
+
+00:20:40.000 --> 00:20:44.000
+ to you and unnatural. But just give them a shot. Read through them.
+
+00:20:44.000 --> 00:20:48.000
+ Understand them and they'll make sense later.
+
+00:20:48.000 --> 00:20:52.000
+ Later we're going to learn about structures and pointers
+
+00:20:52.000 --> 00:20:56.000
+ and addresses advancing and stuff like that. It'll all make a lot more sense
+
+00:20:56.000 --> 00:21:00.000
+ coming up.
+
+00:21:00.000 --> 00:21:04.000
+ [music]
+
+00:21:04.000 --> 00:21:08.000
+ [music]
+

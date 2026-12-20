@@ -1,0 +1,99 @@
+ Hello and welcome to a code walkthrough for C programming for everybody. The
+ code we're walking through is some of the epilogue code where we're comparing
+ kind of what I did in my chapter 6 Kernighan and Riitchie stuff to what
+ Guido tells us was the Python 1 and then later the Python 3.7 approach to
+ dictionaries, lists, and strings. So what I'm going to go through right in this one
+ is the string. So let's take a look at that code. This is basically the code
+ that is the string code. Now the pattern that I'm using here is a chunked array
+ of characters and so like like if you look at it the string has some data but
+ what we're adding for this particular one was something that Guido was very
+ obsessed with in the early Python version again from ABC and the idea is
+ is that we use this thing called reference counting and it means that if
+ you sort of assign something you don't always have to copy all the data you can
+ kind of copy a pointer instead but then you have to be careful that reference
+ count because the del operation has to know when the reference count goes
+ to zero. So this pretty much looks like the code that I wrote sort of based on
+ the KNR for the KNR book to implement it with some reference counting and the
+ easiest thing to do is look at the main code here and so we create a new string
+ we dump it we add an H character we dump it we add LO world as a string and we
+ dump it and and then we're going to set it to a new value but then here's the
+ new part right here we're going to create this assignment and so this we're
+ creating a we have a variable called X which is a pointer to a P1STR and we
+ have a variable called Y which is also a pointer to a P1STR so what this is is
+ this is P1STR underscore assign and we're passing in a pointer and so what's
+ going to happen here is this is like going to increment the reference count
+ you're going to see this it's going to increment the reference count because now
+ we're going to have two variables X and Y that are literally pointing to the same
+ string so let's let's even run this code okay and so I've got I've got it run
+ here and so what we see in that last bit when we make a all the top bit here is
+ all on the string X but the interesting part here is where we say string X
+ equals a completely new string and we're pointing out the location in memory that
+ that is and then after the assignment statement we see string Y equals a
+ completely new string and it's at the same location but what we've done is we
+ have incremented the reference count then if you look at the main code we
+ del X which was the original P1STR del X which is the original one and all we do
+ is we decrement the reference count but don't we don't actually deallocate data
+ and then we still have the string Y we shouldn't have the string X but then
+ what happens when we delete Y at the very end here P1STR underscore del open
+ print Y closed print then it actually frees the data okay and so the idea is
+ we can copy a reference without copying all the data have X pointing to it Y
+ pointing to it with a reference count of 2 and then we can free either X or Y
+ that'll instead of throwing away the data that decrements the reference count
+ so let's just sort of take a bit of a look now most of this is the same as
+ what we covered like if we look at let's look at sort of the the constructor P1
+ STR new we allocate a buffer we allocate the object and then we allocate 10 bytes
+ and we tell it that it's 10 long and we put a new line an end of string in there
+ and we set the reference count to 1 so as soon as we create it we assume that
+ this new is going to be assigned into a variable and then we make the reference
+ count be 1 and so let if you look at the land and the dump and the etc use and
+ you look at the append we see the append is pretty much a clone of what I did
+ where you know if we don't have enough space we allocate another block of 10
+ as Guido calls this chunking in the video and then we reallocate it and then
+ we've got 10 more and so we can stick our character in to the end of it and
+ add one to it and then we we null terminate the string so that code is
+ identical to what I did in the Carnegie and Ritchie book and and so let's look
+ at the assign code so this is the interesting thing where P1 stir
+ underscore assign we have one pointer and we're going to return this pointer
+ so we have two variables pointing to the same block of dynamically allocated
+ memory so when we're doing this assignment statement in effect y equals
+ X inside the object we don't need to worry too much about Y or X but we do
+ need to know that we are now referenced two places so every time we reference at
+ a second or third reference we just add one to the reference count so self arrow
+ refs plus plus and then we return it so then if we look at the code in the main
+ program where we're saying struct P1 str star y equals P1 str underscore
+ assign X we could have said y equals X but we wanted to record the fact that
+ we've added a reference so that we know that that has reference count of two so
+ we don't inadvertently free the wrong thing and then the only other place that
+ this gets interesting is in the Dell method so if we go into the Dell method
+ what's cool about this and this is where reference counts and so we in our main
+ code we just if we're we don't we delete Y with an underscore Dell method we
+ delete X we can do all that stuff and it's inside the object where these
+ reference counts are being resolved and so what's cool about this is we're
+ saying okay we're gonna Dell X which was the original thing that we assigned it
+ into and if the reference are greater than one we don't actually free any data
+ we just decrement the reference count and we're done and so that's where we
+ see in the output we see decrementing reference and you see all these addresses
+ are the same 0 6 0 X 6 0 blah blah blah 9 1 C 0 okay and so they're they're
+ being decremented so the first free decrements it and that goes from 2 to
+ 1 in this case because we the underscore assign incremented it and then the
+ underscore Dell decremented it but then when we get the ref count to 1 that
+ means we're in effect freeing the last reference so it prints out freeing
+ reference and you can see it says freeing we're actually freeing the data
+ and so that's where we do the free of self data and then we free the the self
+ to get rid of it which is the code we did before and so the real essence of
+ this code is the the obsession that this this code is the obsession with reference
+ counting and that has to do with the fact that you want to be able to point
+ multiple places to the same string without wasting extra memory just to
+ make a bunch of copies for no real purpose so when you're when you're kind
+ of making a copy that points to the original then you have to increment the
+ reference count and decrement it and so in the rest of these sample code I will
+ not add reference counting to it because we're just going to look at the
+ underlying data structures but it's really important to understand that
+ reference counting was essential to the ABC implementation and Guido's C plus
+ plus implementation and Python 1.0 is implementation was all about reference
+ counting to save very scarce memory so that you could point to the same string
+ many times and the reference counts could get very high especially strings
+ that were constants so reference counting is important and this is just
+ you can take a look at this code and compare it to the KR code that I built
+ reference counting is important part of Python
+ (piano music)

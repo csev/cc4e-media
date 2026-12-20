@@ -1,0 +1,564 @@
+1
+00:00:00,000 --> 00:00:04,640
+ so now we're going to dive into the notion of abstractions we're going to take an interface
+
+2
+00:00:04,640 --> 00:00:09,840
+ and kind of compare it across a number of different languages we're going to call this
+
+3
+00:00:09,840 --> 00:00:16,400
+ abstraction a map a map is a common term that we use kind of abstractly to describe key value
+
+4
+00:00:16,400 --> 00:00:21,760
+ collections and each different language tends to have a different name for that c++ they actually
+
+5
+00:00:21,760 --> 00:00:26,880
+ call it a map python calls it a dictionary java also calls it a map but with an uppercase
+
+6
+00:00:26,880 --> 00:00:32,800
+ and a php we call it arrays and in javascript they're actually objects and then we're going to
+
+7
+00:00:32,800 --> 00:00:37,920
+ look at the iterator pattern as an abstraction for looping across multiple implementations
+
+8
+00:00:37,920 --> 00:00:43,600
+ so let's take a look at some sample python code that's playing with a dictionary class so we
+
+9
+00:00:43,600 --> 00:00:50,000
+ created dictionary at the very beginning then we filled up with some key value pairs and so
+
+10
+00:00:50,000 --> 00:00:54,880
+ you'll notice that like d sub z equals eight and d sub z equals one that's got to be a replacement
+
+11
+00:00:54,880 --> 00:01:01,600
+ so so there's no eight in there after that second uh replacement we then print it then we do a get
+
+12
+00:01:01,600 --> 00:01:07,520
+ of z to see if it's there and then we do a get of x and it's not there so we see x equals 42 when
+
+13
+00:01:07,520 --> 00:01:15,200
+ it executes then we say give me an iterator of the items in this dictionary and so what that
+
+14
+00:01:15,200 --> 00:01:21,280
+ basically is going to do is an is the iterator itself is not a list an earlier version like python
+
+15
+00:01:21,280 --> 00:01:27,280
+ 2 when you asked for the items you tended to get a fully filled out list but that's a waste of memory
+
+16
+00:01:27,280 --> 00:01:33,600
+ so the iterator is simply a data structure that is keeping track of where in the list we are and then
+
+17
+00:01:33,600 --> 00:01:39,040
+ we call it next over and over and over to advance through the iterator so we don't have to make
+
+18
+00:01:39,040 --> 00:01:45,200
+ complete copy of all the data we just have a little pointer that advances through so items
+
+19
+00:01:45,920 --> 00:01:51,200
+ is a relatively small data structure i mean it doesn't include all the data in the dictionary it
+
+20
+00:01:51,200 --> 00:01:58,080
+ just is itself a pointer to something it's all internal remember abstraction is like hey i can
+
+21
+00:01:58,080 --> 00:02:03,440
+ give you the next thing internally there's pointers and all kinds of crazy things inside these
+
+22
+00:02:03,440 --> 00:02:09,440
+ iterators which we shall soon see so if you print out items you will see that it's like an item
+
+23
+00:02:09,440 --> 00:02:15,200
+ iterator for dictionaries that's what that class dict item iterator is telling us but then we can
+
+24
+00:02:15,200 --> 00:02:22,240
+ call the next function which is built into python and say hey iterator do your job and hand me back
+
+25
+00:02:22,240 --> 00:02:29,840
+ the next thing or if we've let reach the end of the dictionary false now come in any order these
+
+26
+00:02:29,840 --> 00:02:37,280
+ have any order dictionaries of course but we get back the entry or we get back false so we say while
+
+27
+00:02:37,280 --> 00:02:44,160
+ entry then we print the entry and then we say hey give me the next one and then loop up to the top
+
+28
+00:02:44,160 --> 00:02:49,120
+ and when it becomes false we're all done and so what you see because this is an order dictionary
+
+29
+00:02:49,120 --> 00:02:57,040
+ is you see z1 x9 b3 a4 and then it finishes so this we've not we don't know about next
+
+30
+00:02:57,040 --> 00:03:03,120
+ arrow next we don't know even in this case we're just getting a tuple back so we do know that
+
+31
+00:03:03,120 --> 00:03:10,640
+ but if we take a look at this same kind of concept in php we make an array and we fill it up
+
+32
+00:03:11,360 --> 00:03:17,440
+ z gets to be eight z gets to be one and that's an overwrite and then we put three more things in
+
+33
+00:03:17,440 --> 00:03:25,040
+ and we can print them out we see that it's kind of an order dictionary as it were x z y ba
+
+34
+00:03:25,040 --> 00:03:31,280
+ and then we do a get and we're using the null coalesce operator which is the double question
+
+35
+00:03:31,280 --> 00:03:38,320
+ mark so we say give me a sub z and if that doesn't exist and give me back 42 so it's kind of like a
+
+36
+00:03:38,320 --> 00:03:45,120
+ get but that's a that's a php seven and later so we look up x and we don't get it so we see x equals
+
+37
+00:03:45,120 --> 00:03:51,520
+ 42 and then we run through an iterator and again there again there's structures inside of arrays
+
+38
+00:03:51,520 --> 00:03:58,320
+ but we know nothing about how php implemented the arrays we just know that if we say for each a
+
+39
+00:03:58,320 --> 00:04:06,320
+ as key is assigned a value we can print out k and v and so this is a very abstract way of saying
+
+40
+00:04:06,320 --> 00:04:11,280
+ i want to go through all of them i want the keys and values give those back to me but i don't care
+
+41
+00:04:11,280 --> 00:04:17,280
+ how you do it whether you make extra copies of data etc so that's another iterator pattern
+
+42
+00:04:17,280 --> 00:04:23,440
+ now in c the data structure we create is a map and if you read this you'll see that talks about
+
+43
+00:04:23,440 --> 00:04:31,760
+ how the implementations work etc etc etc but this c plus plus equivalent of a dictionary is in effect
+
+44
+00:04:31,760 --> 00:04:37,600
+ a map and so this is some c plus plus code the first thing we see is we're going to create a map
+
+45
+00:04:37,600 --> 00:04:44,480
+ and in this less than greater than syntax you're seeing that the map is mapping a string to an
+
+46
+00:04:44,480 --> 00:04:51,920
+ integer so the key in this case is a string and the value is an integer the previous two languages
+
+47
+00:04:51,920 --> 00:04:58,000
+ didn't care so much about types and so that's that's why they but now we're in c plus plus
+
+48
+00:04:58,000 --> 00:05:04,720
+ which cares greatly about types and so now we say mp sub z equals eight then mp sub z equals one
+
+49
+00:05:04,720 --> 00:05:11,440
+ which again is a replace operator then y b and a are set to two three and four respectively and
+
+50
+00:05:11,440 --> 00:05:20,080
+ and then we do like a get operation and this one is a little funky and see why they didn't give us
+
+51
+00:05:20,080 --> 00:05:26,720
+ a get operation i do not know but what this is using as a ternary operation is saying mp count
+
+52
+00:05:26,720 --> 00:05:33,280
+ how many z keys are inside this thing and if it's greater than zero we print out mp sub z and if it's
+
+53
+00:05:33,280 --> 00:05:40,480
+ if it's not greater than zero effort zero then we print out 42 which functions like a python get on
+
+54
+00:05:40,480 --> 00:05:46,320
+ a dictionary so this syntax is funky you can go like google it there's just no it's like there's
+
+55
+00:05:46,320 --> 00:05:51,360
+ two ways you can do it and neither of them makes me particularly happy because i think that for a
+
+56
+00:05:51,360 --> 00:05:58,720
+ map-like object a get a get with the default is pretty valuable the notion of running through
+
+57
+00:05:58,720 --> 00:06:04,240
+ and counting means you found it or didn't find it and if you found it why don't you give it back to
+
+58
+00:06:04,240 --> 00:06:12,880
+ me but they just don't have a get but now we see an iteration so it says for auto auto is a type
+
+59
+00:06:12,880 --> 00:06:22,320
+ but it's an automatic type and it knows that this mp is a map string int and so it creates this
+
+60
+00:06:22,320 --> 00:06:28,800
+ current pointer which is a pointer to not exactly a max map string it's a MapEntry but we don't
+
+61
+00:06:28,800 --> 00:06:34,400
+ have to care about that there's a there's actually a type curr the variable curr has a type whatever
+
+62
+00:06:34,400 --> 00:06:39,360
+ the mp begin is going to give us back as a type and it knows that based on the map string int
+
+63
+00:06:40,000 --> 00:06:44,240
+ and it makes curr the right type so this is like whatever type you want but it is not
+
+64
+00:06:44,240 --> 00:06:50,480
+ any type it's a very precise type and that's a that's a sort of a hallmark of c++ is all the
+
+65
+00:06:50,480 --> 00:06:56,880
+ types are very very precise so it's a for loop you see the three semicolons the initial initialization
+
+66
+00:06:56,880 --> 00:07:05,600
+ clause auto curr equals mp begin says hey we've got our iterator get me started begin go to the
+
+67
+00:07:05,600 --> 00:07:13,440
+ beginning of it and give me the first one and as long as curr is not equal to mp end the the the
+
+68
+00:07:13,440 --> 00:07:19,520
+ end there are no more that's kind of like they're null and then plus plus curr so we're incrementing
+
+69
+00:07:19,520 --> 00:07:24,880
+ curr and then there's a key and a value and they don't call them key and value they call them first
+
+70
+00:07:24,880 --> 00:07:31,200
+ and second that's the thing coming back from mp begin has a attribute first and attribute second
+
+71
+00:07:31,200 --> 00:07:36,720
+ and we call the c underscore str to convert that to a c string so i can use printf so i don't have
+
+72
+00:07:36,720 --> 00:07:42,080
+ to use c out just because i don't know why i didn't want to use c out in this one but you see an
+
+73
+00:07:42,080 --> 00:07:47,840
+ abstraction where the first and the second are known but because this is a key and a value
+
+74
+00:07:47,840 --> 00:07:56,960
+ it's not such a big deal okay and so that's doing the same thing in c++ in java they have a interface
+
+75
+00:07:56,960 --> 00:08:04,720
+ and you see the word interface here an interface named map less than greater than k comma v
+
+76
+00:08:04,720 --> 00:08:11,680
+ and and just like in c++ this is saying a map is a key and a value but what we're putting in here is
+
+77
+00:08:11,680 --> 00:08:17,280
+ the type of the key and the type of the value so we're going to make a map that has a string key
+
+78
+00:08:17,280 --> 00:08:21,200
+ and an integer value you might say why didn't i do string string and that's because it makes it just
+
+79
+00:08:21,200 --> 00:08:27,200
+ easier when i'm writing so much c code um it it also will be fun when we actually count things
+
+80
+00:08:27,200 --> 00:08:34,240
+ if you remember from a long time ago we did count it but map is the class and string integer there's
+
+81
+00:08:34,240 --> 00:08:39,760
+ that um this is kind of polymorphism where it can be a map that maps strings to integers or
+
+82
+00:08:39,760 --> 00:08:45,440
+ integers to strings or strings to strings or who knows what to who knows what else meaning this map
+
+83
+00:08:45,440 --> 00:08:50,800
+ is exceedingly flexible and it doesn't care what kind of type it's it's using as long as the type
+
+84
+00:08:50,800 --> 00:08:56,560
+ meets some basic criteria so here's a bit of java code that does the same thing that we've been
+
+85
+00:08:56,560 --> 00:09:03,520
+ doing and so we see that we're going to make this variable map lowercase is of type map map of strings
+
+86
+00:09:03,520 --> 00:09:09,600
+ to integers and we're going to create a new tree map of strings to integers and the new creates a
+
+87
+00:09:09,600 --> 00:09:16,320
+ new object now the difference between a map and a tree map is a map is an interface and a tree map
+
+88
+00:09:16,320 --> 00:09:21,520
+ is an implementation the tree map says we're going to build this key value store but we're going to
+
+89
+00:09:21,520 --> 00:09:26,320
+ store our data in a tree and that says to a computer scientist that it's going to have a
+
+90
+00:09:26,320 --> 00:09:34,320
+ certain performance and memory footprint trees are a great way to store key value data um but they
+
+91
+00:09:34,320 --> 00:09:40,720
+ they're they take a little bit more memory than a linked list as we will later see um and so we're
+
+92
+00:09:40,720 --> 00:09:44,880
+ choosing an implementation the other thing where it says tree map that you might use is what's
+
+93
+00:09:44,880 --> 00:09:51,280
+ called a hash map which is a simpler map implementation but doesn't keep things in order
+
+94
+00:09:51,280 --> 00:09:56,320
+ so you can choose the map doesn't change but you can say i'd like this to be a tree map
+
+95
+00:09:56,320 --> 00:10:02,880
+ or a hash map they're both key value stores one is an ordered key value store and a hash map is
+
+96
+00:10:02,880 --> 00:10:09,760
+ an unordered key value store and they both have different performance behaviors and internal
+
+97
+00:10:09,760 --> 00:10:15,280
+ implementation details but it doesn't matter because they're both maps and this code that we
+
+98
+00:10:15,280 --> 00:10:20,240
+ write we could literally change tree map to hash map and the code will work exactly the same
+
+99
+00:10:20,240 --> 00:10:25,520
+ but the order of the key value pairs might be a little bit different now you'll notice that when
+
+100
+00:10:25,520 --> 00:10:32,640
+ we're putting stuff in we call we call a method map.put so everything we've seen so far says like
+
+101
+00:10:32,640 --> 00:10:39,840
+ map open bracket quote z quote close bracket equals eight java chose not to do what's called
+
+102
+00:10:39,840 --> 00:10:44,240
+ operator overloading and so it really does everything in a method so the kind of things
+
+103
+00:10:44,240 --> 00:10:49,840
+ that you think are going to be done with an assignment statement or some other syntax tend
+
+104
+00:10:49,840 --> 00:10:57,520
+ to be done it's like okay we're going to do everything with methods and parameters now map
+
+105
+00:10:57,520 --> 00:11:04,720
+ is the object instance that's being worked on and z where that's basically saying map sub z equals
+
+106
+00:11:04,720 --> 00:11:09,520
+ eight and we're doing a put of z one which is going to overwrite you'll see i'm doing the same
+
+107
+00:11:09,520 --> 00:11:14,480
+ thing in each one of these things and then put in y b and a with two three and four respectively
+
+108
+00:11:14,480 --> 00:11:20,080
+ i can print it out and if you look at the printout it looks a lot like what it looks like in python
+
+109
+00:11:20,080 --> 00:11:26,480
+ there's this thing called get or default map dot get or default which is you know if the key z is
+
+110
+00:11:26,480 --> 00:11:32,480
+ in there give it to the value or just give me 42 as a default and in the first case z is there and
+
+111
+00:11:32,480 --> 00:11:37,200
+ the second case x is not there so you see x is 42 that's not a bad name for it it's a little more
+
+112
+00:11:37,200 --> 00:11:43,280
+ verbose than get it's pretty much the same as what we do in python and then we have an iterator and
+
+113
+00:11:43,280 --> 00:11:51,440
+ now you see in this for loop you see kind of the notion of the fact that the iteration variable is
+
+114
+00:11:52,720 --> 00:11:57,200
+ has a type so we don't have this auto later versions of java may have an auto but now i'm
+
+115
+00:11:57,200 --> 00:12:03,200
+ explicitly showing you it's not a map string integer it's a map dot entry which is an entry
+
+116
+00:12:03,200 --> 00:12:10,720
+ inside of a map it's an abstract interface to the entry inside of a map each entry that's got to
+
+117
+00:12:10,720 --> 00:12:14,960
+ match the string integer that's in the map and so there's a map string integer which is the whole
+
+118
+00:12:14,960 --> 00:12:20,960
+ map and then there's a MapEntry which is one of the entries but this MapEntry is also kind of an
+
+119
+00:12:20,960 --> 00:12:26,640
+ iterator right so we're going to iterate and move forward so it's not just the key and the value
+
+120
+00:12:26,640 --> 00:12:31,760
+ it's really the key and the value in the position but we don't see the position all we know is we
+
+121
+00:12:31,760 --> 00:12:40,800
+ keep we use this for syntax which is kind of like a for in in python and we call map dot entry set
+
+122
+00:12:40,800 --> 00:12:47,440
+ which is i want a set of all the entries and that MapEntry set does not construct a giant in memory
+
+123
+00:12:47,440 --> 00:12:54,240
+ list and then go through it that actually creates a single MapEntry with the key and the value of
+
+124
+00:12:54,240 --> 00:12:58,560
+ the first one and then you hit it again and it gives you the second one hit again is third one
+
+125
+00:12:58,560 --> 00:13:04,160
+ and pretty soon it gives you null which means that the loop is going to stop and the entry itself
+
+126
+00:13:04,160 --> 00:13:11,040
+ does have a key and a value now key and value are known in the MapEntry interface so you say entry
+
+127
+00:13:11,040 --> 00:13:18,320
+ dot get key and entry dot get value now that they're using methods to give us back the key
+
+128
+00:13:18,320 --> 00:13:24,240
+ and the value versus in previous things you saw attributes being used in the iterators and that's
+
+129
+00:13:24,240 --> 00:13:31,760
+ because java's obsessed with preferring to use access accessor methods like getters and setters
+
+130
+00:13:31,760 --> 00:13:37,040
+ versus just grabbing attributes and the key thing is is they can add just a little bit of business
+
+131
+00:13:37,040 --> 00:13:41,440
+ logic if they want rather than having to do something and have the key and the value already
+
+132
+00:13:41,440 --> 00:13:47,440
+ completely computed sitting in an attribute for you to use entry get key sometimes it just grabs
+
+133
+00:13:47,440 --> 00:13:52,080
+ something that's already got computed or it might actually go do something or do some work and so
+
+134
+00:13:52,080 --> 00:13:56,640
+ by putting these things in what they what java calls getters and setters in this case we're not
+
+135
+00:13:56,640 --> 00:14:03,760
+ seeing a we're not seeing a setter so much but making it so that instead of it being entry dot
+
+136
+00:14:03,760 --> 00:14:09,840
+ key it's entry dot get key open paren close paren and that's a very java way of thinking about this
+
+137
+00:14:09,840 --> 00:14:17,120
+ so we started by talking about a simple python dictionary where we fill it up we use get then
+
+138
+00:14:17,120 --> 00:14:23,440
+ we create an iterator and then we abstractly loop through that iterator and that's what we wanted
+
+139
+00:14:23,440 --> 00:14:29,760
+ to accomplish in this section just to see how that is done in a wide range of different languages
+
+140
+00:14:29,760 --> 00:14:35,920
+ because the map abstraction is kind of like this thing that we use as software developers
+
+141
+00:14:35,920 --> 00:14:51,840
+ and then it's a kind of a sealed thing and then underneath it all the magic happens
+

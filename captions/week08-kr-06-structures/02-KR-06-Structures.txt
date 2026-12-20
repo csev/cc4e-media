@@ -1,0 +1,271 @@
+ Structures. Structures is one of the most beautiful parts of C like pointers. It's a user-defined type that contains sort of one or more types within it.
+ We call things like X and Y, in this case, members of the structure. X is a member of the struct point and Y is a member of the struct point.
+ The dot operator allows us to take a variable that is a structure variable that has all these members within it and then access the members of the structure.
+ So an example, KR0601.C, we have struct point open curly brace, double X semicolon, double Y semicolon, closed curly brace semicolon.
+ This defines a new type. It doesn't allocate any data. And then we say struct point P1 comma P2 semicolon. And that actually allocates two points, which is four doubles named P1 and each point is P1 and P2.
+ Then I say P1 dot X equals 3.0 and I say P1 dot Y equals 4.0 and then I say P2 equals P1, which copies all the fields into the corresponding locations in P2.
+ And then I print them out and I get three and four. And so that's basic structures. Simple, clean, elegant, understand every line of this, memorize it.
+ When you do a, in a sense, call by value with a structure, the entire structure is placed on the stack.
+ And so you don't want to make structures too gigantically big. You know, if they're like 10 to 40 bytes of characters, they're not all that bad.
+ But when we make struct point PM and set X and Y to three and four, and then we call funk with funk, open print, PM, closed print, PM is a structure that is in the scope of the main program.
+ And then we're calling funk and passing it in. And then we're accepting it as a structure inside of funk.
+ And the key thing there is at this point, it's a sort of copy of a call by value where the entire structure is allocated on the stack and then passed into funk.
+ So if we change it inside funk, PF dot X equals 9.0 and PF dot Y equals 8.0, it changes locally and we can print it out.
+ And then when it returns, the PM that's in the main program is unchanged. And that's because the entire structure, PM, is duplicated into the stack frame for function funk.
+ Operating inside function funk, we're only messing with the copy that's in our stack frame.
+ And then when we sort of undo that, it restores PM back to the way it was.
+ So those are just plain structures, but pointers to structures are where we get a lot more powerful.
+ So here we have another same struct with a double X and a double Y.
+ And now we say struct point PT, which is a regular old variable, and then star PP, which is a pointer to a structure, an address of a structure.
+ And you can take the address of a structure just like you take the address of an integer, a structure is a very fundamental type.
+ So PP equals ampersand PT copies the address of the actual structure PT into the variable PP.
+ PT dot X equals 3.0 or open parentheses star PP closed parentheses dot Y equals 4.0.
+ So if we have a pointer to a structure, we have to use the asterisk to sort of look up the actual structure.
+ And then we can do structure things with it, like set the dot Y value.
+ There's a shortcut, take an address, dereference it with the asterisk and then use the dot.
+ They're combined into kind of what we call the arrow operator, which is PP dash greater than Y, which is the same as open parentheses star PP closed parentheses dot X.
+ And so this we call it the arrow operator.
+ And so it's kind of a shorthand and it's used all the time.
+ And you'll see when we look later at things like PHP, they adopted this arrow operator.
+ Most other object oriented languages tend to use the dot operator, but others use the arrow operator.
+ So if we're going to pass a structure by reference, you use the ampersand in the call and the asterisk inside the function.
+ So we create struct point PM, set X and Y within that to three and four respectively.
+ Then we print it out and then we call funk. But now we call it with ampersand PM, which says pass in the address of PM.
+ And then in the function, we take in PP and we declare its type is struct point star PP, which means we are getting as a parameter an address, not the value.
+ And then we use the arrow operator PP arrow X equals nine PP arrow Y equals eight.
+ We print that in the function. But because PP just points to PM, it's also changed in the copy that's in the main.
+ So PM is being changed at the moment that PP is being changed.
+ And so when it comes back, you see that the value is nine and eight in outside of the function.
+ So this is simply passing by reference. It almost we better call pass by address.
+ So if you take a look at the stack frame, what you see is when we're calling funk, open print ampersand PM close print,
+ we are making a copy of the address and putting that into the stack frame and then passing that stack frame into funk.
+ And so now funk has an address of something. It happens to not be in its domain, meaning that PM is still in main.
+ But we can work with the arrow operator and actually make changes in the underlying object.
+ And so the key there is that you could change PP, but PP arrow X, you're actually changing the single copy that is in PM at that point.
+ Storage allocation. Now, pretty soon we're going to be dynamically allocating things.
+ We've always said that, oh, you create a char array of char with open bracket 10. There's 10 things in that.
+ What if we want more? And we've said you can't reallocate this stuff. But now we have this thing we're going to start allocating.
+ So it turns out when you're allocating things, you have to know how big they are.
+ OK. And so there's this size of operator. So size of so we take struct point PT and star PP,
+ which means we have a structure with two doubles in it and then a pointer to a structure with two doubles of it.
+ And we simply say, what is the size of the structure? And it's 16 because each double is eight.
+ And then what is the size of a pointer to a structure? And that is eight because eight is how big addresses are.
+ The fact that doubles and addresses happen to both be the same thing is not relevant here.
+ Addresses are on most C systems, eight characters.
+ You can also, because it's an operator, not just give it a variable, but also give it a type.
+ So we can say size of open paren struct point close paren.
+ And that also will be 16 because the size of a struct, if we were going to allocate it, is 16 characters.
+ So size of returns the size of something in characters.
+ And so we have this function called malloc. And malloc, you have to include stdlib.h to do it.
+ And so now what we're going to do is create the structure point again and we're going to create a pointer.
+ We're going to not actually allocate it. So that struct point star pp allocates an eight character address, not the actual double to doubles.
+ Now what we do is we say pp equals, and we're casting this, we're casting the returned address from malloc,
+ paren struct point star paren close paren. That is casting it to a pointer to a struct, a pointer to a point.
+ And then we say malloc open paren size of struct point close paren close paren.
+ And so that says malloc 16 because a struct point is 16 characters.
+ So malloc goes and finds some free memory for us in its pool of free memory and gives us back an address,
+ which we then convert to a pointer to a point. And then we store that in pp.
+ And at that point we have data, we have a working structure and we can set the x and the y value just as the normal way,
+ whether we use the arrow operator or the star and dot operators, we can access that information.
+ The next thing we're going to talk about is combining all these things, dynamic memory and structures to create lists.
+ And this is a simple Python program, lines equals list, hand equals open open paren romeo.txt,
+ then loop through and then append each line after stripping the new lines and then printing them out.
+ So lines is a list object. Now underneath it, there is a data structure, which by the end of this course,
+ you're going to get to know really well. But this will print out the four lines from romeo.txt.
+ And this is kr0607.py. Now we're going to build this list structure and then we can store some data in it.
+ The entries of the list are going to be stored in dynamically allocated memory
+ and each list contains some data and then links to other members.
+ And so we're going to create a thing called struct lnode open paren char star text,
+ which is a pointer to a list, an array of characters of unknown length,
+ struct lnode star next semicolon, close curly brace semicolon.
+ And so if you construct a real live linked list, you need also to have two variables,
+ struct lnode star head and struct lnode star tail.
+ And if we end up with a linked list of three things, head points to the first item in the list
+ and then within that there is the text. The text points to some string. In this case, it's the letter C.
+ And then the next is an address of the second thing in the list.
+ In that second thing, text points to is and next points to the third thing in the list.
+ And then next and the third thing in the list points to a value called null,
+ which is our indication that it's an address to nowhere. Null and zero are pretty much the same thing.
+ All addresses are non-zero. So we look for an address of zero and that tells us that we've got to the end.
+ And then in order to append to this list, we have another value, which is a pointer called tail,
+ which points to the last element in the list. When we start the list, head and tail both point to null.
+ And so ultimately what we've done is we've created a dynamically allocable structure
+ where we can put sort of any number of lines in it. And so it's kind of like a Python list.
+ So the first line of this, the while statement, reads a value into line, a string value into line,
+ the next line from the file, right? And so we have a pointer to a character that we pre-allocated above this.
+ And that points to the variable fun, three characters plus an end of string.
+ And then the next thing we're going to do is allocate a new string that is the same length plus one.
+ So we're going to allocate four characters using malloc. Sterling line plus one, which is going to give us four.
+ Then we're going to get that address back and we're going to cast that to a char star.
+ And then we are going to assign that to save. So that's the place we're going to save this new item.
+ The next thing we're going to do is allocate a brand new L node, a brand new node in our list.
+ And we're going to malloc size of struct L node. And then we're going to cast it to a struct L node star.
+ And then we're going to assign that into a struct L node star variable named new.
+ We saved our string and we've got a pointer to that save string and a pointer to a empty at this point L node.
+ Then what we do is we connect with if tail is not equal to null, tail next equals new.
+ So we take the about to be second to last item and we connect it to the last item.
+ And then what we do is we take the text pointer inside of our newly allocated list node and point it at the saved copy of our string in dynamic memory.
+ And then we point the next to be null and then we simply advance tail so that next time we do this tail is pointing to the new end of the string.
+ Now we've got one more thing that we've got to do and that is if head is null we have to set head to new.
+ That's only going to happen on the very first one. And so at this point our list has three entries.
+ And so we can go back up and read the next line and this sequence of statements we'll figure it out.
+ So I would just say take your time on this.
+ One thing that we learn when we're working on linked data structures inside of C is you've got to draw a picture.
+ I literally can't do this from memory. I just draw the picture and then it's really easy to do.
+ So sometimes you want to walk through a linked list. So we tend to call this we make a variable called current which is a struct L node star a pointer to an L node.
+ And so this is the same as looping through a Python list.
+ We set current to head because that's where we're going to start going through the list.
+ And then we print out current text which prints C out and then we go to the bottom of the loop and then we advance current to current next.
+ It's kind of like adding plus one but we just went from the first item in the list to the second item in the list.
+ And then we do it again and we are printing out the third item of the list and then we current equals current next gets to null.
+ And so then the list is over and we have printed all of them out.
+ So in addition to creating linked lists we're going to do many different things with linked lists.
+ We're going to delete things. We're going to sort things. We're going to find things. We're going to look things up. We're going to change things.
+ So one of the things that will save you a lot of craziness when working with linked lists is always draw pictures and arrows.
+ It's just necessary. And frankly those programming exams all they ever tell you is to draw these pictures sometimes.
+ Draw a picture of a hash map as a good example.
+ So I'm just going to show you some pictures rather than showing you a bunch of code and then I think you can produce the code later.
+ So I want to show you how you delete an item from a singly linked list.
+ So first you got to find it. You got to do the walking of the linked list which I just showed you.
+ You got to walk through and you got to find the item that you want to delete.
+ Now if you walk through and you don't find it there's nothing to delete.
+ So our goal is to delete the line "is".
+ But you got to handle three cases.
+ There's the easy one which is where the thing you found is in the middle of the list.
+ Or if the thing that you found is at the start of the list.
+ Or if the thing you found is the last item in the list.
+ And again you got to draw pictures and you may have to draw them separately because we're going to be adjusting head and tail in addition to the next values.
+ Now it turns out when you're going to do a delete you want to not only track the current item in the list.
+ You want to track the previous item in the list.
+ So as you're walking down the list your current moves ahead and prev moves right behind it.
+ So prev trails current by one item.
+ You can see that current, the "is" line is the one we're going to delete.
+ And it's pretty simple.
+ The only real thing that you've got to change is you take prev_next and you point it at cur_next, right?
+ So you can see on the right-hand side that the little link from the "c" to the "fun" has just bypassed the "is".
+ Now you do have to deallocate the struct "l" node and the string, but that's pretty much all you need to do.
+ And so the middle is really easy.
+ You find it, you keep track of prev, you have current, and then you just kind of bypass it by moving "next".
+ So that's the easy one.
+ The next thing that you got to do is what if it's the first node?
+ And in this case prev will point at null because we have not really seen more than one.
+ Prev only goes non-null when we've passed the first one.
+ So current is pointing at head, let's say we want to delete the line that says "c".
+ And so we notice that prev is null, and so what we do is we actually just move the head to cur_next.
+ You can see on the right-hand the head just points.
+ Now the head has now bypassed that first line.
+ And that's all we've got to do except clean up the memory of the first entry, both the string and the struct "l" node.
+ So that's pretty easy.
+ You detect that by noticing that prev is null because you're catching it in the first time through the loop
+ and prev trails current by one, and if you have not seen the second one, prev is still null.
+ So that's a pretty easy one.
+ But you've got to check it.
+ So this one is if prev is null, you're sitting at the front, so you mess with head,
+ and that's all you've got to do other than get rid of the data and free it up.
+ The last node is perhaps a little bit trickier.
+ And so if you look and how you know you're on the last node is cur_next is null, right?
+ Because if you're pointing at the very last node in the list, then the next is null.
+ So if cur_next is null, then what you're doing is you know you're deleting the last one.
+ And so you first set prev_next to be null because that's the new last one,
+ and then you have to update tail to point to prev.
+ So tail was pointing at cur at the current, and then tail at the end points to prev,
+ and then you've got to clean up your data of that formerly last item in the list.
+ So now we're going to talk about doubly linked lists.
+ And the main purpose to have doubly linked lists is to be able to reverse a list.
+ Python is easy. There's a method in the list object called reverse.
+ What we're about to see is exactly how reverse works.
+ So you just read the lines in, and you say lines.reverse,
+ and then you print them out, and they come out in backwards order.
+ Now somebody, probably Gita Van Rossum, who wrote this in the first place in 1991,
+ he is writing a doubly linked list to make reverse easy.
+ So if you remember how we did the deleting where we kept track of prev,
+ well, in a doubly linked list, we actually just have prev in the L node.
+ And so in addition to the text we're going to store,
+ we're going to have a prev pointer and a next pointer.
+ And at the beginning of the list, the prev will be null,
+ and at the end of the list, next will be null.
+ It's called a doubly linked list because it has both reverse
+ and forward chains of pointers, and we keep them working all the time.
+ So it turns out that making a doubly linked list in terms of code is not that different.
+ We have another thing in the L node. We now have three things,
+ struct L node star prev, and as we're linking a new thing onto the end of the list,
+ we basically take new prev, the new item we're adding,
+ and we copy tail into that because tail points to the last one.
+ We're adding a new one to the last one, and the previous one is tail.
+ And then we do that before we set tail to new.
+ So we add a new one, and then we set tail to new.
+ So it's not that hard.
+ So this is an example of the three item list with all of the previous and next properly shown.
+ And so it just links together.
+ Once you draw these things in a picture and you get the understanding of what they're talking about,
+ they're not too hard.
+ And section 6.5.1 in the book, which I added actually,
+ walks through this doubly linked list in some detail, so I won't replicate that here.
+ Now, let's just say that you have a doubly linked list, and you want to now reverse it.
+ Well, it's pretty simple.
+ You set current to tail, same as long as current stays not null,
+ and then say current equals current prev.
+ So you're sort of popping back up one at a time.
+ So the second time through the loop, current has followed the prev from the last item,
+ and now it's on the second to last item.
+ And then it does it again, and then it goes to the top,
+ and then the last time it goes up to the prev of the top one and finds null,
+ and then the loop finishes because current has become null,
+ and you printed out the three lines, cool is C, backwards.
+ So this is just an example in KRO609.c, and I won't walk through it in this lecture.
+ I'll let you take a look at that.
+ It's quite common to encode all this stuff in some functions rather than just in straight line code.
+ It's not all that hard.
+ You don't want to pass in the list structure and the line -- well, list is passed in by reference,
+ and so you have to say ampersand my list on this list add function,
+ and inside the function you do -- you have the list be a pointer to that structure,
+ and then you have to use the arrow syntax inside of the function.
+ The next thing I want to talk about is unions.
+ A union is like a structure, but it reallocates the same memory over and over,
+ whereas a structure allocates more memory.
+ This says I'm going to take this same piece of memory and I'm going to view it different ways,
+ and so it's the same area and you can assign multiple types to it.
+ This is useful in network protocols and pulling bits out of memory, et cetera.
+ And so in my current sample, I've got my union sample open curly brace int i semicolon char
+ ca bracket four bracket semicolon float f semicolon closed curly brace semicolon.
+ What I have done here is allocated, in a sense, four bytes.
+ Integers, in this case, are 32 bits, ca four is four bytes, which is four times eight is 32,
+ and floats are 32-bit floating point numbers.
+ So that's the same amount of memory.
+ So instead of being four times three or 12 bytes, this is actually four bytes that I can see it.
+ I can view it either as an integer or as a character array of four characters or float.
+ And I've carefully lined them up so that they're the same width.
+ I allocate union sample u, and then I set the integer version of that four bytes to 42,
+ and then I print it out, and you can see the hex floating point.
+ That's a complete failure, 0.000 is like, it's not a very good big floating point number.
+ And then as a character string, it is an asterisk.
+ And then I take view.ca, which is viewing that same area of memory as a character array,
+ and I copy, quote, capital ABC into it, and you'll see that it prints out as a string as ABC.
+ The floating point number is still zeros, it's still kind of a bad floating point number.
+ But then I see the hex as 00636241.
+ Now, this is a little endian computer that I'm running on it.
+ So the a is the 41, the b is the 62, and the c is the 63.
+ And the zero is the end of string indicator.
+ And so that's why I picked it very carefully only copying a three character string into a four character array.
+ So I could copy that end of string indicator.
+ Then I take u.f, which is taking that exact same memory and perceiving it as a floating point,
+ and I put one third into it.
+ So now when I print that out, it's 0.33. Lovely.
+ When I print it out as a string, it is pretty bad.
+ And so it turns out that the first three characters are the string,
+ but there's no zero at the end of the string, so that greater than isn't there.
+ And it just keeps on going. It goes into memory, and all that stuff that's greater than @?hk,
+ that's just random garbage on the stack somewhere because the %s is wandering randomly through memory at this point.
+ And then if I print that out as hex, and if we wanted to, we could learn something about the IEEE floating point format,
+ but 3EAAAAB is one third.
+ And that is a base two repeating one third with an exponent.
+ And floating point internal formats are not the subject for this course.
+ I have accomplished everything I wanted you to know about c.
+ So the next topic is going to be object-oriented programming.
+ But not just how to use object-oriented programming in Python or whatever.
+ C doesn't have it.
+ What I want to do is look at if we were writing Python itself in C, which is what C Python is,
+ how would we have to build things like a list structure, a list object, a string object, and a dictionary object?
+ How would we build them?
+ And we'll take a look at other programming languages that have object-oriented features like C++ and Java and et cetera.
+ And so really the next bit is going to be about the implementation details for object-oriented programming.

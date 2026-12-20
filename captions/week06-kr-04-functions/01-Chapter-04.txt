@@ -1,0 +1,1021 @@
+ Welcome to C programming for everybody. My name is Charles Severance and this is
+ my reading of the 1978 C programming book written by Brian Kernighan and
+ Dennis Ritchi. At times I add my own interpretation of the material from a
+ historical perspective. Chapter 4, functions and program structure. Functions
+ break large computing tasks into smaller ones and enable people to build on what
+ others have done instead of starting over from scratch. Appropriate functions
+ can often hide details of operation from parts of the program that don't need to
+ know about them thus clarifying the whole and easing the pain of making changes. C
+ has been designed to make functions efficient and easy to use. C programs
+ generally consist of numerous small functions rather than a few big ones. A
+ program may reside on one or more source files in any convenient way. The source
+ files may be compiled separately and loaded together along with previously
+ compiled functions from libraries. We will not go into that process here since
+ the details vary according to the local system. Most programmers are familiar
+ with library functions for input and output like getchar and putchar and
+ numerical computations like sine, cosine, and square root. In this chapter we will
+ show more about writing new functions. 4.1 basics. To begin, let us design and
+ write a program to print each line of input that contains a particular pattern
+ or string of characters. This is a special function of the Unix utility
+ program "grap". For example, searching for the pattern "the" in the set of lines "now
+ is the time for all good men to come to the aid of their party" will produce the
+ output "now is the time men to come to the aid of their party". The basic
+ structure of the task falls neatly into three pieces. While there's another line,
+ if that line contains a pattern, print it. Although it's certainly possible to
+ put the code for all of this in one main routine, a better way is to use the
+ natural structure to advantage by making each part a separate function. Three
+ small pieces are easier to deal with than the one big one because irrelevant
+ details can be buried in the functions and the chance of unwanted interactions
+ minimized. And the pieces might even be useful later in their own write. While
+ there is another line is getline, a function we wrote in chapter 1, and
+ printit is printf, which someone has already provided for us. This means that
+ we need to only write a routine which decides if the line contains an
+ occurrence of the pattern. We can solve that problem by stealing a design from
+ PL1. The function index(s,t) returns the position or index in the
+ string s where the string t begins, or -1 if s doesn't contain t. We use 0
+ rather than 1 as the starting position in s because C arrays always begin in
+ position 0. When we later need more sophisticated pattern matching, we only
+ have to replace index. The rest of the code can remain the same. Recall that
+ because the modern stdow.h defines a getline function, whenever the book
+ writes this function to teach a feature of functions, we rename it to get_line.
+ Given this much design, filling in the details of the program is
+ straightforward. Here's the whole thing so you can see how the pieces fit
+ together. For now, the pattern to be searched for is a literal string in the
+ argument of index, which is not the most general of mechanisms. We will return
+ shortly to a discussion of how to initialize character arrays, and in
+ Chapter 5, we will show how to make the pattern a parameter that is set when the
+ program is run. This is also a new version of getline. You might find it
+ instructive to compare it to the one in Chapter 1. Pound include stdow.h, pound
+ define maxline 1000, main open parenthesis close parenthesis open curly brace, char
+ line open square bracket maxline close square bracket semicolon, while
+ parenthesis getline open parenthesis line comma maxline close parenthesis
+ greater than zero, close parenthesis if open parenthesis index open parenthesis
+ line comma double quote the double quote, close parenthesis greater than or
+ equal to 0, close parenthesis printf open parenthesis double quote percent s, double
+ quote comma line close parenthesis semicolon, and a close curly brace to
+ finish the main function. The next function is getline. getline open
+ parenthesis s comma limb close parenthesis, char s open square bracket
+ close square bracket semicolon int limb semicolon open curly brace int c comma i
+ semicolon for i equals 0 semicolon i less than limb minus 1 and paren c equals
+ get char open paren close paren close paren not equal eof double ampersand c
+ not equal double quote backslash and double quote semicolon plus plus i close
+ parenthesis sub i equals c. That loop basically read until it found a new line
+ or end of file. if open parenthesis c double equals quote backslash and quote
+ close parenthesis open curly brace s sub i equals c plus plus i semicolon close
+ curly brace closing the F. s sub i equals quote backslash 0 quote semicolon to
+ terminate the string properly return open paren i close paren semicolon to
+ return the length of the line and then close curly brace to finish the getline
+ function. Now the new code index open parenthesis s comma t close parenthesis
+ char s open square bracket close square bracket comma t open square bracket
+ close square bracket semicolon. I would note that when we are declaring a
+ character array and we don't give the length of the array that means that we
+ are inside of a function. The length of the array exists but it was from the
+ calling code so char s open square bracket close square bracket t open
+ square bracket close square bracket semicolon means parameters s and t are
+ strings of some length and we will use backslash 0 to know when that length is
+ done. Beginning the code in index with an open curly brace int i comma j comma k
+ semicolon and then we have two nested for loops for open print i equals 0 s
+ sub i not equal to quote backslash 0 quote semicolon i plus plus open curly
+ brace for j equals i comma k equals 0 semicolon t sub k not equal to
+ backslash 0 and double ampersand s sub j double equals t sub k semicolon j plus
+ plus k plus plus semicolon. If open paren t sub k double equals quote backslash 0
+ quote close paren return open paren i close paren semicolon close curly brace
+ return open paren minus 1 close paren semicolon curly brace. Each function has
+ the form name argument list if any in parentheses argument declarations if any
+ open curly brace declarations and statements if any close curly brace as
+ suggested various parts may be absent a minimal function is dummy open paren
+ close paren open curly brace close curly brace which does nothing. A do nothing
+ function is sometimes useful as a placeholder during program development
+ the function name may also be preceded by a type if the function returns
+ something other than an integer value this is the topic of the next section. A
+ program is just a set of individual function definitions communication
+ between the functions is in this case by arguments and values returned by the
+ functions it can also be via external variables the functions can occur in any
+ order in the source file and the source program can be split into multiple files
+ so long as no function is split. The return statement is the mechanism for
+ returning a residual value from the called function to its caller any
+ expression can follow return return open parentheses expression close parentheses
+ the calling function is free to ignore the return value if it wishes furthermore
+ there need there is no need to have an expression after the return in that case
+ no value is returned to the caller control also returns to the caller with
+ no value when execution falls off the end of the function by reaching the
+ right closing brace it is not illegal but probably a sign of trouble if a
+ function returns a value from one place and no value from another place in any
+ case the residual value of a function which does not return one is certain to
+ be garbage the C verifier lint checks for such errors. Mechanics of how to
+ compile and load a C program which resides on multiple source files vary
+ from one system to the next on the UNIX system for example the CC command
+ mentioned in chapter one does the job suppose that three functions are in three
+ files called main dot C get line dot C and index dot C then the command CC main
+ dot C get line dot C index dot C compiles the three files and places the
+ resulting relocatable object code in files main dot O get line dot O and
+ index dot O and loads them all into an executable file named a dot out if
+ there is an error say in main dot C that file can be recompiled by itself and the
+ result loaded with the previous object files with the command CC main dot C get
+ line dot O index dot O the CC command uses the dot C suffix versus the dot O
+ suffix name and convention to distinguish source files from object
+ files I would note that this CC example exactly as the authors wrote it does not
+ quite work as described in modern C compilers if you want to compile your
+ source code and leave the compiled object code around after the compile you
+ add the minus C option to the compiler call modern C compilers generally do
+ accept multiple files with either dot C or dot O suffixes and can combine them
+ into a runnable application section 4.2 functions returning non integers so far
+ none of our programs has contained any declaration of the type of a function
+ this is because by default a function is implicitly declared by its appearance in
+ an expression or statement such as while open paren get line open paren line
+ comma max line close paren greater than zero close paren if a name which has not
+ been previously declared occurs in an expression and is followed by a left
+ parentheses it is declared by context to be a function name furthermore by
+ default the function is assumed to return an int since char promotes to int
+ and expressions there is no need to declare functions that return char these
+ assumptions cover the majority of classes including all of our examples so
+ far I would add that's not true quite true anymore in modern C languages you
+ are required to provide a type for each function if you leave off the type for a
+ function declaration at a minimum you will give us get a stern warning
+ message but sometimes functions do not intend to return anything at all and so
+ the void type was invented to indicate that a function returns nothing the
+ rule of requiring a type on a modern function definition in C even if it's
+ void allows the compiler to check to make sure all of your return values in a
+ function match the expected return type back to the text but what happens if a
+ function must return some other type many numerical function like square
+ root sine and cosine return double other specialized functions return other types
+ to illustrate how to deal with this let us write and use the function a to f
+ which converts its argument string s to its double precision floating point
+ equivalent a to f is an extension of a to I which we wrote versions of in
+ chapters 2 & 3 it handles an optional sign and decimal point and the presence
+ or absence of either the integer or fractional part we note that this is not
+ a high quality input conversion routine it takes doing everything takes a bit
+ more space than we care to use here in this book first a to f must declare the
+ type of the value it returns since it's not int because float is converted to
+ double and expressions there is no point in saying that a to f returns float we
+ might as well make use of the extra precision and thus declare it to return
+ double the type name precedes the function name like this double a to f
+ open parentheses close parentheses char s open square bracket close square
+ bracket open curly brace double val comma power int I comma sine semicolon
+ for I equals zero semicolon s sub I double equals quote space quotes or s
+ sub I double equals quote backslash end quote or s sub I equal double equals
+ quote backslash T quote semicolon I plus plus semicolon that skips the white
+ space sine equals one if s sub I double equals quote plus quote or s sub I
+ double equals quote minus quote sine equals and now we're going to use a
+ turner operator here paren s sub I plus plus close bracket double equals quote
+ plus quote close paren question mark 1 colon minus 1 semicolon and that basically
+ tells us that it makes sine be 1 or negative 1 based on the presence or
+ absence of a plus or minus for val equals 0 semicolon s sub I greater than
+ or equal to quote zero quote double ampersand s sub I less than or equal to
+ double quote nine quote I plus plus so close paren val equals ten times val
+ plus s sub I minus quote zero quote semicolon what this is doing is
+ multiplying the current value by ten in effect shifting it left and then adding
+ in that new lower empty spot the digit that we're encountering which is
+ somewhere between the character zero and the character nine continuing if
+ paren s sub I double equals quote dot quote close paren I plus plus for open
+ paren power equals one semicolon s sub I greater than or equal to quote zero
+ quote double ampersand s sub I less than or equal to quote nine quote semicolon I
+ plus plus open curly brace val equals ten times a val plus s sub I minus quote
+ zero quote again shifting the number to the left as it's as we encounter
+ characters power star equals ten semicolon close curly brace return open
+ parentheses sine times val over power close parentheses semicolon close
+ curly brace second and just as important the calling routine must state that a to
+ f returns a non-end value the declaration is shown in the following
+ primitive desk calculator barely adequate for checkbook balancing which
+ reads one number per line optionally preceded by sine and adds them all up
+ printing the sum after each input this example is from page 70 of the textbook
+ pound include SDO dot H pound define max line 100 main open parentheses close
+ parentheses open curly brace double sum comma a to f open parentheses close
+ parentheses semicolon char line open square bracket max line close square
+ bracket semicolon sum equals zero while open parentheses get line open
+ parentheses line comma max line close parentheses greater than zero close
+ parentheses print f quote backslash t percent dot 2f backslash n comma sum plus
+ equals a to f open parentheses line close parentheses close parentheses
+ semicolon close curly brace that code used the plus plus equals side effect
+ operator and merge the call to a to f right into the parameter of the second
+ parameter of print f the declaration double sum a to f open parentheses close
+ parentheses says that sum is a double variable and that a to f is a function
+ that returns a double value as a mnemonic it suggests that sum and a to f
+ parentheses dot dot dot are both double precision floating-point values unless a
+ to f is explicitly declared in both places see assumes it returns an integer
+ and you will get nonsense answers if a to f itself and the call to it in main
+ aren't typed inconsistently with a set within the same source file it will be
+ detected by the compiler but if as is more likely a to f were compiled
+ separately the mismatch would not be detected and a to f would return a
+ double which main would treat as an end and meaningless answers would result
+ Lindt catches this error given a to f we could in principle write a to i to
+ convert a string to an integer in terms of it int a to i open parentheses as
+ close parentheses char s open square bracket close square brackets semicolon
+ open curly brace double a to f open parentheses close parentheses semicolon
+ return open parentheses a to f close parentheses s close parentheses close
+ parentheses semicolon close curly brace note the structure of the declarations
+ in the return statement the value in the expression in return expression is always
+ converted to the type of the function before the return is taken therefore the
+ value of a to f a double is converted automatically to int when it appears in a
+ return since the function a to i returns an int the conversion of a floating
+ point value to int truncates any fractional part as we discussed in
+ chapter 2 more on function arguments in chapter 1 we discussed the fact that
+ function arguments are passed by value that is the called function receives a
+ private temporary copy of each argument not its address this means that the
+ function cannot affect the original argument in the calling function within a
+ function each argument is in effect a local variable initialized to the value
+ with which the function was called when an array name appears as an argument to
+ a function the location of the beginning of the array is passed elements are not
+ copied the function can alter elements of the array by subscripting from this
+ location the effect is that arrays are always passed by reference in chapter
+ 5 we will discuss the use of pointers to permit functions to affect non arrays in
+ calling functions a bit of a digression since including array as an argument
+ passes the location or memory address of the array into the function the function
+ cannot can change the items in the array using array subscripts in particular the
+ array contents are not copied when an array is passed into a C function when
+ we get to structs in a future chapter we will find that the content of structs
+ also are passed using the address of the entire struct so structs are passed by
+ reference as well when thinking about passed by reference or passed by value
+ remember that a char variable is a single item similar to int and passed by
+ value ie is copied in C strings are arrays of characters so they are passed
+ by reference Python follows this design for the same efficiency reason is C
+ normal single variables like int or float are copied before being passed
+ into a function and therefore passed by value collections like list or dict are
+ passed into functions by reference so the contents can be changed within a
+ function Python strings are not technically copied when being passed
+ into a function but the way assignments happen in Python make it seem like
+ strings are passed by value since they can never be modified you can learn
+ more with a bit of web research but the easy way is to imagine in Python that
+ strings are passed by value with a clever trick to avoid requiring a copy
+ for every function call PHP follows the same pattern of passing numbers and
+ strings by value and passing arrays as reference PHP passes strings by value
+ without clever without requiring a copy again using clever runtime code because
+ in Java JavaScript and PHP strings are objects of course which we haven't
+ discussed much yet those languages can make sure that strings act as if they
+ were passed by value and not passed by reference the way they are always passed
+ in C C made decisions on its runtime based on getting the maximum performance
+ out of the hardware of the 1970s at the expense of making it too easy to write
+ code that overwrites memory and leads to corrupted programs that have dangerous
+ and undefined behavior languages like PHP Java and JavaScript add a small
+ amount of runtime overhead to do things like store the length of an array and
+ make sure we programmers don't over reference the array and overwrite random
+ bits of our programs code or data the creators of C placed more priority on
+ speed and efficient use of memory than safety it is like driving an automobile
+ automobile in the rain without ABS automatic braking system it is fast but
+ dangerous and should be reserved by highly skilled and very careful
+ programmers and drivers and those drivers should probably be on a race
+ course by the way back to the text by the way there is no entirely satisfactory
+ way to write a portable function that accepts a variable number of arguments
+ because there is no portable way for the called function to determine how many
+ arguments were actually passed in a given call thus you can't write a truly
+ portable function that will compute the maximum of an arbitrary number of
+ arguments as well the max functions that are built in to Fortran and PL 1 it is
+ generally safe to deal with a variable number of arguments if the call the
+ function doesn't use an argument that was not actually supplied and if the
+ types are consistent print F the most common C function with a variable number
+ of arguments uses information from the first argument which is the formatting
+ string to determine how many other arguments are present and what their
+ types are it fails badly if the caller does not supply enough arguments or if
+ types are not what the first argument says it is also non-portable and
+ therefore must be a modified for different programming environments
+ alternatively if arguments are of known types it is possible to mark the end of
+ the argument list in some agreed-upon way such as a special argument value
+ often zero that stands for the end of the arguments interestingly modern
+ languages like Python PHP and Java go to great lengths to make variable length
+ argument lists work predictably and portably the syntax for variable length
+ argument lists in these language can be a bit obtuse at times but at least it's
+ allowed documented reliable and portable section for external variables a C
+ program consists of a set of external objects which are either variables or
+ functions the adjective external is used primarily in contrast to internal which
+ describes arguments and automatic variables defined inside functions
+ external variables are defined outside any function and are thus potentially
+ available to many functions functions themselves are always external because
+ C does not allow functions to be defined inside other functions by default
+ external variables are also global so that all references to such a variable by
+ the same name even from functions that are compiled separately are references to
+ the same thing in is this sense external variables are analogous to Fortran
+ common or PL one external we will later see how to define external variables and
+ functions that are not globally available but instead only visible within
+ a single source file because external variables are globally accessible they
+ provide an alternative to function arguments and return values for
+ communicating data between function any function may access an external variable
+ by referring it to by name if the name has been declared somehow if a large
+ number of variables must be shared among functions external variables are a more
+ convenient and efficient than long argument lists as pointed out in chapter
+ one however this reasoning should be applied with some caution for it can
+ have a bad effect on program structure and lean to programs with many data
+ connections between functions a second reason for using external variables
+ concerns initialization in particular external arrays may be initialized but
+ automatic ie internal arrays may not we will treat initialization near the end
+ of this chapter the third reason for using external variables is their scope
+ and lifetime automatic variables are internal to a function they come into
+ existence when the routine is entered and disappear when it's left external
+ variables on the other hand are permanent they do not come and go so they
+ retain values from one function invocation to the next thus if two functions must
+ share some data yet neither calls the other it is often most convenient if the
+ shared data is kept in external variables rather than passed in and out
+ via arguments let's examine this issue further with a larger example the
+ problem is to write another calculator program better than the previous one
+ this one permits plus minus asterisk and slash and equals equals will print our
+ answer because it is somewhat easier to implement the calculator will you use
+ reverse polish notation instead of infix notation reverse polish notation is the
+ scheme used by for example Hewlett Packard pocket calculators in reverse
+ polish notation each operator follows its operators operands an infix expression
+ like open parentheses one minus two closed parentheses star open parentheses
+ four plus five closed parentheses equals is entered as one two minus four five
+ plus star equals parentheses are not needed in reverse polish notation the
+ implementation is quite simple each operand is pushed on to a stack when an
+ operator arrives the proper number of operands two for binary operators are
+ popped the operator applied to them and the result is pushed back onto the stack
+ in the example above one and two are pushed then replaced by their difference
+ negative one next four and five are pushed then replaced by their sum nine
+ and then the product of negative one and nine which is negative nine replaces
+ them on the stack and then the equal sign operator prints the top element
+ without removing it so intermediate steps in a calculation can be checked the
+ operations of pushing popping a stack are trivial but by the time error
+ detection and recovery are added they're long enough so it's better to put each
+ in a separate function than to repeat the code throughout the whole program and
+ there should be a separate function for effects fetching the next input operator
+ or operand that's the overall structure of the program is while next operator or
+ operand is not in the file if it's a number push it else if it's an operator
+ pop operands do the opposite operation and push the result else error the main
+ design decision that has not yet been discussed is where the stack is that is
+ what routines access it directly one possibility is to keep it in main and
+ pass the stack and current stack position to the routines that push and
+ pop it but name doesn't need to know about the variables that control the
+ stack it should only think about pushing and popping so we have decided to make
+ the stack and its associated information external variables accessible to push
+ and pop but not to main translating this outline to code is easy enough the main
+ program is primarily a big switch on the type of operator or operand this is a
+ more typical use of switch than the one shown in chapter 3 this sample code is
+ from page 74 of the textbook pound include STD IO dot H pound to find max
+ op 20 pound to find number quote zero quote this is going to be a single we
+ found a number and pound to find too big quote nine quote a signal that the
+ string is too big main open parentheses closed parentheses open curly brace int
+ type semicolon char s open square bracket max op close square bracket
+ semicolon double up to a to f open parentheses closed parentheses comma pop
+ open parentheses closed parentheses comma push open parentheses closed
+ parentheses semicolon while open parentheses open parentheses type equals
+ get up open parentheses s comma max op closed parentheses closed parentheses not
+ equal EOF closed parentheses switch open parentheses type closed parentheses open
+ curly brace case number colon note that number is a predefined constant above
+ push open parentheses a to f open parentheses s closed parentheses closed
+ parentheses semicolon break case quote plus quote colon push open parentheses
+ pop open paren close paren plus pop open paren close paren close paren semicolon
+ break semicolon case quote asterisk quote colon push open paren pop open
+ paren close paren asterisk pop open paren close paren close paren semicolon
+ break semicolon that was the multiplication case quote minus quote
+ colon up to equals pop open paren close paren push open paren pop minus op2
+ close paren semicolon break semicolon that was subtraction case open paren
+ slash close paren colon up to equals pop open paren semicolon if up to not equals
+ 0.0 push open paren pop open paren close paren slash up to close paren
+ semicolon else print f double quote zero divisor popped backslash and double
+ quote close paren semicolon break case quote equal quote colon print f open
+ paren double quote backslash t percent f backslash n double quote comma push open
+ paren pop open paren close paren close paren close paren semicolon so to print
+ it we pop it and push it and then print the residual value of the push function
+ the next line is break semicolon case quote see quote colon clear open paren
+ close paren semicolon break semicolon case too big colon print f double
+ quote percent dot 20 s space dot dot dot is too long backslash n double quote
+ comma s close paren semicolon break semicolon default colon print f open
+ paren double quote unknown command percent c backslash n double quote comma type open paren
+ close paren semicolon break semicolon close paren close curly brace to finish
+ the switch statement and then close curly brace to finish the main so now
+ we're going to have a separate file that has some of these functions defined this
+ file is on page 75 of the textbook this file will be compiled separately but then
+ later linked all together with the main program but we're going to define push
+ pop and clear in this file pound include sddo.h pound to find maxval 100 maximum
+ value that would be the maximum value of our stack the maximum size of our stack
+ maximum depth of our stack now we are declaring variables outside of any
+ function these are the external variables int sp equals zero double val
+ open square bracket maxval close square bracket semicolon and so those variables
+ are external variables and they're outside of all of the functions but we
+ can use them in any function and there's just one copy no matter what function
+ we're using it so now we define our functions double push open paren f
+ closed paren double f semicolon open curly brace if open paren sp less than
+ maxval closed paren return open paren val open square bracket sp plus plus
+ closed square bracket equals f closed paren semicolon else open curly brace
+ print f double quote error colon stack full backslash and double quote closed
+ paren semicolon clear open paren closed paren semicolon return open paren zero
+ closed paren semicolon closed curly brace to finish the else and then closed
+ curly brace to finish the double function the push function and now we
+ define the pop double pop open paren closed paren open curly brace if open
+ paren sp greater than zero closed paren return open paren val open square
+ bracket minus minus sp closed square bracket closed curly brace semicolon
+ else open curly brace print f open paren double quote error colon stack empty
+ backslash n closed quote closed double quote closed paren semicolon clear open
+ paren closed paren semicolon return open paren zero closed paren semicolon closed
+ curly brace to finish the else and then closed curly brace to finish the double
+ and the last function we're going to define is the clear function which is
+ quite simple clear open paren closed paren open curly brace sp equals zero
+ semicolon closed paren I would note that just read this one carefully there are
+ very good at using side effect operators and side effect assignments and to keep
+ this code very simple and succinct and you really have to understand a lot of
+ the other stuff that you've covered in the book up to this point back to the
+ text the command C clears the stack with a function clear which can also be used
+ by push and pop in case of error will return to get up in a moment as
+ discussed in chapter 1 a variable is external if it is defined outside the
+ body of any function thus the stack and stack pointer which must be shared by
+ push pop and clear are defined outside the three functions but if main itself
+ does not refer to the stack or stack pointer their representation is
+ carefully hidden thus the code for the equal operator must use push open print
+ pop parentheses parentheses closed parentheses closed parentheses semicolon
+ to examine the top of the stack without disturbing notice also that because plus
+ and multiplication are commutative operators the order in which the popped
+ operands are combined is irrelevant but for the minus and slash operators the
+ left and right operands must be distinguished this example code above
+ shows why it's important to remember the KNR see arrange rearrangement license as
+ it applies to operators that are associative and commutative if the code
+ for the minus operator were written push open print pop open print closed print
+ minus pop open print closed print closed print semicolon there is no guarantee
+ that the left pop will run before the right pop and since these functions
+ access global variables and have side effects it is important to force the
+ compiler not to rearrange the order of the function calls to force the
+ evaluation order the code is broken into two statements up to equals pop open
+ print closed print semicolon push operand open print pop open print closed print
+ minus up to closed print semicolon now you might think that the lesson here is
+ that the KNR see arrangement license which was done to allow optimization and
+ performance is a bad idea but the more important lesson is that writing low
+ level utility functions like push and pop that use global variables and high
+ side effects is a dangerous pattern in any programming language section 4.5
+ scope rules the functions and external variables that make up a C program need
+ not all be compiled at the same time the source text of the program may be kept
+ in several files and previously compiled routines may be loaded from libraries
+ the two questions of interest are how are declarations written so that
+ variables are properly declared during compilation and how our declarations set
+ up so that all the pieces will be properly linked or connected when the
+ program is loaded the scope of a name is the part of the program over which the
+ name is defined for an automatic variable declared at the beginning of a
+ function the scope is the function in which the name is declared and variables
+ of the same name in different functions are unrelated the same is true of the
+ arguments of the function the scope of an external variable last from the point
+ at which is that it is declared in a source file to the end of that file for
+ For example, if val, sp, push, pop, and clear are defined in one file in the order shown
+ above, that is int sp equals zero, double val, open square bracket, max val, close square
+ bracket, semicolon, double push, open paren, f close paren, open curly brace, dot dot dot,
+ close curly brace, double pop, open paren, close paren, open curly brace, dot dot dot,
+ close curly brace, clear, open paren, close paren, open curly brace, dot dot dot, close
+ curly brace, then the variables val and sp may be used in push, pop, and clear simply
+ by naming them and no further declarations are needed.
+ On the other hand, if an external variable is to be referenced before it is defined or
+ it is defined in a different source file from the one in which it is being used, then an
+ extern declaration is mandatory.
+ It is very important to distinguish between the declaration of an external variable and
+ its definition.
+ A declaration announces the property of the variable, its type, its size, etc.
+ A definition also causes storage to be allocated.
+ If the lines int sp semicolon, double val, open square bracket, max val, close square
+ bracket, semicolon appear outside any function, they define the external variables sp and
+ val and cause the storage to be allocated and also serve as the declaration for the
+ rest of that source file.
+ On the other hand, the lines extern int sp, extern double val, open square bracket, close
+ square bracket, semicolon declare for the rest of the source file that sp is an int
+ and val is a double array whose size is determined and allocated elsewhere, but they do not create
+ variables or allocate storage for them.
+ There must be only one definition of an external variable among all the files that make up
+ the source program.
+ Other files may contain extern declarations to access it.
+ There may also be an extern declaration in the file containing the definition.
+ Any initialization of an external variable goes only with the definition.
+ Base sizes must be specified with the definition, but are optional with the extern declaration.
+ Although it is not a likely organization for this program, val and sp could be defined
+ and initialized in one file and the functions push, pop, and clear defined in another.
+ Then these definitions and declarations would be necessary to tie them together.
+ In file 1, we would see int sp=0, semicolon, double val, open square bracket, max val,
+ close square bracket, semicolon, and then in file 2, extern int sp, semicolon, extern
+ double val, open square bracket, close square bracket, semicolon.
+ Double push open paren f, close paren, open curly brace, dot dot dot, close curly brace.
+ Double pop open paren, close paren, open curly brace, dot dot dot, close curly brace.
+ Clear open paren, close paren, open curly brace, dot dot dot, close curly brace.
+ Because the extern declarations in file 2 lie ahead and outside the three functions,
+ they apply to all.
+ One set of declarations suffices for all of file 2.
+ For larger programs, the #include file inclusion facility discussed later in this chapter allows
+ one to keep only a single copy of the extern declarations for the program and have that
+ inserted in each source file as it's being compiled.
+ Let us now turn to the implementation of getup, the function that fetches the next operator
+ or operand.
+ The basic task is easy, skip blanks, tabs, and new lines.
+ If the character is not a digit or a decimal point, return it.
+ Otherwise, collect a string of digits that might include a decimal point and return number,
+ a single signal that a number has been collected.
+ The routine is substantially complicated by an attempt to handle the situation properly
+ when the input number is too long.
+ Getup reads digits, perhaps with an intervening decimal point, until it doesn't see anymore,
+ but only stores the ones that fit.
+ If there was no overflow, it returns number in the string of digits.
+ If the number was too long, however, getup discards the rest of the input line, so the
+ user can simply retype the line from the point of error.
+ It returns too big as the overflow signal.
+ This example code is from page 78 of the textbook, and you can view it at www.cc4e.com/code.
+ Page 78.
+ Getup, operand s comma lim, close operand, char s, open square bracket, close square
+ bracket semicolon, int lim semicolon, open curly brace, int i comma c semicolon, while
+ open paren, open paren, c equals get ch, open paren, close paren, close paren, double equals
+ quote space quote, or c double equals quote backslash t quote, or c double equals quote
+ backslash n quote, close paren, semicolon.
+ Skip all the blanks.
+ If c is not equal, quote dot quote, and open paren, c less than quote zero quote, vertical
+ bar, vertical bar, c greater than quote nine quote, close paren, close paren, return open
+ paren, c close paren.
+ S sub zero equals c, four paren, i equals one semicolon, open paren, c equals get chart,
+ open paren, close paren, close paren, greater than or equal to quote zero quote, and c
+ less than or equal to quote nine quote, semicolon, i plus plus, inside the for loop.
+ If i less than lim, s sub i equals c.
+ If open paren, c double equals quote dot quote, close paren, open curly brace, we begin to
+ collect the fraction.
+ If open paren, i less than lim, close paren, s sub i equals c, four open paren, i plus
+ plus, c equals get chart, open paren, close paren, close paren, greater than or equal
+ to quote zero quote, ampersand ampersand, c less than or equal to quote nine quote,
+ semicolon, i plus plus, close paren.
+ If open paren, i less than lim, close paren, s sub i equals c, close curly brace, to close
+ the if statement where we're collecting the fraction.
+ If open paren, i less than lim, close paren, open curly brace, this means the number is
+ good, un get ch, open paren, c, close paren, semicolon, s sub i equals quote backslash
+ zero quote, semicolon, return, open paren, number, close paren, and recall that number
+ is a predefined constant.
+ Close curly brace else open curly brace, if it's too big, we're going to skip to the
+ end of the line.
+ While open paren, c not equal quote backslash end quote, and c not equal eof, open paren,
+ c equals get char, open paren, close paren, semicolon, s sub lim minus one equals quote
+ backslash zero quote, semicolon, return, too big, semicolon, close curly brace to finish
+ the if, and then close curly brace to finish the function.
+ Recall that too big is a constant that indicates that we've read too much.
+ Back to the text.
+ What are get ch and un get ch?
+ Well, it is often the case that a programming reading input cannot determine that it has
+ read enough until it has read too much.
+ One instance is collecting characters that make up a number.
+ Until the first non-digit is seen, the number is not complete.
+ But then the program has read one character too far, and that is a character it is not
+ prepared for.
+ The problem would be solved if it were possible to unread the unwanted character, then every
+ time the program reads one character too many, it could push it back on the input so that
+ the rest of the code would behave as if it had never been read.
+ Fortunately, it is easy to simulate un getting a character by writing a pair of cooperating
+ functions.
+ Get ch delivers the next input character to be considered.
+ Un get ch puts the character back on the input so the next call to get ch will return it
+ again.
+ How they work together is simple.
+ Un get ch puts the pushed back characters into a shared buffer, a character array.
+ Get ch reads from the buffer as there is anything there, and then it calls get char if the buffer
+ is empty.
+ There must be an index variable which records the position of the current character in the
+ buffer.
+ Since the buffer and index are shared by get ch and un get ch and must retain their values
+ between calls, they must be external to both routines.
+ Thus, we can write get ch and un get ch and their shared variables as follows.
+ This is on page 79 of the textbook.
+ You can see the code at www.cc4e.com/code and go to page 79.
+ Pound include stdio.h Pound define buff size 100.
+ Char, buff, open square bracket, buff size, close square bracket, semicolon, int, buffP=0,
+ semicolon.
+ Those are the external variables outside any function.
+ Here's the first function.
+ Get ch, open paren, close paren, open curly brace, return, open parenthesis, open parenthesis,
+ buffP>0, close parenthesis, question mark, buff, open square bracket, minus minus, buffP,
+ close square bracket, colon, get char, open paren, close paren, close paren, semicolon,
+ close curly brace to finish the get ch function.
+ The un get ch function pushes a character back on input.
+ Un get ch, open paren, c, close paren, int c, semicolon, open curly brace.
+ If open paren, buffP> buff size, printf, open paren, double quote, un get ch colon, too
+ many characters, backslash n, double quote, close paren, semicolon, else, buff, open square
+ bracket, buffP++, close square bracket, equals c, semicolon, and then close curly brace to
+ finish the un get ch function.
+ We have used an array for pushback rather than a single character since the generality
+ may come in handy later.
+ Question 4.6, static variables. Static variables are a third class of storage, in addition
+ to the extern and automatic that we've already met.
+ Static variables may either be internal or external.
+ Internal static variables are local to a particular function just like automatic variables are,
+ but unlike automatics, they remain in existence rather than coming and going each time the
+ function is activated.
+ This means that internal static variables provide private, permanent storage in a function.
+ Character strings that appear within a function, such as the arguments of printf, are internal
+ static.
+ An external static variable is known within the remainder of the source file in which
+ it's declared, but not in any other file.
+ External static thus provides a way to hide names like buff and buffP in the get ch, un
+ get ch combination, which must be external so they can be shared, yet which should not
+ be visible to users of get ch and un get ch, so there's no possibility of conflict.
+ If the two routines are compiled in one file, as in static char buff open square bracket
+ buff size close square bracket semicolon static int buffP equals zero semicolon, get ch open
+ paren close paren open curly brace dot dot dot close curly brace, un get ch open paren
+ c close paren open curly brace dot dot dot close curly brace, then no other routine will
+ be able to access buff and buffP.
+ In fact, they will not conflict with the same names in other files of the same program.
+ Static storage, whether internal or external, is specified by prefixing the normal declaration
+ with the word static, the variable is external if it's defined outside of any function and
+ internal if defined inside a function.
+ Normally, functions are external objects, their names are known globally.
+ It is possible for a function, however, to be declared static.
+ This makes its name unknown outside the file in which it's declared.
+ In C, static connotates not only permanence, but also a degree of what might be called
+ privacy.
+ Internal static objects are known only inside one function.
+ External static objects, variables, or function are known only within the source file in which
+ they appear.
+ Their names do not interfere with variables or functions of the same name in other files.
+ External static variables and functions provide a way to conceal data objects and any internal
+ routines that manipulate them so that other routines and data cannot conflict, even inadvertently.
+ For example, get ch and un get ch form a module for character input and pushback.
+ val and buffp should be static, so they are inaccessible from the outside.
+ In the same way, push, pop, and clear form a module for stack manipulations.
+ val and sp should also be external static.
+ 4.7 Register Variables
+ The fourth and final storage class is called register.
+ A registered declaration advises the compiler that the variable in question will be heavily
+ used.When possible, register variables are placed in machine registers, which may result
+ in smaller and faster programs.
+ The register declaration looks like register int x; register char c; and so on.
+ The int part may be omitted.
+ Register can only be applied to automatic variables and the formal parameters of a function.
+ In this latter case, the function declaration looks like f(c, n) register int c, n; open
+ curly brace; register int i; and so on.
+ In practice, there are some restrictions on register variables, reflecting the realities
+ of the underlying hardware.
+ Only a few variables in each function may be kept in registers, and only certain types
+ are allowed.
+ The word "register" is ignored for excess or disallowed declarations, and it is not
+ possible to take the address of a register variable, a topic that will be covered in
+ chapter 5.
+ The specific restrictions vary from machine to machine.
+ As an example, on the PDP-11, only the first three register declarations in a function
+ are effective, and the types must be int, char, or pointer.
+ As a quick aside, the description of the details of the implementation of the register modifier
+ on the PDP-11 is a delightful peek into how the C compiler generated runtime code on that
+ particular system in the 1970s.
+ As compilers have become more sophisticated, the compiler could decide which variables
+ to keep in registers far better than the programmer could, and since how variables would be allocated
+ to registers might be different on different hardware architectures, the register indication
+ is generally ignored by modern C compilers, so you should probably never use it in your
+ code.
+ As a matter of fact, I wrote the following sample C program and compiled it with the
+ -S option, so I could see the generated assembly language with and without the register declaration.
+ With optimization, there was no difference between the code generated with or without
+ the register declaration.
+ The reason the generated assembly code was identical once you take a look at it was regardless
+ of the use of the register keyboard was that the C optimizer on my ARM-based computer in
+ 2022 realized the best way to implement the code was to keep both of the variables in
+ registers because the loop code was so simple and the CPU in my computer has plenty of registers
+ and optimized any loading and storing of the data for these variables right out of the
+ program.
+ In 1978, the authors likely included the register function as a feature to convince the experienced
+ assembly language programmers that they should write all but the lowest, lowest level code
+ in C. So write a little tiny bit in assembly language and write everything else in C.
+ So here's an example that's not in the textbook, it's on page 81 if it were in the textbook.
+ You can see this code at www.cc4e.com/code page 81.
+ And this is code that I wrote to play with the register keyword to mostly convince myself
+ it was pointless to use it, but here we go.
+ #include stdio.h int main open paren close paren open curly brace int compute semicolon
+ register int iter semicolon scanf open print double quote percent d close quote comma ampersand
+ compute close parenthesis semicolon printf open parenthesis double quote compute space
+ percent d backslash n double quote comma compute close parenthesis semicolon for open print
+ iter equals zero semicolon iter less than 1000 semicolon iter plus plus close parenthesis
+ open curly brace compute equals open parenthesis compute times 22 close parenthesis times 7
+ if compute greater than 1000 compute equals compute modulo 1000 close curly brace printf
+ open print double quote compute space percent d backslash n close quote comma compute semicolon
+ close curly brace.
+ Now some of these I wrote this code in a way that tries to convince the optimizer that I'm
+ actually going to use these values.
+ That's why I read the value from input as compared to a constant.
+ It would actually optimize the optimizer so so so smart that it would just eliminate all
+ the constant calculations.
+ But that's my sample playing with register.
+ Section 4.8 block structure.
+ C is not a block structured language in the sense of PL1 or ALGOL and that functions may
+ not be defined within other functions.
+ On the other hand variables can be defined in a block structured fashion declarations
+ of variables including initializations may follow the left brace that introduces any
+ compound statement not just the one that begins a function.
+ Variables declared this this way supersede any identically named variables in outer blocks
+ and remain in existence until the matching right brace.
+ For example if open parenthesis n greater than zero close parenthesis open curly brace
+ int i semicolon declare a new i for open parenthesis i equals zero semicolon i less than n semicolon
+ i plus plus close parenthesis and dot dot dot the rest of the for loop and then a close
+ curly brace for the if.
+ The scope of the variable i is in the true branch of the if.
+ This i is unrelated to any other i in the program.
+ Block structure also applies to external variables given the declarations int x semicolon f open
+ parenthesis close parenthesis open curly brace double x semicolon dot dot dot close parenthesis.
+ Then within the function f occurrences of x refer to the internal double variable outside
+ of f they refer to the external integer.
+ This is same is true of the names of formal parameters.
+ For example in z semicolon outside of any function f open parenthesis close parenthesis
+ double z semicolon open curly brace dot dot dot close curly brace within function f z
+ refers to the formal parameter not the external variable.
+ Section 4.9 Initialization Initialization has been mentioned in passing
+ many times so far but always peripherally to some other topic.
+ This section summarizes some of the rules now that we have discussed the various storage
+ classes.
+ In absence of explicit initialization external and static variables are guaranteed to be
+ initialized to zero.
+ Automatic and register variables have undefined or garbage values.
+ Final variables not arrays or structures may be initialized when they are declared by following
+ the name with an equal sign and a constant expression.
+ Int x equals 1 semicolon char s quote equals single quote backslash single quote single
+ quote semicolon a constant of a single character that is a single quote itself long day equals
+ 60 times 24 semicolon which is the minutes in a day.
+ For external and static variables the initialization is done once conceptually at compile time.
+ For automatic and register variables it is done each time the function or block is entered.
+ For automatic and register variables the initializer is not restricted to being a constant it may
+ in fact be any valid expression involving previously defined values even function calls.
+ For example the initializations of the binary search program that we wrote in chapter three
+ could be written as binary open parenthesis x comma v comma n close parenthesis int x
+ comma v open square bracket closed square bracket comma n semicolon open curly brace
+ int low equals zero semicolon int high equals n minus one semicolon and int mid followed
+ by the rest of the function and then close curly brace.
+ Instead of initializing these as the first executable statements and we would do this
+ with binary open parenthesis x comma v comma n close parenthesis int x comma v open square
+ bracket closed square bracket comma n semicolon open curly brace int low comma mid comma high
+ semicolon low equals zero semicolon high equals n minus one semicolon and so forth.
+ In effect initializations of automatic variables are just shorthand for assignment statements
+ which form to prefer is largely a matter of taste.
+ We have generally used explicit assignments because initializers and declarations are harder
+ to see.
+ Automatic arrays may not be initialized external and static arrays may be initialized by following
+ the declaration with a list of initializers enclosed in braces and separated by commas.
+ For example the character counting program of chapter one which originally was main open
+ semicolon i less than ten semicolon i plus plus close parenthesis n digits of i equals
+ zero and then the rest of the code followed by a close curly brace finishing main.
+ This could be written instead using initializers as follows int n white equals zero semicolon
+ int n other equals zero semicolon int n digit open square bracket ten close square bracket
+ equals open curly brace zero comma zero comma zero comma zero comma zero comma zero comma
+ zero comma zero comma zero close curly brace ten zeros in a row and separated by commas
+ and in braces.
+ And then the main code is simply main open paren closed paren open curly brace int comma
+ c comma i and then the rest of the main code closed curly brace.
+ The idea is that with the initializers and with the external variables outside of the
+ main function you do not need to initialize them even with a for loop in the beginning
+ of the main program.
+ These initializations are actually all unnecessary since they're all zero anyways but it's a
+ good form to make them explicit anyway.
+ If there are fewer initializers than the specialized size the others will be zero.
+ It is an error to have too many initializers.
+ Regrettably there is no way to specify the repetition of an initializer nor to initialize
+ an element in the middle of the array without supplying all the intervening values as well.
+ Character arrays are a special case of initialization.
+ A string may be used instead of the braces and commas notation.
+ As in char pattern open square bracket closed square bracket equals double quote t h e double quote semicolon.
+ This is a shorthand for the longer but equivalent char pattern open square bracket closed square
+ bracket equals open curly brace single quote t single quote comma single quote h single
+ quote comma single quote e single quote comma single quote backslash zero single quote closed curly brace semicolon.
+ When the size of an array of any type is omitted the compiler will compute the length of the
+ array by counting the initializers.
+ In this specific case the size of pattern is four.
+ Three actual characters plus the terminating backslash zero.
+ I would note that the primary difference between C and C influence like languages like Java,
+ PHP, and JavaScript, the key is that C strings are character arrays while in the other languages
+ strings are objects.
+ These string objects do have inside themselves an array of bytes or characters but they also
+ keep track of things like the length of the string and provide functionality like extract
+ a substring in the methods in these objects.
+ In C there is a set of library functions that perform string operations like compare two
+ strings while string comparison is built into the string objects in each of the other languages.
+ Strings as character arrays allow programmers to build very fast low level code in libraries
+ and operating systems but to write the code well you need to understand what is really
+ going on at the low level.
+ Function 4.10 Recursion C functions may be used recursively.
+ That is, a function may call itself either directly or indirectly.
+ One traditional example involves printing of a number as a character string.
+ As we mentioned before the digits are generated in the wrong order.
+ Low order digits are available for high order digits but they have to be printed in the
+ other way around.
+ There are two solutions to this problem.
+ One is to store the digits in an array as they are generated and then print them in
+ first order as we did in chapter 3 with I to A.
+ The first version of print D follows this pattern.
+ This is sample code on page 85 of the textbook.
+ You can view the sample code at www.cc4e.com/code page 85.
+ Example 1.
+ Won't include SDDO.h print D open paren n close paren int n open curly brace char s
+ open square bracket 10 close square bracket semicolon int i semicolon if paren n less
+ than 0 paren open curly brace put char open paren single quote dash single quote close
+ paren semicolon n equals minus n semicolon close curly brace i equals 0 semicolon do
+ open curly brace s sub i plus plus equals n modulo 10 plus quote zero quote which gets
+ the next character while n slash equal 10 close paren greater than 0 close paren semicolon
+ and we reverse the string while open paren minus minus i greater than equal to 0 close
+ paren put char open paren s sub i close paren semicolon close curly brace to end the print
+ D function.
+ The alternative is a recursive solution in which each call of print D first calls itself
+ to cope with any leading digits then prints the trailing digit after that call returns.
+ This is an example on page 85 of the textbook and it's example 2.
+ And include stdio.h print D open paren n close paren int n semicolon open curly brace int
+ i semicolon if open paren n less than 0 close paren open curly brace put char open paren
+ single quote dash single quote close paren semicolon n equals minus n semicolon close
+ curly brace to finish the if if open paren open paren i equals n over 10 close paren
+ not equal 0 close paren print D open paren i close paren semicolon that's the recursive
+ call.
+ And after the recursive call comes back we do put char open paren n modulo 10 plus single
+ quote zero single quote close paren semicolon close curly brace to end the print D function.
+ When a function calls itself recursively each invocation gets a fresh set of all the automatic
+ variables quite independent of the previous set.
+ Thus in print D 123 the first print D has n equals 123 it passes 12 to a second print
+ D then prints 3 when that one returns in the same way the second print D passes 1 to a
+ third which prints it and then prints 2.
+ Recursion generally provides no saving and storage since somewhere a stack of values
+ is being processed or has to be maintained nor will it be faster but recursive code is
+ more compact and often much easier to write and understand.
+ Recursion is especially convenient for recursively defined data structures like trees.
+ We will see a nice example in chapter 6 as an aside ah recursion recursion recursion.
+ Recursion is a beloved concept in computer science.
+ It is often taught early in most programming courses because it is just so cool.
+ Most examples are sadly like computing factorial or the example above converting an integer
+ to a string and they're not good uses of recursion actually.
+ But when you do finally find yourself in need of traversing a tree based structure like
+ an XML document or parsing a mathematical expression with parentheses recursion is the
+ ideal solution.
+ So the problem in a sense is not recursion but when it is taught and what examples are
+ used.
+ Interestingly Kernighan and Ritchie include the correct warning about using recursion when
+ it is not the best solution in the above text and it bears another read back to the book.
+ Recursion generally provides no saving and storage since somewhere a stack of values
+ is being processed or has to be maintained nor will it be faster but recursive code is
+ more compact and often much easier to write and understand.
+ Recursion is especially convenient for recursively defined data structures like trees.
+ We will see a nice example in Chapter 6.
+ I couldn't have said it better.
+ Section 4.11 the C preprocessor.
+ C provides certain language extensions by means of a simple macro preprocessor.
+ The pound define capability which we have used is the most common of these extensions.
+ Another is the ability to include the entire contents of other files during compilation.
+ File inclusion.
+ To facilitate handling of pound defines and declarations among other things C provides
+ a file inclusion feature.
+ Any line that looks like pound include space double quote file name double quote is replaced
+ by the contents of the file name the quotes are indeed mandatory.
+ Often a line or two of this form appears at the very beginning of each source file to
+ include common pound define statements and extern declarations for global variables.
+ Pound includes may be nested.
+ Pound include is the preferred way to tie declarations together for a large problem
+ and in a large program.
+ It guarantees that all the source files will be supplied with the same definitions and
+ variable declarations thus eliminating a particularly nasty kind of bug.
+ Of course when an include file is changed all the files that depend on it must be recompiled.
+ Macro substitution.
+ A definition of the form pound define yes one calls for a macro substitution of the
+ simplest kind.
+ Replacing a logical name by a string of characters.
+ Definitions in the pound define have the same forms as the C identifiers the replacement
+ text is arbitrarily normally the replacement text is the rest of the line along definition
+ may be continued by placing a backslash at the end of the line to be continued.
+ The scope of the name defined with pound define is from its point of definition to the end
+ of the source file.
+ Names may be redefined and a definition may use previous definitions.
+ Definitions do not place take place within quoted strings.
+ So for example if yes is a defined name there would be no substitution in print f open print
+ double quote yes double quote close print.
+ Since implementation of pound define is a macro pre-pass not part of the compiler proper
+ there are very few grammatical restrictions on what can be defined.
+ For example ALGOL fans can say pound define then and then nothing pound define begin open
+ curly brace pound define end semicolon close curly brace and then write approximate ALGOL
+ if paren i greater than 0 close paren then begin a equals 1 semicolon b equals 2 end.
+ It is also possible to define macros with arguments so the replacement text depends
+ on the way the macro is called.
+ As an example define a macro called max like this pound define max open paren a comma b.
+ Open paren open paren a close paren greater than open paren b close paren question mark
+ open paren a close paren colon open paren b close paren close paren.
+ Now the line x equals max open paren p plus q comma r plus s close paren semicolon will
+ be replaced in the preprocessor by the line x equals open paren open paren p plus q close
+ paren greater than open paren r plus s close paren question mark open paren p plus q close
+ paren colon open paren r plus s close paren close paren semicolon.
+ This provides a maximum function that expands into inline code rather than a function call.
+ So long as the arguments are treated consistently this macro will serve for any data type.
+ There is no need for different kinds of max for different data types as there would be
+ with functions.
+ Of course if you examine the expansion of max above you will notice some pitfalls.
+ The expressions are evaluated twice.
+ It is bad if they involve side effects like function calls increment operators or perhaps
+ push and pop like we've used before.
+ Some care has to be taken with parentheses to make sure the order of evaluation is preserved.
+ Consider the macro pound define square open paren x close paren equals x times x when
+ it is invoked as square open paren z plus 1 close paren.
+ There are even some purely lexical problems.
+ There can be no space between the macro name and the left parentheses that introduces the
+ argument list.
+ Nevertheless macros are quite valuable.
+ One practical example is the standard IO library to be described in chapter 7 in which getchar
+ and putchar are defined as macros.
+ Obviously putchar needs an argument thus avoiding the overhead of a function call per care to
+ process.
+ Other capabilities of the macro processor are described in appendix A.
+ As a bit of a long aside, in this section we are talking about the preprocessor.
+ It is probably a good time to talk a bit about why we use this terminology.
+ For those of you with a computer science degree from back in the day, many of you wrote a
+ compiler as a senior project just like I did.
+ Building a compiler was a great project because part of the goal of computer science is to
+ understand the technologies that make programming possible from the language syntax down to
+ the hardware.
+ The compiler that translates our source code into machine code is an essential part of
+ the technology stack that we use.
+ Early compilers for languages like the early Fortran variants tended to be translators.
+ They just translated code one line at a time from a high level language to assembly language.
+ You could think of early Fortran programs in the 1950s and the 1960s as just more convenient
+ ways to write assembly language for programmers that knew assembly language.
+ You always needed to be aware of assembly language and the translation that it was going
+ to write fast Fortran.
+ Programs were small and optimization was done at the Fortran level, often leading to some
+ hard to understand code.
+ By the mid 1970s, programming languages were based on parsing theory and we used what is
+ called a grammar to define the language.
+ Kernighan and Ritchie kept I/O statements out of the C language to keep its formal definition,
+ i.e. its grammar, as simple as possible.
+ As these new languages emerged, they allowed for a more theoretical and powerful approach
+ to converting source code to machine language.
+ The theoretical advances in compiler and language design meant that parts of the compiler might
+ be reusable across multiple programming languages.
+ Each language could have its own syntax and grammar rules and they could be plugged into
+ the compiler and poof, you would have a new programming language.
+ It got to the point where Unix Systems had a tool called YAK, which stood for Yet Another
+ Compiler Compiler.
+ You would give it a grammar for your new language and it would make a compiler for you.
+ As a matter of fact, the JavaScript language that was created in 10 days back in 1995 was
+ possible because Brendan Icke had a lot of experience with compiler generators.
+ He defined a grammar for JavaScript and generated his first compiler.
+ Part of what made a compiler generator possible is the idea of a multi-step compiler, or the
+ tasks of a compiler were broken down into a series of simpler and more well-defined
+ steps.
+ Here are the steps of a typical C compiler in the 1970s.
+ First, a preprocessor step that takes C code with syntax like pound define and pound include
+ as its input and produces raw C code output with those instructions processed and/or expanded.
+ The preprocessor was a C to C transformation.
+ Next, a parser step that took the raw C code, applied the grammar to the language, and created
+ what is called a parse tree.
+ Think of the tree as a hierarchy of statements grouped into blocks, grouped into functions,
+ etc.
+ Things like a loop or just one node in a parse tree.
+ After that, a code generation would turn the parse tree into some kind of simplistic, portable
+ internal code that expanded things like loops and if-then-else statements into code.
+ After that, a code optimization that looked at the internal code and moved things around,
+ eliminating any redundant computations.
+ Say, don't compute the same things twice.
+ This step is why the authors make such a big fuss about how there are times where C might
+ do things in a slightly different order in an expression even in the presence of parenthesis.
+ Remember, the KNRC arrangement license back in Chapter 2?
+ That rule removes constraints on the compiler's optimization step so it can generate the most
+ efficient code.
+ I would note that all the steps up to this point did not depend in any way on the actual
+ machine language of the system they were running on.
+ This meant a preprocessor, parser, code generator, and code optimizer could literally be written
+ in C and used on any architecture.
+ The final step is a code generator that takes the optimized intermediate code and generates
+ the actual assembly and machine language for the processor.
+ For fun, you can add the -S parameter to your C compiler and see the resulting assembly
+ language output for your system.
+ If you look at the machine language generated on an Intel or AMD processor and compare it
+ to the machine language on an ARM processor, it will look very different.
+ Because all but the final compiler steps did not depend on the computer where the program
+ is being run, you could actually create a C compiler on a new computer architecture
+ by writing a code generator on the new computer, then running all but the last step of the
+ compiler on one computer, then copying the internal code generated by the compiler to
+ the new compiler and running the code generation step on the new computer.
+ Then you actually have a working C compiler on the new computer, and the first step is
+ usually to recompile the C compiler itself from source code to produce a fully native
+ C compiler on the new computer that can compile all the rest of the C code you have, including
+ possibly the mostly portable elements of the Unix operating system on the new compiler.
+ Yes, describing how to cross-compile and bootstrap a C compiler onto a new computer hardware
+ architecture can give you a headache if you think about it too much, but this notion of
+ bootstrapping a C compiler onto a new architecture was an important technique to move C and then
+ Unix to a wide range of very different computer architectures.
+ We see this in action as the Unix-like Mac OS operating system over the past 20 years
+ was delivered initially on a Motorola 68000 family processors, then on PowerPC processors,
+ and then on Intel processors, and most recently on ARM-based processors built by Apple.
+ Following the software portability patterns that come from C and Unix and described by
+ Carnegie and Ritchie in this book, Apple now makes their own hardware that can be tuned
+ and evolved over time as their operating system and their application requirements dictate.
+ The use of a grammar, by the way, is to define a programming language is one of the reasons
+ that syntax errors are so obtuse.
+ The compiler is not looking at your code like a human.
+ It is following a very set of simple rules to parser code, and it's stuck with something
+ illogical and gives you a message like "unexpected statement, block, or constant on line 17"
+ and the error is nowhere near line 17.
+ Modern compilers are more sophisticated, of course, than the steps above, but these steps
+ give you a sense that the compiler does many things to make it so your code can actually
+ run very efficiently.
+ And given that Carnegie and Ritchie were building a programming language C, a mostly portable
+ operating system written in C, Unix, and a mostly portable C compiler written in C, some
+ of their innovative work and research into compiler design finds its way into this book,
+ so we have a section in this chapter called "The C Pre-Processor."
+ So here we are at the end of chapter 4, and it's a good time to talk about the word address.
+ Up to this point in the book, if you count them, the word address has been used ten times
+ without a precise definition beyond the notion that data is stored in memory and the address
+ of the data is where the data is stored in memory.
+ In the next chapter, this notion of the address where the data is stored becomes very real
+ and tangible as we explore pointers as well as the ampersand and asterisk operators.
+ Up to now, an experienced JavaScript, PHP, or Java programmer can view C as just another
+ set of similar syntax rules with a few quirky runtime bits, but in the next chapter, we
+ will deeply explore the concept of data allocation and location.
+ It turns out that every programming language pays a lot of attention to data allocation
+ and location, but the runtime environments of modern languages work very hard not to expose
+ you to those details.
+ Just because modern languages hide the difficult bits from us, it does not mean that those
+ languages solve the problem using magic.
+ Eventually, the problem needs to be solved, and that is why the compiler and low-level
+ runtime elements of language like PHP, JavaScript, and Java are usually written in C, so the
+ builders of those languages can solve the difficult data storage and allocation problems
+ for you.
+ This work is based on the 1978 C programming book written by Brian W. Kernighan and Dennis
+ M. Ritchie.
+ Their book is copyright all rights reserved by AT&T, but is used in this work under fair
+ use because of the book's historical and scholarly significance, its lack of availability,
+ and the lack of an accessible version of the book.
+ The book is augmented in places to help understand its right place in a historical context amidst
+ the major changes of the 1970s and 1980s as computer science evolved from a hardware-first,
+ vendor-centered approach to a software-centered approach where portable operating systems
+ and applications written in C could run on any hardware.
+ This is not the ideal book to learn C programming because the 1978 edition does not reflect
+ the modern C language.
+ Using an obsolete book gives us an opportunity to take students back in time and understand
+ how the C language was evolving as it laid the groundwork for a future with portable
+ applications.

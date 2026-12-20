@@ -1,0 +1,1068 @@
+1
+00:00:00,000 --> 00:00:01,660
+ - Hello, welcome to chapter three.
+
+2
+00:00:01,660 --> 00:00:04,420
+ I'm Charles Severance and I'm your instructor.
+
+3
+00:00:04,420 --> 00:00:07,440
+ So here in chapter three, again, I want you to read the book.
+
+4
+00:00:07,440 --> 00:00:10,600
+ I'm just gonna call your attention to a few of the
+
+5
+00:00:10,600 --> 00:00:15,040
+ unique things that might help you make more sense of the book.
+
+6
+00:00:15,040 --> 00:00:17,780
+ So we're gonna talk about semicolon use,
+
+7
+00:00:17,780 --> 00:00:21,160
+ how it's started in C and is used across multiple languages,
+
+8
+00:00:21,160 --> 00:00:24,480
+ how else if is a little different across languages,
+
+9
+00:00:24,480 --> 00:00:26,200
+ the switch statement and a bit of motivation
+
+10
+00:00:26,200 --> 00:00:28,920
+ why the switch statement is even in C,
+
+11
+00:00:28,920 --> 00:00:32,620
+ comma, comma, I don't know, operator, separator,
+
+12
+00:00:32,620 --> 00:00:37,420
+ and then sort of this tendency towards excessive succinctness
+
+13
+00:00:37,420 --> 00:00:41,580
+ or brevity that is pretty common in C programming, right?
+
+14
+00:00:41,580 --> 00:00:45,660
+ It just, it's like it's, there's such a value
+
+15
+00:00:45,660 --> 00:00:47,280
+ in making things really, really short
+
+16
+00:00:47,280 --> 00:00:49,840
+ and that makes it kind of different.
+
+17
+00:00:49,840 --> 00:00:52,760
+ So I love semicolon based languages
+
+18
+00:00:52,760 --> 00:00:57,040
+ and we have a whole bunch of semicolon based languages
+
+19
+00:00:57,040 --> 00:01:00,920
+ that we've learned and are going to learn.
+
+20
+00:01:00,920 --> 00:01:04,520
+ Certainly 1978, the C programming language
+
+21
+00:01:04,520 --> 00:01:08,360
+ with its non-syntactically important spacing.
+
+22
+00:01:08,360 --> 00:01:13,220
+ The key to C is that C, the semicolon, is a terminator
+
+23
+00:01:13,220 --> 00:01:17,160
+ and every statement must be terminated by a semicolon.
+
+24
+00:01:17,160 --> 00:01:19,520
+ So we say X equals X plus one semicolon
+
+25
+00:01:19,520 --> 00:01:22,040
+ and X equals X divided by two semicolon, right?
+
+26
+00:01:22,040 --> 00:01:26,160
+ And that's the idea, the print F ends in a semicolon.
+
+27
+00:01:26,160 --> 00:01:27,920
+ So you may or may not know in Python
+
+28
+00:01:27,920 --> 00:01:30,440
+ you're allowed to have semicolons.
+
+29
+00:01:30,440 --> 00:01:32,420
+ They're pretty much optional,
+
+30
+00:01:32,420 --> 00:01:34,720
+ like on the print, open, print, X, close, print,
+
+31
+00:01:34,720 --> 00:01:37,080
+ that semicolon does not need to be there.
+
+32
+00:01:37,080 --> 00:01:39,960
+ But it is a separator, not a terminator.
+
+33
+00:01:39,960 --> 00:01:41,960
+ So you can think of the print, open, print, X,
+
+34
+00:01:41,960 --> 00:01:45,680
+ close, print, semicolon as one statement
+
+35
+00:01:45,680 --> 00:01:48,200
+ followed by a separator followed by an empty statement,
+
+36
+00:01:48,200 --> 00:01:49,760
+ which does nothing.
+
+37
+00:01:49,760 --> 00:01:52,120
+ But the interesting thing is you can put
+
+38
+00:01:52,120 --> 00:01:55,400
+ more than one line on one line.
+
+39
+00:01:55,400 --> 00:01:56,960
+ You can put more than one line of code
+
+40
+00:01:56,960 --> 00:01:58,240
+ by using a separator.
+
+41
+00:01:58,240 --> 00:02:01,200
+ So there I say X equals X plus one semicolon,
+
+42
+00:02:01,200 --> 00:02:03,600
+ X equals X over two semicolon.
+
+43
+00:02:03,600 --> 00:02:04,960
+ I don't have to indent that.
+
+44
+00:02:04,960 --> 00:02:09,800
+ I just, it's two lines in the same block of code
+
+45
+00:02:09,800 --> 00:02:11,720
+ and that's legal.
+
+46
+00:02:11,720 --> 00:02:15,440
+ Most of the time people choose not to use semicolon.
+
+47
+00:02:15,440 --> 00:02:18,560
+ The other thing about that is that shell scripting,
+
+48
+00:02:18,560 --> 00:02:21,840
+ which is sort of the Linux automation,
+
+49
+00:02:21,840 --> 00:02:22,920
+ treats it as a separator.
+
+50
+00:02:22,920 --> 00:02:25,120
+ And so that sort of looks a bit like shell scripting
+
+51
+00:02:25,120 --> 00:02:28,520
+ to have multiple statements on the same line
+
+52
+00:02:28,520 --> 00:02:30,520
+ separated by semicolons.
+
+53
+00:02:30,520 --> 00:02:34,600
+ In Java, it tends to follow the C pattern
+
+54
+00:02:34,600 --> 00:02:36,440
+ where it's a terminator.
+
+55
+00:02:36,440 --> 00:02:38,320
+ I tend to like it as a terminator.
+
+56
+00:02:38,320 --> 00:02:40,920
+ I don't like the idea that you can leave it off
+
+57
+00:02:40,920 --> 00:02:42,160
+ the way JavaScript does.
+
+58
+00:02:42,160 --> 00:02:45,120
+ And so you see it's on two assignment statements
+
+59
+00:02:45,120 --> 00:02:47,680
+ and the system out printlin in Java.
+
+60
+00:02:47,680 --> 00:02:52,280
+ In PHP, PHP follows C very closely
+
+61
+00:02:52,280 --> 00:02:56,600
+ and so it is a terminator there as well.
+
+62
+00:02:56,600 --> 00:02:59,040
+ And so I think that's natural.
+
+63
+00:02:59,040 --> 00:03:00,800
+ And the good news if it's a separator,
+
+64
+00:03:00,800 --> 00:03:03,160
+ like in JavaScript in the next example,
+
+65
+00:03:03,160 --> 00:03:05,320
+ where it's separating it.
+
+66
+00:03:05,320 --> 00:03:08,760
+ And so in this case, the X equals X divided by two
+
+67
+00:03:08,760 --> 00:03:10,400
+ does not need to be terminated
+
+68
+00:03:10,400 --> 00:03:14,320
+ 'cause the closed curly brace is gonna terminate that.
+
+69
+00:03:14,320 --> 00:03:18,560
+ And like even the console.log, open paren, closed paren,
+
+70
+00:03:18,560 --> 00:03:21,720
+ semicolon, that semicolon is optional.
+
+71
+00:03:21,720 --> 00:03:23,320
+ When I tend to write JavaScript,
+
+72
+00:03:23,320 --> 00:03:25,560
+ I tend to put semicolons everywhere.
+
+73
+00:03:25,560 --> 00:03:29,600
+ When I tend to write Python, I put semicolons nowhere.
+
+74
+00:03:29,600 --> 00:03:31,760
+ And then in PHP and Java,
+
+75
+00:03:31,760 --> 00:03:36,040
+ I tend to put semicolons everywhere.
+
+76
+00:03:36,040 --> 00:03:39,200
+ Even though sometimes there are things you can leave out.
+
+77
+00:03:39,200 --> 00:03:42,320
+ Another thing that is very, very subtle
+
+78
+00:03:42,320 --> 00:03:45,680
+ is the notion of else if.
+
+79
+00:03:45,680 --> 00:03:48,120
+ So C predates Python
+
+80
+00:03:48,120 --> 00:03:53,120
+ and C in this book shows else if
+
+81
+00:03:53,120 --> 00:03:54,560
+ as two separate words,
+
+82
+00:03:54,560 --> 00:03:57,800
+ and there's an else keyword and an if keyword.
+
+83
+00:03:57,800 --> 00:04:00,080
+ And so you say else space if,
+
+84
+00:04:00,080 --> 00:04:02,920
+ and then you have the expression and another statement,
+
+85
+00:04:02,920 --> 00:04:05,320
+ else space if expression and another statement,
+
+86
+00:04:05,320 --> 00:04:07,000
+ and then else for the one
+
+87
+00:04:07,000 --> 00:04:08,800
+ where none of those expressions are true.
+
+88
+00:04:08,800 --> 00:04:12,520
+ And if you look at Python, it looks almost identical.
+
+89
+00:04:12,520 --> 00:04:16,640
+ It says if expression, then elif expression,
+
+90
+00:04:16,640 --> 00:04:18,320
+ elif expression and else.
+
+91
+00:04:18,320 --> 00:04:24,480
+ The key is that elif is a separate language construct
+
+92
+00:04:24,480 --> 00:04:25,520
+ in Python.
+
+93
+00:04:25,520 --> 00:04:28,400
+ And I think it's actually really beautiful and elegant.
+
+94
+00:04:28,400 --> 00:04:31,720
+ And the key is, is that this else if,
+
+95
+00:04:31,720 --> 00:04:33,640
+ while it is, I can think of it in C
+
+96
+00:04:33,640 --> 00:04:36,400
+ as like indented incorrectly.
+
+97
+00:04:36,400 --> 00:04:39,400
+ So you can look at it as the very first if
+
+98
+00:04:39,400 --> 00:04:41,880
+ has an if and an else.
+
+99
+00:04:41,880 --> 00:04:44,120
+ And everything from the second if on down
+
+100
+00:04:44,120 --> 00:04:46,200
+ is really part of that else.
+
+101
+00:04:46,200 --> 00:04:48,120
+ And so if you look to the right,
+
+102
+00:04:48,120 --> 00:04:50,560
+ you see the curly braces with the indentation
+
+103
+00:04:50,560 --> 00:04:53,400
+ that's explicit, it's exactly the same thing.
+
+104
+00:04:53,400 --> 00:04:57,080
+ But what you're going to see is you can see that it's,
+
+105
+00:04:57,080 --> 00:05:00,040
+ if you were gonna truly correctly indent
+
+106
+00:05:00,040 --> 00:05:03,400
+ an if, else if, else if, else in C,
+
+107
+00:05:03,400 --> 00:05:06,160
+ you would indent it the way it's shown on the right side.
+
+108
+00:05:06,160 --> 00:05:09,480
+ And it's neither here nor there.
+
+109
+00:05:09,480 --> 00:05:11,480
+ Very, very, it is very rare
+
+110
+00:05:11,480 --> 00:05:14,080
+ that you would see any C programmer, you know,
+
+111
+00:05:14,080 --> 00:05:16,440
+ do all the indentation the technically right way.
+
+112
+00:05:16,440 --> 00:05:18,480
+ But I just wanna call your attention to it
+
+113
+00:05:18,480 --> 00:05:20,200
+ that it's different than eleph.
+
+114
+00:05:20,200 --> 00:05:22,560
+ Eleph is its own language element
+
+115
+00:05:22,560 --> 00:05:25,960
+ that is not a deeper nesting, deeper and deeper nesting.
+
+116
+00:05:25,960 --> 00:05:28,080
+ If you were to nest it, you see on the right-hand side,
+
+117
+00:05:28,080 --> 00:05:31,120
+ you see I've got three closed curly braces,
+
+118
+00:05:31,120 --> 00:05:32,560
+ curly braces, curly braces, curly braces,
+
+119
+00:05:32,560 --> 00:05:33,880
+ and it's just, ugh.
+
+120
+00:05:33,880 --> 00:05:36,720
+ So the eleph, I think, is a really elegant addition
+
+121
+00:05:36,720 --> 00:05:38,440
+ that Python has added.
+
+122
+00:05:38,440 --> 00:05:40,800
+ Thus, which statement?
+
+123
+00:05:42,080 --> 00:05:46,080
+ Ah, I think that the reason that the authors
+
+124
+00:05:46,080 --> 00:05:50,640
+ put the switch statement into C is there was a time
+
+125
+00:05:50,640 --> 00:05:53,880
+ where we would write code in assembly language
+
+126
+00:05:53,880 --> 00:05:55,760
+ using what we call a jump table,
+
+127
+00:05:55,760 --> 00:05:58,160
+ where we take sort of the, take a number,
+
+128
+00:05:58,160 --> 00:06:01,720
+ maybe take it, mask it so it's only from zero through 16,
+
+129
+00:06:01,720 --> 00:06:03,920
+ and then look up a series of addresses
+
+130
+00:06:03,920 --> 00:06:06,000
+ and jump through a jump table.
+
+131
+00:06:06,000 --> 00:06:09,920
+ And the computed go-to was the way in Fortran
+
+132
+00:06:09,920 --> 00:06:11,400
+ of expressing a jump table.
+
+133
+00:06:11,400 --> 00:06:13,480
+ But in Fortran, it was just a mess.
+
+134
+00:06:13,480 --> 00:06:17,160
+ You got these labels and columns one through six,
+
+135
+00:06:17,160 --> 00:06:19,240
+ and the continue statement doesn't work
+
+136
+00:06:19,240 --> 00:06:23,160
+ like the continuant in C and C-like languages.
+
+137
+00:06:23,160 --> 00:06:24,640
+ And you had to have these go-tos
+
+138
+00:06:24,640 --> 00:06:27,240
+ to get out of the switch statement.
+
+139
+00:06:27,240 --> 00:06:29,920
+ If you think about it from an assembly language perspective,
+
+140
+00:06:29,920 --> 00:06:32,280
+ it's not that hard to build the computed go-to
+
+141
+00:06:32,280 --> 00:06:34,040
+ with a little tiny jump table.
+
+142
+00:06:34,040 --> 00:06:37,640
+ And so I think to some degree,
+
+143
+00:06:37,640 --> 00:06:40,720
+ whether or not we have to use a jump table in modern C
+
+144
+00:06:40,720 --> 00:06:43,280
+ is really, it's really, really rare
+
+145
+00:06:43,280 --> 00:06:44,760
+ where you have to use a jump table.
+
+146
+00:06:44,760 --> 00:06:48,680
+ We just would do a few repeating elsefs, and it's just fine.
+
+147
+00:06:48,680 --> 00:06:52,040
+ Back then, a few extra statements might have bothered
+
+148
+00:06:52,040 --> 00:06:54,520
+ something if you were gonna do it a million times a,
+
+149
+00:06:54,520 --> 00:06:57,200
+ you know, a million times a minute or something.
+
+150
+00:06:57,200 --> 00:06:58,760
+ The switch statement is much prettier.
+
+151
+00:06:58,760 --> 00:07:00,480
+ You do have to put the break statements in there.
+
+152
+00:07:00,480 --> 00:07:03,400
+ You can kind of nest the, you have the stack cases,
+
+153
+00:07:03,400 --> 00:07:04,920
+ and then there's a default case.
+
+154
+00:07:04,920 --> 00:07:08,320
+ So if I, at least I compare the C switch statement
+
+155
+00:07:08,320 --> 00:07:10,920
+ with the Fortran computed go-to,
+
+156
+00:07:10,920 --> 00:07:12,800
+ I wanna say that the C switch statement
+
+157
+00:07:12,800 --> 00:07:15,040
+ was pretty much a lot more elegant,
+
+158
+00:07:15,040 --> 00:07:17,760
+ a lot easier to use, a lot easier to understand.
+
+159
+00:07:17,760 --> 00:07:20,240
+ And because assembly language programmers of the time
+
+160
+00:07:20,240 --> 00:07:22,400
+ did think in terms of jump tables,
+
+161
+00:07:22,400 --> 00:07:24,640
+ if a high-level language didn't have a way
+
+162
+00:07:24,640 --> 00:07:27,040
+ to express a jump table in that language,
+
+163
+00:07:27,040 --> 00:07:30,200
+ then we would kind of think of it as missing.
+
+164
+00:07:30,200 --> 00:07:32,960
+ But frankly, you know, in your programming,
+
+165
+00:07:32,960 --> 00:07:36,160
+ I'm not sure I've written a switch statement in,
+
+166
+00:07:36,160 --> 00:07:37,640
+ 'cause Java has a switch statement too.
+
+167
+00:07:37,640 --> 00:07:39,120
+ I probably haven't written a switch statement
+
+168
+00:07:39,120 --> 00:07:42,360
+ in over 20 years and maybe more.
+
+169
+00:07:42,360 --> 00:07:45,920
+ So I like the fact that it improved on Fortran,
+
+170
+00:07:45,920 --> 00:07:48,120
+ but that doesn't mean that you should use it.
+
+171
+00:07:48,120 --> 00:07:52,600
+ The comma operator or comma separator,
+
+172
+00:07:52,600 --> 00:07:54,640
+ I like to think of it as like a light version
+
+173
+00:07:54,640 --> 00:07:56,120
+ of the semicolon.
+
+174
+00:07:56,120 --> 00:08:00,560
+ And most people almost never use it.
+
+175
+00:08:00,560 --> 00:08:03,560
+ And the only place we use it is
+
+176
+00:08:03,560 --> 00:08:06,000
+ when it is sort of idiomatic,
+
+177
+00:08:06,000 --> 00:08:08,040
+ where in a for statement,
+
+178
+00:08:08,040 --> 00:08:10,280
+ because we're already using semicolon
+
+179
+00:08:10,280 --> 00:08:12,600
+ to separate the start before the loop,
+
+180
+00:08:12,600 --> 00:08:17,600
+ the loop test, and then the loop increment per iteration,
+
+181
+00:08:17,600 --> 00:08:19,240
+ we're using semicolon for that.
+
+182
+00:08:19,240 --> 00:08:21,960
+ So if we wanna do like two statements,
+
+183
+00:08:21,960 --> 00:08:23,840
+ we are gonna like, oh, i equals zero,
+
+184
+00:08:23,840 --> 00:08:26,320
+ j equals strlen, s minus one,
+
+185
+00:08:26,320 --> 00:08:27,480
+ with a comma in between to say,
+
+186
+00:08:27,480 --> 00:08:30,200
+ do these two things before the loop starts.
+
+187
+00:08:30,200 --> 00:08:34,240
+ And then at the end, you say i plus plus comma j minus minus,
+
+188
+00:08:34,240 --> 00:08:37,480
+ that says do these two things at the end of each loop.
+
+189
+00:08:37,480 --> 00:08:41,400
+ So I only see it in idiomatic situations.
+
+190
+00:08:41,400 --> 00:08:44,880
+ Just think of it as like we couldn't use a semicolon here.
+
+191
+00:08:44,880 --> 00:08:47,960
+ It functions exactly like a semicolon,
+
+192
+00:08:47,960 --> 00:08:50,080
+ although the syntax already has a semicolon in it.
+
+193
+00:08:50,080 --> 00:08:54,760
+ So I think it's actually a pretty clever way to say,
+
+194
+00:08:54,760 --> 00:08:56,160
+ I wanna put two statements in here.
+
+195
+00:08:56,160 --> 00:08:58,120
+ Maybe you could put curly braces in there or something,
+
+196
+00:08:58,120 --> 00:09:00,520
+ but I thought the comma was a pretty cool thing.
+
+197
+00:09:02,120 --> 00:09:05,800
+ Another problem is that there was just this notion
+
+198
+00:09:05,800 --> 00:09:09,160
+ that we as assembly language programmers,
+
+199
+00:09:09,160 --> 00:09:10,880
+ we could do things like be smart
+
+200
+00:09:10,880 --> 00:09:13,200
+ and leave some value in a register
+
+201
+00:09:13,200 --> 00:09:15,760
+ and then check the register a couple of different ways.
+
+202
+00:09:15,760 --> 00:09:19,440
+ And that would lead to really succinct, fast code,
+
+203
+00:09:19,440 --> 00:09:22,600
+ hand-tuned code where you might have to look at it
+
+204
+00:09:22,600 --> 00:09:23,760
+ to figure out what it's doing,
+
+205
+00:09:23,760 --> 00:09:26,760
+ but then you realize, well, I did that in six statements
+
+206
+00:09:26,760 --> 00:09:28,120
+ rather than 12 statements.
+
+207
+00:09:28,120 --> 00:09:29,480
+ 12 statements might have made more sense,
+
+208
+00:09:29,480 --> 00:09:32,200
+ but the six statements were really fast.
+
+209
+00:09:32,200 --> 00:09:34,320
+ And in the early days, in the early '70s,
+
+210
+00:09:34,320 --> 00:09:36,960
+ they were changing their compilers so fast
+
+211
+00:09:36,960 --> 00:09:39,200
+ and changing their hardware so fast
+
+212
+00:09:39,200 --> 00:09:41,280
+ that they really didn't build
+
+213
+00:09:41,280 --> 00:09:43,560
+ super great optimizing compilers.
+
+214
+00:09:43,560 --> 00:09:45,520
+ So they would look at the source code
+
+215
+00:09:45,520 --> 00:09:46,760
+ that came out of the compiler
+
+216
+00:09:46,760 --> 00:09:48,360
+ and they're like, I could do better than that.
+
+217
+00:09:48,360 --> 00:09:50,880
+ So there was a lot of a kind of comparison
+
+218
+00:09:50,880 --> 00:09:52,040
+ of the source code
+
+219
+00:09:52,040 --> 00:09:56,920
+ between what the C compiler would generate and whatever.
+
+220
+00:09:56,920 --> 00:09:59,720
+ And so they've found over time that if they would
+
+221
+00:09:59,720 --> 00:10:04,280
+ kind of use these tricks that like told the compiler
+
+222
+00:10:04,280 --> 00:10:06,680
+ to like take this C equals get char
+
+223
+00:10:06,680 --> 00:10:08,760
+ and leave the C in a register
+
+224
+00:10:08,760 --> 00:10:12,520
+ and compare it to a space
+
+225
+00:10:12,520 --> 00:10:14,200
+ and then compare it again to a new line
+
+226
+00:10:14,200 --> 00:10:15,720
+ and compare it again to a tab,
+
+227
+00:10:15,720 --> 00:10:18,080
+ we would think, oh, I can see how that would run
+
+228
+00:10:18,080 --> 00:10:19,000
+ in assembly language.
+
+229
+00:10:19,000 --> 00:10:21,320
+ And I can hope that the compiler
+
+230
+00:10:21,320 --> 00:10:23,320
+ would generate the assembly language
+
+231
+00:10:23,320 --> 00:10:27,280
+ that compiler would generate assembly language
+
+232
+00:10:27,280 --> 00:10:28,800
+ that would make me happy.
+
+233
+00:10:28,800 --> 00:10:30,400
+ And then another pattern you see in this
+
+234
+00:10:30,400 --> 00:10:33,080
+ is the number four thing where all the work's been done
+
+235
+00:10:33,080 --> 00:10:36,000
+ in the loop test, this is a while loop,
+
+236
+00:10:36,000 --> 00:10:38,280
+ that whole big expression is just the test
+
+237
+00:10:38,280 --> 00:10:39,320
+ to know when it's done,
+
+238
+00:10:39,320 --> 00:10:41,200
+ but it's actually reading the data,
+
+239
+00:10:41,200 --> 00:10:44,720
+ comparing it three times, storing it in a variable.
+
+240
+00:10:44,720 --> 00:10:46,160
+ And when that's all done,
+
+241
+00:10:46,160 --> 00:10:47,480
+ there's nothing to do in the loop.
+
+242
+00:10:47,480 --> 00:10:50,600
+ And so that's why you say close paren semicolon.
+
+243
+00:10:50,600 --> 00:10:52,360
+ And you'll see a lot of those things,
+
+244
+00:10:52,360 --> 00:10:53,840
+ especially when doing string stuff
+
+245
+00:10:53,840 --> 00:10:55,680
+ where you're sort of zooming through an array
+
+246
+00:10:55,680 --> 00:10:57,440
+ and you did it all in the for loop
+
+247
+00:10:57,440 --> 00:10:59,680
+ and you don't really have anything to do in the for loop.
+
+248
+00:10:59,680 --> 00:11:03,280
+ And again, we're thinking in the early days
+
+249
+00:11:03,280 --> 00:11:05,600
+ of how this is gonna translate into assembly language.
+
+250
+00:11:05,600 --> 00:11:07,960
+ And so you're trying to make that loop really, really small.
+
+251
+00:11:07,960 --> 00:11:10,640
+ And again, it's amazing how often they looked
+
+252
+00:11:10,640 --> 00:11:13,240
+ at the resulting assembly language
+
+253
+00:11:13,240 --> 00:11:15,360
+ in a non-optimizing compiler situation
+
+254
+00:11:15,360 --> 00:11:18,120
+ and then wondered if the compiler could have done better.
+
+255
+00:11:18,120 --> 00:11:21,840
+ So that gets us going in this chapter,
+
+256
+00:11:21,840 --> 00:11:23,160
+ we've talked about the semicolon,
+
+257
+00:11:23,160 --> 00:11:24,960
+ we talked about the switch statement,
+
+258
+00:11:24,960 --> 00:11:27,600
+ the else if subtle syntax difference
+
+259
+00:11:27,600 --> 00:11:30,240
+ between Python and C, the comma,
+
+260
+00:11:30,240 --> 00:11:33,720
+ and just get used to the notion that it's obtuse code.
+
+261
+00:11:33,720 --> 00:11:35,440
+ Please don't write obtuse code.
+
+262
+00:11:35,440 --> 00:11:38,280
+ These days, the optimizers are so great.
+
+263
+00:11:38,280 --> 00:11:40,800
+ And so don't write obtuse code,
+
+264
+00:11:40,800 --> 00:11:43,400
+ but don't be too upset as you read the textbook
+
+265
+00:11:43,400 --> 00:11:45,560
+ and see obtuse code.
+
+266
+00:11:45,560 --> 00:11:47,980
+ (soft music)
+
+267
+00:11:51,840 --> 00:11:55,200
+ [MUSIC PLAYING]
+

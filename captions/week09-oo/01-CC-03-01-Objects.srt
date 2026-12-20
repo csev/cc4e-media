@@ -1,0 +1,440 @@
+1
+00:00:00,000 --> 00:00:06,000
+ Hello and welcome to Object Oriented Patterns, a historical perspective. We're gonna cover
+
+2
+00:00:06,000 --> 00:00:09,760
+ a number of different things in this lecture. First we're gonna do a bit of a review of
+
+3
+00:00:09,760 --> 00:00:13,700
+ object orientation from previous courses. Then we're gonna take a look at historical
+
+4
+00:00:13,700 --> 00:00:19,600
+ perspective across time and a bunch of different programming languages. The important part
+
+5
+00:00:19,600 --> 00:00:24,620
+ about that is that object orientation is a concept, it's not just a syntax and so by
+
+6
+00:00:24,620 --> 00:00:29,640
+ looking at different syntaxes we'll have a better understanding of the underlying concept.
+
+7
+00:00:29,640 --> 00:00:33,840
+ Then what we're gonna do is we'll look at how one might have used C to build object
+
+8
+00:00:33,840 --> 00:00:39,400
+ oriented support into a language like say Python for example or C++. And then we're
+
+9
+00:00:39,400 --> 00:00:45,160
+ gonna look at building a Python string class in C, a Python list class in C and then a
+
+10
+00:00:45,160 --> 00:00:52,040
+ Python dictionary class in C, sort of showing how C is also the foundation of most modern
+
+11
+00:00:52,040 --> 00:00:58,000
+ object oriented languages. So if you take a look at the other courses that I've taught,
+
+12
+00:00:58,000 --> 00:01:01,760
+ I have been teaching object oriented and if you take in my courses I have been teaching
+
+13
+00:01:01,760 --> 00:01:08,120
+ you object orientation for a long time. One of the things you'll notice is that I just
+
+14
+00:01:08,120 --> 00:01:12,720
+ keep coming back to it. If you look at Python for everybody chapter 14 it's about object
+
+15
+00:01:12,720 --> 00:01:18,600
+ orientation. I claim that Django for everybody is really a class in object orientation because
+
+16
+00:01:18,600 --> 00:01:25,860
+ Django itself is a collection of cooperating objects. You create Django applications by
+
+17
+00:01:25,860 --> 00:01:31,640
+ creating objects that are being sent messages which is very much a purely object oriented
+
+18
+00:01:31,640 --> 00:01:36,920
+ concept. I cover object oriented JavaScript particularly because JavaScript is a little
+
+19
+00:01:36,920 --> 00:01:41,360
+ bit different. I cover that in both Django for everybody and in web applications for
+
+20
+00:01:41,360 --> 00:01:48,360
+ everybody. And so we're gonna take a look at all these different syntaxes of object
+
+21
+00:01:48,360 --> 00:01:54,040
+ orientation and then we're going to try to build our own objects but in a non-object
+
+22
+00:01:54,040 --> 00:01:59,120
+ oriented language, IEC. I am not going to teach you object orientation in this lecture.
+
+23
+00:01:59,120 --> 00:02:03,680
+ I am going to do a very, very brief review. On my other lectures mostly what I wanted
+
+24
+00:02:03,680 --> 00:02:08,760
+ you to know was terminology. So the most important terminology is a class. A class is not an
+
+25
+00:02:08,760 --> 00:02:14,140
+ object, it's a template to make objects. It's like the cookie cutter in the cookie methodology.
+
+26
+00:02:14,140 --> 00:02:19,000
+ An attribute is some data that you can contain in each instance of the class and a method
+
+27
+00:02:19,000 --> 00:02:22,440
+ is some code like a function that operates within the context of the instance of the
+
+28
+00:02:22,440 --> 00:02:28,600
+ class. The object is a particular instance of the class stamped out from the class when
+
+29
+00:02:28,600 --> 00:02:32,780
+ a new instance of the class is requested. So you have one class and you have many, many
+
+30
+00:02:32,780 --> 00:02:39,780
+ instances. So if you do a user defined class in Python, you see that we have a special
+
+31
+00:02:39,780 --> 00:02:46,480
+ keyword class which is different than def and within it we have attributes and we have
+
+32
+00:02:46,480 --> 00:02:52,640
+ methods. So the methods look like functions but in particular the methods inside of a
+
+33
+00:02:52,640 --> 00:02:58,520
+ class always have this first parameter which by convention we call self. You could call
+
+34
+00:02:58,520 --> 00:03:03,000
+ it literally anything else but if you did people would be confused because the convention
+
+35
+00:03:03,000 --> 00:03:10,000
+ is so strong that self is always the first parameter of every method inside of Python.
+
+36
+00:03:10,880 --> 00:03:17,880
+ So in it is the instance and then two parameters and then we can look at attributes like self.x
+
+37
+00:03:17,880 --> 00:03:25,440
+ and self.y and then assign them in this case to the x and y from the call. So we have a
+
+38
+00:03:25,440 --> 00:03:32,440
+ couple of methods like def dump and again a dump itself is a zero parameter method but
+
+39
+00:03:32,440 --> 00:03:38,080
+ it always has the instance and then we look within it we can say self.x and self.y and
+
+40
+00:03:38,080 --> 00:03:42,200
+ look at all the attributes and we can use the id function which we learned in the last
+
+41
+00:03:42,200 --> 00:03:47,160
+ chapter which is kind of like an address look up function in Python. And so what we have
+
+42
+00:03:47,160 --> 00:03:51,800
+ here is we have a little method called origin which takes the distance for our point from
+
+43
+00:03:51,800 --> 00:03:56,720
+ the origin to our point and takes the square root of the two sides of the triangle squared.
+
+44
+00:03:56,720 --> 00:04:03,720
+ So if we then get out of the class definition and move into the actual code we call pt equals
+
+45
+00:04:04,080 --> 00:04:10,680
+ .4050 that is how we call the constructor. Point is the class name and then the parameters
+
+46
+00:04:10,680 --> 00:04:15,760
+ to the constructor are four and five in that example. Point.dump that's the dump method
+
+47
+00:04:15,760 --> 00:04:22,280
+ inside a point and you can pass the parameter pt which is the instance so pt ends up being
+
+48
+00:04:22,280 --> 00:04:28,280
+ the instance of this point object. But the more common syntax is to not use the class
+
+49
+00:04:28,280 --> 00:04:33,920
+ name and the method name and explicitly pass self in but instead in the next line we see
+
+50
+00:04:33,920 --> 00:04:40,920
+ print origin and then pt.origin. Well pt.origin is expanded to point.origin and then the first
+
+51
+00:04:40,920 --> 00:04:49,160
+ parameters kind of added on which is pt which is the instance. Now I've got a del parenthesis
+
+52
+00:04:49,160 --> 00:04:55,840
+ pt close parenthesis and that is the destructor. Now in Python the destructor would get run
+
+53
+00:04:55,840 --> 00:05:00,400
+ automatically at the end of the program so in this case that destructor is a little bit
+
+54
+00:05:00,400 --> 00:05:05,920
+ redundant. So now I want to take a bit of a historical look at object orientation. So
+
+55
+00:05:05,920 --> 00:05:10,160
+ if you've seen any of my other classes I try to put the programming languages that we're
+
+56
+00:05:10,160 --> 00:05:15,960
+ learning in context and these are the common programming languages like Python and PHP
+
+57
+00:05:15,960 --> 00:05:22,880
+ and JavaScript and now we're teaching C and so if you look at this the idea is you can
+
+58
+00:05:22,880 --> 00:05:29,880
+ see that the language C has been the inspiration for virtually all of the modern languages
+
+59
+00:05:30,020 --> 00:05:37,020
+ that we use today and that I've taught you. While the syntax of Python doesn't look like
+
+60
+00:05:37,020 --> 00:05:43,800
+ C Python has been inspired we see things like there's formatted printing that talks directly
+
+61
+00:05:43,800 --> 00:05:48,620
+ to the underlying C implementation because C Python not every Python but the C Python
+
+62
+00:05:48,620 --> 00:05:54,680
+ that we normally use is written in C. So C as we've said many times in this class already
+
+63
+00:05:54,680 --> 00:06:01,680
+ is profoundly influential in the syntactical evolution of procedural programming language.
+
+64
+00:06:01,680 --> 00:06:06,360
+ So we've seen this before. But if we think about object orientation, object orientation
+
+65
+00:06:06,360 --> 00:06:11,960
+ the inspiration and evolution of object orientation really took sort of a different path through
+
+66
+00:06:11,960 --> 00:06:17,560
+ a bunch of languages that you may or may not have seen or heard. So the oldest language
+
+67
+00:06:17,560 --> 00:06:24,560
+ on this is Fortran in 1955 and Algal 60. Algal 60 I don't have it marked as like that Algal
+
+68
+00:06:24,680 --> 00:06:31,680
+ 60 was inspired by Fortran. But probably the better thing to say was that Algal 60 was
+
+69
+00:06:31,680 --> 00:06:37,120
+ created in spite of Fortran. So Fortran was loved by some and not loved by others and
+
+70
+00:06:37,120 --> 00:06:44,120
+ Algal 60 is more what the computer scientists of the day in 1960 decided. So there's a
+
+71
+00:06:44,120 --> 00:06:51,640
+ series of languages that were popular in computer science but not necessarily popular in general
+
+72
+00:06:51,640 --> 00:06:57,920
+ purpose programming like Simula 67 which took a lot of the object oriented ideas from Algal
+
+73
+00:06:57,920 --> 00:07:04,920
+ 60 and Pascal which is a procedural language which is another language that I learned in
+
+74
+00:07:04,920 --> 00:07:12,320
+ the 70s when I was going to school. And if you look for, so Algal and Simula were languages
+
+75
+00:07:12,320 --> 00:07:18,560
+ that were mostly procedural but had object oriented concepts in them. I always think
+
+76
+00:07:18,560 --> 00:07:23,600
+ of the most object oriented languages as small talk. It's not necessarily the first one but
+
+77
+00:07:23,600 --> 00:07:29,360
+ it feels like it's the one that developed the notion of object orientation the most.
+
+78
+00:07:29,360 --> 00:07:34,480
+ But it really took inspiration from an earlier language which was Lisp and so Lisp was an
+
+79
+00:07:34,480 --> 00:07:40,540
+ early early 1960 interpreted language. Lisp was often thought of as the foundations of
+
+80
+00:07:40,540 --> 00:07:47,540
+ artificial intelligence. Now Scheme in 1975 was a derivative of Lisp inspired by Lisp
+
+81
+00:07:47,980 --> 00:07:52,360
+ as kind of the next generation of Lisp 15 years later and it had a bunch of object oriented
+
+82
+00:07:52,360 --> 00:07:59,360
+ concepts in it as well. And so you can kind of see where the object oriented notation,
+
+83
+00:07:59,360 --> 00:08:09,360
+ the object oriented notions were evolving kind of independently from the preferred syntax.
+
+84
+00:08:09,360 --> 00:08:16,520
+ And then in the 70s when C came along it really changed the way we think of syntax and so
+
+85
+00:08:17,500 --> 00:08:24,500
+ it inspired C++, inspired Java, JavaScript, C# and PHP. But then what happened is each
+
+86
+00:08:24,500 --> 00:08:32,080
+ of these things kind of took different inspiration from different object orientation. So there's
+
+87
+00:08:32,080 --> 00:08:38,840
+ really almost an independent inheritance of where the inspiration for the language came
+
+88
+00:08:38,840 --> 00:08:43,000
+ from versus where the inspiration for the object oriented pattern. And probably the
+
+89
+00:08:43,000 --> 00:08:49,880
+ biggest thing that you see is C++ which is early 80s took its inspiration both from Simula
+
+90
+00:08:49,880 --> 00:08:55,980
+ and from C. So it was the hybrid language that tried to take the object oriented notations
+
+91
+00:08:55,980 --> 00:09:02,980
+ from Simula and layer them on top of the procedural syntax of C. Now another interesting thing
+
+92
+00:09:02,980 --> 00:09:11,640
+ here is that Python in 1991 was quite aware of C++ and so if you look at PHP which in
+
+93
+00:09:12,520 --> 00:09:18,800
+ 1995 was not at all object oriented, it wasn't object oriented until 2000, Python was object
+
+94
+00:09:18,800 --> 00:09:25,240
+ oriented in sort of almost 1991-92 because the computer scientists of the day were quite
+
+95
+00:09:25,240 --> 00:09:31,760
+ aware of these kinds of things and so Python sort of implemented object orientation almost
+
+96
+00:09:31,760 --> 00:09:38,760
+ as soon as Python was implemented. And so like I said Python 1991 implemented object
+
+97
+00:09:39,000 --> 00:09:44,960
+ orientation and I really like the object orientation in Python. PHP implemented non-object oriented
+
+98
+00:09:44,960 --> 00:09:51,960
+ in '95 but then added objects in 2000. Java took a lot of inspiration from C++, Java
+
+99
+00:09:51,960 --> 00:09:58,720
+ was trying to be the next C and so it's got a lot from C, it's got a lot from C++ and
+
+100
+00:09:58,720 --> 00:10:05,720
+ then C# was inspired by C++ and Java but then JavaScript is kind of like the outlier. JavaScript
+
+101
+00:10:06,200 --> 00:10:12,560
+ even though it came out in 1995 and was very much informed by Java, it took its object
+
+102
+00:10:12,560 --> 00:10:18,040
+ oriented pattern more from scheme which is a more pure object orientation rather than
+
+103
+00:10:18,040 --> 00:10:23,380
+ an object oriented layer and so JavaScript among all of these things that we'll look
+
+104
+00:10:23,380 --> 00:10:28,360
+ at JavaScript is sort of the outlier in terms of its object oriented approach and if you've
+
+105
+00:10:28,360 --> 00:10:33,720
+ taken classes for me in the past, I've mentioned that before because JavaScript has first class
+
+106
+00:10:33,720 --> 00:10:38,600
+ functions and the way you create things etc., etc., etc. So we're going to take a look
+
+107
+00:10:38,600 --> 00:10:43,040
+ at some of these object oriented implementations over time. I've already talked about the Python
+
+108
+00:10:43,040 --> 00:10:48,720
+ inspiration. I flipped Python in C++ in the early days because at least Python we kind
+
+109
+00:10:48,720 --> 00:10:55,720
+ of know. C++ is 1980, Java in '95, JavaScript in '95, PHP in 2000 and then C# in 2001.
+
+110
+00:11:03,720 --> 00:11:08,720
+ [Music]
+

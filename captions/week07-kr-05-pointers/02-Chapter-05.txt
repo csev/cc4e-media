@@ -1,0 +1,878 @@
+ welcome to C programming for everybody my name is Charles Severance and this is my
+ reading of the 1978 C programming book written by Brian Kernighan and Dennis
+ Ritchie at times I had my own interpretation of the material from a
+ historical perspective chapter 5 pointers and arrays before we start
+ chapter 5 a quick note from your narrator from time to time I have been
+ adding some of my interpretation to this book but I won't be adding anything to
+ this chapter I think that sections 5.1 through 5.6 contain some of the most
+ elegantly written text in the book concepts are clearly stated and the
+ example code is short direct and easy to understand pointers are the essential
+ difference between C and any other modern programming language so pay close
+ attention to this chapter and make sure that you understand it before continuing
+ this chapter is as strong now as it was in 1978 and so without further ado we
+ read and listen as Kernighan and Ritchie teach us about pointers and arrays a
+ pointer is a variable that contains the address of another variable pointers are
+ very much used in C partly because they are sometimes the only way to express a
+ computation partly because they usually lead to more compact and efficient code
+ than can be obtained in other ways pointers have been lumped with a go-to
+ statement is a marvelous way to create impossible to understand programs this is
+ certainly true when they are used carelessly and it is easy to create
+ pointers that point somewhere unexpected with discipline however
+ pointers can also be used to achieve clarity and simplicity this is the
+ aspect that we will try to illustrate section 5.1 pointers and addresses
+ since a pointer contains the address of an object it is possible to access the
+ object indirectly through the pointer suppose that X is a variable say int and
+ that PX is a pointer created in some as yet unspecified way the unary operator
+ ampersand gives the address of an object so the statement PX equals ampersand X
+ semicolon assigns the address of X to the variable PX PX is now said to point
+ to X the ampersand operator can be applied only to variables and array
+ elements construct like ampersand open paren X plus 1 close paren and ampersand
+ 3 are illegal this also illegal to take the address of a register variable the
+ unary the unary operator asterisk treats its operand as the address of the
+ ultimate target and accesses that address to fetch the contents thus if Y
+ is also an int Y equals star PX semicolon assigns to Y the contents of
+ whatever PX points to so the sequence PX equals ampersand X semicolon Y equals
+ star PX semicolon assigns the same value to Y as does Y equals X it is also
+ necessary to declare the variables that participate in all of this int X comma
+ Y semicolon int star PX semicolon the declaration of X and Y is what we have
+ seen all along the declaration of the pointer PX is new int star PX semicolon
+ is intended as a mnemonic it says that the combination star PX is an in that
+ is if PX occurs in the context star PX it is equivalent to a variable type int
+ in effect the syntax of the declaration for a variable mimics the syntax of
+ expressions in which the variable might appear this reasoning is useful in all
+ cases involving complicated declarations for example double a to f open
+ parentheses close parentheses comma star DP semicolon says that in a particular
+ expression a to f open friend close friend and star DP have values of type
+ double you should also note the implication in the direction declaration
+ that a pointer is constrained to point to a particular kind of objects pointers
+ can occur in expressions for example if PX points to the integer X then star PX
+ can occur in any context where X could Y equals star PX plus one sets Y to one
+ more than X print F open parentheses double quote percent D backslash N
+ double quote comma star PX close print prints the current value of X and D
+ equals square root open paren open paren double close paren star PX close paren
+ produces in D the square root of X which is coerced into a double before being
+ passed to square root expressions like Y equals star PX plus one the unary
+ operators star and ampersand bind more tightly than arithmetic operators so this
+ expression takes whatever PX points at adds one and assigns it to Y we will
+ return shortly to what Y equals star open paren PX plus one close paren might
+ mean pointer references can also occur on the left side of assignments if PX
+ points to X then star PX equals zero sets X to zero and star PX plus equals one
+ increments it as does open paren star PX close paren plus plus the parentheses
+ are necessary in this last example without them the expression would
+ increment PX instead of what it points to because unary operators like star and
+ plus plus are evaluated right to left finally since pointers are variables
+ they can be manipulated as other variables can if PY is another pointer
+ to int then PY equals PX copies the contents of PX into PY thus making PY
+ point to whatever PX points to section 5.2 pointers and function arguments
+ since C passes arguments to functions by call by value there is no direct way for
+ the called function to alter the variable in the calling function what
+ do you do if you really have to change an ordinary argument for example the
+ sorting routine might exchange two out-of-order elements with a function
+ called swap it's not enough to write swap open parentheses a comma B closed
+ parentheses semicolon for the swap function is defined as and this is sample
+ source code on page 91 of the textbook and you can see it at www.cc4e.com/code
+ this is a wrong swap by the way this this is showing you the code that you're
+ not supposed to do swap open paren X comma Y closed paren int X comma Y
+ semicolon open curly brace int temp semicolon temp equals X X equals Y
+ semicolon Y equals temp semicolon closed curly brace because of call by value
+ swap can't affect the arguments A and B in the routine that called it
+ fortunately there is a way to obtain the desired effect the calling point
+ program passes pointers to the values to be changed the call is swap open
+ parentheses ampersand a comma ampersand B closed parentheses semicolon since the
+ operator ampersand gives the address of a variable ampersand a is a pointer to a
+ in swap itself the arguments are declared to be pointers and the actual
+ operands are accessed through them so the correct code is on page 92 swap open
+ paren PX comma PY closed paren int star PX comma star PY semicolon open curly
+ brace int temp semicolon temp equals star PX semicolon star PX equals star PY
+ semicolon star PY equals temp semicolon and close curly brace one common use of
+ pointer arguments is in functions that must return more than a single value you
+ might say that swap actually returns two values the new values of its arguments
+ as an example consider a function get int which performs a free format input
+ conversion by breaking a stream of characters into integer values one
+ integer per call it in has to return the value that it found or an end of file
+ signal when there is no more input these values have to be returned as separate
+ objects for no matter what value is used for EOF that could also be a value of
+ the integer one solution which is based on the input function scan F that we
+ will describe in chapter 7 is to have get int return EOF as its function value
+ it finds end of file and other any other return value singles a normal integer the
+ numeric value of the integer it found is returned through an argument which then
+ must be a pointer to an integer this organization separates the end of file
+ status from the return to numeric value the following loop fills an array with
+ integers by calls to get int int comma n comma array open paren size closed paren
+ semicolon for n equals 0 n less than size double ampersand get int open paren
+ ampersand v closed paren not equal EOF semicolon n plus plus closed parentheses
+ array sub n equals v each call sets v to the next integer found in the input
+ notice that is essential to write ampersand V instead of V as the argument
+ to get int using plain V is likely to cause an addressing error since get int
+ believes that it's been handed a valid pointer get int is an obvious
+ modification to a to I which we wrote earlier the sample code is on page 93 of
+ the textbook and you can see this sample code at www.cc4e.com/code
+ pound include stdio.h get int open paren pn closed paren int star pn semicolon
+ open paren open curly brace int c comma sign while open paren open paren c
+ equals get ch open paren closed paren closed paren double equals quote space
+ quote or see double equals quote backslash and quote or see double equals
+ backslash t quote close paren semicolon this loop we've done before and it
+ skips the white space sine equals one semicolon if open paren c double equals
+ quote plus quote or see double equals quote minus quote closed paren open
+ curly brace sine equals open paren c double equals quote plus quote closed
+ paren question mark one colon minus one semicolon c equals get ch to advance the
+ character semicolon and then close curly brace that those four lines record the
+ sign now for star pn equals zero c greater than or equal to quote zero
+ quote and c less than or equal to quote nine quote colon semicolon c equals get
+ ch open paren closed paren closed curly brace star pn equals ten times star pn
+ plus c minus quote zero quote star pn star equals sine if open paren c not
+ equal to eof closed paren on get ch open paren c closed paren semicolon return
+ c throughout get int star pn is used as an ordinary int variable we have also
+ used get ch and unget ch as described in chapter 4 so the one extra character
+ that must be read can be pushed back down to the input section 5.3 pointers
+ and arrays and see there is a strong relationship between pointers and arrays
+ strong enough that pointers and arrays should really be treated simultaneously
+ any operation which can be achieved by array subscripting can also be done with
+ pointers the pointer version will in general be faster but at least to the
+ uninitiated somewhat harder to grasp immediately the declaration int a sub
+ 10 finds an array a of size 10 that is a block of 10 consecutive objects named a
+ sub 0 a sub 1 dot dot dot a sub 9 the notation a sub I means the element of
+ the array I positions from the beginning if PA is a pointer to an integer
+ declared as in star PA then the assignment PA equals ampersand a sub 0
+ sets PA to point to the zero element of a that is PA contains the address of a
+ sub 0 now the assignment X equals star PA will copy the contents of a sub 0 into
+ X if PA points to a particular element of array a then by definition PA points
+ to the next element no if PA points to a particular element of an array a then by
+ definition PA plus one points to the next element and in general PA minus I
+ points to I elements before PA and PA plus I points to I elements after thus
+ if PA points to a sub 0 star parentheses PA plus one close parentheses refers to
+ the contents of a sub 1 PA plus I is the address of a sub I and star print and
+ star open print PA plus I is the contents of a sub I these remarks are
+ true regardless of the type of the variables in the array a the definition
+ of adding one to a pointer and by extension all pointer arithmetic is that
+ the increment is scaled by the size of the storage of the object that is
+ pointed to thus in PA plus I I is multiplied by the size of the objects
+ that PA points to before being added to PA the correspondence between indexing
+ and pointer arithmetic is evidently very close in fact a reference to an array
+ is converted by the compiler to a pointer to the beginning of the array
+ the effect is that the array name is a pointer expression this has quite a few
+ useful implications since the name of an array is a synonym for the location of
+ the zeroth element the assignment PA equals ampersand a sub 0 can also be
+ written as PA equals a rather more surprising at least at first sight is
+ the fact that a reference to a sub I can also be written as star open print a
+ plus I close print in evaluating a sub I C converts it to star open print a plus
+ I close print immediately the two forms are completely equivalent applying the
+ operator ampersand to both parts of this equivalence it follows that ampersand a
+ sub I and a plus I are also identical a plus I is the address of the Ith element
+ beyond a as on the other side of this coin if PA is a pointer expressions may
+ use it with a subscript PA sub I is identical to star open print PA plus I
+ close print in short any array and index expression can be rewritten as a pointer
+ and an offset and vice versa even in the same statement there is one difference
+ between an array name and a pointer that must be kept in mind a pointer is a
+ variable so PA equals a and PA plus plus are sensible operations but an array
+ name is a constant not a variable constructions like a equals PA for a
+ plus plus or P equals ampersand a are illegal when an array name is passed to
+ a function what is passed is the location of the beginning of the array
+ within the called function this argument is a variable just like any other
+ variable and so an array name argument is truly a pointer that is a variable
+ containing an address we can use this fact to write a new version of sterling
+ which computes the length of the string the sample code is on page 95 of the book
+ you can see it in www.cc4e.com/code page 95 int sterling open paren s close paren
+ char star s semicolon open curly brace int n semicolon for open parentheses n
+ equals 0 semicolon star s not equal quote backslash 0 quote semicolon s plus
+ plus close paren n plus plus return open paren and close paren semicolon close
+ curly brace incrementing s is perfectly legal since it's a pointer variable s
+ plus plus has no effect on the character stringing function that called sterling
+ but merely increments the sterling's private copy of the address as the
+ formal parameters in a function definition char s open square bracket
+ closed square bracket semicolon and char star s semicolon are exactly
+ equivalent which one should be written is determined largely by how expressions
+ will be written in the function when an array name is passed to a function the
+ function can at its convenience believe that has been handed either an array or
+ a pointer and manipulated accordingly it can even use both kinds of operations if
+ it seems appropriate and clear it is possible to pass part of an array to a
+ function by passing a pointer to the beginning of the sub array for example
+ if a is an array f open friend ampersand a sub 2 close friend and f open friend a
+ plus 2 close friend both pass to the function f the address of the element a
+ sub 2 because ampersand a sub 2 and a plus 2 are both pointer expressions that
+ refer to the third element of a within f the argument declaration can read f open
+ print array close print int array open bracket close bracket semicolon dot dot
+ dot or f open print array close print int star array semicolon so far as f is
+ concerned the fact that the argument really refers to a part of a larger array
+ is really of no consequence section 5.4 address arithmetic if P is a pointer
+ then P plus plus increments P to point to the next element of whatever kind of
+ object P points to and P plus equals I increments P to the point I elements
+ beyond where it currently does these and similar constructions are the simplest
+ and most common form forms of pointer or address arithmetic C is consistent and
+ regular in its approach to address arithmetic its integration of pointers
+ arrays and address arithmetic is one of the major strengths of the language let
+ us illustrate some of the properties by writing a rudimentary storage allocator
+ but useful in spite of its simplicity there are two routines alloc open print
+ and close print returns a pointer P to end consecutive character positions which
+ can be used by the caller of alloc for storing characters free open print P
+ close print releases the storage thus acquired so it can later be reused these
+ routines are rudimentary because the calls to free must be made in the opposite
+ order to the calls on alloc that is storage managed by alloc and free is a
+ stack or last in first out the standard seed library provides analogous
+ functions which have no such restrictions and in chapter 8 will show
+ how improved versions as well in the meantime however many applications really
+ only need a trivial alloc to dispense little pieces of storage of unpredictable
+ sizes at unpredictable times the simplest implementation is to have alloc
+ handout pieces of a large character array which we will call alloc buff this
+ array is private to alloc and free since they deal in pointers and not array
+ indices no other routine need know the name of the array which can be declared
+ as external static that is local to the source file containing alloc and free and
+ invisible outside it in practical implementations the array may well not
+ even have a name it might be obtained by asking the operating system for a pointer
+ to some unnamed block of storage the other information needed is how much
+ alloc buff has been used we use a pointer to the next free element called
+ alloc CP when alloc is asked for n characters it checks to see if there is
+ enough room left in alloc buff if so alloc returns the current value alloc P
+ ie the beginning of the free box and then increments it by n to point to the
+ next free area free P merely sets alloc P to P if P is inside alloc buff this
+ next code example is on page 97 of the textbook you can see the code at
+ www.cc4e.com/code pound include stdio.h pound to find null zero it's a pointer
+ value for in the error report pound to find alloc size 1000 the size of the
+ available space static char alloc buff open square bracket alloc size close
+ square bracket semicolon static chair char star alloc P equals alloc buff next
+ free position initialized to the start of the array char star alloc open paren
+ and close paren return a pointer to n characters int n semicolon open curly
+ brace if alloc CP plus n less than or equal to alloc buff plus alloc size
+ close paren open curly brace meaning we have space alloc CP plus equals n
+ return alloc CP minus n close parentheses semicolon close curly
+ brace else if there's not enough room return open paren null close paren
+ semicolon close curly brace free open paren p close paren this function will
+ free the storage 22 by p char star p open curly brace if open paren p greater
+ than equal to alloc buff and p less than alloc buff plus alloc size alloc CP
+ equals p close curly brace some explanations in general a pointer can be
+ initialized just as any other variable can though normally only meaningful
+ values are null discussed below or an expression involving the address of a
+ previously defined data of the appropriate type the declaration static
+ char star alloc CP equals alloc buff defines alloc CP to be a character
+ pointer and initializes it to point to alloc buff which is the next free
+ position when the program starts this could also have been written static char
+ star alloc CP equals ampersand alloc buff sub zero semicolon since the array
+ name is the address of the zeroth element whichever is more natural the
+ test if open paren alloc p plus n less than or equal to alloc buff plus alloc
+ size checks if there's enough room to satisfy a request for n characters if
+ there is the new value of alloc p would be at most one beyond the end of alloc
+ buff if the request can be satisfied alloc returns a normal pointer notice
+ the declaration of the function itself if not alloc must return some kind of
+ signal that there's no space left C guarantees that no pointer that validly
+ points to data will ever contain a zero so a return value of zero can be used to
+ signal an abnormal event in this case no space we write null instead of zero
+ however to indicate more clearly that this is a special value for a pointer in
+ general integers cannot be meaning fill a assigned to pointers but zero is a
+ special case tests like if open for an alloc p plus n less than or equal to
+ alloc buff plus alloc size and if open print p greater than or equal to alloc
+ buff and p less than alloc buff plus alloc size shows several important
+ facets of pointer arithmetic first pointers may be compared on certain
+ circumstances if p and q point to members of the same array then relations
+ like less than greater than equal etc work properly p greater than q is true
+ for example if p points to an earlier member of the array than q the
+ relations double equals and not equals exclamation equals also work any pointer
+ can be meaningly Billy compared for equality or inequality with no but all
+ bets are off if you do arithmetic or compute comparisons with pointers that
+ point to different arrays if you're lucky you get obvious nonsense on all
+ machines if you're unlucky your code will work on one machine but collapse
+ mysteriously on another second we've already observed that a pointer and an
+ integer can be added or subtracted the construction p plus n means the nth
+ object beyond the one p currently points to this is true regardless of the kind
+ of object p is declared to point at the compiler scales n according to the size
+ of the objects p points to which is determined by the declaration of p for
+ example on the PDP 11 the factors are 1 for char 2 for int and short and 4 for
+ long float and up and float and 8 for double pointer subtraction is also
+ valid if p and q point to members of the same array p minus q is the number of
+ elements between p and q this fact can be used to write yet another version of
+ sterling sterling open for an s close paren char star s semicolon open curly
+ brace char star p equals s semicolon while star p not equal backslash a
+ single quote backslash zero single quote close paren p plus plus semicolon return
+ open p minus s close paren semicolon close curly brace in its declaration p
+ is initialized s that is to point to the first character in the while loop each
+ character in turn is examined until backslash zero at the end is seen since
+ backslash zero is zero and since while tests only whether the expression is
+ zero it is possible to omit the explicit test and such loops are often written
+ as while open paren star p close paren p plus plus semicolon because p points to
+ characters p plus plus and advances p up to the next character each time and p
+ minus s gives the number of characters advanced over that is the string length
+ pointer arithmetic is consistent if we've been dealing with floats which
+ occupy more storage than chars and if p were a pointer to a float p plus plus
+ would advance to the next float thus we could write another version of alloc
+ which maintains say floats instead of chars merely by changing char to float
+ throughout alloc and free all the pointer manipulations automatically take
+ into the account the size of the object pointed to so nothing else has to be
+ altered other than the operations mentioned here adding or subtracting a
+ pointer in an integer subtracting or comparing two pointers all other pointer
+ arithmetic is illegal it is not permitted to add two pointers or to
+ multiply or divide or shift or mass them or add float or double to them section
+ five point five character pointers and functions a string constant written as
+ double quote I am a string double quote is an array of characters in the
+ internal representation the compiler terminates the array with the character
+ backslash zero so programs can find the end the length in storage is thus one
+ more than the number of characters between the double quotes perhaps the
+ most common occurrence of a string constant is arguments to functions as
+ in printf open print double quote hello comma world backslash n double quote
+ when a character string appears like this in a program access to it is through
+ a character pointer what printf receives is a pointer to the character array
+ character arrays of course need not be function arguments if message is
+ declared as char star message then the statement message equals double quote now
+ is the time double quote semicolon assigns message to a pointer to the
+ actual characters this is not a string copy only pointers are involved C does
+ not provide any operators for processing an entire string of characters as a unit
+ in the language we will illustrate more aspects of pointers and arrays by
+ studying two useful functions from the standard IO library to be discussed in
+ chapter 7 the first function is stir copy open print s comma t which copies
+ the string t to the string s the arguments are written in this order by
+ analogy to assignment where one would say s equals t to assign t to s the
+ array version is first stir copy open print s comma t close print char s open
+ square bracket close square bracket comma t open square bracket close square
+ bracket semicolon open curly brace int i semicolon i equals 0 semicolon while open
+ print open print s sub i equals t sub i close print not equal quote backslash 0
+ quote close parentheses i plus plus semicolon close curly brace you'll note
+ in that while statement that there is a copying of the actual characters as an
+ assignment and then the side effect of the result of that assignment is
+ compared to the new line at the end of string which terminates the while loop
+ for contrast here is a version of stir copy with pointers and this is on page
+ 100 of the textbook and you can see all the code on the textbook at www.cc4e.com/code
+ and again this is example number 2 on page 100 stir copy open print s comma t
+ close print char star s comma star t semicolon open curly brace while open
+ print open print star s equal star t close print not equal single quote
+ backslash 0 single quote close print open curly brace s plus plus comma
+ semicolon t plus plus semicolon close curly brace close curly brace to end the
+ function because the arguments are passed by value stir copy can use s and
+ t in any way it pleases here they are conveniently initialized pointers which
+ are marched along the arrays a character at a time until the backslash terminates
+ then t has been copied to s in practice stir copy would not be written as we
+ showed above a second possibility might be and this is the third example on page
+ 100 of the textbook stir copy open friend s comma t close print char star s
+ comma star t semicolon open curly brace while paren paren star s plus plus
+ equals star t plus plus close print not equal quote backslash 0 quote close
+ print semicolon curly brace this moves the increment and s and t into the test
+ part the value of star t plus plus is the character that t pointed to before t
+ was incremented the post fix plus plus doesn't change t until after this
+ character has been fetched in the same way the character is stored in the old
+ position of s before s is incremented the character is also the value that is
+ compared against backslash 0 to control the loop the net effect is that the
+ characters are copied from t to s up to and including the terminating backslash
+ 0 as the final abbreviation of this solving this problem we can observe that
+ the comparison against backslash 0 is redundant so the function is often
+ written as and now this is the first sample code on page 101 of the textbook
+ stir copy open print s comma t close print char star s comma star t semicolon
+ open curly brace while open print star s plus plus equals star t plus plus close
+ print semicolon curly brace although this may seem cryptic at first the
+ notational convenience is considerable and the idiom should be mastered if for
+ no other reason than you will see it frequently in C programs the second
+ routine is stir comp open print s comma t which compares the character strings s
+ and t and returns negative zero or positive according to as s is
+ lexicographically less than equal to or greater than t the value returned is
+ obtained by subtracting the characters at the first position where s and t
+ disagree this is the second example on page 101 of the textbook which you can
+ see at www.cc4e.com/code stir comp open print s comma t close print char s open
+ square bracket close square bracket comma t open square bracket close
+ square bracket semicolon open curly brace int i semicolon i equals 0
+ semicolon while s sub i double equals t sub i close print open print s sub i
+ plus plus double equals single quote backslash zero single quote close print
+ return 0 return open print s sub i minus t sub i close print semicolon close
+ curly brace the pointer version of stir comp is the first example on page 102 of
+ the textbook stir comp open print s comma t closed print char star s comma star t
+ open curly brace for open print semicolon star s double equals star t
+ semicolon s plus plus comma t plus plus close print if open print star s equal
+ equal single quote backslash zero single quote close print return open print zero
+ close print return open print star s minus star t close print semicolon close
+ curly brace since plus plus and minus minus are either prefix or postfix
+ operators the combination of star and plus plus and minus minus occur although
+ less frequently for example star plus plus p increments p before fetching the
+ character that p points to star minus minus p decrements p first section five
+ point six pointers are not integers you may notice in older C programs a rather
+ cavalier attitude towards copying pointers it has generally been true that
+ on most machines a pointer may be assigned to an integer and back again
+ without changing it no scaling or conversion takes place and no bits are
+ lost regrettably this has led to the taking of liberties with routines that
+ return pointers which are then merely passed to other routines the requisite
+ pointer declarations are often left out for example consider the function stir
+ save open print s close print which copies the string s into a safe place
+ obtained by a call to Alec and returns a pointer to it properly this should be
+ written as this is the first example on page 103 of the textbook you can see the
+ sample code at www.cc4e.com/code pound include std live dot h char star serve
+ stir save open print s close print save a string somewhere char star s
+ semicolon open curly brace char star p star Alec open paren close paren
+ semicolon if open print open print p equals Alec open print sterling open
+ print s clothes print plus one clothes print clothes print not equal no clothes
+ print stir copy open print p comma s clothes print semicolon return open
+ print p clothes print semicolon curly brace in practice there would be a
+ strong tendency mistaken tendency that is to emit declarations this is the
+ example too on page 103 pound include std lib dot h stir save open print s
+ clothes print open curly brace char star p semicolon if parentheses parentheses p
+ equals Alec open print sterling open print s clothes print plus one clothes
+ print clothes print not equal no clothes print stir copy open print p comma s
+ clothes print semicolon return open print p clothes print semicolon this
+ will work on many machines since the default type for functions and
+ arguments is int and int and pointer can usually be safely signed back and forth
+ nonetheless this kind of code is inherently risky for it depends on the
+ details of the implementation and machine architecture which may not hold
+ for the particular compiler you use it is wiser to be complete in all
+ declarations program lint will warn of such constructions in case they creep in
+ inadvertently section 5.7 multi-dimensional arrays in general
+ rectangular multi-dimensional arrays are used in computational programs like a
+ weather simulation and were a way back in the day to write C code that could
+ accept Fortran multi-dimensional arrays as parameters so that computational or
+ statistical libraries can be written in C arrays of pointers are a better mapping
+ to the typical operating system and string manipulation use cases that are
+ more the core of C applications we also call these ragged arrays because each
+ row can be a different length this also works well as data is dynamically
+ allocated in C as compared to the more static allocation approach that's
+ typical in Fortran's multi-dimensional arrays now to the textbook C provides
+ for rectangular multi-dimensional arrays although in practice they tend to be
+ much less used than the arrays of pointers in this section we will show
+ some of their properties consider the problem of date conversion from the day
+ of the month to the day of the year and vice versa for example March 1st is the
+ 60th day of a non leap year and 61st day of a leap year let us define two
+ functions to do the conversions day of year converts month and day to the day
+ of the year and month day converts the day of the year into the month in the
+ day since this latter function returns two values the month and day arguments
+ will be pointers month day open parentheses 1977 comma 60 ampersand M
+ comma ampersand D closed parentheses sets M to 3 and D to 1 which is March 1st
+ these functions both need the same information a table of the number of
+ days in each month 30 days half September etc since the number of days
+ per month differs for leap years and non leap years it's easier to separate them
+ into two rows of a two-dimensional array rather than try to keep track of what
+ happens in February during computation the array and the functions performing
+ the transformations are as follows this is example number one on page 104 of the
+ textbook and you can see the code at www.cc4e.com/code static int day tab
+ open paren to closed paren open paren 13 closed paren equals open curly brace
+ open curly brace 0 comma 31 and then a number of numbers closed curly brace
+ comma open curly brace 0 comma 31 29 and then a bunch of numbers closed curly
+ brace closed curly brace semicolon day of the year open paren year come a month
+ come a day int year come a month come a day semicolon open curly brace int I
+ comma leap semicolon leap equals zero year modulo four double equals zero and
+ year modulo 100 not equals zero or year modulo 400 equals equals zero semicolon
+ for open paren i equals 1 i less than month i plus plus closed paren day plus
+ equals day tab open square bracket leap closed square bracket open square
+ bracket i closed square bracket semicolon return open paren day closed
+ paren semicolon closed curly brace then the month day function month day open
+ paren year comma year day comma p month comma p day closed paren int year comma
+ year day star p month comma star p day semicolon open curly brace int I comma
+ leap semicolon leap equals year percent four double equals zero and year percent
+ 100 not equals zero or year percent 1400 double equals zero for i equals 1 year
+ day greater than date tab open square bracket leap closed square bracket open
+ square bracket i closed square bracket semicolon i plus plus close parentheses
+ your day minus equal day tab open square parenthesis open square bracket leap
+ closed square bracket open square bracket i closed square bracket semicolon star p
+ month equals i star p day equals year day semicolon closed paren the array date
+ tab has to be external to both day of year and month day so they can both use
+ it date tab is the first two-dimensional array we've dealt with in C by
+ definition a two-dimensional array is really a one-dimensional array each of
+ which elements is also an array and subscripts are written as day tab open
+ square bracket i closed square bracket open square bracket j closed square
+ bracket rather than day tab open square bracket i comma j closed square bracket
+ as in most languages other than this a two-dimensional array can be treated
+ much the same in the same way as other languages elements are stored by rows
+ that is the rightmost subscript varies fastest as elements are accessed in
+ storage order an array is initialized by initial list of initializers and braces
+ each row of a two-dimensional array is initialized by a corresponding sub list
+ we started the array date tab with a column of zero so that month numbers can
+ run from the natural 1 to 12 instead of 0 to 11 since space is not a premium here
+ this is easier than adjusting indices if a two-dimensional array is to be passed
+ to a function the argument definition declaration in the function must include
+ the column dimension the row dimension is irrelevant since what is passed in as
+ before it is a pointer this is in this particular case it's a pointer to
+ objects which are arrays of 13 ints thus the array day tab if it's to be passed
+ to a function F the declaration would be F open friend day tab close friend int
+ day tab open square bracket to close square bracket open square bracket 13
+ closed square bracket semicolon open curly brace dot dot dot closed curly
+ brace the argument declaration in F could also be int day tab open square
+ bracket closed square bracket open square bracket 13 closed square bracket
+ semicolon since the number of rows is actually irrelevant it could also be
+ seen as int open friend star day tab closed friend open bracket 13 closed
+ bracket semicolon which says that the argument is a pointer to an array of 13
+ integers the parentheses are necessary since the brackets have higher
+ precedence than asterisk without parentheses the declaration int star day
+ tab sub 13 closed square bracket semicolon is an array of 13 pointers to
+ integers as we shall see in the next section section 5.8 pointer arrays
+ pointers to pointers since pointers are variables themselves you might expect
+ that there would be uses for arrays of pointers this is indeed the case let us
+ illustrate by writing a program that will sort a set of text lines into
+ alphabetic order than a stripped down version of the Unix utility sort in
+ chapter 3 we presented a shell sort function that would sort an array of
+ integers this same algorithm will work except that now we have to deal with
+ lines of text which are of different lengths and which unlike integers can't
+ be compared or moved in a single operation we will need a data
+ representation data structure that will cope efficiently and conveniently with
+ variable length text lines this is where an array array of pointers enters if the
+ lines to be sorted are stored end to end in one long character array
+ maintained by Alec perhaps then each line can be accessed by a pointer to its
+ first character the pointers themselves can be stored in an array two lines can
+ be compared by passing their pointers to stir comp when two out of order lines
+ have to be swapped or exchanged the pointers in the pointer array are
+ exchanged not the text lines themselves this eliminates the twin problems of
+ complex storage management and high overhead that would go with moving the
+ text of the actual lines the sorting process involves three steps read all
+ the lines of input sort them and then print them in order as usual it's best
+ to divide the program into functions that match this natural division with
+ the main routine controlling things let us defer the sorting step for a moment
+ and concentrate on the data structures and the input and output the input
+ routine has to collect and save the characters in each line and build an
+ array of pointers to the lines it will also have to count the number of input
+ lines since that information is also needed for sorting and printing since
+ the input function can only count cope with a finite number of input lines it
+ can return some illegal line count like negative one if too much input is
+ presented the output routine only has to print the lines in order and the order
+ in which they appear in the array of pointers this next code segment is
+ actually a combination of three successive sample code segments starting
+ on page 106 of the textbook and it's pretty complex so you might be best it
+ might be best for you to see them on www.cc4e.com/code line 106 example 1
+ okay #include stdio.h #include string.h #define lines 100 the
+ maximum lines of support to be sorted main open paren close paren char line
+ ptr open square bracket lines close square bracket semicolon int n lines
+ which is the number of lines read if open paren open paren n lines equals
+ read lines open paren line ptr comma lines close paren close paren greater
+ than or equal to zero close paren open curly brace sort open paren line ptr
+ comma n lines close paren write lines open paren line ptr comma n lines close
+ paren semicolon close curly brace else printf open paren double quote input
+ too big to sort backslash n close double quote close paren semicolon and close
+ curly brace to end the main program this next routine is actually from page 107
+ of the textbook but we combined them into one #define maxlen 1000 read
+ lines open paren line ptr comma max lines close paren char star line ptr
+ open square bracket close square bracket semicolon this is an array of pointers
+ to characters an array of pointers pointers being you know long like four
+ bytes characters being generally one byte int maxline semicolon open curly
+ brace int len comma n lines semicolon char star p star alec open paren close
+ paren comma line open square bracket maxlen close square bracket semicolon so
+ just to recall alec is a function we did later I mean did earlier that allows us
+ to allocate some text of a varying length and then lines of maxlen is a
+ place that we're going to read each line into beginning the code of read lines n
+ lines equals zero while open paren open paren len equals get line open paren
+ line comma maxlen close paren close paren greater than or equal to zero
+ close paren if open paren n lines greater than or equal to max lines close
+ paren return open paren minus one close paren semicolon else if open paren open
+ paren equals alec open paren len close paren close paren double equals no
+ close paren return minus one so those two tests basically make sure that we
+ don't get too many lines and that we have enough space in our Alec dynamic
+ data area that Alec is managing for us so continuing with the if we're at the
+ else opens curly brace line sub len minus one equals quote backslash zero
+ quote semicolon stir copy p comma line close paren semicolon line ptr sub n
+ lines plus plus equals p semicolon close curly brace that finishes the else
+ segment return n lines semicolon and close curly brace to finish the read
+ lines function now at a high level we're reading a line into a allocated
+ automatic variable line and then we are calling Alec to get another cop place
+ to copy that line then we're making a copy of that line and then we are
+ remembering the pointer to the beginning of that line in line ptr and that's the
+ essence of it okay right lines open paren line ptr comma n lines close paren
+ char star line ptr open square bracket close square bracket semicolon again an
+ array of pointer characters int n lines semicolon which is the number of
+ character pointers in line ptr open curly brace int i semicolon for paren i
+ equals zero semicolon i less than n lines semicolon i plus plus close paren
+ print f open print double quote percent s backslash n double quote comma line
+ ptr sub i close paren semicolon close curly brace a simple loop that goes
+ through the array of character pointers and then prints each one out with a
+ print f the main new thing is the declaration for line ptr char star line
+ ptr sub open square bracket lines close square bracket semicolon says that line
+ ptr is an array of lines elements each element of which is a pointer to a char
+ that is line ptr sub i is a character pointer and star line ptr ptr sub i
+ access as a character since line ptr itself is an array that was passed to
+ right lines it can be treated as a pointer exactly in the same manner as
+ our earlier examples and the function can be written instead as right lines
+ open paren line ptr comma n lines close paren char star line ptr open square
+ bracket close square bracket semicolon int n line semicolon open curly brace
+ while open paren minus minus n lines greater than or equal to 0 close paren
+ print f open paren double quote percent s backslash n double quote comma star
+ line ptr plus plus close paren semicolon that code by the way was on page 108
+ example one of the textbook star line ptr points initially to the first line
+ but each increment of line ptr advances it to the next line while n lines is
+ counted down with input and output under control we can proceed to sorting the
+ shell sort from chapter 3 needs minor changes the declarations have to be
+ modified and the comparison operation must be moved into a function but the
+ basic algorithm is means the same which gives us some confidence that it will
+ still work and this is the second example on page 108 of the textbook and
+ you can see this example at www.cc4e.com/code sort open paren v comma n
+ close paren char star v open square bracket close square bracket semicolon
+ int and semicolon open curly brace so we're getting an array of pointers to
+ the beginnings of lines and how many of those pointers matter and the rest of it
+ is shell sort with the stir comp being used to do this string comparison so
+ it's a three nested for loop with a simple if test in it so here we go open
+ curly brace for the sort function int gap comma i comma j semicolon char star
+ temp semicolon and that's a pointer to a character for open print gap equals n
+ over 2 slash semicolon gap greater than 0 semicolon gap slash equals 2 close
+ parentheses for i equals gap semicolon i less than n semicolon i plus plus close
+ parentheses for open print j equals i minus gap semicolon j greater than
+ equal to 0 semicolon j minus equals gap close print open curly brace so that's
+ sort of the shell part of the shell sort and now we have to do our comparison if
+ open print stir comp open print v sub j comma v sub j plus gap close print less
+ than or equal to 0 close print break and note that that's only breaking the
+ third deep for loop which it just goes and then runs the next iteration of the
+ second for loop now we do the swapping temp equals v sub j semicolon v sub j
+ equals a v sub j plus gap semicolon v sub j plus gap equals temp now that's
+ just swapping pointer values so the the strings that are pointed to by these two
+ pointers v sub j and v sub j plus gap if they're out of order we're going to
+ swap the pointers in the array and move them so that if you then go through like
+ we did in right lines earlier then they come out in order but we literally read
+ the data once we copy it once into the its final destination using alloc of
+ alloc and stir copy but once we sort it which is the most complex part of the
+ calculation we're only moving the pointers back and forth so this sort is
+ very efficient and requires no extra memory than what we had before the sort
+ so that's really nice and it sorts in place so back to the text since any
+ individual element of V which is an alias to line pointer PTR is a character
+ pointer temp could also should also be one so one can be copied to the other we
+ wrote the program about as straightforwardly as possible so as to
+ get it working quickly it might be faster for instance to copy the incoming lines
+ directly into an array made by read lines rather than copying them into line
+ and then to a hidden place maintained by Alec but it's wiser to make the first
+ draft of something easy to understand and worry about efficiency later the way
+ to make this program significantly faster is probably not by avoiding an
+ unnecessary copy of the input lines just instead replacing the shell store sort
+ by something quicker and better like quick sort is much more likely to make a
+ real difference that matters in chapter 1 we pointed out that because while in
+ for loops test the termination condition before executing the loop body even once
+ they help to ensure that the programs will work at their boundaries in
+ particular with no input it's illuminating to walk through the
+ functions of the sorting program checking what happens if there is no
+ input text at all section 5.9 initialization of pointer arrays consider
+ the problem of writing a function month name open paren and closed paren which
+ returns a pointer to a character string containing the name of the nth month
+ this is an ideal application for an internal static array month name
+ contains a private array of character strings and returns a pointer to the
+ proper one when called the topic of this section is how that array of names is
+ initialized the syntax is quite similar to the previous initializations this is
+ sample code from page 109 of the textbook which you can see at www.cc4e.com/code
+ char star month name open paren closed paren so the return value for this
+ function is a character pointer int n semicolon open curly brace static char
+ star name open square bracket closed square bracket equals open curly brace
+ quote illegal month quote comma double quote January double quote comma double
+ quote February double quote comma and so forth down to double quote December
+ double quote closed curly brace semicolon the body of the function is one line
+ return open paren open paren n less than 1 or n greater than 12 closed paren
+ question mark name sub 0 colon name sub n closed paren semicolon closed curly
+ brace the declaration of name which is an array of character pointers is the
+ same as line ptr in the sorting example the initializer is simply a list of
+ character strings each assigned to the corresponding position in the array more
+ precisely the characters of the i-th string are placed somewhere else and a
+ pointer to them is stored in name sub i since the name size of the array name is
+ not specified the compiler itself counts the initializers and fills in the
+ correct number section 5.10 pointers versus multi-dimensional arrays
+ newcomers to see are sometimes confused about the difference between a
+ two-dimensional array and an array of pointers such as name in the example
+ above given the declarations int a open square bracket 10 closed square bracket
+ open square bracket 10 closed square bracket semicolon and int star B open
+ square bracket 10 closed square bracket semicolon the usage of a and B may be
+ similar in that a sub 5 5 and B sub 5 5 are both legal references to a single
+ integer but a is a true array all 100 storage cells have been allocated and
+ the conventional rectangular subscript calculation is done to find any given
+ element for B however the declaration only allocates 10 pointers each must be
+ set to point to an array of integers assuming that each does point to a 10
+ element array then there will be 100 storage cells set aside plus the 10
+ cells for the pointers thus the array of pointers uses slightly more space and may
+ require an explicit initialization step but it has two advantages accessing an
+ element is done by indirection through a pointer rather than by a
+ multiplication and an addition and the rows of the array may be of different
+ lengths that is each element of B need not point to a 10 element vector some
+ may point to two elements others may point to 20 and some to none at all
+ although we have phrased this discussion in terms of integers by far the most
+ frequent use of arrays of pointers is like that shown in month name to store
+ character strings of a diverse lengths section five point one one command line
+ arguments in environments that support C there is a way to pass command line
+ arguments or parameters to a program when it begins executing when main is
+ called to begin execution it is called with two arguments the first
+ conventionally called arg C is the number of command line arguments the
+ program was invoked with the second arg V is a pointer to an array of character
+ strings that contain the arguments one per string manipulating these character
+ strings is a common use of multiple levels of pointers I would note that back
+ in 1978 the two largest bodies of C code were likely the AT&T UNIX kernel itself
+ and UNIX utilities like grep LS or the login shell so writing an operating
+ system was fresh on the mind of the authors while writing this book these
+ topics find their way into the text of this book in a sense a likely second
+ order goal of the book was to train programmers that might learn C and then
+ might help build and maintain UNIX the 1978 edition of this textbook fits nicely
+ into a series of AT&T Bell Labs technical reports like the portability of
+ C programs in the UNIX system written by Stephen C Johnson and Dennis M.
+ Ritchie published in the Bell system technical journal volume 57 number six
+ part 2 July through August 1978 pages 2021 through 2048 you can see this one
+ online if you search for it back to the textbook the simplest illustration of the
+ neck necessary declarations and use is in the program echo which simply echoes
+ its command line arguments in a single line separated by blanks that is if the
+ command echo hello comma world is given the output is hello comma world by
+ convention arg v sub 0 is the name by which the program was invoked so arg C
+ is at least one in the above example arg C is 3 and arg arg v sub 0 arg v sub 1
+ and arg v sub 2 are echo hello comma and world respectively the first real
+ argument is arg v sub 1 and the last is arg v sub arg C minus 1 and if arg C is
+ 1 there are no command line arguments after the program name this is shown in
+ the source code to echo and this source code is on page 111 of the textbook and
+ you can see this source code at www.cc4e.com slash code pound include sddio
+ dot h pound include string dot h main open paren arg C comma arg v close
+ paren int arg C semicolon char star arg v open square bracket close square
+ bracket semicolon open curly brace int i semicolon for open paren i equals 1
+ semicolon i less than arg C semicolon i plus plus close paren print f open paren
+ double quote percent s percent c double quote comma arg v sub i comma open paren
+ i less than arg C minus 1 close paren question mark single quote space
+ single quote colon single quotes backslash and single quote close parenthesis
+ semicolon close curly brace to end it since arg v is a pointer to an array of
+ pointers there are several ways to write this program that involve manipulating
+ the pointer rather than indexing an array let us show two variations this is
+ the example number 2 on page 111 of the textbook Pound Include sddio dot h pound
+ include string dot h main open paren arg C comma arg v close paren int arg C
+ semicolon char star arg v open square bracket close square bracket semicolon
+ open curly brace while open paren minus minus arg C greater than zero close
+ paren print f open paren double quote percent s percent c double quote comma
+ star plus plus arg v comma open paren arg C greater than one close paren
+ question mark single quote space single quote colon single quote backslash and
+ single quote close paren semicolon close curly brace since arg v is a pointer to
+ the beginning of an array of argument strings incrementing it by one plus plus
+ arg v makes it point to the at the original array arg v sub one instead of
+ arg v sub zero each successive increment moves it along to the next argument star
+ arg v is then the pointer to that argument at the same time arg C is
+ decremented and when it becomes zero there are no arguments left to print
+ another version the third version on page 111 of the textbook pound include
+ sddio dot h pound include string dot h main open paren arg C comma arg v close
+ paren int arg C semicolon char star arg v open square bracket close square
+ bracket semicolon open curly brace while open paren minus minus arg C greater
+ than zero close paren print F open paren open paren arg C greater than one close
+ paren question mark double quote percent s blank double quote colon double quote
+ percent s backslash n double quote comma star plus plus arg v close paren
+ semicolon close curly brace this version so shows that the format argument of
+ print F can be an expression just like any of the others this usage is not very
+ frequent but worth remembering as a second example let's make some example
+ enhancements to the pattern finding program from chapter 4 if you recall we
+ wired the search pattern deep into the program and this is an obviously
+ unsatisfactory arrangement for flexible code following the lead of the UNIX
+ utility grep which stands for the generalized regular expression parser let
+ us change the program so that the pattern to be matched is specified by
+ the first argument on the command line this is example one on page 112 of the
+ book which you can see at www.cc4e.com/code pound include sddio dot h
+ pond include string dot h pond to find max line 1000 main open paren arg C
+ comma arg v close paren int arg C semicolon char star arg v open square
+ bracket close square bracket semicolon open curly brace char line open per open
+ square bracket max line close square bracket semicolon if open paren arg C
+ not equal to close paren print f double quote usage colon find pattern backslash
+ n double quote close paren semicolon else while open paren get line open paren
+ line comma max line close paren greater than zero close paren if index open
+ paren line comma arg v sub 1 close paren greater than or equal to zero close
+ paren print f open paren double quote percent s double quote comma line close
+ paren semicolon close curly brace the basic model can now be elaborated to
+ illustrate further pointer constructions suppose we want to allow two optional
+ arguments one says print all the lines except those that match the pattern the
+ second says precede each printed line with its line number a common
+ convention for C programs is that an argument beginning with a minus sign
+ introduces an optional flag or parameter if we choose minus X for except to
+ signal the inversion and minus n number to request line numbering then the
+ command find space minus X space minus and the with the input now is the time
+ for all good men to come to the aid of their party should produce two comma for
+ all good men optional arguments should be permitted in any order and the rest
+ of the program should be insensitive to the number of arguments which were
+ actually present in particular the call to index should not reach refer to arg v
+ sub 2 where a single flag argument and to arg v sub 1 when there was no single
+ flag furthermore it's convenient for users if option arguments can be
+ concatenated and as in find space - NX space the here is the program and this
+ program is on page 113 of the textbook and it is complex enough that I suggest
+ that you take a look at it at www.cc4e.com/code it's it's about 35 lines
+ long the commentary on the program hopefully now you're watching looking at
+ it arg v is incremented before each optional argument and arg c is
+ decremented if there are no errors at the end of the loop arg c should be 1
+ and star arg v should point to the point to the pattern note that star plus plus
+ arg v is a pointer to an argument string open paren star plus plus arg v close
+ print open square bracket zero score square bracket is its first character
+ the parentheses are necessary for without them the expression would be
+ star plus plus open paren arg v sub 0 close print which is quite different and
+ wrong an alternate valid form would be star star plus plus arg v section 5.12
+ pointers to functions in C a function itself is not a variable but it is
+ possible to define a pointer to a function which can be manipulated pass
+ to functions placed in arrays and so on we will illustrate this by modifying the
+ sorting procedure written earlier in this chapter so that if the optional
+ argument minus N is given it will sort the input lines numerically instead of
+ lexicographically a sort often consists of three parts a comparison which
+ determines the ordering of any pair of objects an exchange which reverses their
+ order and a sorting algorithm which which makes comparisons and exchanges
+ until the objects are in order the sorting algorithm is independent of the
+ comparison and exchange operations so by passing different comparison and
+ exchange functions to it we can arrange to sort by different criteria this
+ approach is taken in our new sort the lexicographic comparison of the two
+ lines is done by stir comp and swapping by swap as before we'll also need a
+ routine num comp which compares two lines on the basis of numeric value and
+ returns the same kind of condition indication as stir comp does these three
+ functions are declared in main and pointers to them are passed to sort sort
+ in turn calls the functions via pointers we have skimped on error processing
+ processing for arguments so as to concentrate on the main issues this
+ sample code is from page 115 of the textbook which you can view at www.cc4e.com/code
+ pound include stdio.h pound include string.h pound define lines 100 main
+ open paren argc comma argv close paren int argc semicolon char star argv
+ open square bracket close square bracket semicolon open curly brace char star
+ line ptr open open bracket lines close square bracket semicolon this is the
+ pointers to the text lines so we're going to be reading in the lines saving
+ them and keeping an array of the pointer and then we're going to sort that way
+ int n lines of semicolon int stir comp open paren close paren common num comp
+ open paren close paren which are comparison functions and swap open paren
+ close paren semicolon int numeric equals zero and this is going to be one if
+ it's a numeric sort first we parse the arguments if open paren argc greater than
+ one ampersand ampersand argv sub 1 sub 0 equal equal quote minus quote and argv
+ opens bracket one closed bracket open bracket one closed bracket double equals
+ quote and quote close paren numeric equals one if open paren open paren n
+ lines equals read lines open paren line ptr comma lines close paren close paren
+ greater than or equal to zero close paren open curly brace if open paren
+ numeric close paren sort open paren line ptr n lines num comp comma swap close
+ paren semicolon else sort open paren line ptr comma n lines comma stir comp
+ comma swap close paren write lines line ptr comma n lines close paren
+ close curly brace else printf open paren double quote input too big to sort
+ backslash n double quote close paren semicolon stir comp num comp and swap
+ are addresses of functions since they're known to be functions the ampersand
+ operator is not necessary in the same way that it is not needed before an array
+ name the compiler arranges for the address of the function to be passed the
+ second step is to modify our sort function and this is the first example
+ on page 116 of the textbook sort open paren v comma n comma comp comma exch
+ exchange close paren char star v open square bracket close square bracket
+ semicolon that's our pointer array of pointers int and semicolon int open
+ paren star comp close paren open paren close paren comma open paren star
+ exchange close paren open paren close paren semicolon that declared the type
+ and the fact that these are pointers to functions it's a little more complex
+ here in the call to code open curly brace int gap comma i comma j semicolon
+ and now we're going to do the three nested for loops for the quick sort no
+ shell sort and then the only really change is in the code checking to see
+ if the two items pair of items are out of order and then what we do so for open
+ paren gap equals n over 2 semicolon gap greater than 0 semicolon graph gap
+ slash equals to close paren for open paren i equals gap semicolon i less
+ than n semicolon i plus plus close paren for open paren j equals i minus gap
+ semicolon j greater than or equal to 0 semicolon j minus equals gap close paren
+ open curly brace and now here starts the different code if open paren open paren
+ star comp close paren open paren v sub j comma v sub j plus gap close paren less
+ than or equal to 0 close paren break open paren star ex exchange close paren
+ open paren ampersand v sub j comma ampersand v sub j plus gap close paren
+ semicolon close curly brace for the for loop and then close curly brace for the
+ sort function and so really all we're doing is we're checking the order of the
+ two items v sub j and v sub j plus gap and if they're out of order ie less than
+ or equal to 0 I mean greater than or equal to greater than 0 then we just
+ exchange them with the provided exchange function and so the key thing here is it
+ looks exactly like the previous time we wrote this code except we're calling
+ the pointer to the comparison function and the computer pointer to the exchange
+ function which is makes this flexible so it can handle different kinds of data
+ back to the textbook the declaration should be studied with some care int open
+ paren star comp close paren open paren close paren says that comp is a pointer
+ to a function that returns an int the first set of parentheses are necessary
+ without them int star comp open paren close paren would say that comp is a
+ function returning a pointer to an int which is a quite different thing the use
+ of comp in the line if open paren open paren star comp close paren open paren v
+ sub j comma v sub j plus gap close paren less than or equal to 0 close paren is
+ consistent with a declaration comp is a pointer to the function and star comp is
+ the function and open paren star comp close paren open paren v sub j comma v
+ sub j plus gap close paren is the call to it the parentheses are needed so the
+ comp opponents are correctly associated we've only shown we've already shown
+ stir comp which compares two strings here is num comp which compares two
+ strings on a leading numeric value this is sample code from page 117 of the
+ textbook which you can see at www.cc4e.com/code num comp open paren s1
+ comma s2 close paren char star s1 comma star s2 semicolon open curly brace double
+ a to f open paren close paren comma v1 comma v2 v1 equals a to f open paren s1
+ close paren semicolon v2 equals a to f open paren s2 close paren semicolon if
+ open paren v1 less than v2 close paren return open paren minus 1 else if open
+ paren v1 greater than v2 close paren return open paren 1 close paren semicolon else
+ return open paren 0 close paren semicolon close curly brace the final step is to
+ add the function swap which exchanges the two pointers this is adapted directly
+ from what we presented earlier in the chapter swap open paren px comma py
+ close paren char star px open square bracket close square bracket comma star
+ py open square bracket close square bracket semicolon open curly brace char
+ star temp semicolon temp equals star px semicolon star px equals star py
+ semicolon star py equals temp semicolon close curly brace there are a variety of
+ other options that can be added to the sorting program some make challenging
+ exercises this work is based on the 1978 C programming book written by Brian W
+ Kernighan and Dennis M. Ritchie their book is copyright all rights reserved by
+ AT&T but is used in this work under fair use because of the books historical and
+ scholarly significance its lack of availability and the lack of an
+ accessible version of the book the book is augmented in places to help understand
+ its right place in historical context amidst the major changes of the 1970s
+ and 1980s as computer science evolved from a hardware first vendor centered
+ approach to a software centered approach where portable operating systems and
+ applications written in C could run on any hardware this is not the ideal book
+ to learn C programming because the 1978 edition does not reflect the modern C
+ language using an obsolete book gives us an opportunity to take students back in
+ time and understand how the C language was evolving as it laid the groundwork
+ for a future with portable applications

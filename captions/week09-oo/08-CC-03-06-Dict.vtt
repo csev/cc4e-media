@@ -1,0 +1,419 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+ So now we're going to build a Python dictionary class.
+
+00:00:05.000 --> 00:00:09.000
+ And here is the code that we would put in our dictionary.
+
+00:00:09.000 --> 00:00:13.000
+ I kept the strings really short because of all the...
+
+00:00:13.000 --> 00:00:16.000
+ I want the examples to be pretty short and easy.
+
+00:00:16.000 --> 00:00:18.000
+ So what do we do? We create a dictionary
+
+00:00:18.000 --> 00:00:23.000
+ and we use the, you know, bracket, square bracket operator to create a key.
+
+00:00:23.000 --> 00:00:25.000
+ It's a key value pair.
+
+00:00:25.000 --> 00:00:28.000
+ The key Z, match it, it goes to catch phrase, we print it out.
+
+00:00:28.000 --> 00:00:33.000
+ The dictionary Z goes to W, which is replacing catch phrase with W.
+
+00:00:33.000 --> 00:00:39.000
+ Because if you overwrite the same key, you have to replace the value.
+
+00:00:39.000 --> 00:00:41.000
+ And then we're going to throw three more things.
+
+00:00:41.000 --> 00:00:46.000
+ Y maps to B, C maps to capital C, and A maps to D.
+
+00:00:46.000 --> 00:00:49.000
+ That's just so that it's not sorted too badly.
+
+00:00:49.000 --> 00:00:54.000
+ And then I print it out, and then I print the length of it.
+
+00:00:54.000 --> 00:00:58.000
+ I do a get and with a default value of 404.
+
+00:00:58.000 --> 00:01:02.000
+ So sometimes I get that for Z, I get the W, and then for X is not there.
+
+00:01:02.000 --> 00:01:04.000
+ So I get the 404.
+
+00:01:04.000 --> 00:01:08.000
+ Again, kind of an homage to the HTTP error code 404 not found.
+
+00:01:08.000 --> 00:01:12.000
+ And then I use it right over a little for loop for key and dict, etc.
+
+00:01:12.000 --> 00:01:15.000
+ And I can print the key value pairs out.
+
+00:01:15.000 --> 00:01:17.000
+ We'll do the same thing in C.
+
+00:01:17.000 --> 00:01:21.000
+ And again, this is almost a perfect transformation, literally.
+
+00:01:21.000 --> 00:01:24.000
+ We first create the dictionary with calling a new.
+
+00:01:24.000 --> 00:01:28.000
+ Then we put the word catch phrase in the Z key.
+
+00:01:28.000 --> 00:01:29.000
+ Then we print it.
+
+00:01:29.000 --> 00:01:33.000
+ Then we put a W in the Z key, which should override it, and we print that.
+
+00:01:33.000 --> 00:01:38.000
+ And then we set the Y key to be B, the C to be capital C, the A to be capital D.
+
+00:01:38.000 --> 00:01:40.000
+ And then we print that.
+
+00:01:40.000 --> 00:01:42.000
+ And then we ask how long is it?
+
+00:01:42.000 --> 00:01:47.000
+ And then we do a get to look up under the Z key and the X key, one of which is there, one of which is not there.
+
+00:01:47.000 --> 00:01:49.000
+ And I get a null back in that situation.
+
+00:01:49.000 --> 00:01:52.000
+ I guess I was a little C-like in my get code.
+
+00:01:52.000 --> 00:01:59.000
+ And then I dump it out and I do a struct D node loop go from the head until it's null.
+
+00:01:59.000 --> 00:02:03.000
+ And I print out the key and the value from each of those dictionary nodes.
+
+00:02:03.000 --> 00:02:05.000
+ And then I delete it at the end.
+
+00:02:05.000 --> 00:02:08.000
+ So this is the code.
+
+00:02:08.000 --> 00:02:12.000
+ Now again, notice we don't know much about looking things up.
+
+00:02:12.000 --> 00:02:14.000
+ We don't know how the length is maintained.
+
+00:02:14.000 --> 00:02:17.000
+ We don't know how the static and dynamic allocation is going to happen.
+
+00:02:17.000 --> 00:02:23.000
+ We now have a contract with a bunch of library code that is going to implement this dictionary object for us
+
+00:02:23.000 --> 00:02:27.000
+ and do all of the memory manipulation on our behalf.
+
+00:02:27.000 --> 00:02:29.000
+ Again, we start with the basic stuff.
+
+00:02:29.000 --> 00:02:32.000
+ The big thing we're going to do is we're going to not just have a value.
+
+00:02:32.000 --> 00:02:34.000
+ It looks a lot like a linked list.
+
+00:02:34.000 --> 00:02:35.000
+ We're going to have a key value pair.
+
+00:02:35.000 --> 00:02:39.000
+ The py dict has a head and a tail and a count, just like the py list.
+
+00:02:39.000 --> 00:02:45.000
+ And if you look at the constructor, it's pretty much like the constructor for the list.
+
+00:02:45.000 --> 00:02:50.000
+ We allocate the dict, py dict structure.
+
+00:02:50.000 --> 00:02:52.000
+ And we set the head and tail to null to indicate empty.
+
+00:02:52.000 --> 00:02:54.000
+ And we set the count to zero and we're done.
+
+00:02:54.000 --> 00:02:55.000
+ And the same with the del.
+
+00:02:55.000 --> 00:02:58.000
+ The del is very much like the linked list del.
+
+00:02:58.000 --> 00:03:05.000
+ We are have to, because we've allocated the key, the key is also going to be a dynamically allocated pointer to a character array.
+
+00:03:05.000 --> 00:03:07.000
+ So we got a free curr key along with curr value.
+
+00:03:07.000 --> 00:03:09.000
+ But then everything else is the same.
+
+00:03:09.000 --> 00:03:15.000
+ We pre-load the next value, then we free curr, then we move to the next value.
+
+00:03:15.000 --> 00:03:20.000
+ And then when it's all said and done, we free self, which is the py dict value.
+
+00:03:20.000 --> 00:03:26.000
+ When it's all said and done, we can call the new and then we can set a key like catch froze.
+
+00:03:26.000 --> 00:03:34.000
+ And the key thing there is the key and value are both malloced bits of memory.
+
+00:03:34.000 --> 00:03:40.000
+ It's like, you know, before we had the text, which was a malloced bit of memory and copied and we had to free it.
+
+00:03:40.000 --> 00:03:42.000
+ But now we just have two things.
+
+00:03:42.000 --> 00:03:47.000
+ And so the key and the value are two things that are going to be malloced and then copied into the malloced area.
+
+00:03:47.000 --> 00:03:49.000
+ So some methods for you to build.
+
+00:03:49.000 --> 00:03:51.000
+ The lens should be pretty easy.
+
+00:03:51.000 --> 00:03:58.000
+ Similarly, we have a print that's going to be pretty and I want you to match exactly the output of the Python.
+
+00:03:58.000 --> 00:04:09.000
+ And so it turns out that we can make a method called find, which returns a D node rather than get returns a string and find returns a D node.
+
+00:04:09.000 --> 00:04:14.000
+ And then we can use find both in get and in put.
+
+00:04:14.000 --> 00:04:21.000
+ Now, we use it pretty much in get to go find it and then return the value because we have the key.
+
+00:04:21.000 --> 00:04:24.000
+ We look up, find it by key and then return the value.
+
+00:04:24.000 --> 00:04:27.000
+ So that's pretty easy to do the get once you have find.
+
+00:04:27.000 --> 00:04:31.000
+ So the find is a for loop where you're going to go and you're going to find it.
+
+00:04:31.000 --> 00:04:33.000
+ And if you find it, you're going to send it back.
+
+00:04:33.000 --> 00:04:35.000
+ And if you're not, you're going to send a null back.
+
+00:04:35.000 --> 00:04:38.000
+ Now, you better check if it's null, right?
+
+00:04:38.000 --> 00:04:41.000
+ Including in the get, you've got to check if it's null.
+
+00:04:41.000 --> 00:04:47.000
+ But then in the put, what you do is you look up the old one with pydict_find.
+
+00:04:47.000 --> 00:04:55.000
+ And if you get one, if old is not equal to null, then you're updating the key, updating the value for the key.
+
+00:04:55.000 --> 00:04:56.000
+ And if not, you're adding it.
+
+00:04:56.000 --> 00:05:01.000
+ Now, the thing about the else clause here is it looks a lot like a linked list.
+
+00:05:01.000 --> 00:05:06.000
+ Because really, if you look at this thing, it is a linked list.
+
+00:05:06.000 --> 00:05:08.000
+ It's just there's two values in each one.
+
+00:05:08.000 --> 00:05:10.000
+ We're not doing anything magical.
+
+00:05:10.000 --> 00:05:16.000
+ Now, more advanced dictionary implementations might use hash maps or binary trees or other things like that,
+
+00:05:16.000 --> 00:05:19.000
+ like that were in Chapter 6 that we didn't talk too much about.
+
+00:05:19.000 --> 00:05:22.000
+ But for now, we're just going to make our dictionary be a linked list.
+
+00:05:22.000 --> 00:05:25.000
+ But instead of just a value, it's a key and a value.
+
+00:05:25.000 --> 00:05:27.000
+ So we can look it up by key.
+
+00:05:27.000 --> 00:05:34.000
+ And so we're not doing too much tricky stuff to make our dictionary really by just adding a bit to a list.
+
+00:05:34.000 --> 00:05:42.000
+ So let's just take a look at how this is going to work in sort of the real world as it runs.
+
+00:05:42.000 --> 00:05:47.000
+ So remember, we have kind of the dictionary itself, which is a head and a tail and a count.
+
+00:05:47.000 --> 00:05:52.000
+ And then we have the dictionary nodes, which is our key and value and the next one.
+
+00:05:52.000 --> 00:05:54.000
+ Now, the key and the value are not the actual strings.
+
+00:05:54.000 --> 00:05:58.000
+ They're just pointers to strings, which means we're going to have to use malloc.
+
+00:05:58.000 --> 00:06:04.000
+ When we get a key and we get a value, we're going to have to malloc and copy both of those things.
+
+00:06:04.000 --> 00:06:13.000
+ So if we start and we see pydict_new, we're going to get a dictionary with head and tail that point to null.
+
+00:06:13.000 --> 00:06:18.000
+ And then if we add catchphrase, well, we allocate the z.
+
+00:06:18.000 --> 00:06:25.000
+ We allocate and copy the key, z, and we allocate and copy the value and put those in key.
+
+00:06:25.000 --> 00:06:29.000
+ And then next is null and head and tail point to this thing.
+
+00:06:29.000 --> 00:06:30.000
+ So we've allocated three things.
+
+00:06:30.000 --> 00:06:38.000
+ We've allocated a DNode and we've allocated a character, two character arrays using malloc.
+
+00:06:38.000 --> 00:06:46.000
+ So then let's say we're going to run the next line of code, which is setting the key z to w.
+
+00:06:46.000 --> 00:06:53.000
+ Now, when you're in the put code, you go and you call find and you see that there is a thing.
+
+00:06:53.000 --> 00:06:55.000
+ There is already a z in there.
+
+00:06:55.000 --> 00:06:59.000
+ So what you've got to do is you've got to replace catchphrase.
+
+00:06:59.000 --> 00:07:09.000
+ So you actually, before you go and make a new value and copy w into it, you want to free the old stuff.
+
+00:07:09.000 --> 00:07:17.000
+ And so you tend to free the catch, free the value that was in there before, and then you malloc and copy in for the new value.
+
+00:07:17.000 --> 00:07:22.000
+ So if you're done at the end of this, you will have catchphrase somewhere in magic free space.
+
+00:07:22.000 --> 00:07:26.000
+ We don't know how C does magic free space, but it does do it.
+
+00:07:26.000 --> 00:07:35.000
+ So at the end of the second put, you still have one entry, but the value has been changed from pointing at catchphrase to pointing at w.
+
+00:07:35.000 --> 00:07:40.000
+ Then we add y equals b. Well, you do a find and there is no y key.
+
+00:07:40.000 --> 00:07:42.000
+ So now it's more like a linked list.
+
+00:07:42.000 --> 00:07:47.000
+ You create a new D node and you append it to the end, just like in a linked list.
+
+00:07:47.000 --> 00:07:50.000
+ And then you save the key and point key at it.
+
+00:07:50.000 --> 00:07:54.000
+ And then you save the value into new malloc space and then point value at that.
+
+00:07:54.000 --> 00:07:58.000
+ And then we go to the next one where we point C.
+
+00:07:58.000 --> 00:08:07.000
+ We don't find C in there, so we create a new D node and then we do a malloc of the key and a malloc of the value.
+
+00:08:07.000 --> 00:08:14.000
+ And we point to those and then copy the data into those two malloc areas and then point key and value at those malloc areas.
+
+00:08:14.000 --> 00:08:20.000
+ And you can kind of see that this is really at this point, unless we find the key in there already,
+
+00:08:20.000 --> 00:08:28.000
+ it's just a linked list that happens to have two character arrays that are dynamically allocated and copied, one for key, one for value.
+
+00:08:28.000 --> 00:08:30.000
+ That was a bunch of object orientation.
+
+00:08:30.000 --> 00:08:39.000
+ It was kind of a walk down the path that Guido van Rossum took probably in the first few weeks of him building the string class, list class, and dictionary class.
+
+00:08:39.000 --> 00:08:43.000
+ Chances are good he built something very, very similar.
+
+00:08:43.000 --> 00:08:45.000
+ And then he's like, OK, now I've got to make this better.
+
+00:08:45.000 --> 00:08:49.000
+ But, you know, if I was just writing this thing, he'd probably just type this out.
+
+00:08:49.000 --> 00:08:54.000
+ It's kind of pretty for computer scientists who've been doing algorithm data structures their whole lives.
+
+00:08:54.000 --> 00:08:57.000
+ It's like, well, why don't I just make a class that does this?
+
+00:08:57.000 --> 00:09:04.000
+ You know, now that I've got sort of an object oriented universe, let me hide all of the dynamic memory.
+
+00:09:04.000 --> 00:09:05.000
+ And that's really what we're doing.
+
+00:09:05.000 --> 00:09:12.000
+ We're hiding the dynamic memory and the implementation details and all the for loops and while loops are being hidden.
+
+00:09:12.000 --> 00:09:20.000
+ They're important. And if you were to look at the source code to stir, list, and dict in Python, you'd see they're allocating and reallocating.
+
+00:09:20.000 --> 00:09:23.000
+ They're doing it a lot more cleverly than what we did.
+
+00:09:23.000 --> 00:09:27.000
+ You don't want to call realloc too many times, but for now it works.
+
+00:09:27.000 --> 00:09:29.000
+ We're doing small stuff.
+
+00:09:29.000 --> 00:09:31.000
+ There is an infinite number.
+
+00:09:31.000 --> 00:09:41.000
+ There's an infinite array of optimizations to make all of this way faster and more impressive.
+
+00:09:41.000 --> 00:09:44.000
+ But that's that's really for another time.
+
+00:09:44.000 --> 00:09:55.000
+ So we've kind of got the idea of the baby steps from a procedural language with pointers, structures and dynamic memory allocation.
+
+00:09:55.000 --> 00:10:04.000
+ How you would take the step using those underlying things in a procedural language to build basic objects and support those objects.
+
+00:10:04.000 --> 00:10:17.000
+ Perhaps as you're building a new language like Python.
+

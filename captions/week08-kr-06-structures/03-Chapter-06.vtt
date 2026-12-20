@@ -1,0 +1,2717 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+ Welcome to C programming for everybody. My name is Charles Severance and this is
+
+00:00:05.500 --> 00:00:09.880
+ my reading of the 1978 C programming book written by Brian Kernighan and
+
+00:00:09.880 --> 00:00:14.520
+ Dennis Ritchie. At times I add my own interpretation of the material from a
+
+00:00:14.520 --> 00:00:20.600
+ historical perspective. Chapter six structures. A structure is a collection of
+
+00:00:20.600 --> 00:00:23.960
+ one or more variables possibly of different types grouped together under a
+
+00:00:23.960 --> 00:00:28.360
+ single name for convenient handling. While we talk about data structures and
+
+00:00:28.360 --> 00:00:32.640
+ how to use them in every language, this section is about understanding how
+
+00:00:32.640 --> 00:00:36.540
+ software developers carefully control the low-level shape of their data items
+
+00:00:36.540 --> 00:00:40.960
+ to solve their problems. When you first learn about the C struct keyword you
+
+00:00:40.960 --> 00:00:45.360
+ might think it's equivalent to a Python dict. A dynamic key value store like a
+
+00:00:45.360 --> 00:00:50.360
+ PHP array, Java, MyApp or JavaScript object, but nothing is further from the
+
+00:00:50.360 --> 00:00:54.920
+ truth. These other languages provide us with easy-to-use data structures where
+
+00:00:54.920 --> 00:01:01.340
+ all the challenging problems are solved. This chapter tells or told the creators
+
+00:01:01.340 --> 00:01:06.560
+ of Python, PHP, Java and JavaScript how to solve the complex problems and build
+
+00:01:06.560 --> 00:01:10.880
+ convenient and flexible data structures which we now all use in those object
+
+00:01:10.880 --> 00:01:15.640
+ oriented languages. One way to look at this code in the chapter is to think of
+
+00:01:15.640 --> 00:01:20.200
+ it as a lesson on how one might build Python's list and dict data
+
+00:01:20.200 --> 00:01:25.600
+ structures. If the code in the chapter takes you a little while to figure out,
+
+00:01:25.600 --> 00:01:30.000
+ mentally make a note of thanks for all the hard work that modern languages
+
+00:01:30.000 --> 00:01:36.240
+ invest to make their high-level data structures flexible and easy to use. Back
+
+00:01:36.240 --> 00:01:41.640
+ to the textbook. The traditional example of a structure is a payroll record. An
+
+00:01:41.640 --> 00:01:45.920
+ employee is described as a set of attributes such as name, address, social
+
+00:01:45.920 --> 00:01:50.240
+ security number, salary, etc. Some of these in turn could be structures, a name
+
+00:01:50.240 --> 00:01:55.240
+ has several components as does an address and even a salary. Structures
+
+00:01:55.240 --> 00:01:59.760
+ help organize complicated data, particularly in large programs because in
+
+00:01:59.760 --> 00:02:03.800
+ many situations they permit a group of related variables to be treated as a
+
+00:02:03.800 --> 00:02:08.600
+ unit instead of separate entities. In this chapter we'll try to illustrate how
+
+00:02:08.600 --> 00:02:12.800
+ structures are used. The programs that we will use are bigger than many others in
+
+00:02:12.800 --> 00:02:18.840
+ the book but are still of modest size. Section 6.1 basics. Let us revisit the
+
+00:02:18.840 --> 00:02:23.560
+ date conversion routines of chapter 5. A date consists of several parts such as
+
+00:02:23.560 --> 00:02:27.960
+ the day, month, and year and perhaps the day of the year and the month name. These
+
+00:02:27.960 --> 00:02:34.240
+ five variables can all be placed in a single structure like this. Struct, date,
+
+00:02:34.240 --> 00:02:40.960
+ open curly brace, int day semicolon, int month semicolon, int year
+
+00:02:40.960 --> 00:02:47.680
+ semicolon, int year day semicolon, char, mon name, open square bracket for, close
+
+00:02:47.680 --> 00:02:53.680
+ square bracket semicolon, curly brace, semicolon. The keyword struct introduces
+
+00:02:53.680 --> 00:02:58.600
+ a structure declaration which is a list of declarations enclosed in braces. An
+
+00:02:58.600 --> 00:03:03.480
+ optional name called the structure tag may follow the word struct as with date
+
+00:03:03.480 --> 00:03:08.560
+ here. The tag names this kind of a structure and can subsequently be used as
+
+00:03:08.560 --> 00:03:13.640
+ shorthand for the detailed declaration. The elements or variables mentioned in a
+
+00:03:13.640 --> 00:03:19.360
+ structure are called its members. A structure member or tag and ordinary i.e.
+
+00:03:19.360 --> 00:03:23.880
+ non-member variable can have the same name without conflict since they are
+
+00:03:23.880 --> 00:03:28.560
+ always distinguished by context. Of course as a matter of style one would
+
+00:03:28.560 --> 00:03:34.440
+ normally use the same names for only for closely related objects. The right brace
+
+00:03:34.440 --> 00:03:38.320
+ that terminates the list of members may be followed by a list of variables just
+
+00:03:38.320 --> 00:03:44.400
+ as for any basic type. That is struct, open curly brace, dot dot dot, close
+
+00:03:44.400 --> 00:03:51.800
+ curly brace, x comma y comma z semicolon is syntactically analogous to int x comma
+
+00:03:51.800 --> 00:03:57.720
+ y comma z semicolon in the sense that each statement declares x y and z to be
+
+00:03:57.720 --> 00:04:02.560
+ variables of the named type and causes space to be allocated for them. A
+
+00:04:02.560 --> 00:04:06.200
+ structured declaration that is not followed by a list of variables
+
+00:04:06.200 --> 00:04:10.680
+ allocates no storage. It merely describes a template or the shape of
+
+00:04:10.680 --> 00:04:14.840
+ the structure. If the declaration is tagged however the tag can be used in
+
+00:04:14.840 --> 00:04:19.400
+ later definitions of the actual instances of the structure. For example
+
+00:04:19.400 --> 00:04:26.400
+ given the declaration of date above struct date D defines a variable D which
+
+00:04:26.400 --> 00:04:31.360
+ is a structure of type date. An external or static structure can be initialized by
+
+00:04:31.360 --> 00:04:34.600
+ the following by following its definition with a list of initializers
+
+00:04:34.600 --> 00:04:44.120
+ for the components. Struct date D equals open curly brace 14 comma 7 comma 1776
+
+00:04:44.120 --> 00:04:50.800
+ comma 186 comma double quote jul double quote close curly brace semicolon. A
+
+00:04:50.800 --> 00:04:56.040
+ member of a particular structure is referred to in an expression by
+
+00:04:56.040 --> 00:05:01.600
+ construction of the form structure name dot member. The structure member operator
+
+00:05:01.600 --> 00:05:06.880
+ dot connects the structure name and the member name. To set leap from the date
+
+00:05:06.880 --> 00:05:15.480
+ in structure D for example leap equals D dot year modulo 4 double equals 0 and D
+
+00:05:15.480 --> 00:05:22.880
+ dot year modulo 100 not equal to 0 or D dot year modulo 400 double equals 0
+
+00:05:22.880 --> 00:05:30.240
+ semicolon. Or to check the month name if open paren str comp open paren D dot
+
+00:05:30.240 --> 00:05:35.880
+ mon name comma double quote au g double quote close paren double equals 0
+
+00:05:35.880 --> 00:05:41.440
+ close paren dot dot dot. Or to convert the first character of the month name to
+
+00:05:41.440 --> 00:05:49.240
+ lowercase D dot mon name sub 0 equals lower open paren D dot mon name sub 0
+
+00:05:49.240 --> 00:05:56.640
+ close paren semicolon. Structures may be nested. A payroll record might actually
+
+00:05:56.640 --> 00:06:02.560
+ look like struct person open curly brace char name open square bracket name size
+
+00:06:02.560 --> 00:06:07.120
+ close square bracket semicolon char address open square bracket adder size
+
+00:06:07.120 --> 00:06:14.640
+ close square bracket semicolon long zip code semicolon long SS number semicolon
+
+00:06:14.640 --> 00:06:21.080
+ double salary struct date birth date semicolon struct date higher date
+
+00:06:21.080 --> 00:06:28.840
+ semicolon close curly brace semicolon. The person structure contains two dates. If
+
+00:06:28.840 --> 00:06:35.880
+ we declare amp as struct person amp semicolon then amp dot birth date dot
+
+00:06:35.880 --> 00:06:42.840
+ month refers to the month of birth. The structure member operator dot associates
+
+00:06:42.840 --> 00:06:49.280
+ left to right. Section 6.2 structures and functions. There are a number of
+
+00:06:49.280 --> 00:06:53.480
+ restrictions on C structures. The essential rules are that only operations
+
+00:06:53.480 --> 00:06:57.400
+ you can perform on a structure are to take its address with ampersand and
+
+00:06:57.400 --> 00:07:02.240
+ access one of its members. This implies that structures may not be assigned or
+
+00:07:02.240 --> 00:07:07.680
+ copied to as a unit and that they cannot be passed or returned from functions.
+
+00:07:07.680 --> 00:07:12.640
+ These restrictions will be removed in forthcoming versions. Bonus to structures
+
+00:07:12.640 --> 00:07:16.360
+ do not suffer these limitations however so structures and functions do work
+
+00:07:16.360 --> 00:07:21.520
+ together comfortably. Finally automatic structures like automatic arrays cannot
+
+00:07:21.520 --> 00:07:26.200
+ be initialized only external or static structures can. This prediction was
+
+00:07:26.200 --> 00:07:30.080
+ indeed accurate modern C compilers do support the copying of a structure with
+
+00:07:30.080 --> 00:07:34.000
+ a single assignment statement. Given that a C structure is just a fixed length
+
+00:07:34.000 --> 00:07:38.520
+ block of memory it's easy easy to generate machine code to copy it. A key
+
+00:07:38.520 --> 00:07:42.080
+ bit to remember that when the C structure is copied it is done as a
+
+00:07:42.080 --> 00:07:46.320
+ shallow copy. A shallow copy copies the values of the variables in the pointer
+
+00:07:46.320 --> 00:07:50.160
+ in the structure but does not make copies of any data which the pointers
+
+00:07:50.160 --> 00:07:55.320
+ point to. A structure that contains other structures i.e. not pointers to
+
+00:07:55.320 --> 00:08:01.080
+ structures then those structures are shallow copied as well. Back to the text.
+
+00:08:01.080 --> 00:08:05.080
+ Let us investigate some of these points by rewriting the date conversion
+
+00:08:05.080 --> 00:08:08.840
+ functions in the last chapter to use structures. Since the rules prohibit
+
+00:08:08.840 --> 00:08:12.320
+ passing of a structure to a function directly we must either pass the
+
+00:08:12.320 --> 00:08:18.080
+ component separately or pass a pointer to the whole thing. The first alternative
+
+00:08:18.080 --> 00:08:25.240
+ uses of day of year which as we wrote in chapter 5. D dot year day equals day of
+
+00:08:25.240 --> 00:08:30.800
+ year open paren D dot year comma D dot month comma D dot day closed paren
+
+00:08:30.800 --> 00:08:36.320
+ semicolon. The other way is to pass a pointer if we've declared higher date as
+
+00:08:36.320 --> 00:08:41.120
+ struct date higher date semicolon and rewritten day of year we could then say
+
+00:08:41.120 --> 00:08:46.040
+ higher date dot year day equals day of year open paren ampersand higher date
+
+00:08:46.040 --> 00:08:51.360
+ closed paren semicolon. To pass a pointer to higher date today of year the
+
+00:08:51.360 --> 00:08:55.320
+ function has to be modified because its argument is now a pointer rather than a
+
+00:08:55.320 --> 00:09:01.720
+ list of variables. This example code is on page 122 of the textbook and you can
+
+00:09:01.720 --> 00:09:12.400
+ see it at www.cc4e.com/code. Struct date open curly brace int day semicolon int
+
+00:09:12.400 --> 00:09:20.840
+ month semicolon int year semicolon int year day semicolon int mon name open
+
+00:09:20.840 --> 00:09:27.040
+ square bracket for closed square bracket semicolon closed curly brace semicolon.
+
+00:09:27.040 --> 00:09:32.560
+ Static int day tab open square bracket 2 closed square bracket open square
+
+00:09:32.560 --> 00:09:38.120
+ bracket 13 closed square bracket equals open curly brace open curly brace 0
+
+00:09:38.120 --> 00:09:46.840
+ comma 31 comma 28 comma 31 comma 30 comma 31 comma 31 comma 30 comma 31
+
+00:09:46.840 --> 00:09:52.280
+ comma 30 31 closed curly brace comma and then another list just as long as that
+
+00:09:52.280 --> 00:09:58.080
+ with a closed curly brace and a semicolon. That just initialized the lookup
+
+00:09:58.080 --> 00:10:04.040
+ table for the days in each month. Now on to the function. Day of year open paren
+
+00:10:04.040 --> 00:10:12.040
+ pd closed paren struct date star pd semicolon open curly brace int i comma day
+
+00:10:12.040 --> 00:10:22.440
+ comma leap semicolon day equals pd minus greater than day semicolon leap equals
+
+00:10:22.440 --> 00:10:31.480
+ pd minus greater than year percent 4 double equals 0 and pd minus greater
+
+00:10:31.480 --> 00:10:40.960
+ than year percent 100 not equal to 0 or pd minus greater than year percent 400
+
+00:10:40.960 --> 00:10:49.040
+ double equals 0 semicolon for open paren i equals 1 semicolon i less than pd
+
+00:10:49.040 --> 00:10:56.240
+ minus greater than month semicolon i plus plus closed paren day plus equals
+
+00:10:56.240 --> 00:11:01.960
+ day tab open square bracket leap closed square bracket open square bracket i
+
+00:11:01.960 --> 00:11:07.800
+ closed square bracket semicolon return open paren day closed paren semicolon
+
+00:11:07.800 --> 00:11:15.880
+ closed curly brace. The declaration struct date star pd says that pd is a
+
+00:11:15.880 --> 00:11:23.280
+ pointer to a structure of type date. The notion exemplified by pd minus greater
+
+00:11:23.280 --> 00:11:28.600
+ than year. I think I'll call that at this point pd right arrow because that's
+
+00:11:28.600 --> 00:11:32.480
+ really what it is it's the minus greater than looks like an arrow to the right so
+
+00:11:32.480 --> 00:11:36.600
+ I'm going to call it right arrow but it's really two characters. pd right arrow
+
+00:11:36.600 --> 00:11:42.880
+ year is new if p is a pointer to a structure then pd right arrow member of
+
+00:11:42.880 --> 00:11:48.200
+ structure refers to the particular member. The operator right arrow is a
+
+00:11:48.200 --> 00:11:53.760
+ minus sign followed by a greater than. Since pd points to the structure the
+
+00:11:53.760 --> 00:11:59.720
+ year member could also be referenced as open paren star pd closed paren dot year
+
+00:11:59.720 --> 00:12:04.360
+ but pointers to structures are so frequently used that the right arrow
+
+00:12:04.360 --> 00:12:09.560
+ notation is provided both as a convenient shorthand. The parentheses are
+
+00:12:09.560 --> 00:12:14.560
+ necessary in open paren star pd closed paren dot year because the precedence of
+
+00:12:14.560 --> 00:12:19.760
+ the structure member operator dot is higher than the pointer lookup operator
+
+00:12:19.760 --> 00:12:26.560
+ asterisk. Both right arrow and dot associate to left from left to right so p
+
+00:12:26.560 --> 00:12:35.640
+ right arrow q right arrow mem and emp dot birthdate dot month are open paren
+
+00:12:35.640 --> 00:12:40.880
+ p right arrow q closed paren right arrow mem and open paren emp dot birthdate
+
+00:12:40.880 --> 00:12:47.560
+ closed paren dot month. For completeness here is the other function monthday
+
+00:12:47.560 --> 00:12:53.040
+ rewritten to use the structure. This is the first example on page 123 of the text
+
+00:12:53.040 --> 00:13:00.040
+ which you can look at the source code at www.cc4e.com/code. I won't read the
+
+00:13:00.040 --> 00:13:04.960
+ struct and the date the struct date definition in the struct int static int
+
+00:13:04.960 --> 00:13:11.280
+ day tab definition we'll just go monthday. Monthday open paren pd closed paren
+
+00:13:11.280 --> 00:13:20.840
+ struct date star pd semicolon open curly brace int i comma leap semicolon leap
+
+00:13:20.840 --> 00:13:27.440
+ equals pd right arrow year percent four double equals zero and pd right arrow
+
+00:13:27.440 --> 00:13:34.200
+ year percent 100 not equal to zero or pd right arrow year percent 400 double
+
+00:13:34.200 --> 00:13:42.120
+ equals zero semicolon pd right arrow day equals pd right arrow year day. For open
+
+00:13:42.120 --> 00:13:49.040
+ paren i equals one semicolon pd right arrow day greater than day tab sub leap
+
+00:13:49.040 --> 00:13:57.240
+ sub i semicolon i plus plus closed paren pd right arrow day minus equals day tab
+
+00:13:57.240 --> 00:14:05.480
+ sub leap sub i semicolon pd right arrow month equals i semicolon closed curly
+
+00:14:05.480 --> 00:14:12.320
+ brace. The structure operators right arrow and dot together with parentheses
+
+00:14:12.320 --> 00:14:16.240
+ for argument lists and square brackets for subscripts are the top of the
+
+00:14:16.240 --> 00:14:21.880
+ precedence hierarchy and then thus bind very tightly. For example given the
+
+00:14:21.880 --> 00:14:30.280
+ declaration struct open curly brace int x int star y semicolon closed curly
+
+00:14:30.280 --> 00:14:39.600
+ brace star p semicolon then plus plus p right arrow x increments x not p because
+
+00:14:39.600 --> 00:14:44.760
+ the implied parenthesization is plus plus open paren p right arrow x closed
+
+00:14:44.760 --> 00:14:51.600
+ paren parentheses can be used after the binding open paren plus plus p right
+
+00:14:51.600 --> 00:14:58.080
+ arrow x increments p before accessing x and open paren p plus plus closed paren
+
+00:14:58.080 --> 00:15:03.800
+ right arrow x increments p afterward. The last set of parentheses is unnecessary.
+
+00:15:03.800 --> 00:15:11.680
+ In the same way star p right arrow y fetches whatever y points to star p
+
+00:15:11.680 --> 00:15:17.680
+ right arrow y plus plus increments y after accessing whatever it
+
+00:15:17.680 --> 00:15:25.640
+ points to just like star s plus plus. Open paren star p right arrow y closed
+
+00:15:25.640 --> 00:15:32.320
+ paren plus plus increments whatever y points to and star p plus plus right
+
+00:15:32.320 --> 00:15:39.840
+ arrow y increments p after accessing whatever y points to. Section 6.3
+
+00:15:39.840 --> 00:15:45.320
+ arrays of structures. Structures are especially suitable for many managing
+
+00:15:45.320 --> 00:15:49.920
+ arrays of related variables. For instance consider a program to count the
+
+00:15:49.920 --> 00:15:54.240
+ occurrences of each C keyword. We need an array of character strings to hold the
+
+00:15:54.240 --> 00:15:59.520
+ names and an array of integers to hold the counts. One possibility is to use two
+
+00:15:59.520 --> 00:16:05.680
+ parallel arrays keyword and key count as in char star keyword open square
+
+00:16:05.680 --> 00:16:11.200
+ bracket n keys closed square bracket semicolon int key count open square
+
+00:16:11.200 --> 00:16:15.800
+ bracket n keys closed square bracket semicolon. But the very fact that the
+
+00:16:15.800 --> 00:16:20.080
+ arrays are parallel indicates a different organization is possible. Each
+
+00:16:20.080 --> 00:16:25.680
+ keyword entry is really a pair. Char star keyword semicolon int key count
+
+00:16:25.680 --> 00:16:31.240
+ semicolon and there's an array of the pairs. The structure declaration struct
+
+00:16:31.240 --> 00:16:37.480
+ key open curly brace char star keyword semicolon int key count semicolon closed
+
+00:16:37.480 --> 00:16:43.600
+ curly brace key tab open square bracket n keys closed square bracket semicolon
+
+00:16:43.600 --> 00:16:47.760
+ defines an array key tab of structures of this type and allocates storage to
+
+00:16:47.760 --> 00:16:52.000
+ them. Each element of the array is a structure. This could also be written
+
+00:16:52.000 --> 00:16:59.080
+ struct key open curly brace char star keyword semicolon int key count
+
+00:16:59.080 --> 00:17:05.280
+ semicolon closed closed curly brace semicolon struct key key tab open square
+
+00:17:05.280 --> 00:17:11.520
+ bracket n keys closed square bracket semicolon. Since the structure key tab
+
+00:17:11.520 --> 00:17:15.360
+ actually contains a constant set of names it's easiest to initialize it once
+
+00:17:15.360 --> 00:17:18.840
+ and for all when it's defined. The structural initialization is quite
+
+00:17:18.840 --> 00:17:21.800
+ analogous to the earlier ones. The definition is followed by a list of
+
+00:17:21.800 --> 00:17:28.440
+ initializers and closed in braces. Struct key open curly brace char star
+
+00:17:28.440 --> 00:17:35.280
+ keyword semicolon int key count semicolon closed curly brace key tab open
+
+00:17:35.280 --> 00:17:39.480
+ square bracket closed square bracket equals open curly brace double quote
+
+00:17:39.480 --> 00:17:45.880
+ break comma zero comma double quote case comma zero comma double quote char
+
+00:17:45.880 --> 00:17:52.400
+ comma zero comma and so forth down to double quote unsigned double quote comma
+
+00:17:52.400 --> 00:18:00.120
+ zero comma double quote while double quote comma zero closed curly brace semicolon.
+
+00:18:00.120 --> 00:18:05.320
+ These initializers are listed in pairs corresponding to the structure
+
+00:18:05.320 --> 00:18:10.120
+ members. It would be more precise to enclose initializers for each row or
+
+00:18:10.120 --> 00:18:15.480
+ structure in the braces as in open curly brace double quote break double quote
+
+00:18:15.480 --> 00:18:21.360
+ comma zero closed curly brace comma open curly brace double quote case double
+
+00:18:21.360 --> 00:18:27.680
+ quote comma zero closed curly brace comma and so forth. But the braces are
+
+00:18:27.680 --> 00:18:31.440
+ not necessarily when the initializers are simple variables or character strings
+
+00:18:31.440 --> 00:18:35.720
+ and when all are present. As usual the compiler will compute the number of
+
+00:18:35.720 --> 00:18:39.180
+ entries in the array key tab if the initializers are present and the open
+
+00:18:39.180 --> 00:18:44.760
+ square bracket closed square bracket is left empty. The keyword counting program
+
+00:18:44.760 --> 00:18:48.640
+ which begins with a definition of key tab. The main routine reads the input
+
+00:18:48.640 --> 00:18:53.120
+ repeatedly by calling function get word that fetches input one word at a time.
+
+00:18:53.120 --> 00:18:58.360
+ Each word is looked up in key tab with a version of binary the binary search
+
+00:18:58.360 --> 00:19:03.440
+ function we wrote in chapter 3. Of course the list of keywords has to be given in
+
+00:19:03.440 --> 00:19:10.520
+ increasing order for this to work. Here is the first example on page 125 of the
+
+00:19:10.520 --> 00:19:22.360
+ textbook. You can see this at www.cc4e.com/code. Pound include stdio.h
+
+00:19:22.360 --> 00:19:30.800
+ Pound define max word 20. Pound define letter quote a quote main open paren
+
+00:19:30.800 --> 00:19:38.480
+ close paren open curly brace int and comma t semicolon char word open square
+
+00:19:38.480 --> 00:19:45.160
+ bracket max word close square bracket semicolon. While open paren open paren t
+
+00:19:45.160 --> 00:19:49.680
+ equals get word open paren word comma max word close paren close paren not
+
+00:19:49.680 --> 00:19:57.680
+ equal EOF close paren. If open paren t double equal letter close paren if double
+
+00:19:57.680 --> 00:20:04.360
+ open paren open paren n equals binary open paren word comma key tab comma n
+
+00:20:04.360 --> 00:20:10.040
+ keys close paren close paren greater than or equal to 0 close paren key tab sub n
+
+00:20:10.040 --> 00:20:19.160
+ dot key count plus plus. For open paren n equals 0 semicolon n less than n keys
+
+00:20:19.160 --> 00:20:25.480
+ semicolon n plus plus. If open paren key tab sub n dot key count greater
+
+00:20:25.480 --> 00:20:35.080
+ than 0 close paren print f double quote percent 4d space percent s backslash n double quote comma key
+
+00:20:35.080 --> 00:20:42.160
+ tab sub n dot key count comma key tab sub n dot key word close paren semicolon and
+
+00:20:42.160 --> 00:20:49.600
+ then a close curly brace to finish main. Binary to find the word in the in the
+
+00:20:49.600 --> 00:20:56.160
+ table binary open paren word comma tab comma n close paren char star word
+
+00:20:56.160 --> 00:21:02.120
+ semicolon struct key tab open square bracket close square bracket semicolon
+
+00:21:02.120 --> 00:21:10.720
+ int n open curly brace int low comma high comma mid comma cond low equals 0
+
+00:21:10.720 --> 00:21:17.460
+ semicolon high equals n minus 1 semicolon. While open paren low less than or equal
+
+00:21:17.460 --> 00:21:23.880
+ to high close paren open curly brace. Mid equals paren low plus high close paren
+
+00:21:23.880 --> 00:21:32.680
+ over 2 semicolon. If open paren open paren cond equals str comp open paren
+
+00:21:32.680 --> 00:21:38.560
+ word comma tab comma open square bracket mid close square bracket dot key word
+
+00:21:38.560 --> 00:21:43.720
+ close paren close paren less than 0 close paren high equals mid minus 1
+
+00:21:43.720 --> 00:21:50.640
+ semicolon else if open paren cond greater than 0 close paren low equals
+
+00:21:50.640 --> 00:21:57.000
+ mid plus 1 semicolon else return open paren mid close paren semicolon close
+
+00:21:57.000 --> 00:22:01.680
+ curly brace to finish the while and then return open paren minus 1 close paren
+
+00:22:01.680 --> 00:22:06.720
+ semicolon close curly brace. So that's really a rewrite of the binary function
+
+00:22:06.720 --> 00:22:13.880
+ from the earlier part where we were just taking the keyword and the count and
+
+00:22:13.880 --> 00:22:19.720
+ and looking up in the array but then using the dot keyword to find the
+
+00:22:19.720 --> 00:22:25.640
+ actual keyword. Back to the text. We'll show function get word in a moment for
+
+00:22:25.640 --> 00:22:30.480
+ now it suffices to say it returns letter each time it finds a word and copies the
+
+00:22:30.480 --> 00:22:35.600
+ word into its first argument. Quantity n keys is the number of keywords in key
+
+00:22:35.600 --> 00:22:39.640
+ tab although we could count this by hand it's a lot easier and safer to do it by
+
+00:22:39.640 --> 00:22:44.600
+ machine especially if the list is subject to change. One possibility would
+
+00:22:44.600 --> 00:22:47.600
+ be to terminate the list of initializers with a null pointer and then
+
+00:22:47.600 --> 00:22:52.760
+ the loop along key tab just runs until the end is found but this is more than
+
+00:22:52.760 --> 00:22:57.080
+ is needed since the size of the array is completely determined at compile time
+
+00:22:57.080 --> 00:23:02.160
+ the number of entries is just the size of key tab divided by the size of the
+
+00:23:02.160 --> 00:23:09.680
+ struct key. C provides a compile time of unary operator called size of which can
+
+00:23:09.680 --> 00:23:14.880
+ be used to compute the size of any object. The expression size of open
+
+00:23:14.880 --> 00:23:18.480
+ paren object close paren yields an integer equal to the size of the
+
+00:23:18.480 --> 00:23:24.560
+ specified object. The size is given in unspecified units called bytes which are
+
+00:23:24.560 --> 00:23:30.240
+ the same size as a char close paren. The object can be an actual variable or an
+
+00:23:30.240 --> 00:23:34.440
+ array or structure or the name of a basic type like int or double or the
+
+00:23:34.440 --> 00:23:39.200
+ name of a derived type like a structure. In our case the number of keywords is
+
+00:23:39.200 --> 00:23:45.120
+ the array size divided by the size of one array element and this computation
+
+00:23:45.120 --> 00:23:50.480
+ is used in a pound define statement to set the value of n keys. Pound define n
+
+00:23:50.480 --> 00:23:58.280
+ keys open paren size of open paren key tab close paren divided by size of open
+
+00:23:58.280 --> 00:24:04.320
+ paren struct key close paren close paren. Now for the function get_word. We
+
+00:24:04.320 --> 00:24:07.960
+ have actually written a more general get_word than is necessary for this
+
+00:24:07.960 --> 00:24:12.960
+ program but it is not really much more complicated. get_word returns the next
+
+00:24:12.960 --> 00:24:17.880
+ word from the input where a word is either a string or letters or digits
+
+00:24:17.880 --> 00:24:21.960
+ beginning with a letter or a single character. The type of the object that is
+
+00:24:21.960 --> 00:24:27.480
+ is the returned function as a function value. It is the letter if the token is a
+
+00:24:27.480 --> 00:24:34.600
+ word, euf, rendefile or the character itself if it's non-alphabetic. This
+
+00:24:34.600 --> 00:24:42.880
+ sample code is on page 127 of the textbook which you can see at www.cc4e.com/code
+
+00:24:42.880 --> 00:24:49.560
+ pound define letter quote a quote pound define digit quote zero quote get_word
+
+00:24:49.560 --> 00:24:59.480
+ open paren w comma lim close paren char star w colon semicolon int lim semicolon
+
+00:24:59.480 --> 00:25:08.200
+ open curly brace int c comma t semicolon if open paren type open paren c equals
+
+00:25:08.200 --> 00:25:14.400
+ star w plus plus equals get ch open paren close paren close paren not equal
+
+00:25:14.400 --> 00:25:21.400
+ letter close paren open curly brace star w equals quote backslash zero quote
+
+00:25:21.400 --> 00:25:28.560
+ semicolon return open paren c close paren semicolon close curly brace. That
+
+00:25:28.560 --> 00:25:32.200
+ if statement has got some stuff going on in it you might want to look at it very
+
+00:25:32.200 --> 00:25:38.840
+ closely. While open paren minus minus lim greater than zero close paren open
+
+00:25:38.840 --> 00:25:46.840
+ curly brace t equals type open paren c equals star w plus plus equals get ch
+
+00:25:46.840 --> 00:25:53.520
+ open paren close paren close paren semicolon. If open paren t not equal
+
+00:25:53.520 --> 00:26:00.840
+ letter and t not equal digit close paren open curly brace un get ch open paren c
+
+00:26:00.840 --> 00:26:08.120
+ close paren semicolon break semicolon close curly brace star open paren w
+
+00:26:08.120 --> 00:26:14.480
+ minus one close paren equals quote backslash zero quote semicolon return
+
+00:26:14.480 --> 00:26:21.360
+ open paren letter close paren semicolon close curly brace close curly brace. That
+
+00:26:21.360 --> 00:26:26.120
+ that example code has a lot of stuff about pointers and incrementing pointers
+
+00:26:26.120 --> 00:26:32.320
+ and dereferencing pointers etc. So take a good look at that code. Back to the text.
+
+00:26:32.320 --> 00:26:38.200
+ Get word uses the routines get ch and unget ch which we wrote in chapter 4. When
+
+00:26:38.200 --> 00:26:41.800
+ the collection of alphabetic of an alphabetic token stops get word has gone
+
+00:26:41.800 --> 00:26:46.440
+ one character too far. That call to unget ch pushes that character back on
+
+00:26:46.440 --> 00:26:50.920
+ the input for the next call. Get word calls another function called type to
+
+00:26:50.920 --> 00:26:54.760
+ determine the type of each individual character for input. Here is a version
+
+00:26:54.760 --> 00:27:01.000
+ that's only for ASCII. This code is the second example on page 127 of the
+
+00:27:01.000 --> 00:27:10.840
+ textbook at www.cc4e.com slash code. Type open paren c close paren int c
+
+00:27:10.840 --> 00:27:16.840
+ semicolon. Open curly brace if open paren c greater than or equal to
+
+00:27:16.840 --> 00:27:23.520
+ quote a quote and c less than or equal to quote z quote or c greater than or
+
+00:27:23.520 --> 00:27:29.360
+ equal to quote uppercase a quote and c less than or equal to quote uppercase z
+
+00:27:29.360 --> 00:27:36.600
+ quote close paren return letter semicolon. Else if open paren c greater
+
+00:27:36.600 --> 00:27:40.560
+ than or equal to quote zero quote and c less than or equal to quote nine quote
+
+00:27:40.560 --> 00:27:47.480
+ close paren return open paren digit close paren semicolon. Else return open
+
+00:27:47.480 --> 00:27:54.400
+ paren c close paren semicolon. Close curly brace. The symbolic constants
+
+00:27:54.400 --> 00:27:58.080
+ letter and digits can have any values that do not conflict with non
+
+00:27:58.080 --> 00:28:03.960
+ alphanumeric values and EOF. The obvious choices are quote a quote and quote
+
+00:28:03.960 --> 00:28:09.160
+ zero quote. Get word can be faster if calls to the function type are replaced
+
+00:28:09.160 --> 00:28:13.080
+ by references to the appropriate array type. The standard C library provides
+
+00:28:13.080 --> 00:28:19.640
+ macros like is alpha and is digit which operate in this manner. Section 6.4
+
+00:28:19.640 --> 00:28:24.440
+ pointers to structures. To illustrate some of the considerations involved with
+
+00:28:24.440 --> 00:28:28.720
+ pointers and arrays of structures, let us write a keyword counting program again.
+
+00:28:28.720 --> 00:28:35.040
+ This time using pointers instead of array indices. As an aside, I would note
+
+00:28:35.040 --> 00:28:38.600
+ that it's a classic early assignment in any programming language to do a word
+
+00:28:38.600 --> 00:28:42.440
+ frequency program. Here is a Python program from my Python for everybody
+
+00:28:42.440 --> 00:28:48.960
+ course to count words from an input stream. Handle equals open open
+
+00:28:48.960 --> 00:28:54.480
+ parentheses single quote romeo dot txt single quote comma quote r quote close
+
+00:28:54.480 --> 00:29:00.360
+ parentheses. Words equals handle dot read open paren close paren dot split open
+
+00:29:00.360 --> 00:29:06.720
+ paren close paren. Counts equals dict open paren close paren. Four word in
+
+00:29:06.720 --> 00:29:14.720
+ words colon counts sub word equals counts dot get open paren word comma zero
+
+00:29:14.720 --> 00:29:21.040
+ close paren plus one print open paren counts close paren. This section in this
+
+00:29:21.040 --> 00:29:25.920
+ book implements a less general word counting program in C. The code depends
+
+00:29:25.920 --> 00:29:29.000
+ on several functions from earlier in the book and the code below is pretty
+
+00:29:29.000 --> 00:29:33.200
+ complex where the programmer only has access to low-level language without
+
+00:29:33.200 --> 00:29:38.400
+ powerful and easy to use data types like Python's list or dict. It is likely that
+
+00:29:38.400 --> 00:29:43.040
+ Ido Van Rossum read this book took a long look at this code and designed the
+
+00:29:43.040 --> 00:29:47.240
+ dict data structure in Python so the rest of us can write a data parsing and
+
+00:29:47.240 --> 00:29:51.600
+ word frequency programming program in the above six lines of code without
+
+00:29:51.600 --> 00:29:56.280
+ worrying about dynamic memory allocation pointer management string length and a
+
+00:29:56.280 --> 00:30:00.160
+ myriad of other details that must be solved when you're solving this program
+
+00:30:00.160 --> 00:30:06.440
+ in C. Since Python is open source you can actually look at the C code that
+
+00:30:06.440 --> 00:30:11.440
+ implements the dict object in a file called dict object dot C. It is almost
+
+00:30:11.440 --> 00:30:17.360
+ 6,000 lines of code and includes other files or utility code. There thankfully
+
+00:30:17.360 --> 00:30:21.720
+ we only have to write one line of Python to use it. Counts equals dict open paren
+
+00:30:21.720 --> 00:30:26.880
+ close paren. We will leave the complex bits to the C programmers that build and
+
+00:30:26.880 --> 00:30:33.040
+ maintain. This section is not showing us how to use the Python dict object rather
+
+00:30:33.040 --> 00:30:40.680
+ it is showing how one would build a dict like structure using C. So continuing
+
+00:30:40.680 --> 00:30:46.640
+ with section 6.4 pointers to structures the external definition of key tab do
+
+00:30:46.640 --> 00:30:52.480
+ not need to change but main and binary do need modification. This is example on
+
+00:30:52.480 --> 00:31:03.760
+ page 129 of the textbook and that is available at www.cc4e.com/code. Pointer
+
+00:31:03.760 --> 00:31:09.880
+ version of counting C keywords main open paren close paren open curly brace int T
+
+00:31:09.880 --> 00:31:15.480
+ semicolon char word open square bracket max word close square bracket semicolon
+
+00:31:15.480 --> 00:31:23.560
+ struct key star binary open paren close paren comma star p semicolon while open
+
+00:31:23.560 --> 00:31:28.480
+ paren open paren T equals get word open paren word comma max word close paren
+
+00:31:28.480 --> 00:31:36.320
+ close paren not equal EOF close paren if open paren T equal equal letter close
+
+00:31:36.320 --> 00:31:42.800
+ paren if open paren open paren B equals binary open paren word comma key tab
+
+00:31:42.800 --> 00:31:49.360
+ comma n keys close paren close paren not equal null close paren p right arrow key
+
+00:31:49.360 --> 00:31:57.120
+ count plus plus. For p equals key tab p less than key tab plus n keys semicolon p
+
+00:31:57.120 --> 00:32:02.600
+ plus plus close parentheses. If open paren p right arrow key count greater
+
+00:32:02.600 --> 00:32:10.160
+ than zero close paren printf open paren double quote percent 4d space percent s
+
+00:32:10.160 --> 00:32:16.840
+ backslash n double quote comma p right arrow key count comma p right arrow key
+
+00:32:16.840 --> 00:32:27.960
+ word. And now we look at the binary search. Struct key star binary open paren
+
+00:32:27.960 --> 00:32:35.240
+ word comma tab comma n close paren char star word struct key tab open square
+
+00:32:35.240 --> 00:32:41.880
+ bracket close square bracket semicolon int n open curly brace int cond
+
+00:32:41.880 --> 00:32:50.240
+ semicolon struct key star low equals ampersand tab sub zero semicolon struct
+
+00:32:50.240 --> 00:32:58.840
+ key star high equals ampersand tab sub n minus 1 semicolon struct key equals mid
+
+00:32:58.840 --> 00:33:05.240
+ while open paren low less than or equal to high close paren open curly brace mid
+
+00:33:05.240 --> 00:33:13.960
+ equals low plus high minus low divided by 2 if open paren open paren cond
+
+00:33:13.960 --> 00:33:20.520
+ equals stir comp word comma mid right arrow keyword close paren close paren
+
+00:33:20.520 --> 00:33:27.720
+ less than zero close paren high equals mid minus one semicolon else if close
+
+00:33:27.720 --> 00:33:34.280
+ paren cond greater than zero close paren low equals mid plus one semicolon else
+
+00:33:34.280 --> 00:33:39.920
+ return open paren mid close paren semicolon close curly brace to finish
+
+00:33:39.920 --> 00:33:47.720
+ the while and then return open paren null close paren close curly brace there
+
+00:33:47.720 --> 00:33:52.920
+ are several things worthy of note here first the declaration of binary must
+
+00:33:52.920 --> 00:33:57.480
+ indicate that it returns a pointer to the structure type key instead of an
+
+00:33:57.480 --> 00:34:02.880
+ integer this is declared both in main and in binary if binary finds the word
+
+00:34:02.880 --> 00:34:09.880
+ it returns a pointer to it if it fails it returns null second all the accessing
+
+00:34:09.880 --> 00:34:15.000
+ elements of key dab is done by pointers this causes one very significant change
+
+00:34:15.000 --> 00:34:20.280
+ in binary the computation of the middle element can no longer be simply mid
+
+00:34:20.280 --> 00:34:26.480
+ equals paren low plus high close paren divided by 2 because the addition of two
+
+00:34:26.480 --> 00:34:31.080
+ pointers will not produce any kind of useful answer even when divided by two
+
+00:34:31.080 --> 00:34:37.640
+ and is fact illegal this must be changed to mid equals low plus open paren high
+
+00:34:37.640 --> 00:34:43.360
+ minus low close paren divided by 2 which sets mid to the point out point to the
+
+00:34:43.360 --> 00:34:48.920
+ element halfway between low and high you should also study the initializers for
+
+00:34:48.920 --> 00:34:54.280
+ low and high it is possible to initialize a pointer to the address of a
+
+00:34:54.280 --> 00:35:00.440
+ previously defined object and that is precisely what we have done here in main
+
+00:35:00.440 --> 00:35:06.680
+ we wrote for open paren p equals key tab semicolon p less than key tab plus n
+
+00:35:06.680 --> 00:35:13.600
+ keys semicolon p plus plus close paren if p is a pointer to a structure any
+
+00:35:13.600 --> 00:35:18.440
+ arithmetic on p takes into the account the actual size of the structure so p
+
+00:35:18.440 --> 00:35:22.720
+ plus plus increments p by the correct amount to get to the next element in the
+
+00:35:22.720 --> 00:35:26.960
+ array of structures but don't assume that the size of a structure is the sum of
+
+00:35:26.960 --> 00:35:30.200
+ the sizes of its members because alignment requirements for different
+
+00:35:30.200 --> 00:35:36.700
+ objects potentially may cause holes in the structure finally an aside on
+
+00:35:36.700 --> 00:35:42.760
+ program format when a function returns a complicated type as in struct key star
+
+00:35:42.760 --> 00:35:48.920
+ binary open paren word comma tab comma and close paren the function name can
+
+00:35:48.920 --> 00:35:54.800
+ kind of be hard to see and or find with a text editor alternately on another
+
+00:35:54.800 --> 00:36:00.440
+ style is sometimes used on two lines now struct key star on the first line in
+
+00:36:00.440 --> 00:36:06.760
+ binary open paren word comma tab comma and close paren the spacing is mostly a
+
+00:36:06.760 --> 00:36:10.760
+ matter of personal taste pick the form you like and hold to it
+
+00:36:10.760 --> 00:36:17.720
+ section 6.5 self referential structures before we start this section a slightly
+
+00:36:17.720 --> 00:36:22.600
+ longer aside from your narrator up to now I've resisted the temptation to
+
+00:36:22.600 --> 00:36:27.160
+ augment the book with my own bits of code but we have reached the single point in
+
+00:36:27.160 --> 00:36:31.160
+ the book where I feel that there is too big of a conceptual leap between two
+
+00:36:31.160 --> 00:36:35.480
+ sections so I'm going to add some of my own narrative between section 6.4 and
+
+00:36:35.480 --> 00:36:41.320
+ 6.5 the rest of this chapter talks very nicely about binary trees and hash tables
+
+00:36:41.320 --> 00:36:45.960
+ both essential low-level data structures in computer science and both excellent
+
+00:36:45.960 --> 00:36:49.880
+ ways to understand pointers and how C can be used to build data structures like
+
+00:36:49.880 --> 00:36:54.760
+ the Python dictionary however the author skipped separately describing the
+
+00:36:54.760 --> 00:36:59.440
+ structure of dynamic dynamically constructed linked list which is the
+
+00:36:59.440 --> 00:37:03.760
+ first and foundational collection data structure in computer science and should
+
+00:37:03.760 --> 00:37:08.840
+ be understand be understood before moving to tree and hash map structures
+
+00:37:08.840 --> 00:37:14.700
+ linked list form the foundation of the Python list object Java array object PHP
+
+00:37:14.700 --> 00:37:19.040
+ numeric key arrays and JavaScript arrays the linked list can be dynamically
+
+00:37:19.040 --> 00:37:23.680
+ extended and items can be added in the middle efficiently as well as being
+
+00:37:23.680 --> 00:37:28.200
+ pushed or popped on or off the front or back of the list linked lists are used
+
+00:37:28.200 --> 00:37:33.560
+ also to implement cues as well as other aspects of operating system I will
+
+00:37:33.560 --> 00:37:37.040
+ attempt to mimic the author's writing style in this new section of the book
+
+00:37:37.040 --> 00:37:41.240
+ I'll write some sample code using a more modern dialect of C so it's easier to
+
+00:37:41.240 --> 00:37:49.400
+ run on a modern compiler section six point five point one linked lists bonus
+
+00:37:49.400 --> 00:37:54.640
+ content suppose we want to read a file and print the file in reverse order we
+
+00:37:54.640 --> 00:37:58.280
+ don't know how many lines will be in the file before we read the file so we can't
+
+00:37:58.280 --> 00:38:02.920
+ simply use as an array of pointers to strings and character arrays like lines
+
+00:38:02.920 --> 00:38:08.200
+ in a sense we need a dynamic array that grows as we encounter new lines when we
+
+00:38:08.200 --> 00:38:11.880
+ reach the end of the file we then just loop through our stored lines from the
+
+00:38:11.880 --> 00:38:17.000
+ end to the beginning so we can print them out in reverse order one solution is
+
+00:38:17.000 --> 00:38:20.560
+ to make a data structure called a doubly linked list of character strings in
+
+00:38:20.560 --> 00:38:25.040
+ addition to each line of data we will store a pointer to the previous line and
+
+00:38:25.040 --> 00:38:30.280
+ the next line as well as a well as a pointer to the first item the add to the
+
+00:38:30.280 --> 00:38:33.680
+ list and then we'll call this the head of the list and then the most recent
+
+00:38:33.680 --> 00:38:38.240
+ item we've added to the list which we will call the tail of the list we will see
+
+00:38:38.240 --> 00:38:42.320
+ a singly linked list as part of the hash map data structure in a following
+
+00:38:42.320 --> 00:38:46.440
+ section a single linked list can only be traversed in a forward direction a
+
+00:38:46.440 --> 00:38:51.000
+ doubly linked list can be traversed either forwards or backwards given that
+
+00:38:51.000 --> 00:38:54.680
+ our linked list of strings will keep expanding as we get new lines we avoid
+
+00:38:54.680 --> 00:38:58.920
+ hard coding array sizes like pound to find max len 1000 in the previous
+
+00:38:58.920 --> 00:39:03.960
+ chapter we were building a program to sort of file going back to the description
+
+00:39:03.960 --> 00:39:07.800
+ of a line in our doubly linked list it is clearly a structure with three
+
+00:39:07.800 --> 00:39:14.800
+ components struct l-node open curly brace char star text semicolon struct l-node
+
+00:39:14.800 --> 00:39:23.040
+ star prev semicolon struct l-node star next semicolon close curly brace this
+
+00:39:23.040 --> 00:39:27.440
+ recursive definition of l-node might look chancy but it's actually quite
+
+00:39:27.440 --> 00:39:32.240
+ correct it is illegal for a structure contained to contain an instance of
+
+00:39:32.240 --> 00:39:38.000
+ itself but struct l-node star prev declares prev to be a pointer to an
+
+00:39:38.000 --> 00:39:44.120
+ l-node not an l-node itself we'll write this code in a more modern C dialect
+
+00:39:44.120 --> 00:39:47.880
+ using modern memory allocation and I/O routines provided by the standard C
+
+00:39:47.880 --> 00:39:58.320
+ library this code is on page 130 of the textbook available at www.cc4e.com/code
+
+00:39:58.320 --> 00:40:05.040
+ pound include stdio.h pound include std live.h pound include string.h
+
+00:40:05.040 --> 00:40:09.800
+ pound to find max line 1000 this is the length of the line not the number of
+
+00:40:09.800 --> 00:40:17.480
+ lines struct l-node open curly brace char star text semicolon struct l-node
+
+00:40:17.480 --> 00:40:23.680
+ star prev semicolon struct l-node star next semicolon close curly brace
+
+00:40:23.680 --> 00:40:29.840
+ semicolon now we have our main program to print the lines in reverse and we
+
+00:40:29.840 --> 00:40:34.640
+ will use int main open paren close paren because we're coding in a modern
+
+00:40:34.640 --> 00:40:42.280
+ dialect of C open curly brace struct l-node star head equals null semicolon
+
+00:40:42.280 --> 00:40:49.680
+ struct l-node star tail equals null semicolon char line sub max line semicolon
+
+00:40:49.680 --> 00:40:57.560
+ while open paren f get s open paren line comma max line comma stdin close paren
+
+00:40:57.560 --> 00:41:05.720
+ not equal null close paren open curly brace char star save equals open paren
+
+00:41:05.720 --> 00:41:12.240
+ char star close paren malloc open paren sterlin open paren line close paren
+
+00:41:12.240 --> 00:41:22.000
+ plus one close paren semicolon stir copy save comma line struct l-node star new
+
+00:41:22.000 --> 00:41:27.960
+ equals open paren struct l-node star close paren malloc open paren size of
+
+00:41:27.960 --> 00:41:33.440
+ struct l-node close paren close paren semicolon new right arrow text equals
+
+00:41:33.440 --> 00:41:39.880
+ save new right arrow next equals null new right arrow prev equals tail and tail
+
+00:41:39.880 --> 00:41:49.000
+ equals new if head equals equals null close paren head equals new semicolon
+
+00:41:49.000 --> 00:41:55.920
+ close curly brace to finish the while now we'll print it all out for open paren
+
+00:41:55.920 --> 00:42:01.560
+ struct l-node star current equals tail semicolon current not equal to null
+
+00:42:01.560 --> 00:42:07.880
+ semicolon current equals current right arrow prev close parentheses open curly
+
+00:42:07.880 --> 00:42:15.240
+ brace print f open paren double quote s close double quote comma current right
+
+00:42:15.240 --> 00:42:20.320
+ arrow text close paren semicolon close curly brace to finish the four and then
+
+00:42:20.320 --> 00:42:26.200
+ close curly brace to finish the main interestingly if we wanted to print the
+
+00:42:26.200 --> 00:42:30.080
+ list in forward order or if we did have only a singly linked list our loop would
+
+00:42:30.080 --> 00:42:36.080
+ look as follows for open paren struct l-node star current equals head semicolon
+
+00:42:36.080 --> 00:42:41.280
+ current not equal to null semicolon current equals current right arrow next
+
+00:42:41.280 --> 00:42:47.560
+ close paren open curly brace print f open paren double quote percent s double
+
+00:42:47.560 --> 00:42:53.360
+ quote comma current right arrow text close paren semicolon close curly
+
+00:42:53.360 --> 00:42:59.720
+ brace in general we use the variable names head tail and current as well as
+
+00:42:59.720 --> 00:43:04.000
+ next and prev or similar names when writing code that builds or uses a link
+
+00:43:04.000 --> 00:43:07.960
+ list or so other programs will quickly understand what we are talking about
+
+00:43:07.960 --> 00:43:12.840
+ after a while reading a for loop to traverse a linked list becomes as
+
+00:43:12.840 --> 00:43:16.560
+ natural as reading a for loop that progresses through a sequence of numbers
+
+00:43:16.560 --> 00:43:22.600
+ section six point five point two binary trees suppose we want to handle the more
+
+00:43:22.600 --> 00:43:25.960
+ general problem of counting the occurrences of all the words in some
+
+00:43:25.960 --> 00:43:30.920
+ input since the list of words isn't known in advance we can't conveniently sort it
+
+00:43:30.920 --> 00:43:35.060
+ and use a binary search yet we can't do a linear search for each word that has
+
+00:43:35.060 --> 00:43:39.600
+ arrived to see if it's already been seen the program would take forever more
+
+00:43:39.600 --> 00:43:44.100
+ precisely what is the expected running time and it would grow quadratically with
+
+00:43:44.100 --> 00:43:49.000
+ a number of input words how can we organize the data to cope efficiently
+
+00:43:49.000 --> 00:43:54.640
+ with a list of arbitrary words our solution is to keep the set of words
+
+00:43:54.640 --> 00:44:00.480
+ seen so far sorted at all times by placing each word into its proper
+
+00:44:00.480 --> 00:44:05.200
+ position in the order as it arrives this should this shouldn't be done by
+
+00:44:05.200 --> 00:44:10.380
+ shifting the words in a linear array though that takes too long instead we
+
+00:44:10.380 --> 00:44:15.960
+ will use a data structure called a binary tree the tree contains one node
+
+00:44:15.960 --> 00:44:21.600
+ per distinct word each node contains a pointer to the text of the word a count
+
+00:44:21.600 --> 00:44:26.580
+ of the number of occurrences of the word a pointer to the left child node and a
+
+00:44:26.580 --> 00:44:32.720
+ pointer to the right child of node no node may have more than one of more than
+
+00:44:32.720 --> 00:44:38.880
+ two children it might have only zero or one the nodes are maintained so that any
+
+00:44:38.880 --> 00:44:41.900
+ node in the left tree contains only words that are less than the words at
+
+00:44:41.900 --> 00:44:46.000
+ the node and the rights of tree only contains words that are graded to find
+
+00:44:46.000 --> 00:44:49.000
+ out whether a new word is already in the tree one starts at the root and
+
+00:44:49.000 --> 00:44:53.240
+ compares the new word to the word starting at that node if they match we
+
+00:44:53.240 --> 00:44:57.680
+ found it if the newer is less than the tree word the search continues down the
+
+00:44:57.680 --> 00:45:01.680
+ left otherwise the right child is searched there's no child in the
+
+00:45:01.680 --> 00:45:06.840
+ required direction then the word is not in the tree and in fact in fact the
+
+00:45:06.840 --> 00:45:12.400
+ proper place for it to be is the missing child this search process is inherently
+
+00:45:12.400 --> 00:45:17.680
+ recursive since the search for many node uses a search from one of its children
+
+00:45:17.680 --> 00:45:21.560
+ accordingly recursive routines for inserting and printing will be the most
+
+00:45:21.560 --> 00:45:27.480
+ natural going back to the description of a node is this clearly a structure with
+
+00:45:27.480 --> 00:45:36.920
+ four components struct t-node open curly brace char star word and count semicolon
+
+00:45:36.920 --> 00:45:43.280
+ struct t-node star left semicolon struct t-node star right semicolon close
+
+00:45:43.280 --> 00:45:49.440
+ curly brace this recursive declaration of a node might look chancy but actually
+
+00:45:49.440 --> 00:45:54.440
+ it's quite correct it's equal illegal for a structure to contain an instance of
+
+00:45:54.440 --> 00:45:59.920
+ itself but struct t-node star left semicolon declares left to be a pointer
+
+00:45:59.920 --> 00:46:05.920
+ to a node not a node itself the code for the whole program is surprisingly small
+
+00:46:05.920 --> 00:46:09.520
+ given the handful of supporting routines that we've already written these are
+
+00:46:09.520 --> 00:46:13.320
+ get word to fetch input and alloc to provide space for squirreling the words
+
+00:46:13.320 --> 00:46:20.000
+ away the main routine simply reads words with get word installs them in the tree
+
+00:46:20.000 --> 00:46:25.920
+ with tree this is the first example on page 131 of the textbook which you can
+
+00:46:25.920 --> 00:46:37.080
+ see at www.cc4e.com/code #include stdio.h #define maxword20 #define
+
+00:46:37.080 --> 00:46:43.640
+ letter single quote a single quote main open paren close paren open curly brace
+
+00:46:43.640 --> 00:46:50.400
+ struct t-node star root comma star tree open paren close paren semicolon char
+
+00:46:50.400 --> 00:46:55.760
+ word open square bracket maxword close square bracket semicolon int t semicolon
+
+00:46:55.760 --> 00:47:04.440
+ root equals null while open paren open paren t equals get word open paren word
+
+00:47:04.440 --> 00:47:10.240
+ comma maxword close paren close paren not equal EOF close paren if open paren t
+
+00:47:10.240 --> 00:47:15.640
+ double equal letter close paren root equals tree open paren root comma word
+
+00:47:15.640 --> 00:47:23.200
+ close paren semicolon tree print open paren root close paren semicolon close
+
+00:47:23.200 --> 00:47:29.700
+ curly brace tree itself is straightforward a word is presented by
+
+00:47:29.700 --> 00:47:34.600
+ main to the top level root of the tree at each stage that word is compared to
+
+00:47:34.600 --> 00:47:38.200
+ the word already stored at the node and is percolated down either to the left or
+
+00:47:38.200 --> 00:47:43.260
+ right subtree by a recursive called a tree eventually the word either matches
+
+00:47:43.260 --> 00:47:47.760
+ something already in the tree in which case the count simply is incremented or
+
+00:47:47.760 --> 00:47:51.720
+ a null pointer is encountered indicating the node must be created and
+
+00:47:51.720 --> 00:47:56.240
+ added to the tree if a new node is created tree returns a pointer to it
+
+00:47:56.240 --> 00:48:04.920
+ which is installed in the parent node this is the example on page 132 of the
+
+00:48:04.920 --> 00:48:16.560
+ textbook at www.cc4e.com/code pound includes string.h struct tnode open
+
+00:48:16.560 --> 00:48:23.640
+ curly brace char star word semicolon int count semicolon struct tnode star left
+
+00:48:23.640 --> 00:48:30.680
+ semicolon struct tnode star right semicolon close curly brace semicolon
+
+00:48:30.680 --> 00:48:36.880
+ struct tnode star tree open paren p comma w close paren we're going to
+
+00:48:36.880 --> 00:48:45.760
+ install w at or below p struct tnode star p semicolon char star w open
+
+00:48:45.760 --> 00:48:52.640
+ curly brace struct tnode star t alloc open paren close paren semicolon char
+
+00:48:52.640 --> 00:48:57.980
+ star stir state stir save open paren close paren semicolon int cond
+
+00:48:57.980 --> 00:49:06.920
+ semicolon if open paren p double equal null close paren open curly brace we've
+
+00:49:06.920 --> 00:49:13.400
+ got a new word p equals t alloc open paren close paren to make a new node p
+
+00:49:13.400 --> 00:49:18.920
+ right arrow word equals stir save open paren w close paren semicolon p right
+
+00:49:18.920 --> 00:49:26.720
+ arrow count equals 1 p right arrow left equals p right arrow right equals null
+
+00:49:26.720 --> 00:49:34.960
+ close curly brace else if open paren open paren cond equals stir comp w comma p
+
+00:49:34.960 --> 00:49:41.440
+ right arrow word close paren close paren double equals 0 close paren p right
+
+00:49:41.440 --> 00:49:48.920
+ arrow count plus plus indicate that we've seen the word one more time else
+
+00:49:48.920 --> 00:49:54.520
+ if open paren cond less than 0 close paren lower we'll go into the left part
+
+00:49:54.520 --> 00:50:05.160
+ of the tree p right arrow left equals tree p right arrow left comma w close
+
+00:50:05.160 --> 00:50:12.040
+ paren semicolon else p right arrow right equals tree open paren p right arrow
+
+00:50:12.040 --> 00:50:20.080
+ right comma w close paren semicolon return open paren p close paren semicolon
+
+00:50:20.080 --> 00:50:27.400
+ close curly brace and that's a bit of code it's not much and it's beautiful
+
+00:50:27.400 --> 00:50:31.880
+ recursion is happening the return p at the very end is really really important
+
+00:50:31.880 --> 00:50:37.320
+ because we're kind of always overriding it but we're okay so but the
+
+00:50:37.320 --> 00:50:41.320
+ overriding works its way back up to the recursion because it's recursive it's
+
+00:50:41.320 --> 00:50:48.320
+ using pointers away we go back to the text storage for the new node is fixed
+
+00:50:48.320 --> 00:50:52.640
+ by a routine called T alloc which is an adaptation of the alloc we wrote earlier
+
+00:50:52.640 --> 00:50:58.000
+ it returns a pointer to a free space suitable for holding a tree node we'll
+
+00:50:58.000 --> 00:51:02.560
+ discuss this more in a moment the new word is copied to a hidden place by stir
+
+00:51:02.560 --> 00:51:07.440
+ to say if the count is initialized and the two children are made no this part
+
+00:51:07.440 --> 00:51:11.000
+ of the code is executed only at the edge of the tree when a new note is being
+
+00:51:11.000 --> 00:51:16.400
+ added we have unwisely for a production program omitted error checking on the
+
+00:51:16.400 --> 00:51:23.200
+ values between returned by stir save and T alloc tree print prints the tree in
+
+00:51:23.200 --> 00:51:28.440
+ left subtree order at each node it prints its left subtree all the words
+
+00:51:28.440 --> 00:51:32.520
+ less than this word than the word itself then the right subtree all the words
+
+00:51:32.520 --> 00:51:37.640
+ greater if you feel shaky about recursion draw yourself a tree and
+
+00:51:37.640 --> 00:51:44.840
+ printed with tree print it's one of the cleanest recursive routines you can find
+
+00:51:44.840 --> 00:51:52.560
+ this example code is on page 133 of the textbook which you can see at www.cc4e.com
+
+00:51:52.560 --> 00:52:04.720
+ slash code I won't read that struck T node code just tree print tree print
+
+00:52:04.720 --> 00:52:12.320
+ open paren p closed paren struct T node star p semicolon open curly brace if open
+
+00:52:12.320 --> 00:52:19.040
+ paren p not equal to null closed paren curly brace open curly brace tree
+
+00:52:19.040 --> 00:52:25.040
+ print open paren p right arrow left closed paren semicolon print f percent
+
+00:52:25.040 --> 00:52:31.800
+ 4d space percent s backslash n double quote comma p right arrow count comma p
+
+00:52:31.800 --> 00:52:37.280
+ right arrow word some print closed parentheses semicolon tree print open
+
+00:52:37.280 --> 00:52:42.920
+ paren p right arrow right closed paren semicolon closed curly brace for the if
+
+00:52:42.920 --> 00:52:48.480
+ and then closed curly brace for the tree print function again I agree with the
+
+00:52:48.480 --> 00:52:52.920
+ authors and that is one of the cleanest and most beautiful and most applicable
+
+00:52:52.920 --> 00:52:58.040
+ uses of recursion that you will probably ever see in all your career I'm not a fan
+
+00:52:58.040 --> 00:53:03.640
+ of recursion in all uses cases but you really can't do this any other way well
+
+00:53:03.640 --> 00:53:08.560
+ back to the text practical as a practical note if the tree becomes
+
+00:53:08.560 --> 00:53:12.240
+ unbalanced because the words don't arrive in random order the running time
+
+00:53:12.240 --> 00:53:17.240
+ of the program can grow too fast as a worst case if the words are already in
+
+00:53:17.240 --> 00:53:22.040
+ order this program does an expensive simulation of linear search there are
+
+00:53:22.040 --> 00:53:27.240
+ generalizations of the binary tree notably two three trees AVL trees and I
+
+00:53:27.240 --> 00:53:31.080
+ would add balanced binary trees which do not suffer from this worst-case behavior
+
+00:53:31.080 --> 00:53:36.640
+ but we will not describe them here before we leave this example it's also
+
+00:53:36.640 --> 00:53:41.560
+ worth a brief digression on a problem related to storage allocators clearly
+
+00:53:41.560 --> 00:53:46.040
+ it's desirable that there only be one storage allocator in a program even
+
+00:53:46.040 --> 00:53:49.600
+ though it allocates different kinds of objects but if one allocator is to
+
+00:53:49.600 --> 00:53:54.140
+ process requests for say pointers to chars and pointers to struct t-nodes two
+
+00:53:54.140 --> 00:53:59.240
+ questions arise first does it meet the requirement of most real machines that
+
+00:53:59.240 --> 00:54:04.240
+ objects of a certain types must satisfy alignment restrictions for example
+
+00:54:04.240 --> 00:54:10.440
+ integers must often be located uneven addresses second what declarations can
+
+00:54:10.440 --> 00:54:13.800
+ cope with the fact that alloc necessarily returns different kinds of
+
+00:54:13.800 --> 00:54:19.200
+ pointers alignment requirements can generally be satisfied easily at the
+
+00:54:19.200 --> 00:54:23.640
+ cost of some wasted space merely by assuring insuring the allocator always
+
+00:54:23.640 --> 00:54:28.240
+ returns a pointer that meets all alignment restrictions for an example on
+
+00:54:28.240 --> 00:54:33.920
+ the PDP 11 it is sufficient that alloc always returns an even pointer since any
+
+00:54:33.920 --> 00:54:39.360
+ type of object may be stored at an even address the only cat cost is a wasted
+
+00:54:39.360 --> 00:54:43.400
+ character on the odd length requests similar actions are taken on other
+
+00:54:43.400 --> 00:54:48.520
+ machines thus the implementation of alloc may not be portable but its usage
+
+00:54:48.520 --> 00:54:54.000
+ is the alloc of chapter 5 does not guarantee any particular alignment in
+
+00:54:54.000 --> 00:55:00.320
+ chapter 8 will show how to do the job right as an aside by now you know that
+
+00:55:00.320 --> 00:55:04.680
+ when the authors mentioned the PDP 11 they are sharing some aspects of the
+
+00:55:04.680 --> 00:55:09.000
+ challenge of making C work on previous generation computers with short memory
+
+00:55:09.000 --> 00:55:13.040
+ words and small amounts of memory and at the same time making them work well
+
+00:55:13.040 --> 00:55:18.080
+ on the incoming generation of computers with larger words and more memory the
+
+00:55:18.080 --> 00:55:23.520
+ research thought and care that went into making sure the C code was portable
+
+00:55:23.520 --> 00:55:28.200
+ across multiple generations of computer hardware is on display in the previous
+
+00:55:28.200 --> 00:55:34.600
+ paragraph the question of the type declaration for alloc is a vexing one
+
+00:55:34.600 --> 00:55:39.720
+ for any language that takes its type checking seriously and see the best
+
+00:55:39.720 --> 00:55:43.280
+ procedure is to declare that alloc returns a pointer to char and then
+
+00:55:43.280 --> 00:55:49.760
+ explicitly coerce the pointer into the desired type with a cast therefore if P
+
+00:55:49.760 --> 00:55:55.880
+ is declared as char star P semicolon then open paren struct T node star
+
+00:55:55.880 --> 00:56:00.880
+ closed paren P converts it into a T node pointer expression thus T alloc is
+
+00:56:00.880 --> 00:56:07.000
+ written as struct T node star T alloc open paren closed paren open curly
+
+00:56:07.000 --> 00:56:14.040
+ brace char star alloc return open paren open paren struct T node star closed
+
+00:56:14.040 --> 00:56:20.480
+ paren alloc open paren size of open paren struct T node closed paren closed paren
+
+00:56:20.480 --> 00:56:25.840
+ closed paren this is more than is needed for current compilers but represents the
+
+00:56:25.840 --> 00:56:33.560
+ safest course for the future I would add that these concerns that the authors
+
+00:56:33.560 --> 00:56:38.360
+ mentioned in the section are also nicely resolved in modern C compilers in the NC
+
+00:56:38.360 --> 00:56:42.920
+ version of C they introduced the notion of the void type the void type indicates
+
+00:56:42.920 --> 00:56:49.560
+ the lack of a type much like null is used in Kate not a valid pointer or not
+
+00:56:49.560 --> 00:56:55.480
+ a flying toy in 1978 because the char type was generally the most native type
+
+00:56:55.480 --> 00:57:00.080
+ on any system it was often used as the generic pointer needed to return memory
+
+00:57:00.080 --> 00:57:04.880
+ from an allocation function in modern C we use pointers to void and then cast
+
+00:57:04.880 --> 00:57:09.080
+ the returning pointer to be a pointer to whatever struct or other data we just
+
+00:57:09.080 --> 00:57:14.080
+ allocated if we were writing Alec the Alec routine in this book using modern
+
+00:57:14.080 --> 00:57:20.700
+ C it would return a pointer to void the 1978 version is char star Alec open
+
+00:57:20.700 --> 00:57:25.240
+ paren closed paren and the modern version is void star Alec open paren
+
+00:57:25.240 --> 00:57:31.220
+ closed paren we've left the book alone we haven't used void throughout the book
+
+00:57:31.220 --> 00:57:35.920
+ but it is a testament to the foresight of the authors that all the pointer
+
+00:57:35.920 --> 00:57:43.000
+ casting code in this book still works today the same regardless of whether the
+
+00:57:43.000 --> 00:57:47.160
+ memory allocation functions return char or void pointers to the allocated data
+
+00:57:47.160 --> 00:57:54.400
+ section six point six table lookup as an aside in this section we finish our
+
+00:57:54.400 --> 00:57:58.160
+ quick tour of the implementations of the three core data structures and computer
+
+00:57:58.160 --> 00:58:04.280
+ science one the linked list to the tree and three the hash map as described in
+
+00:58:04.280 --> 00:58:09.200
+ this section a singly linked list is also part of an hash map implementation
+
+00:58:09.200 --> 00:58:12.840
+ so you can compare it to the doubly linked list code introduced in the
+
+00:58:12.840 --> 00:58:18.240
+ earlier bonus section six point five point one this section is worth
+
+00:58:18.240 --> 00:58:21.880
+ understanding well because not only is it an excellent review of pointers and
+
+00:58:21.880 --> 00:58:27.000
+ structures but also because one of the most common questions on a face-to-face
+
+00:58:27.000 --> 00:58:31.720
+ programming interview is draw a hash map on the whiteboard and explain how it
+
+00:58:31.720 --> 00:58:36.800
+ works this is an easy question if you study and understand this section of the
+
+00:58:36.800 --> 00:58:43.000
+ book and almost impossible if you have done in some ways this section is the
+
+00:58:43.000 --> 00:58:47.080
+ most intricate data structure that's described in the book it is why it is so
+
+00:58:47.080 --> 00:58:51.920
+ popular in coding interviews chapters of seven and eight talk about lots of
+
+00:58:51.920 --> 00:58:56.560
+ practical things like input output of the UNIX operating system elegant data
+
+00:58:56.560 --> 00:59:00.400
+ structures and their use our core concepts in computer science
+
+00:59:00.400 --> 00:59:04.240
+ understanding them highlights the difference between a good programmer and
+
+00:59:04.240 --> 00:59:09.480
+ a computer scientist in a sense understanding how a hash map is the
+
+00:59:09.480 --> 00:59:16.160
+ secret handshake of computer science and it is the secret handshake because of
+
+00:59:16.160 --> 00:59:23.640
+ this book and this section of this book written back in 1978 and used in a
+
+00:59:23.640 --> 00:59:29.320
+ course that the person interviewing you may have took when they were in college
+
+00:59:29.320 --> 00:59:33.920
+ hash maps were difficult for them to understand back then and so if you
+
+00:59:33.920 --> 00:59:39.480
+ understand the concept then you must be solid so I hope you pay close attention
+
+00:59:39.480 --> 00:59:47.040
+ to this section and remember the handshake back to the text in this
+
+00:59:47.040 --> 00:59:51.120
+ section we will write the innards of a table lookup package as an illustration
+
+00:59:51.120 --> 00:59:55.440
+ of more aspects of structures this code is typical of what might be found in the
+
+00:59:55.440 --> 01:00:00.240
+ symbol table management routines of a macro processor or a compiler for
+
+01:00:00.240 --> 01:00:04.720
+ example consider the C pound-to-find statement when a line like pound-to-find
+
+01:00:04.720 --> 01:00:10.040
+ yes one is encountered the name replacement tech the name yes and the
+
+01:00:10.040 --> 01:00:15.080
+ replacement text one are stored in a table later when the name yes appears in
+
+01:00:15.080 --> 01:00:19.880
+ a statement like in word equals yes semicolon it must be replaced by one
+
+01:00:19.880 --> 01:00:24.340
+ there are two major routines that manipulate the names and replacement
+
+01:00:24.340 --> 01:00:30.400
+ text install open paren s comma t closed paren records the name s and
+
+01:00:30.400 --> 01:00:36.280
+ replacement t in the table s and t are just character strings look up open
+
+01:00:36.280 --> 01:00:41.000
+ paren s closed paren searches for s in the table and returns a pointer to the
+
+01:00:41.000 --> 01:00:46.160
+ place where it was found or no if it wasn't there the algorithm used is a
+
+01:00:46.160 --> 01:00:51.160
+ hash search the incoming name is converted to a small positive integer
+
+01:00:51.160 --> 01:00:56.840
+ which is then used index into an array of pointers an array element points to
+
+01:00:56.840 --> 01:01:00.640
+ the beginning of a chain of blocks describing the names that have the hash
+
+01:01:00.640 --> 01:01:07.760
+ value and if it is null then no names have hashed to that value a block in the
+
+01:01:07.760 --> 01:01:12.240
+ a block in the chain is a structure containing pointers to the name the
+
+01:01:12.240 --> 01:01:17.720
+ replacement text and the next block in the chain a null next pointer marks
+
+01:01:17.720 --> 01:01:26.720
+ the end of the chain struct endless open paren char star name semicolon char
+
+01:01:26.720 --> 01:01:34.040
+ star def semicolon struct endless star next semicolon closed curly brace
+
+01:01:34.040 --> 01:01:43.400
+ semicolon the pointer array is just pound to find hash size 100 static struct
+
+01:01:43.400 --> 01:01:49.320
+ and list star hash tab open square bracket hash size close square bracket
+
+01:01:49.320 --> 01:01:55.880
+ semicolon the hashing function which is used by both lookup and install simply
+
+01:01:55.880 --> 01:02:00.360
+ adds up the character values in the string and forms the remainder modulo
+
+01:02:00.360 --> 01:02:06.040
+ the array size this is not the best possible algorithm but it has the merit
+
+01:02:06.040 --> 01:02:15.560
+ of extreme simplicity hash open paren s closed paren char star s semicolon open
+
+01:02:15.560 --> 01:02:25.160
+ curly brace int hash val for open curly brace hash val equals 0 star s not equal
+
+01:02:25.160 --> 01:02:32.520
+ quote single quote backslash zero single quote semicolon closed paren hash val
+
+01:02:32.520 --> 01:02:42.000
+ plus equals star s plus plus semicolon return open paren hash val modulo percent
+
+01:02:42.000 --> 01:02:49.280
+ hash size closed paren semicolon closed curly brace as an aside hashing functions
+
+01:02:49.280 --> 01:02:54.520
+ are one of the foundational notions in computer science hashing functions are
+
+01:02:54.520 --> 01:02:57.640
+ used for everything from high-performance in-memory structures
+
+01:02:57.640 --> 01:03:03.480
+ organizing databases data digital signing network packet checksums
+
+01:03:03.480 --> 01:03:10.280
+ security algorithms and much more the above text is a really great example of
+
+01:03:10.280 --> 01:03:15.440
+ a really simple hashing function you should understand this simple
+
+01:03:15.440 --> 01:03:20.200
+ presentation well so that when you encounter a more complex implementation
+
+01:03:20.200 --> 01:03:26.120
+ or use of hashing you can fall back on this text to understand that at its core
+
+01:03:26.120 --> 01:03:33.640
+ hashing is a very simple concept so much of this chapter is a succinct example of
+
+01:03:33.640 --> 01:03:38.720
+ some of the most powerful concepts in computer science please don't look at
+
+01:03:38.720 --> 01:03:42.040
+ the eight code lines of code above and think I got that and just jump to the
+
+01:03:42.040 --> 01:03:49.200
+ next bit this chapter is showing you the way of the master programmer wax on
+
+01:03:49.200 --> 01:03:59.360
+ wax off be patient slow down and enjoy your time here back to the text the
+
+01:03:59.360 --> 01:04:03.960
+ hashing process produces a starting index in the array hash tab if the
+
+01:04:03.960 --> 01:04:07.720
+ string is to be found anywhere it will be in the chain of locks beginning there
+
+01:04:07.720 --> 01:04:13.280
+ the search is performed by lookup if lookup finds the entry already present it
+
+01:04:13.280 --> 01:04:19.760
+ just returns a pointer to it if not it returns no here's the code struct and
+
+01:04:19.760 --> 01:04:28.080
+ list star lookup open paren s closed paren char star s semicolon open curly
+
+01:04:28.080 --> 01:04:38.680
+ brace struct and list star NP semicolon for open paren NP equals hash tab sub
+
+01:04:38.680 --> 01:04:46.400
+ hash open paren s closed paren closed square bracket semicolon NP not equal
+
+01:04:46.400 --> 01:04:53.520
+ null semicolon NP equals an NP right arrow next closed parentheses if stir
+
+01:04:53.520 --> 01:04:58.360
+ comp open paren s comma NP right arrow name closed paren double equals zero
+
+01:04:58.360 --> 01:05:05.000
+ return open paren NP closed paren semicolon return open paren null closed
+
+01:05:05.000 --> 01:05:09.680
+ paren semicolon closed curly brace install uses lookup to determine
+
+01:05:09.680 --> 01:05:14.720
+ whether the name installed is already present if so the new definition must
+
+01:05:14.720 --> 01:05:20.840
+ supersede the old one otherwise a completely new entry is created install
+
+01:05:20.840 --> 01:05:28.920
+ returns null if for any reason there's no room for a new entry struct and list
+
+01:05:28.920 --> 01:05:35.520
+ star install open paren name comma def closed paren char star name comma star
+
+01:05:35.520 --> 01:05:43.480
+ def semicolon open curly brace struct and list star NP comma star lookup open
+
+01:05:43.480 --> 01:05:49.440
+ paren closed paren semicolon char stir save comma star alloc open paren closed
+
+01:05:49.440 --> 01:05:57.960
+ paren semicolon int hash val semicolon if open paren open paren NP equals lookup
+
+01:05:57.960 --> 01:06:03.920
+ open paren name closed paren closed paren double equal null closed paren open
+
+01:06:03.920 --> 01:06:10.600
+ curly brace ie it's not found NP equals open paren struct and list star closed
+
+01:06:10.600 --> 01:06:16.560
+ paren alloc open paren size of open paren star NP closed paren closed paren
+
+01:06:16.560 --> 01:06:24.480
+ semicolon if NP equals null return null that means the allocation failed if open
+
+01:06:24.480 --> 01:06:31.200
+ paren open paren NP right arrow name equals stir save open paren name closed
+
+01:06:31.200 --> 01:06:37.280
+ paren closed paren double equals null closed paren return open paren null
+
+01:06:37.280 --> 01:06:49.080
+ closed paren semicolon hash val equals hash open paren NP right arrow name
+
+01:06:49.080 --> 01:06:55.880
+ closed paren semicolon NP next equals hash tab open square bracket hash val
+
+01:06:55.880 --> 01:07:02.560
+ closed square bracket second semicolon hash tab open square bracket hash val
+
+01:07:02.560 --> 01:07:08.740
+ closed square bracket equals NP semicolon we're actually pushing these new ones to
+
+01:07:08.740 --> 01:07:15.680
+ the head of this singly linked list and so those last two statements push the
+
+01:07:15.680 --> 01:07:20.880
+ the most recent top of the list forward and then replace with a new one at the
+
+01:07:20.880 --> 01:07:29.440
+ top of the list the list does not stay in any order so we have a closed curly
+
+01:07:29.440 --> 01:07:35.480
+ brace to end all that if for the not found code closed curly brace else this
+
+01:07:35.480 --> 01:07:41.600
+ is the already code click already there code free open paren NP right arrow def
+
+01:07:41.600 --> 01:07:48.120
+ closed paren semicolon free the previous definition that's the string part of the
+
+01:07:48.120 --> 01:07:58.040
+ the pound define if open paren NP right arrow def equal stir save open paren
+
+01:07:58.040 --> 01:08:04.120
+ def closed paren closed paren equals null closed paren return open paren null
+
+01:08:04.120 --> 01:08:10.120
+ closed paren semicolon return open paren NP closed paren semicolon closed curly
+
+01:08:10.120 --> 01:08:18.160
+ brace so that last bit there was to if you have a pound define with the same
+
+01:08:18.160 --> 01:08:24.080
+ keyword and a different later you have a later a different definition you can
+
+01:08:24.080 --> 01:08:28.320
+ replace the definition and so that last bit was replacing the definition again
+
+01:08:28.320 --> 01:08:33.080
+ this code is a pretty intricate it's really both the hash table and a singly
+
+01:08:33.080 --> 01:08:38.760
+ linked list going on at the same time so take a close look at this on page 136 of
+
+01:08:38.760 --> 01:08:44.220
+ the book stir save merely copies the string given its argument to a safe
+
+01:08:44.220 --> 01:08:49.320
+ space obtained by a call to Alec we've showed this code in chapter 5 since
+
+01:08:49.320 --> 01:08:53.640
+ calls to Alec and free may occur in any order and since alignment matters the
+
+01:08:53.640 --> 01:09:00.640
+ simple version of Alec is just not adequate here see more in chapter 7 and
+
+01:09:00.640 --> 01:09:06.280
+ 8 doesn't decide one of the reasons that the authors make vague forward-looking
+
+01:09:06.280 --> 01:09:10.000
+ statements whenever they talk about dynamic memory is that large-scale
+
+01:09:10.000 --> 01:09:14.160
+ memory management in a programming language is still a subject of active
+
+01:09:14.160 --> 01:09:20.840
+ research 40 years later back in 1978 it was absolutely not a settled topic you
+
+01:09:20.840 --> 01:09:24.240
+ can see this when the authors build a simple non-production memory allocation
+
+01:09:24.240 --> 01:09:28.320
+ securing the scheme with their own Alec and free routines backed by a fixed
+
+01:09:28.320 --> 01:09:32.480
+ length static external array of characters dynamic allocation is
+
+01:09:32.480 --> 01:09:36.520
+ essential to writing competency programs but it is likely that the production
+
+01:09:36.520 --> 01:09:40.200
+ grade dynamic memory support was still somewhat non-portable when the book was
+
+01:09:40.200 --> 01:09:43.800
+ written so they use simple self-contained implementations in this
+
+01:09:43.800 --> 01:09:49.440
+ book modern dynamic memory support is through the malloc see Alec and free
+
+01:09:49.440 --> 01:09:53.480
+ functions in the standard library these functions request dynamic memory blocks
+
+01:09:53.480 --> 01:09:57.160
+ from the operating system and manage those areas on behalf of your C code on
+
+01:09:57.160 --> 01:10:02.360
+ Unix and Unix like systems the memory allocation layer asked the underlying
+
+01:10:02.360 --> 01:10:08.360
+ operating systems for blocks of memory through the SBRK interface even with
+
+01:10:08.360 --> 01:10:12.200
+ virtual memory programmers must carefully manage their use of dynamically
+
+01:10:12.200 --> 01:10:19.940
+ allocated memory because memory is never unlimited section 6.7 fields when
+
+01:10:19.940 --> 01:10:24.360
+ storage space is at a premium it may be necessary to pack several objects into a
+
+01:10:24.360 --> 01:10:29.360
+ single machine word one especially common use is a set of single bit at
+
+01:10:29.360 --> 01:10:34.080
+ flags and applications like compiler symbol tables externally impose data
+
+01:10:34.080 --> 01:10:38.360
+ formats such as interfaces to hardware devices also often they require the
+
+01:10:38.360 --> 01:10:45.200
+ ability to get at pieces of a word as an aside we are going to go now from low
+
+01:10:45.200 --> 01:10:50.440
+ level programming to even lower level programming the Unix operating system is
+
+01:10:50.440 --> 01:10:54.320
+ written in C and Unix needs to have for example an implementation of the
+
+01:10:54.320 --> 01:10:58.200
+ internet protocol so it can be connected to the internet one of the most
+
+01:10:58.200 --> 01:11:03.600
+ important internet protocols is the transmission control protocol TCP in
+
+01:11:03.600 --> 01:11:08.200
+ order to implement TCP you need to send very precisely formatted data across the
+
+01:11:08.200 --> 01:11:12.780
+ network the data is very tightly packed in order to save precious network
+
+01:11:12.780 --> 01:11:18.960
+ bandwidth the exact format of a TCP header is described in the TCP Wikipedia
+
+01:11:18.960 --> 01:11:25.280
+ page if you look at the header you will find that it bits 96 through 99 TCP
+
+01:11:25.280 --> 01:11:31.960
+ expects a 4-bit integer that defines the data offset exactly what this data means
+
+01:11:31.960 --> 01:11:36.200
+ is less relevant unless you're actually writing the TCP implementation but it
+
+01:11:36.200 --> 01:11:40.480
+ does demonstrate that we need to control our data layout at times on a bit-by-bit
+
+01:11:40.480 --> 01:11:46.800
+ basis this section covers how we can use struct to build up a TCP header in C
+
+01:11:46.800 --> 01:11:50.640
+ which can be parsed and set without using masking and shifting operations
+
+01:11:50.640 --> 01:11:54.400
+ with hard-coded numbers the section below is simpler than constructing a
+
+01:11:54.400 --> 01:11:57.800
+ valid TCP header using a carefully packed struct but it does lay the
+
+01:11:57.800 --> 01:12:04.520
+ groundwork for these more complex situations now back to the text imagine a
+
+01:12:04.520 --> 01:12:09.200
+ fragment of a compiler that manipulates a symbol table each identifier in a
+
+01:12:09.200 --> 01:12:13.120
+ program has certain information associated with it for example whether
+
+01:12:13.120 --> 01:12:16.920
+ or not it's a keyword whether or not it's external and or static and so on
+
+01:12:16.920 --> 01:12:22.120
+ the most compact way to encode such information is a set of 1-bit flags in a
+
+01:12:22.120 --> 01:12:27.440
+ single char or int the usual way this is done is define a set of masks
+
+01:12:27.440 --> 01:12:33.360
+ corresponding to the relevant bit positions as in pound-define keyword 0 1
+
+01:12:33.360 --> 01:12:38.640
+ pound-define external 0 2 and pound-define static 0 4 the numbers of
+
+01:12:38.640 --> 01:12:43.800
+ course must be powers of 2 so that the shifting works then accessing the bits
+
+01:12:43.800 --> 01:12:47.680
+ become a matter of bit fiddling with shifting masking and complementing
+
+01:12:47.680 --> 01:12:52.480
+ operators which were described in chapter 2 certain idioms of fear appear
+
+01:12:52.480 --> 01:12:58.640
+ frequently flags vertical par equals external vertical bar static turns on
+
+01:12:58.640 --> 01:13:04.900
+ the external and static bits and flags well flags ampersand equal tilled open
+
+01:13:04.900 --> 01:13:11.280
+ paren external or static close paren semicolon turns them off and if open
+
+01:13:11.280 --> 01:13:17.560
+ paren open paren flags ampersand paren external vertical bar static close paren
+
+01:13:17.560 --> 01:13:24.240
+ close paren equal equal zero dot dot dot is true if both bits are off although
+
+01:13:24.240 --> 01:13:29.000
+ these idioms are readily mastered as an alternative see offers the capability of
+
+01:13:29.000 --> 01:13:33.560
+ defining and accessing fields within a word directly rather than by bitwise
+
+01:13:33.560 --> 01:13:39.400
+ logical operators a field is a set of adjacent bits within a single int the
+
+01:13:39.400 --> 01:13:44.720
+ syntax of field definition and access is based on structures for example the
+
+01:13:44.720 --> 01:13:49.280
+ symbol table pound defines above could be replaced by the definition of three
+
+01:13:49.280 --> 01:13:58.880
+ fields struct unsigned is keyword colon 1 semicolon unsigned is extern colon 1
+
+01:13:58.880 --> 01:14:06.480
+ semicolon unsigned is static colon 1 semicolon close curly brace flags this
+
+01:14:06.480 --> 01:14:11.720
+ defines a variable called flags that contains three one-bit fields the number
+
+01:14:11.720 --> 01:14:16.680
+ following the colon represents the field width in bits the fields are declared
+
+01:14:16.680 --> 01:14:21.800
+ unsigned to emphasize that they are really unsigned quantities individual
+
+01:14:21.800 --> 01:14:27.960
+ fields are referenced as flags that is keyword flags dot is extern etc just
+
+01:14:27.960 --> 01:14:32.660
+ like other structure numbers fields behave like small unsigned integers and
+
+01:14:32.660 --> 01:14:36.880
+ may participate in arithmetic expressions just like the other integers
+
+01:14:36.880 --> 01:14:42.800
+ thus the previous examples may be written much more naturally as flags is
+
+01:14:42.800 --> 01:14:52.200
+ underscore extern equals flags is static equals 1 semicolon turn the bits on
+
+01:14:52.200 --> 01:14:58.800
+ flags is extern equals flags is static equals 1 semicolon to turn the bits on
+
+01:14:58.800 --> 01:15:07.080
+ flags is extern equals flags is static equals 0 turns them off and if open
+
+01:15:07.080 --> 01:15:12.880
+ print flags is extern double equals 0 and flags is static double equals 0
+
+01:15:12.880 --> 01:15:19.280
+ close print dot dot dot to test them a field may not overlap an int boundary if
+
+01:15:19.280 --> 01:15:23.400
+ the width would cause this to happen the field is aligned to the next int
+
+01:15:23.400 --> 01:15:27.880
+ boundary fields need not be named unnamed called fields with a colon in
+
+01:15:27.880 --> 01:15:32.400
+ width only are used for padding the special with zero may be used to force
+
+01:15:32.400 --> 01:15:36.600
+ alignment to the next int boundary there are a number of caveats that apply to
+
+01:15:36.600 --> 01:15:41.200
+ fields perhaps the most significant fields are assigned left to right on some
+
+01:15:41.200 --> 01:15:45.040
+ machines and right to left on others reflecting the nature of different
+
+01:15:45.040 --> 01:15:49.400
+ hardware this means that although fields are quite useful for maintaining
+
+01:15:49.400 --> 01:15:54.160
+ internally defined data structures the question of which end comes first have to
+
+01:15:54.160 --> 01:15:58.640
+ has to be carefully considered when picking apart externally defined data
+
+01:15:58.640 --> 01:16:03.680
+ other restrictions to bear in mind fields are unsigned they may only be
+
+01:16:03.680 --> 01:16:08.200
+ stored in ints or equivalently unsigned they are not arrays and they do not have
+
+01:16:08.200 --> 01:16:13.800
+ addresses so the ampersand operator cannot be applied to them section 6.8
+
+01:16:13.800 --> 01:16:19.640
+ unions a union is a variable which may hold at different times object objects
+
+01:16:19.640 --> 01:16:24.120
+ of different types and sizes with the compiler keeping track of the size and
+
+01:16:24.120 --> 01:16:28.520
+ alignment requirements unions provide a way to manipulate different kinds of
+
+01:16:28.520 --> 01:16:33.280
+ data in a single area of storage without embedding any machine dependent
+
+01:16:33.280 --> 01:16:38.280
+ information in the program for example again from a compiler symbol table
+
+01:16:38.280 --> 01:16:43.400
+ suppose constants may be ints floats or character pointers the value of a
+
+01:16:43.400 --> 01:16:47.440
+ particular constant must be stored in a variable of the proper type yet it is
+
+01:16:47.440 --> 01:16:51.960
+ most convenient for table management if the value occupies the same amount of
+
+01:16:51.960 --> 01:16:57.200
+ storage and is stored in the same place regardless of its type this is the
+
+01:16:57.200 --> 01:17:02.200
+ purpose of a union to provide a single variable which can legitimately hold one
+
+01:17:02.200 --> 01:17:09.640
+ of several types as with fields the syntax is based on structures union you
+
+01:17:09.640 --> 01:17:17.240
+ tag open curly brace int I val semicolon float f val semicolon char star p val
+
+01:17:17.240 --> 01:17:23.400
+ semicolon close curly brace u val the variable u val will be large enough to
+
+01:17:23.400 --> 01:17:26.480
+ hold the largest of these three types regardless of the machine it is
+
+01:17:26.480 --> 01:17:31.720
+ compiled of compiled on the code is independent of hardware characteristics
+
+01:17:31.720 --> 01:17:36.920
+ any one of these types may be assigned to u val and then used in expressions so
+
+01:17:36.920 --> 01:17:41.840
+ long as the usage is consistent type retrieved must be the type most recently
+
+01:17:41.840 --> 01:17:46.000
+ stored it is the responsibility of the programmer to keep track of what type is
+
+01:17:46.000 --> 01:17:50.200
+ currently stored in the union the results are machine defendant dependent
+
+01:17:50.200 --> 01:17:56.020
+ if something is stored as one type and extracted as another type syntactically
+
+01:17:56.020 --> 01:18:02.040
+ members of a union are accessed as a union name dot member or union pointer
+
+01:18:02.040 --> 01:18:08.840
+ right arrow member justice for structures if the variable u type is used to keep
+
+01:18:08.840 --> 01:18:13.840
+ track of the current type started in u val then one might see code as if open
+
+01:18:13.840 --> 01:18:20.840
+ paren u type double equals int close paren print f paren double quote
+
+01:18:20.840 --> 01:18:26.080
+ percent d backslash n double quote comma u val dot I val close paren
+
+01:18:26.080 --> 01:18:32.720
+ semicolon else if open paren u type double equal float close paren print f
+
+01:18:32.720 --> 01:18:38.600
+ open paren double quote percent f backslash and double quote comma u val
+
+01:18:38.600 --> 01:18:44.720
+ dot f val close paren semicolon else if open paren u type double equal string
+
+01:18:44.720 --> 01:18:51.120
+ close paren print f double quote percent s backslash n double quote comma u val
+
+01:18:51.120 --> 01:18:58.200
+ dot p val close paren semicolon else print f open paren double quote bad type
+
+01:18:58.200 --> 01:19:03.600
+ percent d and u type backslash and double quote comma u type close paren
+
+01:19:03.600 --> 01:19:12.920
+ semicolon unions may occur in structures and arrays in vice versa the notion for
+
+01:19:12.920 --> 01:19:16.840
+ accessing a member of a union in a structure or vice versa is identical
+
+01:19:16.840 --> 01:19:22.320
+ that to that for nested structures for example in a structure array defined by
+
+01:19:22.320 --> 01:19:30.360
+ struct open curly brace char star name semicolon int flags semicolon int u type
+
+01:19:30.360 --> 01:19:38.360
+ semicolon union open curly brace int I val semicolon float f val semicolon char
+
+01:19:38.360 --> 01:19:46.040
+ star p val semicolon close curly brace u val semicolon close curly brace sim tab
+
+01:19:46.040 --> 01:19:52.240
+ open square bracket n sim close square bracket semicolon the variable I val is
+
+01:19:52.240 --> 01:20:00.240
+ referred to as sim tab sub I dot u val dot I val and the first character of the
+
+01:20:00.240 --> 01:20:08.640
+ string p val by star sim tab sub I dot u val dot p val in effect a union is a
+
+01:20:08.640 --> 01:20:13.120
+ structure in which all the members have offset zero the structure is big enough
+
+01:20:13.120 --> 01:20:17.240
+ to hold the widest member and the alignment is appropriate for all types
+
+01:20:17.240 --> 01:20:22.080
+ in the union as with structures the only operations currently permitted on unions
+
+01:20:22.080 --> 01:20:26.900
+ are accessing a member and taking the address unions may not be assigned to
+
+01:20:26.900 --> 01:20:31.160
+ pass to functions or returned by functions pointers to unions can be used
+
+01:20:31.160 --> 01:20:36.720
+ in a manner identical to pointers to structures as an aside the above
+
+01:20:36.720 --> 01:20:40.600
+ limitations on unions are just no longer accurate like structures modern C
+
+01:20:40.600 --> 01:20:45.640
+ compilers can assign the contents of the union to another union variable you can
+
+01:20:45.640 --> 01:20:50.520
+ also pass unions into functions by value and receive a union as the return type
+
+01:20:50.520 --> 01:20:55.520
+ of a function the storage allocator in chapter 8 shows how a union can be used
+
+01:20:55.520 --> 01:21:00.520
+ to force a variable to be aligned on a particular kind of storage boundary
+
+01:21:00.520 --> 01:21:08.320
+ section 6.9 typedef C provides a facility called typedef for creating new data type
+
+01:21:08.320 --> 01:21:15.280
+ names for example the declaration typedef space int space length semicolon
+
+01:21:15.280 --> 01:21:21.920
+ makes the name length a synonym for int the type length can be used in
+
+01:21:21.920 --> 01:21:29.160
+ declarations CAS etc in exactly the same ways int can be length len comma max
+
+01:21:29.160 --> 01:21:33.680
+ len semicolon length star lengths open square bracket close square bracket
+
+01:21:33.680 --> 01:21:43.640
+ semicolon similar the declaration typedef char star string semicolon makes
+
+01:21:43.640 --> 01:21:49.160
+ string a synonym for char star or a character pointer which then may be used
+
+01:21:49.160 --> 01:21:55.560
+ in declarations like string P comma line PTR open square bracket lines close
+
+01:21:55.560 --> 01:22:01.560
+ square bracket comma Alec open paren close paren semicolon note that the type
+
+01:22:01.560 --> 01:22:06.360
+ being declared in a typedef appears in the position of a variable name not
+
+01:22:06.360 --> 01:22:11.360
+ right after the word typedef syntactically typedef is like the
+
+01:22:11.360 --> 01:22:17.440
+ storage class extern static etc we've used uppercase letters in these
+
+01:22:17.440 --> 01:22:23.080
+ examples to emphasize the names a more complicated example we could make
+
+01:22:23.080 --> 01:22:29.000
+ typedefs for the tree nodes shown earlier in the chapter type def struct
+
+01:22:29.000 --> 01:22:36.720
+ T node open curly brace char star word semicolon int count semicolon struct T
+
+01:22:36.720 --> 01:22:44.000
+ node star left semicolon struct T node star right semicolon close curly brace
+
+01:22:44.000 --> 01:22:52.320
+ tree node comma star tree PTR this creates three two new type keywords
+
+01:22:52.320 --> 01:22:57.160
+ called tree node which is a structure and tree PTR which is a pointer to the
+
+01:22:57.160 --> 01:23:04.200
+ structure then the routine T Alec could become tree PTR T Alec open paren close
+
+01:23:04.200 --> 01:23:10.560
+ paren open curly brace char star Alec open paren close paren semicolon return
+
+01:23:10.560 --> 01:23:17.640
+ open paren open paren tree PTR close paren Alec open paren size of open paren
+
+01:23:17.640 --> 01:23:24.480
+ tree node close paren close paren close paren semicolon close curly brace it
+
+01:23:24.480 --> 01:23:28.720
+ should be emphasized that a typedef declaration does not exactly create a
+
+01:23:28.720 --> 01:23:34.520
+ new type in any sense it merely adds a new name for some existing types nor
+
+01:23:34.520 --> 01:23:39.040
+ are there any new semantics variables declared this way have exactly the same
+
+01:23:39.040 --> 01:23:43.320
+ property as variables who whose declarations are spelled out explicitly
+
+01:23:43.320 --> 01:23:48.880
+ in effect typedef is like defined except that since it's interpreted by the
+
+01:23:48.880 --> 01:23:53.160
+ compiler it can cope with textual substitutions that are beyond the
+
+01:23:53.160 --> 01:24:01.360
+ capabilities of the C macro preprocessor for example typedef int open paren star
+
+01:24:01.360 --> 01:24:09.720
+ pfi close paren open paren close paren semicolon creates a type pfi to mean
+
+01:24:09.720 --> 01:24:16.280
+ pointer to a function returning integer which can be used in context like pfi
+
+01:24:16.280 --> 01:24:23.440
+ stir comp comma num comp comma swap in a sort program in chapter 5 there are two
+
+01:24:23.440 --> 01:24:28.040
+ main reasons for using typedef declaration the first is to parameterize
+
+01:24:28.040 --> 01:24:33.360
+ a program against portability problems if typedefs are used for the data types
+
+01:24:33.360 --> 01:24:37.160
+ which may be machine dependent only typedefs need to change when the program
+
+01:24:37.160 --> 01:24:42.520
+ is moved one common situation is to use typedef names for various integer
+
+01:24:42.520 --> 01:24:48.920
+ quantities and then make an appropriate set of choices of short int and lawn for
+
+01:24:48.920 --> 01:24:53.520
+ each host machine the second purpose of typedefs is to provide better
+
+01:24:53.520 --> 01:24:58.800
+ documentation for a program the type called tree PTR may be easier to
+
+01:24:58.800 --> 01:25:04.480
+ understand than one declared only as a pointer to a complicated structure
+
+01:25:04.480 --> 01:25:09.280
+ finally there's always the possibility then the futures a compiler or some other
+
+01:25:09.280 --> 01:25:13.880
+ program such as lint may make use of the information contained in type def
+
+01:25:13.880 --> 01:25:20.480
+ declaration to perform some extra checking on the program this work is
+
+01:25:20.480 --> 01:25:25.080
+ based on the 1978 C programming book written by Brian W.
+
+01:25:25.080 --> 01:25:30.440
+ Kernighan and Dennis M. Richie their book is copyright all rights reserved by AT&T
+
+01:25:30.440 --> 01:25:35.400
+ but is used in this work under fair use because of the book's historical and
+
+01:25:35.400 --> 01:25:39.720
+ scholarly significance its lack of availability and the lack of an
+
+01:25:39.720 --> 01:25:43.960
+ accessible version of the book the book is augmented in places to help understand
+
+01:25:43.960 --> 01:25:48.840
+ its right place in historical context amidst the major changes of the 1970s
+
+01:25:48.840 --> 01:25:54.280
+ and 1980s as computer science evolved from a hardware first vendor centered
+
+01:25:54.280 --> 01:25:58.080
+ approach to a software centered approach where portable operating systems and
+
+01:25:58.080 --> 01:26:03.880
+ applications written in C could run on any hardware this is not the ideal book
+
+01:26:03.880 --> 01:26:08.640
+ to learn C programming because the 1978 edition does not reflect the modern C
+
+01:26:08.640 --> 01:26:13.400
+ language using an obsolete book gives us an opportunity to take students back in
+
+01:26:13.400 --> 01:26:18.440
+ time and understand how the C language was evolving as it laid the groundwork
+
+01:26:18.440 --> 01:26:22.720
+ for a future with portable applications
+
+01:26:33.880 --> 01:26:36.460
+ (gentle music)
+

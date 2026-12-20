@@ -1,0 +1,344 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+ so I hope you watch that interview carefully one of the things that I do when I edit the interviews
+
+00:00:04.400 --> 00:00:12.160
+ that I have with luminaries is that um it's not uncommon that the questions that I ask them are
+
+00:00:12.160 --> 00:00:18.640
+ not perfect questions and then you kind of what I do at that point is I'm like whoops
+
+00:00:18.640 --> 00:00:25.600
+ my assumptions were incorrect and and so one of the things I did in the editing of the interview
+
+00:00:25.600 --> 00:00:31.120
+ that you just watched and you'll see it in the interview the next one is that I didn't cut out
+
+00:00:31.120 --> 00:00:36.880
+ all of my confusion and that the reason for that is is that I wanted you to see the moments where
+
+00:00:36.880 --> 00:00:42.640
+ I had an assumption that turned out to be wrong and then I'm kind of mentally scrambling to ask
+
+00:00:42.640 --> 00:00:48.240
+ a good question and I'm and I'm asking for clarifications and so during that video you
+
+00:00:48.240 --> 00:00:54.560
+ can see me learning from Guido. The summary of this is that Guido really didn't use the
+
+00:00:54.560 --> 00:00:59.360
+ linked list much at all. He didn't use the linked list for the list object and didn't use the linked
+
+00:00:59.360 --> 00:01:04.160
+ list for the string object and didn't use the list linked list for the dictionary object.
+
+00:01:04.160 --> 00:01:10.320
+ Surprise, surprise! I was completely wrong. The Python 1.0 list and dictionary objects were
+
+00:01:10.320 --> 00:01:19.040
+ extendable arrays of pointers and not linked list at all. While Guido was an expert in KNR chapter
+
+00:01:19.040 --> 00:01:31.120
+ 6 like most of us were, his much more recent work was in ABC and C++ and so he really wasn't looking
+
+00:01:31.120 --> 00:01:38.080
+ at KNR for his data structure implementation and more importantly he was looking at ABC for his data
+
+00:01:38.080 --> 00:01:44.720
+ structure implementation or more specifically he was looking at ABC and saying I don't like the way
+
+00:01:44.720 --> 00:01:50.080
+ ABC did its data structure implementation but he didn't then go back to chapter 6 of Kernighan and
+
+00:01:50.080 --> 00:01:54.160
+ Ritchie and say well I'll just do it this way which is again I'm a computer scientist and my
+
+00:01:54.160 --> 00:01:59.680
+ instinct is like chapter 6 of Kernighan and Ritchie is just the ground truth why wouldn't you do that?
+
+00:01:59.680 --> 00:02:06.080
+ So I think he started with lists as simple extendable arrays which makes a lot of sense
+
+00:02:06.080 --> 00:02:10.880
+ because you're either linearly looking them up which is not the fastest way or you're looking
+
+00:02:10.880 --> 00:02:18.080
+ them up by position like sub 5 and why not use array? So that just you know once you talk to him
+
+00:02:18.080 --> 00:02:24.160
+ and he walks you through it you're like oh yeah I get it I get it. But then the other thing is
+
+00:02:24.160 --> 00:02:28.080
+ is he didn't even use linked lists and dictionaries and you can see me as I'm asking that question
+
+00:02:28.080 --> 00:02:34.800
+ like incredulously saying like please tell me that you're that you use linked lists and dictionaries
+
+00:02:34.800 --> 00:02:41.040
+ and buckets like like all the interview questions for the last 35 years and the answer is no.
+
+00:02:41.040 --> 00:02:50.480
+ So he looked at a an earlier document and this was the truth of algorithms for all of us
+
+00:02:50.480 --> 00:02:59.840
+ in the 70s and that is Donald Newth volumes one two and three and here's here right here is
+
+00:02:59.840 --> 00:03:08.800
+ Donald Newth volume three the one that I scanned to get what's in there and here in where are we?
+
+00:03:08.800 --> 00:03:18.320
+ Yeah collision resolution by open hashing. So what he was doing was what good computer scientists
+
+00:03:18.320 --> 00:03:25.760
+ did of the day and that is read through this kind of a book and found inspiration for how to build
+
+00:03:26.800 --> 00:03:33.520
+ a hash map because he knew we wanted to do hashing. So we did hashing in K&R chapter six
+
+00:03:33.520 --> 00:03:37.280
+ and he wanted to do hashing but he did it a very different way and it has to do with the
+
+00:03:37.280 --> 00:03:43.600
+ collision resolution and and the linear probing and so again there were no real linked lists in
+
+00:03:43.600 --> 00:03:49.760
+ the core data structures. It turned out that and we talk about this a little bit in the video that
+
+00:03:49.760 --> 00:03:56.400
+ there are performance advantages to not using linked lists and it and the interesting thing
+
+00:03:56.400 --> 00:04:04.800
+ is if you look at when Guido was actually building Python we were all using computers that didn't
+
+00:04:04.800 --> 00:04:10.000
+ depend heavily on cached memory architectures meaning that the CPUs that we're using and the
+
+00:04:10.000 --> 00:04:15.680
+ memory that we're using had a speed match much better and that's because all of it was in
+
+00:04:15.680 --> 00:04:21.760
+ refrigerator size computers and things were just slow enough that the CPU was not that much faster
+
+00:04:21.760 --> 00:04:29.680
+ than the memory but when the CPU became a single chip CPU and sort of in the late 1980s and early
+
+00:04:29.680 --> 00:04:36.080
+ 1990s when the floating point fast floating point even ended up on a single very large very hot chip
+
+00:04:36.080 --> 00:04:42.880
+ the memory could never keep up because what happened inside the chip which is you know maybe
+
+00:04:42.880 --> 00:04:49.280
+ three quarters of an inch to an inch or more likely more like a half inch that was so fast inside the
+
+00:04:49.280 --> 00:04:55.280
+ CPUs that the memory just couldn't keep up and so they put caches inside the CPUs that could keep up
+
+00:04:55.280 --> 00:05:02.480
+ with the CPUs but linked lists caused this bouncing bounce bounce bounce bounce bouncing through memory
+
+00:05:02.480 --> 00:05:10.880
+ that would that blew the cache and so if if you were to you know try to run a pure linked list
+
+00:05:10.880 --> 00:05:19.360
+ based operation with you know a 10,000 long list it would perform terribly on a 1992-93-94 computer
+
+00:05:19.360 --> 00:05:28.480
+ but Guido wrote this thing in 1989 and 90 and so that so he wasn't like thinking I got to make
+
+00:05:28.480 --> 00:05:35.920
+ a cache efficient data structure he's just like I like arrays but they turn out to be really good
+
+00:05:35.920 --> 00:05:40.720
+ for cache architectures and so to some degree if you were to go back and look at it and say well
+
+00:05:40.720 --> 00:05:45.840
+ let's go back and add linked list you'd say no because linked lists would have a really bad
+
+00:05:45.840 --> 00:05:52.400
+ performance impact if we did them in a sense the way I did them when I was teaching you chapter
+
+00:05:52.400 --> 00:05:57.760
+ six of Kernighan and Ritchie and so that's why it was you see the delight I mean I'm wrong when I'm
+
+00:05:57.760 --> 00:06:05.600
+ talking to Guido I'm wrong the whole time but I'm learning and I'm like oh that's so cool so let's
+
+00:06:05.600 --> 00:06:11.760
+ let's do a little bit of a review and this sample code is available to you so let's take a look at
+
+00:06:11.760 --> 00:06:18.800
+ my re-implementation of a Python 1.0 list not the Kernighan and Ritchie way but the Guido way
+
+00:06:18.800 --> 00:06:24.800
+ and what you find is you look at this code and and I'll get some code walkthroughs and you can
+
+00:06:24.800 --> 00:06:30.320
+ look at those later but if you really spend some time and compare the linked list implementation
+
+00:06:30.320 --> 00:06:38.240
+ to the extendable array implementation you'll realize it's simpler so for one thing we only
+
+00:06:38.240 --> 00:06:45.040
+ have one structure it's the list we have again how many allocated spaces are in the list much like
+
+00:06:45.040 --> 00:06:50.080
+ the string that we did I did the string pretty close to how Guido did the string but the list
+
+00:06:50.080 --> 00:06:55.040
+ I got wrong so you have an allocation in length which is very much like the string that I did
+
+00:06:55.040 --> 00:07:02.000
+ and then a an array of pointers okay so that's what this char star star says that's a an array
+
+00:07:02.000 --> 00:07:06.000
+ the first star is an array the second star is an array of what it's a pointers to items
+
+00:07:06.000 --> 00:07:12.320
+ okay and that is an array of pointers to characters that's what that's saying
+
+00:07:12.320 --> 00:07:20.000
+ and so if you look at what we do we allocate the the thing we we set the alloc to zero and I mean
+
+00:07:20.000 --> 00:07:26.080
+ alloc to two and the length is zero and then we allocate on a two item array of pointers we know
+
+00:07:26.080 --> 00:07:31.120
+ that length is zero so we know that none of them are used and so that's the data structure in a
+
+00:07:31.120 --> 00:07:37.520
+ sense it's already simpler than a linked list and if you append first you got to see if it's you've
+
+00:07:37.520 --> 00:07:42.480
+ got space to append right and if you've got space to append well that's okay you just allocate the
+
+00:07:42.480 --> 00:07:48.160
+ new string you copy the parameter into that string and and wherever the end is and length tells you
+
+00:07:48.720 --> 00:07:54.000
+ where the end is you put it in that position and add one to the length and so at the end of the
+
+00:07:54.000 --> 00:08:02.320
+ first one you've got a half full linked list now with a zeroth item pointing at the character
+
+00:08:02.320 --> 00:08:07.040
+ array that you just saved and then if you put the second one in you do the same thing and we don't
+
+00:08:07.040 --> 00:08:12.320
+ have to do anything right now because the length is two and the alloc is two we've got a completely
+
+00:08:12.320 --> 00:08:20.480
+ full array because our list has two items in it but then the next time you come in self length
+
+00:08:20.480 --> 00:08:26.160
+ is greater than or equal to self alloc so we're just going to extend it so I just added two entries
+
+00:08:26.160 --> 00:08:32.240
+ for simplicity and then I do a realloc and what realloc does is for the things that were in it
+
+00:08:32.240 --> 00:08:36.640
+ before we realloc they get copied if we get a new pointer back sometimes you get the same pointer
+
+00:08:36.640 --> 00:08:40.640
+ back with a little more space allowed at the end sometimes you get a new pointer you can't
+
+00:08:40.640 --> 00:08:46.400
+ tell with realloc computer scientists like myself who were trained on linked lists really tried to
+
+00:08:46.400 --> 00:08:52.720
+ avoid realloc and maybe that was a good idea and maybe that was because realloc wasn't such a great
+
+00:08:52.720 --> 00:08:58.640
+ implementation and geeto and I talk a little bit about like realloc let geeto down as python
+
+00:08:58.640 --> 00:09:03.520
+ you know progressed and became more and more significant so he tended to start doing his own
+
+00:09:03.520 --> 00:09:09.040
+ memory management and not depending on realloc which is a combination of the c runtime and
+
+00:09:09.040 --> 00:09:14.800
+ potentially the operating system but the key to realloc is if you got two items in there you might
+
+00:09:14.800 --> 00:09:20.640
+ get a new pointer back and that's why I've got to reassign it a new pointer back but it'll copy the
+
+00:09:20.640 --> 00:09:25.520
+ ones that are there but you're responsible for setting up the ones that are new now for us because
+
+00:09:25.520 --> 00:09:30.400
+ length is all we need we don't even have to set like two and three to zero we don't have to do
+
+00:09:30.400 --> 00:09:37.040
+ that so we just now have four spaces and we save the malloc we malloc it again and we copy the
+
+00:09:37.040 --> 00:09:42.800
+ save thing in and we put it in at the end now we have space and then we add one to the length
+
+00:09:42.800 --> 00:09:48.160
+ and I have some code walkthrough that goes into this more in more detail but let's just take a
+
+00:09:48.160 --> 00:09:56.160
+ quick look at the shapes of these two approaches right and again I just assumed linked lists but
+
+00:09:56.160 --> 00:10:00.960
+ I'll tell you that I apologize to you I'm like well some of these for loops and linked lists are
+
+00:10:00.960 --> 00:10:06.160
+ not the greatest thing blah blah blah blah blah blah right and if you just look you can kind of
+
+00:10:06.160 --> 00:10:15.040
+ see how the python in the lower right that just has an array of pointers is simpler than the
+
+00:10:15.040 --> 00:10:21.440
+ linked list on the left and again we computer scientists have always like taken pride in the
+
+00:10:21.440 --> 00:10:26.160
+ fact that we understand linked lists but that doesn't mean that just because it's something
+
+00:10:26.160 --> 00:10:32.480
+ we know how to use that it's the right thing in all situations and ghetto chose to go elsewhere
+
+00:10:32.480 --> 00:10:38.880
+ and then if we look at the the code in the upper left we're dynamically extending the pointers
+
+00:10:38.880 --> 00:10:44.160
+ there was no reallocation in my kr list of pen because I didn't need to because it would always
+
+00:10:44.160 --> 00:10:51.120
+ alloc a new node so there's two mallocs in here in the the kerning and richie one you malloc the
+
+00:10:51.120 --> 00:10:57.520
+ node and then you malloc the string whereas in the in the guido one you just malloc the string and
+
+00:10:57.520 --> 00:11:03.840
+ every once in a while you realloc the items that part of linked lists that always gets me and I
+
+00:11:03.840 --> 00:11:09.360
+ just have to draw a picture every time I do it is that part in the middle of the kr list underscore
+
+00:11:09.360 --> 00:11:15.680
+ append and that's if self head equals null self head equals new if self tail not equal now self
+
+00:11:15.680 --> 00:11:23.200
+ tail next equals new and then self tail equals new I get it every time right but those don't roll
+
+00:11:23.200 --> 00:11:30.160
+ off the tongue nearly as easily as saying self item self length equals saved self length plus plus
+
+00:11:30.160 --> 00:11:39.040
+ for all of the years since 1972 we just use linked lists almost in some ways as a badge of honor and
+
+00:11:39.040 --> 00:11:50.160
+ guido felt no real urge to do that and inadvertently his approach to extendable arrays is great for
+
+00:11:50.160 --> 00:11:56.400
+ caching and it's great for fast lookup because you can never look up a linked list by sub 27
+
+00:11:56.400 --> 00:12:03.920
+ whereas if you do it guido's way sub 27 is a very cheap operation so up next we're going to dive into
+
+00:12:03.920 --> 00:12:19.440
+ what guido did as he implemented the python 1.0 dictionary
+

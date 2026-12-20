@@ -1,0 +1,476 @@
+ Welcome to C programming for everybody. My name is Charles Severance and this is
+ my reading of the 1978 C programming book written by Brian Kernighan and
+ Dennis Ritchi. At times I add my own interpretation of the material from a
+ historical perspective. Chapter 7 input and output. Input and output facilities
+ are not part of the C language so we've de-emphasized them in our presentation
+ thus far. Nonetheless real programs do interact with their environment in much
+ more complicated ways than those we've shown before. In this chapter we will
+ describe the standard IO library, a set of functions designed to provide a
+ standard IO system for C programs. The functions are intended to present a
+ convenient programming interface yet reflect only operations that can be
+ provided on most modern operating systems. The routines are efficient
+ enough that users should seldom feel the need to circumvent them for efficiency
+ regardless of how critical the application. Finally the routines are
+ meant to be portable in the sense that they will exist in compatible form on
+ any system where C exists and that programs which confine themselves to
+ facilities provided by the standard library can be moved from one system to
+ another essentially without change. We will not try to describe the entire IO
+ library here. We are more interested in showing the essentials of writing C
+ programs that interact with our operating system environment. Section 7.1
+ access to the standard library. Each source file that refers to the standard
+ library function must contain the line #include stdio.h near the beginning.
+ The file stdio.h defines certain macros and variables used by the IO library.
+ The use of angle brackets, less than and greater than, instead of the usual
+ double quotes directs the compiler to search for the file in a directory
+ containing the standard header information. In Unix this is often
+ somewhere like /user/include. Furthermore it may be necessary when
+ loading the program to specify the library explicitly. For example on the
+ PDP 11 Unix system the command to compile a program would be cc source
+ files etc -ls capital S where -l capital S indicates loading from the
+ standard library. Section 7.2 standard input and output getchar input char. The
+ simplest input mechanism is to read a character at a time from the standard
+ input, generally the user's terminal or keyboard, with getchar. Getchar returns
+ the next input character each time it's called. In most environments that support
+ C a file may be substituted for the terminal by using the less than
+ config convention. If a program prog uses getchar then the command line prog
+ less than in file causes prog to read in file instead of the terminal or keyboard.
+ The switching of input is done in such a way that prog is oblivious to the change.
+ In particular the string less than in file is not included in the command line
+ arguments in argv. The input switching is also invisible if the input comes from
+ another program by a pipe mechanism. The command line other prog vertical bar
+ prog runs two programs other prog and prog and arranges for the standard
+ input for prog to come from the standard output of other prog. Getchar returns
+ the value eof when it encounters and a file on whatever input is being read. The
+ standard library defines the symbolic eof constant to be minus 1 with a pound
+ defined in the file stdio.h but text should be written in terms of eof not
+ negative 1 so as to be independent of the specific value. For output putchar
+ open paren C closed paren puts the character C on the standard output
+ which is also by default the terminal or screen. The output can be directed to a
+ file by using greater than. If prog uses putchar prog greater than out file will
+ write the standard output onto out file instead of the terminal. On the UNIX
+ system a pipe can also be used. Prog vertical bar another prog puts the
+ standard output of prog into the standard input of other prog. Again prog
+ is not aware of the redirection. Output produced by printf also finds its way to
+ the standard output and calls to putchar and printf may be interleaved. A
+ surprising number of programs read only one input stream and write only one
+ output stream. For such programs io with getchar putchar and printf may be
+ entirely adequate and is certainly enough to get started. This is
+ particularly true given file redirection in a pipe file for connecting the output
+ of one program to the input of the next. For example consider the program lower
+ which maps its input to lowercase. This is an example on page 145 of the textbook
+ that you can see at www.cc4e.com/code. #include stdio.h #include ctype.h
+ main open paren close paren open curly brace int C while open paren open
+ paren C equals getchar open paren closed paren closed paren not equal to eof
+ closed paren putchar is upper open paren C closed paren question mark to lower
+ open paren C closed paren colon C closed paren semicolon closed curly brace. The
+ functions isUpper and toLower are actually macros defined in ctype.h the
+ macro isUpper tests whether its argument is an uppercase letter returning
+ non-zero if it is and zero if it's not. The macro toLower converts an uppercase
+ to lowercase letter. Regardless of how these functions are implemented on a
+ particular machine their external behavior is the same. So programs that
+ use them are shielded from the knowledge of their character set. To
+ convert multiple files you can use a program like the Unix cat to collect
+ files cat file one file two dot dot dot vertical bar lower greater than output
+ and thus avoid learning how to access files from a program. The cat example is
+ presented later as example code in this chapter. As an aside the standard I/O
+ library functions getchar and putchar can actually be macros and thus avoid
+ the overhead of a function call per character. We'll show this how this is
+ done in chapter 8. Section 7.3 formatted output printf. The two routines
+ printf for output and scanf for input which we do describe in the next
+ section permit translation to and from character representations of numerical
+ quantities. They also allow generation or interpretation of formatted lines. We've
+ used printf informally throughout the previous chapters. Here is a more
+ complete and precise description. printf open paren control comma arg one comma
+ arg two etc close paren. printf converts formats and prints its arguments on the
+ standard output under this under the control of the string control. The
+ control string contains two type of objects ordinary characters which are
+ simply copied to the output stream and conversion specifications each of which
+ causes conversion and printing of the next successive argument to printf. Each
+ conversion specification is introduced by the character percent sign and ended
+ by a conversion character. Between the percent and the conversion character
+ there may be a minus sign which specifies left adjustment of the
+ converted argument in its field. A digit string specified a minimum field width.
+ The converted number will be printed in a field at least this wide and wider if
+ necessary. If the converted argument has fewer characters than the field it will
+ be padded on the left or right if the left adjustment indicator has been given
+ to make up the field width. The padding character is normally blank in zero if
+ the field width is specified with a leading zero. This zero does not imply an
+ octal field width. A period which separates the field width from the next
+ digit string. A digit string that specifies the precision which specifies
+ the maximum number of characters to be printed from a string or the number of
+ the digits to be printed to the right of the decimal point of a float or a double.
+ A length modifier the letter L which indicates that the corresponding data
+ item is a long rather than an int. The conversion characters and their meanings
+ are D the arguments converted to decimal notation. O the argument is
+ converted to unsigned octal notation without a leading zero. X the argument is
+ converted to unsigned hexadecimal notation without the leading 0x. U the
+ argument is converted to unsigned decimal notation. C the argument is taken
+ to be a single character. S the argument is a string characters from the string
+ are printed until a null character is reached or the number of characters
+ indicated by the precision specification is exhausted. E the
+ argument is taken to be a float or a double and converted to decimal notation
+ of the form optional minus sign m dot nnn capital E plus or minus xx where
+ the length of the string of the ends is specified by the precision. The default
+ precision is 6. F the argument is taken to be a float or double and converted to
+ decimal notation of the form optional minus sign mm m dot nnnn where the
+ length of the string of ends specified by precision. The default precision is
+ 6. Note that the precision does not determine the number of significant
+ digits printed in the F format. G says use percent E or percent F which is ever
+ is shorter and non-significant zeros are not printed. If the character after the
+ percent is not a conversion character the character is simply printed thus
+ percent may be printed as percent percent. Most of the format conversions
+ are obvious and have been illustrated in the earlier chapter. One exception is the
+ precision field as it relates to strings. The following table shows the
+ effect of a variety of specifications in printing hello comma world which is 12
+ characters. We put colons around each field so you can see its actual width.
+ Colon percent 10s colon colon hello world colon. It's 12 characters long and so we
+ get 12 characters printed because we haven't really told it to strictly
+ limit that. Colon percent minus 10s colon colon hello comma world colon no extra
+ spaces. Again 12 characters are used even though it we said 10 it expands it to 12
+ and the fact that it's left justified seems our printing more than the width
+ of the field doesn't make any difference. Colon percent 20s colon colon eight
+ spaces then hello comma world colon. Eight spaces are put in on the left
+ because it by default is right justified. Colon percent minus 20s colon prints
+ colon hello comma world and then eight spaces and then colon. We've told it to
+ left justify so the eight spaces are added to fill it out to 20 spaces after
+ hello world. Colon percent 20 dot 10s colon gives us colon and then ten
+ blanks and then hello comma wor colon. Now in this case we've told it we really
+ only want ten characters from the string and so the the LD is truncated. Percent
+ minus 20 dot 10s colon colon hello comma wor and then ten spaces and it's left
+ justified so the ten spaces are at the end right before the colon. Colon percent
+ dot 10s colon colon hello comma wor colon. So now the overall field that's
+ printed is exactly ten characters and it is the leftmost ten characters. Warning
+ printf uses its first argument to decide how many arguments follow and what their
+ types are. It will get confused and you will get nonsense answers if there are
+ not arguments enough arguments or they are of the wrong type. As an aside
+ formatted output is difficult. The design of C printf was inspired by the earlier
+ format statement in Fortran and ALCOL. In order to compete with those
+ languages C needed to ship with solid support for formatted output. The
+ approach chosen by C percolated into C like languages. PHP and Java simply have
+ a function called printf that mimics most of the C formats. Python has evolved
+ its approach to formatted output over the years. An early initial solution had a
+ syntax that used percent to provide C like formatting. There was also a format
+ method on the string object. For example X equals 421.34 print open
+ paren double quote X is percent seven point two F double quote percent open
+ paren X comma close paren close paren. That uses the percent operator and sends
+ a tuple but the syntax of percent seven point two F is the same. Another option
+ is print open paren double quote X is open curly brace Y colon seven point two
+ F close curly brace double quote dot format open paren Y equals X close
+ paren close paren. This sends a set of key value pairs and it's a little clunky.
+ The latest and least clunky way to do it in modern Python is what we call f
+ strings and the code is print f double quote print open paren f double quote X
+ is open curly brace X colon seven point two F close curly brace double quote
+ close paren. But even after all this evolution much of this output formatting
+ still traces its design inspiration from the C printf capabilities back in 1978.
+ Formatted input scanf. The function scanf is the input analog of printf
+ providing many of the same conversion facilities but in the opposite direction.
+ Scanf open paren control comma arg one comma arg two etc. close paren. Scanf
+ reads characters from standard input interprets them according to the
+ format specified in control and stores the results in the remaining arguments.
+ The control argument is described below the other arguments each of which must
+ be a pointer indicate where the converting can corresponding converted
+ input should be stored. The control string usually contains conversion
+ specifications which are used to direct interpretation of input sequences. The
+ control string may contain blanks tabs or new lines we call these white space
+ characters which are ignored. Ordinary characters not percent which are
+ expected to match the next non-white character space character of the input
+ string. Conversion specifications consisting of the character percent an
+ optional assignment suppression character asterisk and an optional
+ number specifying the maximum field width and a conversion character. A
+ conversion specification directs the conversion of the next input field.
+ Normally the result is placed in the variable pointed to by the corresponding
+ argument. If assignment suppression is indicated by the asterisk character
+ however the input field is parsed but then simply skipped no assignment is
+ being made. An input field is defined as a string of non white space characters
+ extent it extends to either the next white space character or until the field
+ width if specified is exhausted. This implies that scanf will read across line
+ boundaries to find its input since new lines are white space. The conversion
+ character indicates the interpretation of the input field the corresponding
+ argument must be a pointer as required by the call by value semantics of C. The
+ following conversion characters are legal. D a decimal integer is expected on
+ input the corresponding argument should be an integer pointer. O an octal integer
+ with or without a leading zero is expected on input the corresponding
+ argument should be an integer pointer. X a hexadecimal integer with or without
+ the leading zero X is expected in the input. The corresponding argument should
+ be an integer pointer. H a short integer is expected in the input the
+ corresponding argument should be the point a pointer to a short integer. C a
+ single character is expected the corresponding argument should be a
+ character pointer the next input character is placed at the indicated
+ spot. The normal skip over white space characters is suppressed in this case. To
+ read the next non white space character use percent 1 S. S a character string is
+ expected the corresponding argument should be a character pointer pointing
+ to an array of characters large enough to accept the string and terminating
+ backslash zero which will be added. F a floating point number is expected the
+ corresponding argument should be a pointer to a float. The conversion
+ character E is a synonym for F. The input formats for floats is an optional sign a
+ string of numbers possibly containing a decimal point and an optional exponent
+ field containing an upper or lowercase e followed by possibly a signed integer.
+ The conversion character D O and X may be preceded by L the letter L to indicate
+ that a pointer to a long rather than int appears in the argument list.
+ Similarly the conversion characters E or F may be preceded by the letter L to
+ indicate that it's a pointer to a double rather than a float in the argument list.
+ For example the call int I float X char name open square bracket 50 close
+ square bracket close semicolon scan F open parentheses double quote percent D
+ space percent F space percent S double quote comma ampersand I comma ampersand
+ X comma name close parentheses semicolon with the input line 25 space 54 dot 32
+ E minus 1 space Thompson. We'll assign the value 25 to I the value 5.432 to X
+ and the string Thompson properly terminated with a set backslash zero to
+ name. The three input fields may be separated by as many blanks tabs and new
+ lines as desired. The call int I semicolon float X semicolon char name
+ open square bracket 50 close square bracket semicolon scan F double quote
+ percent 2 D space percent F space percent star D space percent 2 S double
+ quote comma ampersand I comma ampersand X comma name close parentheses with
+ input 5 6 7 8 9 space 0 1 2 3 space 4 5 a 7 2 we'll assign 56 to I 789.0 to X
+ skip over 0 1 2 3 and place the string 45 in name. The next call to any input
+ routine will begin searching at the letter A. In these two examples name is
+ a pointer and thus must not be preceded by an ampersand. As another example the
+ rudimentary calculator of chapter 4 can now be written with scan F to do the
+ input put conversion. This is example code on page 150 the textbook which you
+ can see at www.cc4e.com/code. Pound include STDIO dot H main open
+ paren closed paren open curly brace double sum comma V semicolon sum equals
+ zero while open paren scan F open paren double quote percent LF double quote
+ comma ampersand V closed parentheses not equal EOF closed parentheses print F
+ open parentheses double quote backslash T percent dot 2 F backslash N double
+ quote comma sum plus equals V closed parentheses semicolon closed curly
+ brace. Scan F stops when it's in when it exhausts its control string or
+ when some input fails to match the control specification. It returns as its
+ function residual value the number of successfully matched and assigned input
+ items. This can be used to decide how many input items were found. On end of
+ file EOF is returned. Note that this is different from zero which means that the
+ next input character does not match the first specification in the control
+ string. The next call to scan F resume resumes searching immediately after the
+ last character already returned. A final warning the arguments to scan F must be
+ pointers. By far the most common error is writing scan F open paren double quote
+ percent D percent comma N closed paren semicolon instead of scan F open paren
+ double quote percent D double quote comma ampersand N closed paren semicolon.
+ Section 7.5 in-memory format conversion. The functions scan F and print F have
+ siblings called S scan F and S print F which perform the corresponding
+ conversion but operate on a string instead of a file. The general format is
+ S print F open paren string comma control comma arg 1 comma arg 2 dot dot
+ dot closed paren. S scan F open paren string comma control comma arg 1 comma
+ arg 2 etc closed paren. S print F formats the arguments in arg 1 arg 2 etc
+ according to control as before but it places the result in a string instead of
+ on the standard output. Of course string had better be big enough to receive the
+ result. As an example if the name is a character array and N is an integer then
+ S print F open paren name comma double quote temp percent D double quote comma N closed
+ paren semicolon creates a string of the form temp NNN name where NNN is
+ the value for N. S scan F does the reverse conversion it scans the string
+ according to the format in control and pre places the results in arg 1 arg 2
+ etc. These arguments must be pointer. The call S scan F open paren name comma
+ double quote temp percent D double quote comma ampersand N closed parentheses
+ semicolon sets N to the value of the digits following T EMP in name. Section
+ 7.6 file access. As an aside the next two sections do a nice job of covering file
+ input and the notion of the standard error with simple sample code but the
+ authors are also making a subtle point about Unix and how the design of C makes
+ it easy to build Unix utilities. By the end of section 7.6 we see a 29 line
+ program that is pretty much a complete implementation of the core functionality
+ of the Unix cat command. Part of the philosophy of Unix was to build
+ commands that are each simple building blocks that can be composed using
+ standard input standard output redirection as well as pipes. These next
+ two sections are a gentle celebration of the design principles that underlie the
+ Unix operating system. Also while we're talking about the linkage between C and
+ Unix there is a Unix related Easter egg earlier in the chapter. See if you can
+ find it. Bonus points if you already noticed it. The programs written so far
+ have all read the standard input and written the standard output which we have
+ assumed are magically predefined for a program by the local operating system.
+ The next step in I/O is to write a program that accesses a file which is
+ not already connected to the program. One program that clearly illustrates the
+ need for such operations is cat which concatenates a set of name files onto
+ standard output. Cat is used for printing files on a terminal and is a
+ general-purpose input collector for programs which do not have the
+ capability of accessing files by name. For example the command cat x.c y.c
+ prints the contents of the files x.c and y.c on the standard output. The
+ question is how to arrange for the named files to be read that is how to connect
+ the external names that the user thinks of to the statements which
+ actually read the data. The rules are simple. Before it can be read or written
+ the file has to be opened by the standard library function fopen. Fopen
+ takes an external name like x.c or y.c does some housekeeping and negotiating
+ with the operating system some details of which do not need to concern us and
+ returns an internal name which then must be used for subsequent reads or rights
+ of the file. The internal names actually a pointer called the file pointer to a
+ structure which contains information about the file such as the location of
+ a buffer, the current character position in the buffer, whether the file is being
+ read or written and similar. Users don't need to know the details because part of
+ the standard IO definitions are obtained from stdio.h and it's a structure
+ definition called file. The only declaration needed for a file pointer is
+ exemplified by file star fopen open paren close paren comma star fp semical.
+ That says that fp is a pointer to a file and fopen returns a pointer to a file.
+ Note that file is a type name like int not a structure tag. It's implemented as
+ a typedef. Details on how all this works on the Unix system are given in chapter
+ eight. The actual call to fopen in a program is fp equals fopen open paren
+ name comma mode close paren semicolon. The first argument of fopen is the name
+ of the file as a character string. The second argument is the mode also a
+ character string which indicates how one intends to use the files. Allowable
+ modes are read r write w or append a. If you open a file which does not exist for
+ writing or appending it is created if possible. Opening an existing file for
+ writing causes the old constants to be discarded. Trying to read a file that
+ does not exist is an error and there may be other causes of error as well like
+ trying to read a file when you don't have permission. If there is any error fopen
+ will return the null pointer with a value of null which for convenience is
+ also defined in stdio.h. The next thing needed is a way to read or write the file
+ once it is open. There are several possibilities of which getc and putc
+ are the simplest. Getc returns the next character from a file. It needs the file
+ pointer to tell what file. Thus c equals getc open paren fp close paren places in
+ c the next character from the file referenced by fp and eof when it
+ reaches end of file. Putc is the inverse of getc. Putc open paren c comma fp
+ close paren puts the character c on the file fp and returns c. Like getchar and
+ putchar getc and putc may be macros instead of functions. When a program is
+ started three files are automatically opened and file pointers are provided
+ for them. These files are the standard input, the standard output, and the
+ standard error output. The corresponding file pointers are called stdin, stdout,
+ and stderr. Normally these are all connected to the terminal but
+ stdin and stdout may be redirected to files or pipes as described in section
+ 7.2. Getchar and putchar can be defined in terms of getc, putc, stdin, and
+ stdout as follows. #define getchar open paren close paren, getc open paren
+ stdin close paren, #define putchar open paren c close paren, putc open
+ paren c comma stdout close paren. For formatted input or output files the
+ function fscanf and fprintf may be used. These are identical to scanf and
+ printf. Save that the first argument is a file pointer that specifies the file to
+ be read or written. The second argument is the control
+ string. With these preliminaries out of the way we are now in a position to
+ write the program cat to concatenate files. The basic design is one that has
+ been found convenient for many programs. If there are command-like arguments they
+ are processed in order. If there are no arguments the standard input is
+ processed. This way the program can be used standalone or part of a larger
+ process. This example is on page 153 of the textbook and you can see it at
+ www.cc4e.com/code. #include stdio.h main open paren argc comma argv
+ close paren int argc semicolon char star argv open square bracket close
+ square bracket semicolon open curly brace file star fp comma star f open
+ open paren close paren semicolon. If open paren argc double equals one close
+ paren there is no standard there's no arguments so we're going to copy the
+ standard input. File copy open paren stdin close paren semicolon. Else while
+ open paren minus minus argc greater than zero close paren if open paren open
+ paren fp equals f open open paren star plus plus argv comma quote are quote
+ close paren close paren double equals null close paren open curly brace. Print
+ f open paren double quote cat colon can't open space percent s backslash n
+ double quote star comma star argv close paren semicolon break semicolon close
+ curly brace else open curly brace file copy open paren fp close paren semicolon
+ f close open paren fp close paren semicolon close curly brace or the if
+ then else and then close curly brace for the main. And now we have the file copy
+ function. We're going to open read all the contents of a file pointer and send
+ it to standard output. File copy open paren fp close paren file star fp
+ semicolon open curly brace int c semicolon while open paren open paren c
+ equals get c open paren fp close paren close paren not equal eof close paren
+ put c open paren c comma stdout close paren semicolon close curly brace. The
+ file pointers std in and std out are predefined in the IO library as the
+ standard input and the standard output. They may be used anywhere an object of
+ type file star can be. They are constants, however, not variables, so don't try to
+ assign to them. The function f close is the inverse of f open. It breaks the
+ connection between the file pointer and the external name that was established by
+ f open, freeing the file pointer for another file. Since most operating
+ systems have some limit on the number of simultaneously open files a program may
+ have, it's a good idea to free things when they're no longer needed, as we did
+ above in cat. There's also another reason for f close on an output file. It
+ flushes the buffer in which put c is collecting output. f close is called
+ automatically for each open file when a program terminates normally. Section 7.7
+ error handling stderr and exit. The treatment of errors in the previous
+ implementation of cat is not ideal. The trouble is that if one of the files
+ can't be accessed for some reason, the diagnostic is printed at the end of the
+ concatenated output. That is acceptable if the output is going to a terminal, but
+ it's really bad if it's going to a file or some other program via pipeline. To
+ handle this situation better, a second output file called stderr is assigned
+ to the program in the same way that stdin and stdout are. If at all possible,
+ output written on stderr appears on the user's terminal, even if the
+ standard output is redirected. Let's revise cat to write its error messages
+ onto the standard output file. This is really only a couple of lines of code
+ different between the example on page 153. This is the example on page 154 of
+ the textbook, which of course you can see at www.cc4e.com/code.
+ #include stdio.h, #include stdlib.h, main open paren argc comma argv close paren,
+ int argc semicolon, char star argv, open square bracket, close square
+ bracket, semicolon, open curly brace, file star fp, star f open, open paren, close
+ paren, semicolon, if open paren argc double equal one, close paren, here we
+ have no arguments, file copy, open paren stdin, close paren, semicolon, else, while
+ open paren minus minus argc greater than zero, close paren, if open paren open
+ paren, fp equals f open, open paren, star plus plus argv, comma, double quote r,
+ double quote, close paren, close paren, double equal null, close paren, open curly
+ brace, f printf, open paren stderr, comma, double quote, cat colon, can't open
+ percent s, backslash n, double quote, comma, star argv, close paren, semicolon.
+ Exit, open paren, one, close paren, semicolon, close curly brace, else, open
+ curly brace, file copy, open paren, fp, close paren, semicolon, file close, open
+ paren, fp, close paren, semicolon, close curly brace, to finish the if, and then
+ exit, open paren, zero, close paren, semicolon, close curly brace, to the
+ finish the main, and file copy is the same from the previous. So this
+ program signals errors two ways. The diagnostic output produced by fprintf
+ goes to stderr, so it finds its way to the user's terminal instead of
+ disappearing down a pipeline pipeline or into an output file. The program also
+ uses the standard library function exit, which terminates execution when it's
+ called. The argument of exit is available to whatever process called this one.
+ So the success or failure of the program can be tested by another program that
+ uses this one as a sub process. By convention, return value of zero signals
+ all as well, and various non-zero values signal abnormal situations. Exit calls
+ fclose for each open output file to flush any buffered output, then calls
+ a routine named underscore exit. The function underscore exit causes
+ immediate termination without any buffer flushing. Of course, it may be called
+ directly if desired. Section 7.8, line input and output. The standard
+ library provides a routine fget_s, which is quite similar to the get_line
+ function we've used throughout the book. The call fget_s, open paren, line,
+ comma, max line, comma, fp, close paren, reads the next input line, including the
+ new line, from the file fp into the character array line. At most, max line
+ minus 1 characters will be read. The resulting line is terminated with
+ backslash zero. Normally, fget_s returns line. On end of file, it returns null. Our
+ get_line returns line length and zero for end of file. For output, the function fput_s
+ writes a string, which need not contain a new line to a file. fput_s, open paren,
+ line, comma, fp, close paren. To show there's nothing magic about the
+ functions like fget_s and fput_s, here they are, copied directly from the
+ Unix standard IO library. This code example is on page 155 of the textbook,
+ which you can view at www.cc4e.com/code. char *fget_s, open paren, s, comma, n, comma,
+ iop, close paren, char *s, semicolon, int n, semicolon, register file *iop,
+ semicolon, open curly brace, register int c, semicolon, register char *cs, semicolon,
+ cs equals s, semicolon, while open paren minus minus n greater than zero, double
+ ampersand, open paren, c equals get c, open paren, iop, close paren, close paren, not
+ equal eof, close paren, if open paren, open paren, star, cs, plus, plus, equals c,
+ close paren, equal, equal, quote, backslash, and quote, close paren, break, semicolon,
+ star, cs equals, quote, backslash, zero, quote, semicolon, return, open paren, open
+ paren, c, double equals eof, and, cs, double equals s, close paren, question
+ mark, null, colon, s, close paren, semicolon, close curly brace. The function f
+ put s is as follows. f put s, open paren, s, comma, iop, close paren, register char
+ *s, register file *iop, semicolon, open curly brace, register int c, semicolon,
+ while open paren, c equals *s, plus, plus, close paren, put c, open paren, c, comma,
+ iop, close paren, semicolon, close curly brace. Section 7.9, some
+ miscellaneous functions. The standard library provides a variety of functions,
+ a few which stand out as especially useful. We've already mentioned the
+ string functions, strlen, strcpy, strcat, and strcomp. Here are some others.
+ Character class testing and conversion. Several macros perform character tests
+ and conversions. The function is alpha, open paren, c, close paren, returns
+ non-zero if c is alphabetic, zero if not. The function is upper, open paren, c,
+ close paren, returns non-zero if c is uppercase, zero if not. Is lower, open
+ paren, c, close paren, is non-zero if c is lowercase, zero if not. Is digit,
+ open paren, c, close paren, is non-zero if c is a digit, zero if not. Is space,
+ open paren, c, close paren, is non-zero if c is blank, tab or new line, zero if
+ not. To upper, open paren, c, close paren, converts c to uppercase. To lower,
+ open paren, c, close paren, converts c to lowercase. Those all worked on single
+ characters. ungetc. The standard library provides a rather restricted version of
+ the function ungetch, which we wrote in chapter 4. It's called ungetc. ungetc,
+ open paren, c, fp, close paren, pushes the character c back onto the file fp.
+ Only one character of pushback is allowed per file. ungetc may be used with any of
+ the input functions in macros like scanf, getc, or getchar. System call. The
+ function system, open paren, s, close paren, executes the command in the
+ character string s, then resumes the execution of the current program. The
+ contents of s depend strongly on the local operating system. As a trivial
+ example, on Unix, the line system, open paren, double quote, date, double quote,
+ close paren, semicolon, causes the date program to be run. It prints the time and
+ date of the day on Unix. Storage management. The function calloc is
+ rather like the alloc we have used in previous chapters. calloc, open paren, n,
+ comma, size of, open paren, object, close paren, close paren, returns a pointer to
+ enough space for n objects of the specified size or null if the request
+ cannot be satisfied. The storage is initialized to zero. The pointer has the
+ proper alignment for the object in question, but it should be cast to the
+ appropriate type, as in char, star, calloc, open paren, close paren, semicolon, int, star, ip, semicolon, ip equals open paren, int, star, close paren, calloc, open paren, n, comma, size of, open paren, int, close paren, close paren, semicolon. C free, open paren, p, close paren, free space, point to two by p.
+ Where p is originally obtained by a call to calloc. There are no restrictions on
+ the order in which space is freed, but it is a ghastly error to free something
+ not obtained by calling calloc. Chapter eight shows the implementation of a
+ storage allocator like calloc in which the allocated blocks may be freed in any
+ order. This work is based on the 1978 C programming book written by Brian W.
+ Kernighan and Dennis M. Ritchie. Their book is copyright all rights reserved by
+ AT&T, but is used in this work under fair use because of the book's historical
+ and scholarly significance, its lack of availability, and the lack of an
+ accessible version of the book. The book is augmented in places to help understand
+ its right place in a historical context amidst the major changes of the 1970s
+ and 1980s as computer science evolved from a hardware-first, vendor-centered
+ approach to a software-centered approach where portable operating systems and
+ applications written in C could run on any hardware. This is not the ideal book
+ to learn C programming because the 1978 edition does not reflect the modern C
+ language. Using an obsolete book gives us an opportunity to take students back in
+ time and understand how the C language was evolving as it laid the groundwork
+ for a future with portable applications.
+ [Music]

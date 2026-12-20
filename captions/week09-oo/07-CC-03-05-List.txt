@@ -1,0 +1,101 @@
+ So the next class that we're going to build in C is an emulation of what you would do if
+ you were building the Python list class in C. So let's just start by taking a look at sort of a
+ Python and C version of this thing. In Python we create a new list, then we append a whole string,
+ then we print it, then we have another string, then we print it, we have another string,
+ we print that, we ask how long is the list, we do an index, which is a positional lookup saying
+ where is the string Brian, then we say if Bob's in the list where's it, or we say we can't find Bob.
+ So we have to do an if then else and use in because otherwise we'd have to use a try catch
+ because if you do an index to a with a string that's not there in Python it's going to blow
+ up. So we can either do an if then else or we can do a try catch. It's sort of six in one, half a
+ dozen in the other. But in C we're going to effectively call pylist new to create a new list.
+ We're going to call pylist append and again remember all the time we're calling these things
+ that are like methods we're always putting the instance as the first parameter. In this case
+ LST is the instance. So we're going to append hello world, we're going to print it, we're going to
+ append append catchphrase, we're going to print it, we're going to append Brian, we're going to
+ print it, then we're going to look at the list, length of the list, then we're going to look up
+ Brian and we're going to look up Bob. And in this case I made it so that the index just gives us
+ back negative one to say I didn't find Bob so that I didn't have to try catch because it's like a
+ little bit more C-like. And then we do a pylist underscore del to clear up the memory. We are
+ about to switch from being the consumer of the list object to the builder of the list object.
+ And our job as the builder of list object is to dynamically allocate all the data that we need
+ to make this thing work. And so we don't get to see the details of that. All we know is there's
+ these functions that we can call and this structure that we can use and if we call the functions right
+ somebody else is going to deal with all of the dynamic memory that makes this work.
+ And you've done linked lists in previous assignments. So linked lists should not be
+ completely foreign to you but now we're taking an object-oriented approach to implementing a
+ linked list and hiding the implementation detail within the object which is an important part
+ of the object-oriented programming. So here's like some basic stuff and some of this should
+ start looking pretty familiar. We got a l node which is short for list node. We got a pointer
+ to a character string and then we have a pointer to the next one. So we call that one next by
+ convention. Next is not a keyword. Next is just a really common convention when we're making
+ linked lists and then we and that's just the node. So linked list is a list of nodes but then there's
+ kind of the list itself and that's what the structure pylist is and it's got a pointer to
+ the head and a pointer to the tail and just a counter. And so if we create the new list,
+ pylist new, we are going to allocate the the pylist object which is a pointer which is 8,
+ 2 pointer 16 and 4 should be 20 bytes and then we're going to that's what star p is going to be.
+ Then we're going to set the head to null and the tail to null to indicate that we have an empty
+ list. We're just we're not creating a list with things in it and set the count to zero and we're
+ done. So it's it's pretty straightforward. In some ways it is this list is easier in some ways than
+ the python string was. Now the destructor is a little trickier because we actually have to go
+ through the list and we have to free up all of the text areas not just the um not just the the
+ struct L nodes but we've also got the char star text that we've got to get rid of. So what we'll
+ see here is we're going to in the pylist del we're going to carefully start at the head
+ and then loop through and remember that a free curr has got to be the last thing we do with
+ curr. Once we say free curr for the that's the L nodes we got to do the free curr we're not supposed
+ to touch curr ever again. So you'll see I say free curr text which is the string that's pointed to
+ in the current node then I look up next and I I'm looking up next before I call free curr
+ because I'm not supposed to use curr afterwards. So I say next equals curr next give me the next
+ pointer before I wipe out curr I wipe out curr and then I say curr equals next and so I just I created
+ that next variable inside that function just to kind of get past the free curr so I didn't have
+ to say curr equals curr next after I called free curr and then loop goes through and it slowly but
+ surely cleans up all of the L nodes it might be zero there might be no L nodes and head will be
+ null at that point and while won't even run but you got to free the text then you got to know where
+ the next pointer is then you free the the current one and then you advance to the next pointer and
+ jump up to the while loop and then do the rest and then and only then afterwards do you free the self
+ which is the actual pylist object these structures tend to point to structures that tend to point to
+ structures and you got to when you're deling them when you're freeing them you got to free them from
+ the outside of the think of it as a tree you've got the leaves and the branches and then the trunk
+ and then the roots you gotta you gotta free them from the leaves inwards and so just be real careful
+ about this that's part of the reason that I give you so much sample code where I do the dell for
+ you because I just don't want it to mess up if we take a look at the step of freeing the dynamic
+ memory you're going to see that it's going to if we have a head and we have a tail here the first
+ thing it's going to do is it's going to to the L node that is the head and then it's going to the
+ first thing that's actually going to be freed is the text and then it's going to free the L node
+ then it's going to advance to the next L node which has is it's going to free the is then it's
+ going to free the fourth thing which is the second L node and then it's going to advance to the third
+ L node and then it's going to free the fun which is the fifth thing freed and then it's going to
+ free the last L node and it'll notice that next is is is null and so we're done when there's a
+ three node list and then the last thing we do is we free the the pi list itself so that the order
+ in which we free these things is really really important and you think of it as the leaves
+ outwards right the C is fun those are three strings that have been allocated
+ those have to be freed first before we free the L node that happens to point to them
+ so every little bit of order matters the one thing I want you to do in this one is I want
+ you to make the list output instead of it being dumped by you'll notice I called this one print
+ not dump and I want it to look exactly like Python's list output which means it's got an
+ open square brace it's got the strings in double quotes single quotes comma space in between them
+ etc and don't try to use string concatenation to do this because you're in C you're not in Python
+ you don't even know how long these strings are going to be what you need to do is you need to
+ cleverly write a loop that uses printf so think of this as you can only use printf don't use
+ the string because you don't have strings just use printf and remember that printf doesn't add
+ a new line unless you actually put the new line in so it's pretty easy to do printf open bracket
+ then printf single quote printf the string printf single quote printf comma etc etc so you gotta
+ it's about 10 lines of code and you know enjoy yourself I think you'll do a pretty good job of
+ this and you'll be impressed when you're all done and then you'll think oh I'm walking down
+ the path of Guido van Rossum because Guido van Rossum had to write exactly these lines of code
+ now he actually was probably using a string class which I just told you not to use because he didn't
+ want to uh he didn't want to call printf directly so he wanted to make it so you can convert to a
+ string but whatever you're walking the path that Guido van Rossum walked while he was building the
+ list object that's what I want you to do here's some more methods some are easier some are hard
+ len is really easy index is not too bad it's a for loop once you loop through you look for a value
+ and then you just return negative one if you don't find it you just return the position you
+ gotta kind of add to go 0 1 2 3 4 5 6 7 and return the 7 if you find it append is a bit tricky but
+ hey that was chapter 6 you should know how to do that you've actually by this point in chapter 6
+ you would have written one of these things so go consult your own code at that point and so here is
+ the ultimate test case of our list class you we're just going to mimic that python code we're going
+ to append a hello world string append a catchphrase string append a brian string print them all the
+ time we're going to print the length and we're going to do a index lookup for brian and bob and
+ then we're going to delete it we almost delete it because we're not in python so we're carefully
+ deleting it and other than the negative one for bob being 404 in the python because that was kind
+ of a joke um it is identical right we're really starting to build what looks like a python list
+ so up next it's pretty much you guessed it we did a string we did a list
+ yep it's a dictionary we're going to actually build a dictionary in our next bit

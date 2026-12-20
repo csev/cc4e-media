@@ -1,0 +1,1379 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+ Welcome to Chapter Four, Functions and Program Structure.
+
+00:00:04.000 --> 00:00:08.000
+ In this chapter, we're going to start digging a little deeper.
+
+00:00:08.000 --> 00:00:14.000
+ Part of the goal of this course is to get you to the point where we can talk about how things really work.
+
+00:00:14.000 --> 00:00:19.000
+ Eventually, in the next course, we'll even go down to hardware and architecture and gates.
+
+00:00:19.000 --> 00:00:24.000
+ And so it's time to start opening things up and looking at how things work.
+
+00:00:24.000 --> 00:00:26.000
+ And so this is a good time to do so.
+
+00:00:26.000 --> 00:00:31.000
+ And the big thing we're going to learn, among other things, is the concept of a stack.
+
+00:00:31.000 --> 00:00:38.000
+ How pass-by reference works, how pass-by value and pass-by reference work, a little bit about recursion.
+
+00:00:38.000 --> 00:00:43.000
+ Recursion is a thing that I worry about a lot.
+
+00:00:43.000 --> 00:00:45.000
+ Well, we'll get there.
+
+00:00:45.000 --> 00:00:48.000
+ And preprocessors. These are all things where we're really starting.
+
+00:00:48.000 --> 00:00:54.000
+ It's not so much about just how functions work, but how functions are implemented
+
+00:00:54.000 --> 00:00:57.000
+ and how that affects how they work.
+
+00:00:57.000 --> 00:01:03.000
+ So the first thing I want to talk to you about is a really nifty computer science concept called a stack.
+
+00:01:03.000 --> 00:01:11.000
+ A stack is a data structure that we use, and it has a couple of attributes.
+
+00:01:11.000 --> 00:01:18.000
+ The idea of a stack is we start with an empty stack, and we put things on the stack, and then we take things off.
+
+00:01:18.000 --> 00:01:22.000
+ We take them off, the last thing we put on is the first thing we get off.
+
+00:01:22.000 --> 00:01:27.000
+ They go up and they go down. You can push things onto them and take things off of them.
+
+00:01:27.000 --> 00:01:30.000
+ We can approximate this with a Python list.
+
+00:01:30.000 --> 00:01:35.000
+ So we start with an empty list, we append the string 1 to it, and the stack has a 1 on it.
+
+00:01:35.000 --> 00:01:38.000
+ It's kind of growing up from the bottom, and it's going to shrink from the top.
+
+00:01:38.000 --> 00:01:43.000
+ And then we append a 2 to it, and then our stack is now 1 and 2.
+
+00:01:43.000 --> 00:01:47.000
+ So the bottom thing in the stack is 1, and the top one is 2.
+
+00:01:47.000 --> 00:01:51.000
+ And then we append a 3 to it, and we have 1, 2, 3 on the stack.
+
+00:01:51.000 --> 00:01:52.000
+ At that point, we pop.
+
+00:01:52.000 --> 00:01:57.000
+ Pop says, "Give me the most recent pushed thing," and then take it off.
+
+00:01:57.000 --> 00:02:01.000
+ So we pop off 3, and the stack remains with 1 and 2.
+
+00:02:01.000 --> 00:02:06.000
+ Again, this is also known as a last in, first out, or LIFO queue.
+
+00:02:06.000 --> 00:02:10.000
+ Queue is like a line of things, and so the last thing in is the first thing you got out.
+
+00:02:10.000 --> 00:02:16.000
+ So that's a stack, and we're going to use stacks in function calls.
+
+00:02:16.000 --> 00:02:20.000
+ So historically, when we talk about call by value and call by reference,
+
+00:02:20.000 --> 00:02:24.000
+ we basically say that call by value means that somehow this value,
+
+00:02:24.000 --> 00:02:31.000
+ like in the main program MA with a value 42, ends up being copied into the function.
+
+00:02:31.000 --> 00:02:36.000
+ And the parameter OP has got a copy of the 42.
+
+00:02:36.000 --> 00:02:40.000
+ It's not the original MA, it's the copy of 42.
+
+00:02:40.000 --> 00:02:45.000
+ So 42 gets passed in the function 1, and OP is a copy of 42.
+
+00:02:45.000 --> 00:02:51.000
+ Inside the function, we can subtract 10 from it, and then we can see that.
+
+00:02:51.000 --> 00:02:55.000
+ But then when we get back in the main function, we see that MA has been unchanged.
+
+00:02:55.000 --> 00:02:58.000
+ It's like, oh, we built a little wall around the function,
+
+00:02:58.000 --> 00:03:00.000
+ and nothing inside the function happens.
+
+00:03:00.000 --> 00:03:02.000
+ The outside world is unaffected by it.
+
+00:03:02.000 --> 00:03:06.000
+ And that's a great oversimplification of call by value.
+
+00:03:06.000 --> 00:03:09.000
+ Of course, call by reference means the stuff you do in this function
+
+00:03:09.000 --> 00:03:11.000
+ can affect outside the function.
+
+00:03:11.000 --> 00:03:16.000
+ But let's talk a little bit about how a stack is used to accomplish this.
+
+00:03:16.000 --> 00:03:19.000
+ So just to use some terminology,
+
+00:03:19.000 --> 00:03:24.000
+ C calls these variables that are allocated inside the function
+
+00:03:24.000 --> 00:03:28.000
+ before the function starts as the automatic variables.
+
+00:03:28.000 --> 00:03:34.000
+ And frankly, int MA equals 42 in main is an automatic variable inside the main,
+
+00:03:34.000 --> 00:03:37.000
+ because main is a function inside a C program
+
+00:03:37.000 --> 00:03:40.000
+ that happens to be the one that starts everything out.
+
+00:03:40.000 --> 00:03:43.000
+ So if we get to the point where it says int MA equals 42,
+
+00:03:43.000 --> 00:03:49.000
+ and then it prints MA being 42, at that point on the stack,
+
+00:03:49.000 --> 00:03:54.000
+ the C runtime is allocated one integer, and we've assigned 42 to it.
+
+00:03:54.000 --> 00:03:58.000
+ So that's what the stack looks like at that first print statement in main.
+
+00:03:58.000 --> 00:04:02.000
+ Then we call the function 1 and pass MA in.
+
+00:04:02.000 --> 00:04:09.000
+ And this is where the C runtime library kind of before everything starts out
+
+00:04:09.000 --> 00:04:13.000
+ in function 1, it allocates what's called a stack frame.
+
+00:04:13.000 --> 00:04:18.000
+ And a stack frame includes the parameters OP
+
+00:04:18.000 --> 00:04:22.000
+ and the automatic variables that are inside of that function.
+
+00:04:22.000 --> 00:04:25.000
+ And so in this case, we're going to get two variables.
+
+00:04:25.000 --> 00:04:29.000
+ We're going to get OP as an integer and TN as an integer.
+
+00:04:29.000 --> 00:04:36.000
+ And before the program starts up, the value 42 is copied from MA into OP.
+
+00:04:36.000 --> 00:04:41.000
+ And so the stack frame is the context in which that function operates.
+
+00:04:41.000 --> 00:04:44.000
+ So when it first starts, you see that OP has 42.
+
+00:04:44.000 --> 00:04:47.000
+ You also see we have two copies of the number 42.
+
+00:04:47.000 --> 00:04:55.000
+ And we have a parameter OP, and then we have the automatic variable, the TN.
+
+00:04:55.000 --> 00:04:59.000
+ Then the next line runs.
+
+00:04:59.000 --> 00:05:03.000
+ And at that point, OP is changed. OP equals OP minus TN.
+
+00:05:03.000 --> 00:05:09.000
+ And so OP becomes 32, but you'll notice that on the stack, beyond the stack frame,
+
+00:05:09.000 --> 00:05:13.000
+ the stack frame is our current execution of the function 1.
+
+00:05:13.000 --> 00:05:15.000
+ Beyond the stack frame, the 42 is still there.
+
+00:05:15.000 --> 00:05:18.000
+ We can't see it. We're in the function right now.
+
+00:05:18.000 --> 00:05:20.000
+ And we're only seeing the top part of the stack.
+
+00:05:20.000 --> 00:05:23.000
+ We're not seeing the part of the stack that belongs to the main program.
+
+00:05:23.000 --> 00:05:25.000
+ So that's where it prints out 32.
+
+00:05:25.000 --> 00:05:30.000
+ So 32 in the function says OP is 32, and that's fine.
+
+00:05:30.000 --> 00:05:35.000
+ And then we return, and that's when the C Runtime removes the stack frame,
+
+00:05:35.000 --> 00:05:37.000
+ pops those things off the stack.
+
+00:05:37.000 --> 00:05:42.000
+ It remembers how much it put on, and it pops all the stuff off the stack that it put on.
+
+00:05:42.000 --> 00:05:47.000
+ And then it basically comes back into MA, and the stack frame for the main program
+
+00:05:47.000 --> 00:05:51.000
+ has one variable in it, and it's MA, and it has 42.
+
+00:05:51.000 --> 00:05:54.000
+ And that's because 1 operated in its stack frame,
+
+00:05:54.000 --> 00:05:58.000
+ and now the main program is back to operating in the same stack frame.
+
+00:05:58.000 --> 00:06:03.000
+ You can almost think of this as like 1 never happened, right?
+
+00:06:03.000 --> 00:06:06.000
+ From main's perspective, it had some variables.
+
+00:06:06.000 --> 00:06:09.000
+ 1 ran, and a stack frame was created.
+
+00:06:09.000 --> 00:06:12.000
+ Some of the main data was copied into the 1 stack frame.
+
+00:06:12.000 --> 00:06:16.000
+ 1 operated in its stack frame, and then the stack frame went away
+
+00:06:16.000 --> 00:06:20.000
+ right at the moment that 1 returned.
+
+00:06:20.000 --> 00:06:22.000
+ And the return value ends up in the stack frame, too.
+
+00:06:22.000 --> 00:06:26.000
+ I just haven't shown you that, and these don't send return value.
+
+00:06:26.000 --> 00:06:29.000
+ So the return value comes back from the stack frame.
+
+00:06:29.000 --> 00:06:34.000
+ But you can see how main started with a stack with 1 variable on it,
+
+00:06:34.000 --> 00:06:39.000
+ and then 1 ran, and all that stuff happened, and then it kind of was undone.
+
+00:06:39.000 --> 00:06:42.000
+ And that's where the changed variable just kind of went away.
+
+00:06:42.000 --> 00:06:45.000
+ And so the stack, it's as if nothing ever happened, except it went up,
+
+00:06:45.000 --> 00:06:48.000
+ and then it went back down.
+
+00:06:48.000 --> 00:06:51.000
+ Now, one thing we notice, and in Python we see this, too,
+
+00:06:51.000 --> 00:06:55.000
+ where you say everything is called by value, which implies a copy.
+
+00:06:55.000 --> 00:07:00.000
+ Except for things like certain objects and calling methods and objects.
+
+00:07:00.000 --> 00:07:05.000
+ But if you look at, say, this function zap, and we pass in x,
+
+00:07:05.000 --> 00:07:11.000
+ and x starts out as original, and then it calls the zap function,
+
+00:07:11.000 --> 00:07:13.000
+ and it passes in, and it's got the original.
+
+00:07:13.000 --> 00:07:19.000
+ Then it gets changed inside the zap function, and that change prints out.
+
+00:07:19.000 --> 00:07:23.000
+ But then when it comes back, it is back to the original.
+
+00:07:23.000 --> 00:07:26.000
+ So x is back to the original in the main code.
+
+00:07:26.000 --> 00:07:28.000
+ And you might say, "Oh, that looks right."
+
+00:07:28.000 --> 00:07:32.000
+ And that's actually quite intuitive in that Python has made it so a call
+
+00:07:32.000 --> 00:07:38.000
+ by value to the zap function happened.
+
+00:07:38.000 --> 00:07:42.000
+ Meaning that nothing changed outside of the zap function,
+
+00:07:42.000 --> 00:07:45.000
+ and it was a call by value, not a call by reference.
+
+00:07:45.000 --> 00:07:48.000
+ Now, I'm not going to go into it, at least not right now,
+
+00:07:48.000 --> 00:07:50.000
+ talking about why that really worked.
+
+00:07:50.000 --> 00:07:52.000
+ And it's less about call by value and call by reference,
+
+00:07:52.000 --> 00:07:57.000
+ and more about the fact that y is really a pointer to an object.
+
+00:07:57.000 --> 00:08:00.000
+ And when y equals changed executes inside of zap,
+
+00:08:00.000 --> 00:08:03.000
+ the object pointer, it points to a different object,
+
+00:08:03.000 --> 00:08:05.000
+ but x never changed.
+
+00:08:05.000 --> 00:08:08.000
+ And so Python has a slightly different runtime,
+
+00:08:08.000 --> 00:08:15.000
+ but it leads to this notion that seems like a string variable in Python
+
+00:08:15.000 --> 00:08:17.000
+ is call by value.
+
+00:08:17.000 --> 00:08:23.000
+ Now, if we look at the similar but quite different code inside of C,
+
+00:08:23.000 --> 00:08:28.000
+ we see the main has a character array x of unknown length,
+
+00:08:28.000 --> 00:08:31.000
+ which is original, and that just unknown length
+
+00:08:31.000 --> 00:08:36.000
+ means that it looks like eight characters plus a backslash zero,
+
+00:08:36.000 --> 00:08:38.000
+ which is nine characters.
+
+00:08:38.000 --> 00:08:40.000
+ And it prints out kind of like a string.
+
+00:08:40.000 --> 00:08:42.000
+ It's a character array with a terminator.
+
+00:08:42.000 --> 00:08:47.000
+ And then we call zap, pass x in.
+
+00:08:47.000 --> 00:08:53.000
+ And then inside of zap, zap takes a character array as its parameter,
+
+00:08:53.000 --> 00:08:55.000
+ and it can print out the word original when it starts,
+
+00:08:55.000 --> 00:08:59.000
+ and then it copies changed into it.
+
+00:08:59.000 --> 00:09:04.000
+ And then it says at the end, y is at the end is changed.
+
+00:09:04.000 --> 00:09:08.000
+ But then we come back, and back in the main program, it got changed.
+
+00:09:08.000 --> 00:09:13.000
+ So does that mean it was called by reference or what?
+
+00:09:13.000 --> 00:09:18.000
+ And the answer is sort of, and this is where it kind of helps.
+
+00:09:18.000 --> 00:09:27.000
+ So it turns out that when you are passing an array into a function in C,
+
+00:09:27.000 --> 00:09:30.000
+ you're not actually passing the contents of the array.
+
+00:09:30.000 --> 00:09:33.000
+ So most of the time, we think of that 42 being copied if it's an integer.
+
+00:09:33.000 --> 00:09:37.000
+ If it's just like a scalar thing like a float or an int or a char or something,
+
+00:09:37.000 --> 00:09:39.000
+ that's being copied.
+
+00:09:39.000 --> 00:09:41.000
+ But when you have an array, that could be gigantic.
+
+00:09:41.000 --> 00:09:44.000
+ So it doesn't actually copy in the whole array.
+
+00:09:44.000 --> 00:09:49.000
+ So when x is being passed into zap and being received as y,
+
+00:09:49.000 --> 00:09:52.000
+ we're not actually passing the string,
+
+00:09:52.000 --> 00:09:54.000
+ because that could be a million characters for all we know.
+
+00:09:54.000 --> 00:09:59.000
+ So it's not like it makes an extra copy of a million characters.
+
+00:09:59.000 --> 00:10:04.000
+ What it's doing is it's passing in the address of the start of the string,
+
+00:10:04.000 --> 00:10:07.000
+ not on the stack, but somewhere else.
+
+00:10:07.000 --> 00:10:09.000
+ It actually could be on the stack somewhere,
+
+00:10:09.000 --> 00:10:15.000
+ but it's not in the stack frame and the word original is not copied into the stack frame.
+
+00:10:15.000 --> 00:10:19.000
+ The stack frame only includes a pointer or the address.
+
+00:10:19.000 --> 00:10:25.000
+ x is the address of the letter o, and then y is also the address of the letter o,
+
+00:10:25.000 --> 00:10:30.000
+ which means when we're calling strcopy, we are overwriting those characters.
+
+00:10:30.000 --> 00:10:35.000
+ Oh, and by the way, I carefully made sure that the string changed was shorter than the string original,
+
+00:10:35.000 --> 00:10:42.000
+ or my program could have blown up, because this is C and arrays don't get bigger.
+
+00:10:42.000 --> 00:10:46.000
+ Python strings get bigger, but arrays don't.
+
+00:10:46.000 --> 00:10:50.000
+ In a couple more lectures, we will build a data structure where it's like a Python string,
+
+00:10:50.000 --> 00:10:55.000
+ and we can add to it, and you'll see that the code is very complex.
+
+00:10:55.000 --> 00:10:59.000
+ A character array is very simple.
+
+00:10:59.000 --> 00:11:05.000
+ And so, it's not exactly a pass by reference.
+
+00:11:05.000 --> 00:11:10.000
+ It is a pass by location, and if you happen to misuse that location,
+
+00:11:10.000 --> 00:11:13.000
+ meaning you write to that location, you write to location.
+
+00:11:13.000 --> 00:11:15.000
+ Now, this might have been in like read-only memory something.
+
+00:11:15.000 --> 00:11:19.000
+ Your program might have blown up, so you better be sure what you're doing
+
+00:11:19.000 --> 00:11:23.000
+ when you start messing inside of a function with an array that's been passed to you.
+
+00:11:23.000 --> 00:11:25.000
+ Now, sometimes you're supposed to.
+
+00:11:25.000 --> 00:11:28.000
+ Sometimes we tell you to write that.
+
+00:11:28.000 --> 00:11:32.000
+ Another thing that you're going to see in this is the reference to register variables.
+
+00:11:32.000 --> 00:11:36.000
+ This is another rather historical notion, and in my opinion,
+
+00:11:36.000 --> 00:11:42.000
+ it really had to do with convincing really skilled assembly language programmers
+
+00:11:42.000 --> 00:11:45.000
+ that they could get the same performance out of C
+
+00:11:45.000 --> 00:11:48.000
+ that they were used to getting inside assembly language.
+
+00:11:48.000 --> 00:11:50.000
+ And so, what are registers?
+
+00:11:50.000 --> 00:11:54.000
+ Well, when you have a central processing unit and you have memory,
+
+00:11:54.000 --> 00:11:57.000
+ the data lives in the memory and the registers live in the central processing unit,
+
+00:11:57.000 --> 00:12:01.000
+ and depending on the speed of things, a register might be, you know,
+
+00:12:01.000 --> 00:12:04.000
+ 40 times faster than regular memory.
+
+00:12:04.000 --> 00:12:08.000
+ And so, if you could keep a variable like i in a loop,
+
+00:12:08.000 --> 00:12:11.000
+ you could keep that in a register that's faster.
+
+00:12:11.000 --> 00:12:14.000
+ And so, what we can do with saying register int x is say,
+
+00:12:14.000 --> 00:12:18.000
+ hey, by the way, next few lines, x is a really important variable,
+
+00:12:18.000 --> 00:12:20.000
+ and I expect to use it a lot.
+
+00:12:20.000 --> 00:12:24.000
+ So, if you can possibly not store this in memory, please do so.
+
+00:12:24.000 --> 00:12:27.000
+ And that's why the only kind of weird thing about the register
+
+00:12:27.000 --> 00:12:31.000
+ is you can't get the memory address of a register variable.
+
+00:12:31.000 --> 00:12:36.000
+ Now, in modern compilers, we have runtime optimizers that are miraculous.
+
+00:12:36.000 --> 00:12:39.000
+ I mean, they border on--even the simplest of runtime optimizers
+
+00:12:39.000 --> 00:12:42.000
+ that speed the code up at runtime are miraculous,
+
+00:12:42.000 --> 00:12:48.000
+ and saying this is a register or that's a register might actually confuse things.
+
+00:12:48.000 --> 00:12:53.000
+ So, all the register does is, hey, I am never going to ask you the address of this variable,
+
+00:12:53.000 --> 00:12:56.000
+ so don't bother putting it in memory if you don't feel like it, okay?
+
+00:12:56.000 --> 00:13:03.000
+ And so, it's probably--but I also think it's kind of fascinating and fun to think about this,
+
+00:13:03.000 --> 00:13:08.000
+ think about how early C developers were so deeply connected
+
+00:13:08.000 --> 00:13:13.000
+ to their assembly language that is at the runtime.
+
+00:13:13.000 --> 00:13:17.000
+ Recursion, recursion, recursion, recursion.
+
+00:13:17.000 --> 00:13:19.000
+ When a function calls itself, it's called recursion.
+
+00:13:19.000 --> 00:13:22.000
+ It's a powerful, it's a beautiful concept.
+
+00:13:22.000 --> 00:13:26.000
+ There is places when if you're given a tree-like structure,
+
+00:13:26.000 --> 00:13:30.000
+ like you parse some XML or something and you're reading through the XML,
+
+00:13:30.000 --> 00:13:34.000
+ recursion is such a pretty way to write code.
+
+00:13:34.000 --> 00:13:40.000
+ I'm about to show you a very simple recursion example that are two things.
+
+00:13:40.000 --> 00:13:44.000
+ First, they're really inefficient and silly uses of recursion,
+
+00:13:44.000 --> 00:13:48.000
+ and they mislead you as to why you should use recursion.
+
+00:13:48.000 --> 00:13:51.000
+ And they misleadingly kind of tell you that, like, recursion is great.
+
+00:13:51.000 --> 00:13:55.000
+ Let's use it for something it is not well used for.
+
+00:13:55.000 --> 00:14:02.000
+ So, really, in this section, I'm not trying to show you what recursion is used for well.
+
+00:14:02.000 --> 00:14:08.000
+ I'm more interested in giving you a really artificial synthetic example
+
+00:14:08.000 --> 00:14:15.000
+ to show how the call stack works and how recursion works with the call stack.
+
+00:14:15.000 --> 00:14:22.000
+ So, here we have, I mean, some tortured code. It is not pretty code.
+
+00:14:22.000 --> 00:14:30.000
+ This is a, I'm writing code that if given a number like 3, adds up 1 plus 2 plus 3.
+
+00:14:30.000 --> 00:14:32.000
+ Okay? And gives me 6.
+
+00:14:32.000 --> 00:14:34.000
+ There are so many ways to do this.
+
+00:14:34.000 --> 00:14:37.000
+ There's even a closed form solution that doesn't even require a loop.
+
+00:14:37.000 --> 00:14:39.000
+ That's called algebra.
+
+00:14:39.000 --> 00:14:42.000
+ But we're going to use recursion.
+
+00:14:42.000 --> 00:14:47.000
+ So, if you look at the int main, I'm going to say sum up 3.
+
+00:14:47.000 --> 00:14:50.000
+ That means sum up things 1, 2, 3.
+
+00:14:50.000 --> 00:14:53.000
+ So, sum up is being called from main, and then I've got the return value.
+
+00:14:53.000 --> 00:14:54.000
+ And I say sup.
+
+00:14:54.000 --> 00:14:58.000
+ And you'll notice in the printout that sup is the very last thing that comes out.
+
+00:14:58.000 --> 00:15:05.000
+ And so, if you walk through sum up, you see that there is a parameter called above
+
+00:15:05.000 --> 00:15:09.000
+ that's coming, I call that above because it's coming from whoever's calling us.
+
+00:15:09.000 --> 00:15:13.000
+ There's a parameter below which is we're going to compute a value and send it down
+
+00:15:13.000 --> 00:15:15.000
+ to the next copy of ourselves down.
+
+00:15:15.000 --> 00:15:21.000
+ And then sum is the sum of the above value and the sum of the below values.
+
+00:15:21.000 --> 00:15:27.000
+ And then repval is, I mean, actually sum is just coming back from the call to ourselves.
+
+00:15:27.000 --> 00:15:30.000
+ And then repval is adding those two things together.
+
+00:15:30.000 --> 00:15:34.000
+ And I do this in exceedingly slow motion with print statements everywhere
+
+00:15:34.000 --> 00:15:36.000
+ that just makes this look ugly.
+
+00:15:36.000 --> 00:15:40.000
+ So, really the only thing that matters is where it says sum equals sum up below.
+
+00:15:40.000 --> 00:15:44.000
+ And what we're doing is we're calling the same function again.
+
+00:15:44.000 --> 00:15:50.000
+ So, if you look in main and you see the sum up call, that is going to create a stack frame.
+
+00:15:50.000 --> 00:15:54.000
+ And in that stack frame, it's going to have whatever the 3 number is.
+
+00:15:54.000 --> 00:15:57.000
+ We're going to make an above variable, copy 3 into the above variable,
+
+00:15:57.000 --> 00:16:00.000
+ and allocate it below sum and repval.
+
+00:16:00.000 --> 00:16:03.000
+ So, our stack frame is going to have four integers on it.
+
+00:16:03.000 --> 00:16:06.000
+ And then the function starts working.
+
+00:16:06.000 --> 00:16:11.000
+ And the way the recursion works is there's always got to be a time at which it stops.
+
+00:16:11.000 --> 00:16:13.000
+ This is kind of like going down, down, down.
+
+00:16:13.000 --> 00:16:15.000
+ And it has to work its way back up.
+
+00:16:15.000 --> 00:16:17.000
+ If it goes down forever, that's called a stack overflow.
+
+00:16:17.000 --> 00:16:20.000
+ And then your computer runs out of memory and your application blows up.
+
+00:16:20.000 --> 00:16:26.000
+ So, you have to have a time at which the stack algorithm stops.
+
+00:16:26.000 --> 00:16:31.000
+ So, what we're saying is if we're being told to sum up one or less,
+
+00:16:31.000 --> 00:16:33.000
+ well, we define the sum of that as 1.
+
+00:16:33.000 --> 00:16:36.000
+ So, we just return the sum of everything up to 1 as 1.
+
+00:16:36.000 --> 00:16:39.000
+ And that's our way of stopping the recursion at the bottom.
+
+00:16:39.000 --> 00:16:42.000
+ And then what we do is we take below and we subtract 1 from it.
+
+00:16:42.000 --> 00:16:45.000
+ So, if we're being called with 3, below becomes 2.
+
+00:16:45.000 --> 00:16:47.000
+ And so, you see that over in the lower stack frame.
+
+00:16:47.000 --> 00:16:50.000
+ Below is 2, right?
+
+00:16:50.000 --> 00:16:55.000
+ Below is 2 and we're about to go down deeper into the call tree.
+
+00:16:55.000 --> 00:17:00.000
+ And so, we're going to call sum equals sum up below.
+
+00:17:00.000 --> 00:17:04.000
+ So, what happens now is we're passing 2 in to another stack frame.
+
+00:17:04.000 --> 00:17:07.000
+ And so, there's not really another copy of the code,
+
+00:17:07.000 --> 00:17:09.000
+ but there's another stack frame.
+
+00:17:09.000 --> 00:17:13.000
+ And so, now we're calling sum up with 2 as the parameter.
+
+00:17:13.000 --> 00:17:14.000
+ That's our below.
+
+00:17:14.000 --> 00:17:16.000
+ But then we see the stack frame.
+
+00:17:16.000 --> 00:17:19.000
+ And now this is the stack frame that's kind of on the left-hand side there.
+
+00:17:19.000 --> 00:17:22.000
+ Above in this stack frame is 2.
+
+00:17:22.000 --> 00:17:26.000
+ And then execution begins and we subtract 1 from below.
+
+00:17:26.000 --> 00:17:29.000
+ Well, above is not less than 1.
+
+00:17:29.000 --> 00:17:35.000
+ We subtract 1 and below becomes 1 because it's 2 minus 1.
+
+00:17:35.000 --> 00:17:36.000
+ And we're going to go down.
+
+00:17:36.000 --> 00:17:41.000
+ So, it says down 1, which means it's going to again say sum equals sum up below.
+
+00:17:41.000 --> 00:17:44.000
+ And below in this case is 1.
+
+00:17:44.000 --> 00:17:47.000
+ And so, it makes another stack frame.
+
+00:17:47.000 --> 00:17:51.000
+ So, we're actually--there's a maximum of like 3 calls here
+
+00:17:51.000 --> 00:17:53.000
+ and then it's going to work its way out.
+
+00:17:53.000 --> 00:17:58.000
+ So, then it calls another stack frame that's not shown on the right-hand side.
+
+00:17:58.000 --> 00:18:02.000
+ And then it runs with 1 as above and then above is less than or equal to 1.
+
+00:18:02.000 --> 00:18:05.000
+ So, it returns 1 and that's why it says in 1.
+
+00:18:05.000 --> 00:18:09.000
+ And it doesn't say anything because then it's returned and it returned the value 1.
+
+00:18:09.000 --> 00:18:13.000
+ So, now the third stack frame comes off.
+
+00:18:13.000 --> 00:18:18.000
+ And now we're in the other stack frame and sum is what the return value of the sum up call was.
+
+00:18:18.000 --> 00:18:20.000
+ So, it says back 1.
+
+00:18:20.000 --> 00:18:22.000
+ And then it says above.
+
+00:18:22.000 --> 00:18:25.000
+ Now we're in the stack frame that's on the right-hand side.
+
+00:18:25.000 --> 00:18:28.000
+ So, sum is 1, below is 1, above is 2.
+
+00:18:28.000 --> 00:18:33.000
+ And so, we compute retval which is 1 plus 2 and that's 3.
+
+00:18:33.000 --> 00:18:36.000
+ And we print that out and that's kind of where we're indicating.
+
+00:18:36.000 --> 00:18:40.000
+ And then we return the 3, right?
+
+00:18:40.000 --> 00:18:43.000
+ And then it returns retval and it runs some more.
+
+00:18:43.000 --> 00:18:45.000
+ It gets 3 back.
+
+00:18:45.000 --> 00:18:51.000
+ Then it adds the 3 to it and returns one more time and the stack all pops up.
+
+00:18:51.000 --> 00:18:54.000
+ And eventually you get 6.
+
+00:18:54.000 --> 00:19:01.000
+ This is a--I mean, you can look at this as long as you like.
+
+00:19:01.000 --> 00:19:08.000
+ This code is like a foolish way to make this calculation like most artificial recursion examples.
+
+00:19:08.000 --> 00:19:11.000
+ The key thing here is just think about the stack frame, right?
+
+00:19:11.000 --> 00:19:14.000
+ Every time you call in, another stack frame happens.
+
+00:19:14.000 --> 00:19:16.000
+ Call in, stack frame happens.
+
+00:19:16.000 --> 00:19:19.000
+ And then when the return value happens, it goes back to that stack frame.
+
+00:19:19.000 --> 00:19:23.000
+ So, the stack frame is a way of pausing execution at the moment.
+
+00:19:23.000 --> 00:19:25.000
+ Create a new stack frame, execute in that stack frame.
+
+00:19:25.000 --> 00:19:28.000
+ And if you need to, have a yet another stack frame.
+
+00:19:28.000 --> 00:19:32.000
+ And so, this idea of creating a stack frame with the parameters and automatic variables
+
+00:19:32.000 --> 00:19:36.000
+ each time you call a function, copying the parameters into that stack frame,
+
+00:19:36.000 --> 00:19:38.000
+ and then executing the function in that stack frame.
+
+00:19:38.000 --> 00:19:41.000
+ We're not making extra copies of the function.
+
+00:19:41.000 --> 00:19:45.000
+ We are just creating a new stack frame.
+
+00:19:45.000 --> 00:19:50.000
+ That's what the essence of recursion is, is the fact that you have a stack
+
+00:19:50.000 --> 00:19:52.000
+ and each call makes a stack frame.
+
+00:19:52.000 --> 00:19:56.000
+ And if you recursively call again, you just make another stack frame.
+
+00:19:56.000 --> 00:20:01.000
+ And so, it's almost easier in my mind to think through how stack frames work
+
+00:20:01.000 --> 00:20:05.000
+ than it is to think through how recursive code works.
+
+00:20:05.000 --> 00:20:08.000
+ Now, I want to talk a little bit about the C preprocessor.
+
+00:20:08.000 --> 00:20:11.000
+ It's the last thing in this chapter.
+
+00:20:11.000 --> 00:20:14.000
+ And it's in some ways orthogonal to functions and program structure.
+
+00:20:14.000 --> 00:20:17.000
+ I mean, it is part of program structure.
+
+00:20:17.000 --> 00:20:22.000
+ And so, I've talked a lot about how wonderfully the C compiler
+
+00:20:22.000 --> 00:20:29.000
+ and eventually Unix solve so many problems of software source code portability.
+
+00:20:29.000 --> 00:20:36.000
+ And things like endianess and character arrays and masking and shifting
+
+00:20:36.000 --> 00:20:38.000
+ not being necessary, those were awesome.
+
+00:20:38.000 --> 00:20:43.000
+ But the problem was is that C has always operated in an environment.
+
+00:20:43.000 --> 00:20:50.000
+ The language has changed. In the early days, it wasn't standardized.
+
+00:20:50.000 --> 00:20:53.000
+ By '84, it got standardized. ANSI C came out.
+
+00:20:53.000 --> 00:20:56.000
+ A lot of people used it outside its original creation.
+
+00:20:56.000 --> 00:21:00.000
+ And so, a lot of things got fixed in the first decade of C's use.
+
+00:21:00.000 --> 00:21:02.000
+ The language evolved a lot.
+
+00:21:02.000 --> 00:21:04.000
+ The language kept evolving.
+
+00:21:04.000 --> 00:21:07.000
+ And a lot of the things that would make it evolve are things like
+
+00:21:07.000 --> 00:21:11.000
+ integers went from 32 bits in some situations to 64 bits.
+
+00:21:11.000 --> 00:21:14.000
+ And then you have to say, well, what is a long?
+
+00:21:14.000 --> 00:21:16.000
+ Is long 64 or long 32?
+
+00:21:16.000 --> 00:21:20.000
+ Because it started with int being 16 bits and long being 32
+
+00:21:20.000 --> 00:21:22.000
+ and then long was 64.
+
+00:21:22.000 --> 00:21:25.000
+ Well, for a while then ints were 32 and longs were 32
+
+00:21:25.000 --> 00:21:28.000
+ and then ints were 32 and longs were 64.
+
+00:21:28.000 --> 00:21:30.000
+ And what would happen if ints were 64?
+
+00:21:30.000 --> 00:21:34.000
+ And it had to do with computer architecture, 64 bits, right?
+
+00:21:34.000 --> 00:21:38.000
+ And so, sometimes you would have a bit of code
+
+00:21:38.000 --> 00:21:42.000
+ and you knew you wanted a 32-bit thing
+
+00:21:42.000 --> 00:21:45.000
+ and you weren't sure if an int or a long or a short was going to give you 32.
+
+00:21:45.000 --> 00:21:48.000
+ And so, you had to say, you know, I really need different source code.
+
+00:21:48.000 --> 00:21:52.000
+ Like if I'm working on a PDP 11, I got one thing.
+
+00:21:52.000 --> 00:21:55.000
+ And if I'm working on an Interdata 732, I want another thing
+
+00:21:55.000 --> 00:21:58.000
+ because really I want a 32-bit integer.
+
+00:21:58.000 --> 00:22:00.000
+ And now there's actually int 32 in some of these things
+
+00:22:00.000 --> 00:22:04.000
+ because you do need to know sometimes you're using 32-bit integer.
+
+00:22:04.000 --> 00:22:06.000
+ Then libraries changed.
+
+00:22:06.000 --> 00:22:09.000
+ There were calling sequences that changed because, again,
+
+00:22:09.000 --> 00:22:13.000
+ as computers got bigger and bigger and memory got bigger and disk drives got bigger,
+
+00:22:13.000 --> 00:22:16.000
+ you would be in a certain version of an operating system
+
+00:22:16.000 --> 00:22:20.000
+ and the calls to reading files might be slightly different.
+
+00:22:20.000 --> 00:22:23.000
+ And so, it's not really that the source code was portable.
+
+00:22:23.000 --> 00:22:28.000
+ It's that the calling sequences to libraries started to change.
+
+00:22:28.000 --> 00:22:31.000
+ Hardware evolved. Operating systems evolved.
+
+00:22:31.000 --> 00:22:35.000
+ C started running on non-UNIX because C originally started on UNIX,
+
+00:22:35.000 --> 00:22:39.000
+ it quickly went to other operating systems because it was such a powerful concept.
+
+00:22:39.000 --> 00:22:41.000
+ But sometimes in these other operating systems,
+
+00:22:41.000 --> 00:22:45.000
+ just things were kind of different because they weren't working on UNIX.
+
+00:22:45.000 --> 00:22:50.000
+ And so, the preprocessor really was an effective way to patch your source code
+
+00:22:50.000 --> 00:22:53.000
+ so that you could say, look, I wrote this source code 10 years ago
+
+00:22:53.000 --> 00:23:00.000
+ and it worked on a PDP 11 and now I'm going to run this on an IBM 360 architecture.
+
+00:23:00.000 --> 00:23:05.000
+ And I don't want to change that there's a few changes I need to make
+
+00:23:05.000 --> 00:23:08.000
+ that have nothing to do with sort of what a for loop looks like,
+
+00:23:08.000 --> 00:23:13.000
+ but it has to do with like what library I'm calling or what the return type for that library might be.
+
+00:23:13.000 --> 00:23:19.000
+ So, the preprocessor allowed us to put variations in the source code.
+
+00:23:19.000 --> 00:23:25.000
+ And the preprocessor, it really feels weird because its syntax is very different
+
+00:23:25.000 --> 00:23:28.000
+ because the preprocessor is kind of a line-oriented processor
+
+00:23:28.000 --> 00:23:31.000
+ and it has these pound things, right?
+
+00:23:31.000 --> 00:23:38.000
+ These like pound if def, pound define, pound else, pound end if, and pound include.
+
+00:23:38.000 --> 00:23:40.000
+ That's even a preprocessor.
+
+00:23:40.000 --> 00:23:44.000
+ So, what the preprocessor is is not a compiler at all.
+
+00:23:44.000 --> 00:23:47.000
+ It is a source code to source code translator.
+
+00:23:47.000 --> 00:23:50.000
+ It expands the include files and then it makes changes.
+
+00:23:50.000 --> 00:23:54.000
+ So, in the top example where you see pound include stdio.h,
+
+00:23:54.000 --> 00:23:59.000
+ you can actually run GCC minus capital E and says just run the preprocessor
+
+00:23:59.000 --> 00:24:00.000
+ and shows me what comes out.
+
+00:24:00.000 --> 00:24:04.000
+ You take, you know, 10, 12 lines of code on the left
+
+00:24:04.000 --> 00:24:07.000
+ and it puts out hundreds and hundreds of lines of code on the right.
+
+00:24:07.000 --> 00:24:09.000
+ I'm only showing you a subset of it.
+
+00:24:09.000 --> 00:24:14.000
+ But the biggest part is the fact that include stdio.h is literally expanded.
+
+00:24:14.000 --> 00:24:18.000
+ And then that is C code without the pound include, okay?
+
+00:24:18.000 --> 00:24:20.000
+ So, that's the preprocessor.
+
+00:24:20.000 --> 00:24:25.000
+ But then another example here is I'm creating this use_long.
+
+00:24:25.000 --> 00:24:26.000
+ This is not really a variable.
+
+00:24:26.000 --> 00:24:28.000
+ This is a compile time variable.
+
+00:24:28.000 --> 00:24:32.000
+ So, I'm going to create a new string called int_32.
+
+00:24:32.000 --> 00:24:38.000
+ And if use_long has been defined, I'm going to make int 32 be a long.
+
+00:24:38.000 --> 00:24:41.000
+ Else, I'm going to make int_32 be an int.
+
+00:24:41.000 --> 00:24:44.000
+ And again, this could be a thing where I'm compiling for different architectures
+
+00:24:44.000 --> 00:24:49.000
+ and I want this variable IP address to be a 32-bit integer.
+
+00:24:49.000 --> 00:24:53.000
+ And I need it to work on different operating systems.
+
+00:24:53.000 --> 00:24:58.000
+ So, in this case, because use_long is not defined,
+
+00:24:58.000 --> 00:25:02.000
+ int 32 as a string substitution, like a macro string substitution
+
+00:25:02.000 --> 00:25:07.000
+ before the compiler even does anything, turns int 32 into int.
+
+00:25:07.000 --> 00:25:11.000
+ And so, that's what the five lines of pound if def and all that stuff do
+
+00:25:11.000 --> 00:25:17.000
+ is it says change this int 32 string in my source code into int.
+
+00:25:17.000 --> 00:25:20.000
+ So, what we see on the right is really C code.
+
+00:25:20.000 --> 00:25:25.000
+ What we see on the left is kind of C preprocessor plus C code.
+
+00:25:25.000 --> 00:25:30.000
+ And so, the preprocessor transforms source code to source code.
+
+00:25:30.000 --> 00:25:33.000
+ So, I was looking around at some old code that I happened to have grabbed
+
+00:25:33.000 --> 00:25:41.000
+ and put into GitHub, which was some code from 1994 from xMosaic 1.2.
+
+00:25:41.000 --> 00:25:44.000
+ And for those of you who took my internet history, technology, and security,
+
+00:25:44.000 --> 00:25:50.000
+ you know that xMosaic was the first web browser that was portable
+
+00:25:50.000 --> 00:25:52.000
+ across multiple operating systems.
+
+00:25:52.000 --> 00:25:57.000
+ And eventually, mosaic ended up on Unix systems with xWindows.
+
+00:25:57.000 --> 00:25:58.000
+ That's why it's called xMosaic.
+
+00:25:58.000 --> 00:26:00.000
+ And it went to the Mac and went to the PC.
+
+00:26:00.000 --> 00:26:04.000
+ And so, it was really many Unixes, Mac, and PC.
+
+00:26:04.000 --> 00:26:07.000
+ And what we're seeing here on the right-hand side is actual source code
+
+00:26:07.000 --> 00:26:11.000
+ from that, which was written in like 1993, 1994.
+
+00:26:11.000 --> 00:26:16.000
+ And what you see is a bunch of if-defs, and if-and-defs, and some comments,
+
+00:26:16.000 --> 00:26:19.000
+ and like there's an if-defs, Solaris 9 broken.
+
+00:26:19.000 --> 00:26:23.000
+ And it has to do with like where do we find the error messages on this
+
+00:26:23.000 --> 00:26:26.000
+ across all these weird operating systems?
+
+00:26:26.000 --> 00:26:30.000
+ Because the way they put error messages, sometimes they would use extern,
+
+00:26:30.000 --> 00:26:33.000
+ which are global variables defined inside the runtime,
+
+00:26:33.000 --> 00:26:35.000
+ and we would just look at those variables.
+
+00:26:35.000 --> 00:26:38.000
+ We would make a function call, and it would write into these global variables.
+
+00:26:38.000 --> 00:26:40.000
+ But then that global variable might be different.
+
+00:26:40.000 --> 00:26:47.000
+ So this is actually from some code that was HTTP and C.
+
+00:26:47.000 --> 00:26:49.000
+ That was some early network connections.
+
+00:26:49.000 --> 00:26:54.000
+ Now these days, you know, we just do this stuff in like the pound import requests in Python.
+
+00:26:54.000 --> 00:27:00.000
+ But in those days, the C libraries for network connections were really different,
+
+00:27:00.000 --> 00:27:02.000
+ meaning that they were just, you know, here comes the network.
+
+00:27:02.000 --> 00:27:08.000
+ Here's this language C. It's been around by, you know, '89, '90, '91.
+
+00:27:08.000 --> 00:27:12.000
+ The network was there, and so we were building libraries,
+
+00:27:12.000 --> 00:27:16.000
+ but then how each library worked in each operating system was a little wonky.
+
+00:27:16.000 --> 00:27:22.000
+ And so they had to write different C code to compensate for the different operating systems
+
+00:27:22.000 --> 00:27:27.000
+ that this C program, a web browser, would be running on.
+
+00:27:27.000 --> 00:27:34.000
+ And so all these if-defs mean that one source code with a few predefined constants,
+
+00:27:34.000 --> 00:27:39.000
+ compile time constants, could then work on a wide range of operating systems.
+
+00:27:39.000 --> 00:27:46.000
+ And so, yes, the C language itself is portable, but we also want to be portable over time.
+
+00:27:46.000 --> 00:27:51.000
+ And so sometimes libraries change, operating systems change,
+
+00:27:51.000 --> 00:27:54.000
+ and we want to be able to compensate for that.
+
+00:27:54.000 --> 00:27:59.000
+ And so this is an important part of C. These days it's less important
+
+00:27:59.000 --> 00:28:03.000
+ because a lot of the libraries have stabilized, and they don't change quite so much.
+
+00:28:03.000 --> 00:28:07.000
+ And so this code here would probably just be a bit of socket code,
+
+00:28:07.000 --> 00:28:10.000
+ and the errors would come back the same way no matter what version.
+
+00:28:10.000 --> 00:28:16.000
+ Like, VMS is an operating system that doesn't exist anymore.
+
+00:28:16.000 --> 00:28:20.000
+ ThinkC doesn't exist anymore. Next doesn't exist anymore.
+
+00:28:20.000 --> 00:28:25.000
+ Solaris doesn't exist anymore. So these are all operating systems that don't even exist anymore.
+
+00:28:25.000 --> 00:28:28.000
+ But this code was portable across all those things.
+
+00:28:28.000 --> 00:28:31.000
+ And actually I compiled all this, and you can kind of take a look at it.
+
+00:28:31.000 --> 00:28:37.000
+ I made a video where I resurrected this code, it's got to be eight or nine years ago,
+
+00:28:37.000 --> 00:28:41.000
+ on a Macintosh, which is evolved from Next.
+
+00:28:41.000 --> 00:28:45.000
+ I don't know if I could get it to work again, but back then I got it to work on a Macintosh,
+
+00:28:45.000 --> 00:28:48.000
+ and I said, defined it as Next.
+
+00:28:48.000 --> 00:28:53.000
+ And so I compiled the C code, and there is an X Windows on Macintosh,
+
+00:28:53.000 --> 00:28:56.000
+ so I got the X Windows library, got all this stuff working, and I told it,
+
+00:28:56.000 --> 00:29:01.000
+ you're a Next, and I recompiled the C code, and eventually something came up.
+
+00:29:01.000 --> 00:29:06.000
+ And I made a video about it, because I knew that it would be very difficult
+
+00:29:06.000 --> 00:29:09.000
+ to keep this thing working over time.
+
+00:29:09.000 --> 00:29:16.000
+ But to go from 1994 to 2014, and recompile something 20 years later,
+
+00:29:16.000 --> 00:29:20.000
+ that's still pretty impressive, that Next code would still work.
+
+00:29:20.000 --> 00:29:25.000
+ Things like the VMS code, there's no VMS computers that I know of,
+
+00:29:25.000 --> 00:29:27.000
+ these days.
+
+00:29:27.000 --> 00:29:39.000
+ So it just shows that the idea of portability, some of it is simple and elegant,
+
+00:29:39.000 --> 00:29:44.000
+ and was laid down in 1978, but then there are things outside the programming language
+
+00:29:44.000 --> 00:29:48.000
+ that were evolving, and still are evolving to this day.
+
+00:29:48.000 --> 00:29:52.000
+ And if you are doing C coding today, or C++ coding today,
+
+00:29:52.000 --> 00:29:55.000
+ you may be using things that start with pound sign,
+
+00:29:55.000 --> 00:30:00.000
+ which are compiler directives rather than C code.
+
+00:30:00.000 --> 00:30:07.000
+ So, with that, dive into Chapter 4 and learn about functions.
+
