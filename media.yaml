@@ -1,5 +1,5 @@
 course_hint: C Programming for Everybody, CC4E, C, UNIX, Kernighan, Ritchie, Dr. Chuck, Chuck Severance
-caption_cleanup: caption-cleanup.txt
+caption_cleanup: cc4e-caption-prompt.txt
 course_root: /Users/csev/htdocs/cc4e
 media_root: /Users/csev/Desktop/teach/cc4e-media
 whisper_root: /Users/csev/Desktop/teach/cc4e-media/whisper
