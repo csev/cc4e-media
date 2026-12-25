@@ -1,3 +1,34 @@
+# Priority terms first: Whisper consumes only the prefix that fits its prompt budget.
+# The full list is available to caption cleanup.
+Kernighan
+Ritchie
+Bjarne Stroustrup
+stdio.h
+stdlib.h
+strcpy
+strcmp
+strcat
+strlen
+printf
+scanf
+sscanf
+sprintf
+fgets
+fputs
+realloc
+malloc
+pystr
+dnode
+p1str
+p1dict
+p3dict
+PDP-11
+PL/I
+MapEntry
+lnode
+tnode
+Andrew Tanenbaum
+COBOL
 C Programming for Everybody
 Computer Architecture for Everybody
 CC4E
@@ -8,14 +39,12 @@ Brian Kernighan
 Dennis Ritchie
 Kernighan and Ritchie
 K and R
-Bjarne Stroustrup
 Guido van Rossum
 Niklaus Wirth
 Donald Knuth
 Alan Turing
 Helen Spence
 Jane Margolis
-
 C programming language
 C compiler
 C preprocessor
@@ -31,21 +60,18 @@ structured programming
 computer architecture
 Von Neumann architecture
 Turing machine
-
 Unix
 UNIX
 Linux
 macOS
 Digital Equipment Corporation
 DEC
-PDP-11
 IBM
 FORTRAN
 Fortran
 ALGOL
 Algol
 Pascal
-PL/I
 Python
 Java
 JavaScript
@@ -56,31 +82,21 @@ SQL
 Django
 HTML
 CSS
-
 hello world
 main function
 standard library
 header file
 include file
-stdio.h
-stdlib.h
 string.h
 ctype.h
 math.h
-printf
-scanf
-sprintf
 fprintf
 fscanf
 getchar
 putchar
 gets
 puts
-fgets
-fputs
-malloc
 calloc
-realloc
 free
 sizeof
 typedef
@@ -135,7 +151,6 @@ external variable
 local variable
 global variable
 static variable
-
 bitwise AND
 bitwise OR
 exclusive OR
@@ -158,7 +173,6 @@ ternary operator
 logical AND
 logical OR
 short-circuit evaluation
-
 while loop
 do-while loop
 for loop
@@ -170,7 +184,6 @@ goto statement
 if statement
 else statement
 control flow
-
 end of file
 EOF constant
 standard input
@@ -195,7 +208,6 @@ null pointer
 heap memory
 stack memory
 dynamic memory allocation
-
 linked list
 binary tree
 binary search tree
@@ -203,7 +215,6 @@ hash table
 hash map
 TreeMap
 HashMap
-MapEntry
 TreeMapEntry
 HashMapEntry
 iterator
@@ -212,7 +223,6 @@ collision
 hash function
 bucket
 load factor
-
 ASCII
 Unicode
 byte
@@ -225,7 +235,6 @@ nibble
 octal
 hexadecimal
 binary
-
 makefile
 Makefile
 compiler warning
@@ -240,5 +249,135 @@ GNU Compiler Collection
 GCC
 Clang
 cc command
-
 MAXLINE
+K&R
+Brian W. Kernighan
+Dennis M. Ritchie
+Warshall
+Floyd-Warshall
+Minix
+Bell Labs
+Tsugi
+Sakai
+SAKAI
+POSIX
+getc
+putc
+ungetc
+strncpy
+strncmp
+strncat
+strchr
+strrchr
+strstr
+strdup
+memcpy
+memmove
+memset
+memcmp
+atoi
+atof
+strtol
+qsort
+bsearch
+fopen
+fclose
+fflush
+fseek
+ftell
+fread
+fwrite
+feof
+ferror
+perror
+exit
+get_line
+get_word
+getline
+getch
+ungetch
+getint
+getfloat
+alloc
+afree
+allocbuf
+CMASK
+BUFSIZ
+MAXVAL
+MAXWORD
+MAXTOKEN
+HASHSIZE
+NULL
+EOF
+FILE
+isdigit
+isspace
+isalpha
+isalnum
+tolower
+toupper
+pystr_new
+pystr_del
+pystr_dump
+pystr_len
+pystr_str
+pystr_append
+pystr_appends
+pystr_assign
+pylist
+pydict
+pydict_find
+pydict_put
+pydict_get
+talloc
+addtree
+treeprint
+nlist
+p1str_new
+p1str_del
+p1str_dump
+p1str_len
+p1str_str
+p1str_append
+p1str_appends
+p1str_assign
+p1list
+p1dict_find
+p1dict_new
+p1dict_put
+p1dict_get
+p1dict_len
+p1dict_print
+p3dict_find
+p3dict_new
+p3dict_put
+p3dict_get
+krlist
+krdict
+TreeMapIter
+str_replace
+p1str.c
+p1dict.c
+p3dict.c
+krdict.c
+p1list.c
+words.c
+linear probing
+open addressing
+separate chaining
+rehashing
+lexical analysis
+symbol table
+function pointer
+pointer declarator
+preprocessor directive
+bit field
+caret
+tilde
+parenthesis
+parentheses
+octal constant
+format specifier
+conversion specification
+variadic function
+null-terminated string
