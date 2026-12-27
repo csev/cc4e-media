@@ -1,1552 +1,4951 @@
 1
-00:00:00,000 --> 00:00:05,480
- Welcome to C programming for everybody. My name is Charles Severance and this is
+00:00:00,000 --> 00:00:04,700
+Welcome to C Programming for Everybody.
+My name is Charles Severance,
 
 2
-00:00:05,480 --> 00:00:10,120
- my reading of the 1978 C programming book written by Brian Kernighan and Dennis
+00:00:04,700 --> 00:00:05,680
+and this is my
 
 3
-00:00:10,120 --> 00:00:14,480
- Ritchi. At times I add my own interpretation of the material from a
+00:00:05,680 --> 00:00:09,680
+reading of the 1978 C Programming
+book written by Brian Kernighan and
 
 4
-00:00:14,480 --> 00:00:21,400
- historical perspective. Chapter 2 Types, Operators and Expressions. Variables and
+00:00:09,680 --> 00:00:11,200
+Dennis Ritchie. At
 
 5
-00:00:21,400 --> 00:00:26,220
- Constants are the basic data objects manipulated in a program. Declarations
+00:00:11,200 --> 00:00:16,030
+times, I add my own interpretation
+of the material from a historical
 
 6
-00:00:26,220 --> 00:00:29,920
- list the variables to be used and state what type they have and perhaps what
+00:00:16,030 --> 00:00:17,280
+perspective.
 
 7
-00:00:29,920 --> 00:00:34,000
- their initial values are. Operators specify what is to be done to them.
+00:00:17,280 --> 00:00:22,180
+Chapter 2 Types, Operators, and
+Expressions. Variables and constants
 
 8
-00:00:34,000 --> 00:00:38,600
- Expressions combine variables and constants to produce new values. These
+00:00:22,180 --> 00:00:22,920
+are the basic data
 
 9
-00:00:38,600 --> 00:00:45,220
- are the topics of this chapter. Section 2.1 Variable Names. Although we didn't
+00:00:22,920 --> 00:00:27,180
+objects manipulated in a program.
+Declarations list the variables to be
 
 10
-00:00:45,220 --> 00:00:49,320
- come out and say so, there are some restrictions on variable and symbolic
+00:00:27,180 --> 00:00:28,380
+used and state what
 
 11
-00:00:49,320 --> 00:00:53,920
- constant names. Names are made up of letters and digits. The first character
+00:00:28,380 --> 00:00:32,750
+type they have and perhaps what
+their initial values are. Operators
 
 12
-00:00:53,920 --> 00:00:58,760
- must be a letter. The underscore counts as a letter. It is useful for improving
+00:00:32,750 --> 00:00:33,480
+specify what is to be
 
 13
-00:00:58,760 --> 00:01:03,280
- the readability of long variable names. Upper and lower case are different.
+00:00:33,480 --> 00:00:37,550
+done to them. Expressions combine
+variables and constants to produce
 
 14
-00:01:03,280 --> 00:01:07,480
- Traditional C practice is to use lower case for variable names and all upper
+00:00:37,550 --> 00:00:38,760
+new values. These
 
 15
-00:01:07,480 --> 00:01:12,800
- case for symbolic constants. Only the first eight characters of an internal
+00:00:38,760 --> 00:00:41,720
+are the topics of this chapter.
 
 16
-00:01:12,800 --> 00:01:16,800
- name are significant, although more may be used. For external names such as
+00:00:41,720 --> 00:00:46,800
+Section 2.1 Variable Names Although
+we didn't come out and say so, there
 
 17
-00:01:16,800 --> 00:01:21,000
- function names and external variables, the number must be less than 8 because
+00:00:46,800 --> 00:00:50,950
+are some restrictions on variable
+and symbolic constant names. Names
 
 18
-00:01:21,000 --> 00:01:25,800
- external names are used by various assemblers and loaders. Appendix A lists
+00:00:50,950 --> 00:00:52,280
+are made up of letters
 
 19
-00:01:25,800 --> 00:01:32,560
- the details. Furthermore, keywords like if, else, int, float, etc. are reserved. You
+00:00:52,280 --> 00:00:56,630
+and digits. The first character must
+be a letter. The underscore counts
 
 20
-00:01:32,560 --> 00:01:37,940
- can't use them as variable names and they must be in lower case. I would note that
+00:00:56,630 --> 00:00:57,580
+as a letter.
 
 21
-00:01:37,940 --> 00:01:41,640
- in modern C languages, the limitation of the first eight characters of a variable
+00:00:57,580 --> 00:01:01,210
+It is useful for improving the
+readability of long variable names.
 
 22
-00:01:41,640 --> 00:01:46,800
- name being unique has been extended. In most C variants, at least 30 characters
+00:01:01,210 --> 00:01:02,360
+Upper and lowercase
 
 23
-00:01:46,800 --> 00:01:50,840
- of a variable are treated as unique. The eight character limitation was to reflect
+00:01:02,360 --> 00:01:06,350
+are different. Traditional C practice
+is to use lowercase for variable
 
 24
-00:01:50,840 --> 00:01:54,640
- the typical limitation of identifier length in assembly language programming
+00:01:06,350 --> 00:01:07,700
+names and all uppercase
 
 25
-00:01:54,640 --> 00:01:59,740
- and runtime linkers of the time. Naturally, it's wise to choose variable
+00:01:07,700 --> 00:01:13,060
+for symbolic constants. Only the
+first 8 characters of an internal name
 
 26
-00:01:59,740 --> 00:02:03,120
- names that mean something that are related to the purpose of the variable and
+00:01:13,060 --> 00:01:14,040
+are significant, although
 
 27
-00:02:03,120 --> 00:02:08,840
- are unlikely to get mixed up typographically. Section 2.2, data types
+00:01:14,040 --> 00:01:17,670
+more may be used. For external
+names such as function names and
 
 28
-00:02:08,840 --> 00:02:14,960
- and sizes. There are only a few basic data types in C. Char, which is a single
+00:01:17,670 --> 00:01:19,020
+external variables,
 
 29
-00:02:14,960 --> 00:02:20,400
- byte capable of holding one character in the local character set. Int, an integer,
+00:01:19,020 --> 00:01:22,360
+the number must be less than 8
+because external names are used by
 
 30
-00:02:20,400 --> 00:02:25,480
- typically reflecting the natural size of integers on the host machine. Float, a
+00:01:22,360 --> 00:01:24,840
+various assemblers and loaders.
 
 31
-00:02:25,480 --> 00:02:29,800
- single precision floating point, and double is a double precision floating
+00:01:24,840 --> 00:01:30,300
+Appendix A lists the details.
+Furthermore, keywords like if, else, int,
 
 32
-00:02:29,800 --> 00:02:34,360
- point. In addition, there are a number of qualifiers which can be applied to int.
+00:01:30,300 --> 00:01:31,680
+float, etc. are
 
 33
-00:02:34,360 --> 00:02:41,120
- Short, long, and unsigned. Short and long refer to different sizes of integers.
+00:01:31,680 --> 00:01:36,070
+reserved. You can't use them as
+variable names, and they must be in
 
 34
-00:02:41,120 --> 00:02:47,280
- Unsigned numbers obey the arithmetic of modulo 2 to the n, where n is the number
+00:01:36,070 --> 00:01:37,040
+lowercase.
 
 35
-00:02:47,280 --> 00:02:52,440
- of bits in an int. Unsigned numbers are always positive. The declarations for
+00:01:37,040 --> 00:01:40,710
+I would note that in modern C languages,
+the limitation of the first 8
 
 36
-00:02:52,440 --> 00:03:01,640
- qualifiers look like short int x semicolon, long int y semicolon, unsigned
+00:01:40,710 --> 00:01:41,600
+characters of a
 
 37
-00:03:01,640 --> 00:03:09,240
- int z semicolon. The word int can be omitted in such situations and typically
+00:01:41,600 --> 00:01:45,420
+variable name being unique has been
+extended. In most C variants, at
 
 38
-00:03:09,240 --> 00:03:14,280
- is. The precision of these objects depends on the machine at hand. Table
+00:01:45,420 --> 00:01:46,800
+least 30 characters
 
 39
-00:03:14,280 --> 00:03:28,280
- shows some representative values. On a deck PDP 11, a char is 8 bits. On int is 16, a short is 16, a char is 32, a float is 32, a double is 64.
+00:01:46,800 --> 00:01:50,360
+of a variable are treated as unique.
+The 8-character limitation was to
 
 40
-00:03:28,280 --> 00:03:42,280
- On a Honeywell 6000, which uses ASCII character set, a char is 9 bits, an int is 36 bits, a short is 36 bits, a char is 36 bits, and a float is 36 bits and a double is 32 bits.
+00:01:50,360 --> 00:01:52,200
+reflect the typical limitation
 
 41
-00:03:42,280 --> 00:03:58,280
- On the IBM 370, which is EBSDIC in its character set, a char is 8 bits, an int is 32 bits, a short is 16 bits, a char is 32 bits, a float is 32 bits, and a double is 64 bits, and so on.
+00:01:52,200 --> 00:01:56,018
+of identifier length in assembly
+language programming and runtime
 
 42
-00:03:58,280 --> 00:04:09,280
- The intent is that short and long should provide different lengths of integers where practical. Int will normally reflect the most natural size of a particular machine.
+00:01:56,018 --> 00:01:57,280
+linkers of the time.
 
 43
-00:04:09,280 --> 00:04:20,280
- As you can see, each compiler is free to interpret short and long as appropriate for their own hardware. About all you should count on is that short is no longer than long.
+00:01:57,280 --> 00:02:01,090
+Naturally, it's wise to choose
+variable names that mean something that
 
 44
-00:04:20,280 --> 00:04:42,280
- In this table, we see that in the mid-1970s, C was designed to support a range of computer generations. The PDP 11 was a common previous generation computer that had less memory so variable sizes were kept small. The more modern computers in the chart had a bit more memory and could afford to have slightly larger sizes.
+00:02:01,090 --> 00:02:01,960
+are related to the
 
 45
-00:04:42,280 --> 00:04:51,280
- The idea of a natural size is the size that could be loaded, computed, and stored in usually a single machine language instruction.
+00:02:01,960 --> 00:02:06,004
+purpose of the variable and
+are unlikely to get mixed up
 
 46
-00:04:51,280 --> 00:05:03,280
- You knew as a programmer that when you used int, the machine code you would generate would not need to include extra instructions for a simple line of code like x = x + 1 semicolon.
+00:02:06,004 --> 00:02:07,160
+typographically.
 
 47
-00:05:03,280 --> 00:05:19,280
- Modern int values in C are 32 bits long and long values are 64 bits long. Even though modern computers can do 64-bit computations in a single instruction, using the shorter int type when appropriate can save on memory storage and memory bandwidth using int values.
+00:02:07,160 --> 00:02:12,350
+Section 2.2 Data types and sizes.
+There are only a few basic data types
 
 48
-00:05:19,280 --> 00:05:39,280
- Interestingly, the length of a 32-bit int leads to a Unix and C problem with dates that is called the Year 2038 problem. A common way to represent time in Unix C programs was as a 32-bit integer of the number of seconds since January 1, 1970.
+00:02:12,350 --> 00:02:14,360
+in C. Char, which
 
 49
-00:05:39,280 --> 00:05:56,280
- It was quick and easy to compare, or add, or subtract these second counter dates in code and even in databases. But the number of seconds since January 1, 1970 will overflow a 30-bit number on the 19th of January in 2038.
+00:02:14,360 --> 00:02:18,450
+is a single byte capable of
+holding one character in the local
 
 50
-00:05:56,280 --> 00:06:14,280
- By now, in order to avoid problems, most systems have converted to storing these number of second values in long, or 64-bit values, which gives us almost 300 billion years until we need to worry about overflowing second timer counters again.
+00:02:18,450 --> 00:02:20,780
+character set, int, an integer
 
 51
-00:06:14,280 --> 00:06:30,280
- Back when C was developed, we had two different character sets and two different character variable lengths. The world generally standardized on the ASCII character set for the core Western characters and the Unicode/UTF8 to represent all characters in all languages worldwide.
+00:02:20,780 --> 00:02:24,600
+typically reflecting the natural
+size of integers on the host machine.
 
 52
-00:06:30,280 --> 00:06:51,280
- But that is a story for another time. For now, just think of the char type as also a byte type. It is 8 bits in length and can store ASCII. Modern languages like Python or Java have excellent support for wide character sets. In our historical look at C, we will not cover wide or multi-byte characters.
+00:02:24,600 --> 00:02:26,760
+Float, a single precision
 
 53
-00:06:51,280 --> 00:07:16,280
- Also, if you look at the float and double types, you will see different bit sizes. Even worse, each of these computers in the 1970s did floating point computation using slightly different hardware implementations, and the same code run on different computers would give slightly different results and have unpredictable behavior on overflow, underflow, and other extraordinary floating point operations.
+00:02:26,760 --> 00:02:31,080
+floating point, and double is a
+double precision floating point.
 
 54
-00:07:16,280 --> 00:07:37,280
- This was solved by the introduction of the IEEE 754 standard in 1985, which standardized floating point format. This standardized both the length of the float and the double, but also ensured that the same set of floating point calculations would produce the exact same result on different processors.
+00:02:31,080 --> 00:02:35,230
+In addition, there are a number of
+qualifiers which can be applied to
 
 55
-00:07:37,280 --> 00:07:57,280
- 2.3 Constants. Int and float constants have already been disposed of, except to note that the usual 123.456e-7 or 0.12e3 scientific notation for floats is also legal.
+00:02:35,230 --> 00:02:36,640
+int, short, long,
 
 56
-00:07:57,280 --> 00:08:16,280
- Every floating point constant is taken to be double, so the e notation serves for both float and double. Long constants are written in the style 123L. An ordinary integer constant that is too long to fit into an int is also assumed to be long.
+00:02:36,640 --> 00:02:41,830
+and unsigned. Short and long refer
+to different sizes of integers.
 
 57
-00:08:16,280 --> 00:08:31,280
- There is a notation for octal and hexadecimal constants. A leading 0 on an int constant implies octal, and a leading 0x or 0x uppercase indicates hexadecimal.
+00:02:41,830 --> 00:02:43,480
+Unsigned numbers obey the
 
 58
-00:08:31,280 --> 00:08:50,280
- For example, the decimal 31 can be written as 037 in octal and 0x1f or 0x1f where f is capitalized in hex. Hexadecimal and octal constants may also be followed by the letter L to make them long.
+00:02:43,480 --> 00:02:47,740
+arithmetic of modulo 2 to the n,
+where n is the number of bits in an
 
 59
-00:08:50,280 --> 00:09:02,280
- A character constant is a single character written in single quotes, as in quote x quote. The value of the character constant is the numeric value of the character in the machine's character set.
+00:02:47,740 --> 00:02:49,480
+int. Unsigned numbers
 
 60
-00:09:02,280 --> 00:09:23,280
- For example, the ASCII character set 0 or quote 0 quote is 48, and an ebsedic quote 0 quote is 240, both quite different from the numeric value 0. Writing quote 0 quote instead of a numeric value like 48 or 240 makes the program independent of the particular value.
+00:02:49,480 --> 00:02:55,870
+are always positive. The declarations
+for qualifiers look like short
 
 61
-00:09:23,280 --> 00:09:37,280
- Character constants participate in numeric operations just like any other numbers, although they are most often used in comparisons with other characters. A later section treats conversion rules.
+00:02:55,870 --> 00:02:59,160
+int x; long int
 
 62
-00:09:37,280 --> 00:09:59,280
- Certain non-graphic characters can be represented in character constants by escape sequence like backslash n for newline, backslash t for tab, backslash 0 for null, backslash backslash for backslash itself, and backslash quote for single quote, etc. These look like two characters, but they're actually only one.
+00:02:59,160 --> 00:03:09,030
+y; unsigned int z; The word int can
+be omitted in such situations, and
 
 63
-00:09:59,280 --> 00:10:24,280
- In addition, an arbitrary byte-based bit pattern can be generated by writing single quote backslash and then three digits single quote, where the three digits is one to three octal digits, as in pound define space form feed single quote backslash 014 single quote, which is ASCII for a form feed.
+00:03:09,030 --> 00:03:10,520
+typically is. The
 
 64
-00:10:24,280 --> 00:10:39,280
- We mention form feed here because in the 1970s we sent much of our output to printers, physical printers. A form feed was the character we would send to the printer to advance to the top of a new page.
+00:03:10,520 --> 00:03:14,430
+precision of these objects depends
+on the machine at hand. The table
 
 65
-00:10:39,280 --> 00:10:57,280
- The character constant quote backslash 0 quote represents the character with the value 0. Quote backslash 0 quote is often written instead of 0 to emphasize the character nature of some expression.
+00:03:14,430 --> 00:03:15,200
+below shows some
 
 66
-00:10:57,280 --> 00:11:16,280
- A constant expression is an expression that only involves constants. Such expressions are evaluated at compile time rather than runtime, and accordingly may be used in any place a constant may be, as in pound define maxline 1000,
+00:03:15,200 --> 00:03:22,410
+representative values. On a deck
+PDP-11, a char is 8 bits, an int is 16,
 
 67
-00:11:16,280 --> 00:11:31,280
- char line open bracket maxline plus one close bracket semicolon, or seconds equals 60 times 60 times hours.
+00:03:22,410 --> 00:03:23,760
+a short is 16,
 
 68
-00:11:31,280 --> 00:11:50,280
- A string constant is a sequence of zero or more characters surrounded by double quotes, as in double quote I space am space a space string double quote, or double quote double quote, which is a way to show an empty string.
+00:03:23,760 --> 00:03:31,340
+a char is 32, a float is 32, a double
+is 64. On a Honeywell 6000, which
 
 69
-00:11:50,280 --> 00:12:02,280
- The quotes are not part of the string, but only serve to delimit it. The same escape sequences used for character constants apply in strings. Backslash double quote represents the double quote character.
+00:03:31,340 --> 00:03:32,480
+uses ASCII character
 
 70
-00:12:02,280 --> 00:12:26,280
- Technically, a string is an array whose elements are single characters. The compiler automatically places the null character backslash 0 at the end of each such string, so programs can conveniently find the end. This representation means that there is no real limit on how long a string can be, but programs have to scan one to completely determine its length.
+00:03:32,480 --> 00:03:37,860
+set, a char is 9 bits, an int is 36
+bits, a short is 36 bits, a char is
 
 71
-00:12:26,280 --> 00:12:43,280
- The physical storage required is one more location than the number of characters written between the quotes. The following function, strlen, taking the parameter s, returns the length of the character string s, excluding the terminal backslash 0.
+00:03:37,860 --> 00:03:39,080
+36 bits, and
 
 72
-00:12:43,280 --> 00:13:10,280
- Strlen, open parenthesis s close parenthesis, char s, open bracket close bracket semicolon, open curly brace, int space i semicolon, i equals 0 semicolon, while parenthesis s sub i, exclamation equals quote backslash 0 quote close parenthesis,
+00:03:39,080 --> 00:03:45,455
+a float is 36 bits, and a double is
+32 bits. On the IBM 370, which is
 
 73
-00:13:10,280 --> 00:13:19,280
- plus plus i semicolon, return parenthesis i parenthesis semicolon close curly brace.
+00:03:45,455 --> 00:03:47,360
+EBSDIC in its character
 
 74
-00:13:19,280 --> 00:13:30,280
- Be careful to distinguish between the character constant and the string that contains a single character. Single quote x single quote is not the same as double quote x double quote.
+00:03:47,360 --> 00:03:52,740
+set, a char is 8 bits, an int is 32
+bits, a short is 16 bits, a char is
 
 75
-00:13:30,280 --> 00:13:43,280
- The former is a single character used to produce the numerical value of the letter x of the machine's character set. The latter is a character string that contains one character, the letter x, and a backslash 0.
+00:03:52,740 --> 00:03:54,280
+32 bits, a float
 
 76
-00:13:43,280 --> 00:14:04,280
- Section 2.4. All variables must be declared before use, although certain declarations can be made implicitly by context. A declaration specifies a type and is followed by a list of one or more variables of that type, as in int lower comma upper comma step semicolon,
+00:03:54,280 --> 00:03:59,840
+is 32 bits, and a double is 64 bits,
+and so on. The intent is that
 
 77
-00:14:04,280 --> 00:14:31,280
- char c comma line open bracket 1000 close bracket semicolon. Variables can be distributed among declaration in any fashion. The list above could be equally well written as int lower semicolon, int upper semicolon, int step semicolon, char c semicolon, char line open bracket 1000 close bracket semicolon.
+00:03:59,840 --> 00:04:00,960
+short and long should
 
 78
-00:14:31,280 --> 00:14:39,280
- The latter form takes more room, but it is convenient for adding a comment to each declaration or for subsequent modifications.
+00:04:00,960 --> 00:04:05,300
+provide different lengths of
+integers where practical. Int will
 
 79
-00:14:39,280 --> 00:15:08,280
- Variables may also be initialized in their declaration, although there are some restrictions. If the name is followed by an equal sign in a constant, that serves as an initializer, as in char backslash equals single quote backslash backslash single quote semicolon, int i equals 0 semicolon, float EPS equals 1.0e minus 5 semicolon.
+00:04:05,300 --> 00:04:07,040
+normally reflect the most
 
 80
-00:15:08,280 --> 00:15:16,280
- If the variable in question is external or static, the initialization is done once only, conceptually, before the program starts executing.
+00:04:07,040 --> 00:04:11,600
+natural size of a particular machine.
+As you can see, each compiler is
 
 81
-00:15:16,280 --> 00:15:30,280
- Explicitly initialized automatic variables are initialized each time the function they are in is called. Automatic variables for which there is no explicit initializer have undefined, that is, garbage values.
+00:04:11,600 --> 00:04:12,800
+free to interpret
 
 82
-00:15:30,280 --> 00:15:44,280
- External and static variables are initialized zero by default, but it is a good style to state the initialization anyway. We will discuss initialization further as new data types are introduced.
+00:04:12,800 --> 00:04:16,860
+short and long as appropriate for
+their own hardware. About all you
 
 83
-00:15:44,280 --> 00:16:02,280
- Section 2.5 Arithmetic Operators The binary operators are plus, minus, asterisk, and slash, and the modulus operator percent. There is a unary minus, but no unary plus.
+00:04:16,860 --> 00:04:17,960
+should count on is
 
 84
-00:16:02,280 --> 00:16:18,280
- Integer division truncates any fractional part. The expression x percent y produces the remainder when x is divided by y, and is thus zero when y divides x exactly.
+00:04:17,960 --> 00:04:24,480
+that short is no longer than long.
+In this table, we see that in the
 
 85
-00:16:18,280 --> 00:16:47,280
- For example, a year is a leap year if it is divisible by 4 but not by 100, except that years divisible by 4 are leap years. Therefore, if parentheses year percent 4 equal equals 0, and year percent 100 not equals 0, or year percent 400 equal equals 0, it is a leap year, else it is not.
+00:04:24,480 --> 00:04:25,920
+mid-1970s, C was
 
 86
-00:16:47,280 --> 00:16:52,280
- The percent operator cannot be applied to float or double.
+00:04:25,920 --> 00:04:30,190
+designed to support a range of
+computer generations. The PDP-11 was a
 
 87
-00:16:52,280 --> 00:17:09,280
- The plus and minus operators have the same precedence, which is lower than the identical precedence of asterisk, slash, and percent, which are in turn lower than unary minus. Arithmetic operators group from left to right.
+00:04:30,190 --> 00:04:31,940
+common previous generation
 
 88
-00:17:09,280 --> 00:17:15,280
- A table at the end of this chapter summarizes precedence and associativity for all operators.
+00:04:31,940 --> 00:04:35,920
+computer that had less memory so
+variable sizes were kept small. The
 
 89
-00:17:15,280 --> 00:17:28,280
- The order of evaluation is not specified for associative and commutative operators like asterisk and plus. The compiler may rearrange a parenthesized computation involving these.
+00:04:35,920 --> 00:04:37,300
+more modern computers
 
 90
-00:17:28,280 --> 00:17:47,280
- Thus, a plus open parenthesis b plus c, closed parenthesis, can be evaluated as open parenthesis a plus b, closed parenthesis plus c. This rarely makes any difference, but if a particular order is required, explicit temporary variables might be used.
+00:04:37,300 --> 00:04:41,370
+in the chart had a bit more memory
+and could afford to have slightly
 
 91
-00:17:47,280 --> 00:17:53,280
- The action on overflow or underflow depends on the machine at hand.
+00:04:41,370 --> 00:04:42,480
+larger sizes. The
 
 92
-00:17:53,280 --> 00:18:13,280
- I would note that the above paragraph allowing the compiler to reorder computations, even in the presence of parenthesis, is known as the KNRC arrangement license.
+00:04:42,480 --> 00:04:47,640
+idea of a natural size is the size
+that could be loaded, computed, and
 
 93
-00:18:13,280 --> 00:18:25,280
- As the authors state, it almost never makes a difference unless an expression contains a value computed in a function call, or is there a pointered lookup to find a value for the computation that might fail.
+00:04:47,640 --> 00:04:49,360
+stored in, usually,
 
 94
-00:18:25,280 --> 00:18:38,280
- The rule was subtly adjusted in the ISO version of C, but ISO C still does not strictly force the order of otherwise commutative operations, even in the presence of parenthesis.
+00:04:49,360 --> 00:04:53,090
+a single machine language instruction.
+You knew as a programmer that
 
 95
-00:18:38,280 --> 00:18:49,280
- The good news is that as long as you keep your expression simple, you don't have to worry about this rule. Sometimes the real value of parenthesis is to communicate your intentions to the human readers of your code.
+00:04:53,090 --> 00:04:54,080
+when you used int,
 
 96
-00:18:49,280 --> 00:19:02,280
- If you are writing code that depends on the order of overflow, function calls, and pointer dereferences in a single mathematical expression, perhaps you should break your expression into multiple statements.
+00:04:54,080 --> 00:04:57,620
+the machine code you would generate
+would not need to include extra
 
 97
-00:19:02,280 --> 00:19:12,280
- Section 2.6. Relational and logical operators. Relational operators are greater than, greater than or equal, less than, less than or equal.
+00:04:57,620 --> 00:04:58,640
+instructions for
 
 98
-00:19:12,280 --> 00:19:23,280
- They all have the same precedence. Just below them in precedence are the equality operators. Double equals and exclamation equals, which have the same precedence.
+00:04:58,640 --> 00:05:05,930
+a simple line of code like x=x+1;.
+Modern int values in C are 32 bits
 
 99
-00:19:23,280 --> 00:19:37,280
- Relationals have lower precedence than arithmetic operators, so expressions like i less than lim minus 1 are taken as i less than open parenthesis lim minus 1 closed parenthesis as would be expected.
+00:05:05,930 --> 00:05:06,720
+long and long
 
 100
-00:19:37,280 --> 00:19:45,280
- More interesting are the logical connectives double ampersand and double vertical bar, and and or.
+00:05:06,720 --> 00:05:11,010
+values are 64 bits long. Even though
+modern computers can do 64-bit
 
 101
-00:19:45,280 --> 00:19:56,280
- Expressions connected by double ampersand or double vertical bar are evaluated left to right, and the evaluation stops as soon as the truth or falsehood of the result is known.
+00:05:11,010 --> 00:05:12,120
+computations in a
 
 102
-00:19:56,280 --> 00:20:01,280
- These properties are critical in writing programs that work.
+00:05:12,120 --> 00:05:15,770
+single instruction, using the
+shorter int type when appropriate can
 
 103
-00:20:01,280 --> 00:20:25,280
- For example, here is a loop from the input function get line which we wrote in chapter 1. For parentheses i equals 0 semicolon i less than lim minus 1 double ampersand parentheses c equals get char open parentheses closed parentheses closed parentheses not equal single quote backslash n single quote double ampersand.
+00:05:15,770 --> 00:05:17,020
+save on memory storage
 
 104
-00:20:25,280 --> 00:20:36,280
- C exclamation equal e o f semicolon plus plus i close parentheses s sub i equals c.
+00:05:17,020 --> 00:05:22,400
+and memory bandwidth using int values.
+Interestingly, the length of a
 
 105
-00:20:36,280 --> 00:20:46,280
- Clearly, before reading a new character, it is necessary to check that there's room to store the array, so the test i less than lim minus 1 must be made first.
+00:05:22,400 --> 00:05:24,480
+32-bit int leads to a Unix
 
 106
-00:20:46,280 --> 00:20:50,280
- Not only, but if this test fails.
+00:05:24,480 --> 00:05:29,910
+and C problem with dates that is
+called the Year 2038 problem. A common
 
 107
-00:20:50,280 --> 00:20:59,280
- We must not go on and read another character. Similarly, it would be unfortunate if C were tested against e o f before get char was called.
+00:05:29,910 --> 00:05:30,720
+way to represent
 
 108
-00:20:59,280 --> 00:21:04,280
- The call must occur before the character C is checked against e o f.
+00:05:30,720 --> 00:05:36,120
+time in Unix C programs was as a
+32-bit integer of the number of
 
 109
-00:21:04,280 --> 00:21:14,280
- The precedence of double ampersand and is greater than that of double vertical bar or and both are lower than the relational inequality operators.
+00:05:36,120 --> 00:05:38,600
+seconds since January 1,
 
 110
-00:21:14,280 --> 00:21:32,280
- So expressions like i less than lim minus 1 double ampersand parentheses c equals get char open parentheses closed parentheses closed parentheses not equal single quote backslash n single quote double ampersand c not equal e o f needs no extra parentheses.
+00:05:38,600 --> 00:05:44,040
+1970. It was quick and easy to compare
+or add or subtract these second
 
 111
-00:21:32,280 --> 00:21:49,280
- But since the parentheses of not equals is higher than assignment, parentheses do need to be added in open parentheses c equals get char open parentheses closed parentheses closed parentheses not equal backslash n to achieve the desired result.
+00:05:44,040 --> 00:05:45,120
+counter dates
 
 112
-00:21:49,280 --> 00:21:52,280
- Let's take a brief digression.
+00:05:45,120 --> 00:05:49,330
+in code and even in databases. But
+the number of seconds since January
 
 113
-00:21:52,280 --> 00:22:03,280
- One of the great debates of the 1970s was how to use structured programming to avoid any use of go to statements that lead to completely unreadable spaghetti code.
+00:05:49,330 --> 00:05:51,480
+1, 1970 will overflow
 
 114
-00:22:03,280 --> 00:22:18,280
- Structured code was easier to read debug and validate structured code advocated for if then else else if while do loops and do while loops with a loop exit test was at the top or the bottom of the loops respectively.
+00:05:51,480 --> 00:06:00,030
+a 30-bit number on 19 January 2038.
+By now, in order to avoid problems,
 
 115
-00:22:18,280 --> 00:22:31,280
- There was a move from flow charts with lines boxes and arrows to structure programming techniques like Nashi Schneiderman diagrams that you didn't use nested boxes to emphasize the structured nature of the code.
+00:06:00,030 --> 00:06:01,040
+most systems have
 
 116
-00:22:31,280 --> 00:22:36,280
- The proponents of each approach tended to approach the problem based on the language they used.
+00:06:01,040 --> 00:06:05,620
+converted to storing these number
+of second values in long or 64-bit
 
 117
-00:22:36,280 --> 00:22:56,280
- Algol and Pascal programmers were strong advocates of structured programming and those languages had syntax that encouraged the approach Fortran programs had decades of flow chart use and style flow chart style thinking intended to avoid full adoption of structured programming.
+00:06:05,620 --> 00:06:07,080
+values, which gives
 
 118
-00:22:56,280 --> 00:23:06,280
- Regan and Richie chose a middle path and made it so that see could support both approaches to avoid angering either side of the structure programming debate.
+00:06:07,080 --> 00:06:11,170
+us almost 300 billion years until
+we need to worry about overflowing
 
 119
-00:23:06,280 --> 00:23:16,280
- One area where the structured code movement kept hitting a snag was implementing a loop that reads a file and processes data until it reaches the end of file.
+00:06:11,170 --> 00:06:12,480
+second timer counters
 
 120
-00:23:16,280 --> 00:23:22,280
- The loop must be able to handle an empty file or no data at all.
+00:06:12,480 --> 00:06:17,040
+again. Back when C was developed,
+we had two different character sets
 
 121
-00:23:22,280 --> 00:23:29,280
- There are three ways to construct a read and process until EOF loop and none of the approaches are ideal.
+00:06:17,040 --> 00:06:17,880
+and two different
 
 122
-00:23:29,280 --> 00:23:35,280
- The loop constructions that you can do are a top tested loop with prime a priming read before the loop.
+00:06:17,880 --> 00:06:21,825
+character variable lengths, the
+world generally standardized on the
 
 123
-00:23:35,280 --> 00:23:42,280
- A bottom tested loop with a read is the first statement in the loop and then if then else is the rest of the body of the loop.
+00:06:21,825 --> 00:06:23,160
+ASCII character set for
 
 124
-00:23:42,280 --> 00:23:51,280
- A top tested infinite loop with a priming read and a middle test and exit and a top tested loop with a side effect read in the test of the loop.
+00:06:23,160 --> 00:06:27,470
+the core western characters and
+the Unicode/UTF8 to represent all
 
 125
-00:23:51,280 --> 00:23:56,280
- That's the way that Kernighan and Ritchie chose to document in this chapter.
+00:06:27,470 --> 00:06:29,360
+characters in all languages
 
 126
-00:23:56,280 --> 00:24:12,280
- All of this serves to explain the syntax while open parenthesis, open parenthesis, C equals getchar, open parenthesis, close parenthesis, not equal EOF, close parenthesis, open curly brace, body of the loop, close curly brace.
+00:06:29,360 --> 00:06:34,740
+worldwide. But that is a story for
+another time. For now, just think of
 
 127
-00:24:12,280 --> 00:24:23,280
- This construct is a top tested loop which most programmers prefer and it folds the priming read and puts its value inside the variable C.
+00:06:34,740 --> 00:06:35,480
+the char type
 
 128
-00:24:23,280 --> 00:24:33,280
- But since getchar might also return EOF, we need to check if we actually receive no data at all and need to avoid executing the body of the loop or exit the loop.
+00:06:35,480 --> 00:06:40,640
+as also a byte type. It is 8 bits in
+length and can store ASCII. Modern
 
 129
-00:24:33,280 --> 00:24:48,280
- If EOF were defined as zero instead of minus one, the loop could have been written while open parenthesis, C equals getchar, open parenthesis, close parenthesis, open curly brace, body of the loop, close curly brace.
+00:06:40,640 --> 00:06:41,840
+languages like
 
 130
-00:24:48,280 --> 00:25:01,280
- Now, the getchar function returns a character or zero and the test itself is looking at the side effect or residual value of the assignment statement to decide to start and/or continue the loop body.
+00:06:41,840 --> 00:06:46,170
+Python or Java have excellent support
+for wide character sets. In our
 
 131
-00:25:01,280 --> 00:25:17,280
- The problem with using zero is end of file. If you are reading a binary file like JPEG data, a zero character might make perfect sense and we would not want to incorrectly end the loop because of a zero character in input data that does not end a file.
+00:06:46,170 --> 00:06:46,900
+historical look
 
 132
-00:25:17,280 --> 00:25:26,280
- So we get the double parenthesis syntax, the side effect call to getchar and test the return value within the while test.
+00:06:46,900 --> 00:06:52,280
+at C, we will not cover wide or
+multi byte characters. Also, if you
 
 133
-00:25:26,280 --> 00:25:39,280
- I'm quite confident that this is far more detail that you wanted here in Chapter 2, but it is as good a time as any to understand how much thought goes into a programming language, how it is designed and documented.
+00:06:52,280 --> 00:06:52,880
+look at the float
 
 134
-00:25:39,280 --> 00:25:55,280
- By the time we finish Chapter 3 and look at the break and continue statements, which are in languages like Python and Java, you will see that this 50 year old structured programming debate is still unresolved in the minds of many software developers.
+00:06:52,880 --> 00:06:58,640
+and double types, you will see
+different bit sizes. Even worse, each of
 
 135
-00:25:55,280 --> 00:25:57,280
- Back to the book.
+00:06:58,640 --> 00:06:59,760
+these computers
 
 136
-00:25:57,280 --> 00:26:08,280
- The unary negation operator, logical negation operator, converts a non-zero or true operand into zero and a zero or false operand into one.
+00:06:59,760 --> 00:07:03,900
+in the 1970s did floating point
+computation using slightly different
 
 137
-00:26:08,280 --> 00:26:23,280
- A common use of exclamation, which we often call bang, is in constructions like if open parenthesis exclamation point inward close parenthesis rather than if open parenthesis inward equal equal zero.
+00:07:03,900 --> 00:07:05,440
+hardware implementations
 
 138
-00:26:23,280 --> 00:26:26,280
- It is hard to generalize about which of these two forms is better.
+00:07:05,440 --> 00:07:08,730
+and the same code run on different
+computers would give slightly
 
 139
-00:26:26,280 --> 00:26:37,280
- Construction like exclamation inward read quite nicely as if not in word, but more complicated ones can be hard to understand.
+00:07:08,730 --> 00:07:09,880
+different results and
 
 140
-00:26:37,280 --> 00:26:40,280
- Section 2.7, type conversions.
+00:07:09,880 --> 00:07:13,400
+have unpredictable behavior on
+overflow, underflow and other
 
 141
-00:26:40,280 --> 00:26:47,280
- When operands of different types appear in expressions, they are converted to a common type according to a small number of rules.
+00:07:13,400 --> 00:07:14,840
+extraordinary floating
 
 142
-00:26:47,280 --> 00:26:58,280
- In general, the only conversions that happen automatically are those that make sense, such as converting an integer to a floating point in an expression like f plus i.
+00:07:14,840 --> 00:07:21,190
+point operations. This was solved
+by the introduction of the IEEE 754
 
 143
-00:26:58,280 --> 00:27:04,280
- Expressions that don't make sense, like using a float in a subscript, are disallowed.
+00:07:21,190 --> 00:07:24,320
+standard in 1985, which standardized
 
 144
-00:27:04,280 --> 00:27:10,280
- First, chars and ints may be freely intermixed in arithmetic expressions.
+00:07:24,320 --> 00:07:28,000
+floating point format. This standardized
+both the length of the float
 
 145
-00:27:10,280 --> 00:27:14,280
- Every char in an expression is automatically converted to an int.
+00:07:28,000 --> 00:07:29,040
+and the double, but
 
 146
-00:27:14,280 --> 00:27:19,280
- This permits considerable flexibility in certain kinds of character transformations.
+00:07:29,040 --> 00:07:33,000
+also ensured that the same set of
+floating point calculations would
 
 147
-00:27:19,280 --> 00:27:26,280
- One is exemplified by the function a to i, which converts a string of digits into its numeric equivalent.
+00:07:33,000 --> 00:07:34,080
+produce the exact
 
 148
-00:27:26,280 --> 00:27:49,280
- a to y open parenthesis close parenthesis char s open bracket close bracket semicolon open curly brace int i comma n semicolon n equals zero for parenthesis i equals zero semicolon s sub i greater than or equal to quote zero quote double ampersand
+00:07:34,080 --> 00:07:37,760
+same result on different processors.
 
 149
-00:27:49,280 --> 00:28:15,280
- s sub i less than or equal to double quote nine quote semicolon plus plus i close parenthesis n equals ten asterisk n plus s sub i minus single quote zero single quote semicolon return open parenthesis n close parenthesis semicolon close curly brace to end the function.
+00:07:37,760 --> 00:07:43,430
+2.3 Constants. Int and float constants
+have already been disposed of,
 
 150
-00:28:15,280 --> 00:28:31,280
- As we discussed in chapter one, the expression s sub i minus quote zero quote gives the numeric value of the character stored in s sub i because the values zero, one, et cetera, form a continuously increasing positive sequence positive sequence.
+00:07:43,430 --> 00:07:44,600
+except to note that
 
 151
-00:28:31,280 --> 00:28:47,280
- Another example of the char to int conversion is the function lower which meant a single character to lowercase for the ASCII character set only if the character is not an uppercase letter lower is returned unchanged.
+00:07:44,600 --> 00:07:57,030
+the usual 123.456 e-7 or 0.12e3
+scientific notation for floats is also
 
 152
-00:28:47,280 --> 00:29:10,280
- Here's a function lower open parenthesis c close parenthesis int c semicolon open curly brace if open parenthesis c greater than or equal to quote capital A quote double ampersand c less than or equal to quote z quote uppercase Z.
+00:07:57,030 --> 00:07:58,600
+legal. Every floating
 
 153
-00:29:10,280 --> 00:29:24,280
- Close parenthesis return open parenthesis c plus quote lowercase a quote minus quote uppercase A quote close parenthesis semicolon else return c.
+00:07:58,600 --> 00:08:04,180
+point constant is taken to be double,
+so the e notation serves for both
 
 154
-00:29:24,280 --> 00:29:34,280
- This works for ASCII because the corresponding upper and lowercase letters are a fixed distance apart as numeric values and each alphabet is contiguous.
+00:08:04,180 --> 00:08:05,880
+float and double.
 
 155
-00:29:34,280 --> 00:29:44,280
- There is nothing but letters between A and Z. This latter observation is not true of the Ebsedic character set on IBM 36370 architectures.
+00:08:05,880 --> 00:08:11,260
+Long constants are written in the
+style 123 L. An ordinary integer
 
 156
-00:29:44,280 --> 00:29:46,280
- So this code fails on such systems.
+00:08:11,260 --> 00:08:12,780
+constant that is too
 
 157
-00:29:46,280 --> 00:29:48,280
- It converts more than letters.
+00:08:12,780 --> 00:08:18,300
+long to fit into an int is also
+assumed to be long. There is a notation
 
 158
-00:29:48,280 --> 00:29:52,280
- There is one subtle point about the conversion of characters to integer.
+00:08:18,300 --> 00:08:18,960
+for octal and
 
 159
-00:29:52,280 --> 00:30:00,280
- The language does not specify whether character where the variables of type char are signed or unsigned quantities.
+00:08:18,960 --> 00:08:25,630
+hexadecimal constants. A leading
+zero on an int constant implies octal
 
 160
-00:30:00,280 --> 00:30:05,280
- When char is converted to an int, can it ever produce a negative number?
+00:08:25,630 --> 00:08:27,880
+and a leading 0x
 
 161
-00:30:05,280 --> 00:30:11,280
- Unfortunately, this varies from machine to machine, reflecting differences in architecture.
+00:08:27,880 --> 00:08:33,730
+or 0x uppercase indicates hexadecimal.
+For example, the decimal 31 can
 
 162
-00:30:11,280 --> 00:30:21,280
- On some machines, PDP 11, for instance, a char whose leftmost bit is 1 will be converted to negative integer using sign extension.
+00:08:33,730 --> 00:08:34,480
+be written as
 
 163
-00:30:21,280 --> 00:30:30,280
- On others, a char is promoted to an int by adding zeros at the left end and is thus always positive.
+00:08:34,480 --> 00:08:43,960
+037 in octal and 0x1f or 0x1f where
+f is capitalized in hex. Hexadecimal
 
 164
-00:30:30,280 --> 00:30:37,280
- The definition of C guarantees that any character in the machine standard character set will never appear to be negative.
+00:08:43,960 --> 00:08:46,600
+and octal constants may
 
 165
-00:30:37,280 --> 00:30:41,280
- So these characters may be used freely in expressions as positive quantities.
+00:08:46,600 --> 00:08:51,160
+also be followed by the
+letter L to make them long.
 
 166
-00:30:41,280 --> 00:30:50,280
- But arbitrary bit patterns stored in character variables may appear to be negative on some machines, yet positive on others.
+00:08:51,160 --> 00:08:55,800
+A character constant is a single
+character written in single quotes, as
 
 167
-00:30:50,280 --> 00:30:56,280
- The most common occurrence of this situation is when the value negative 1 is used for EOF.
+00:08:55,800 --> 00:08:57,080
+in quote x quote.
 
 168
-00:30:56,280 --> 00:31:00,280
- Consider the code, char C semicolon.
+00:08:57,080 --> 00:09:00,120
+The value of the character constant
+is the numeric value of the
 
 169
-00:31:00,280 --> 00:31:05,280
- C equals get char open paren close paren semicolon.
+00:09:00,120 --> 00:09:01,280
+character in the machine's
 
 170
-00:31:05,280 --> 00:31:10,280
- If open paren C double equals EOF close paren dot dot dot.
+00:09:01,280 --> 00:09:07,950
+character set. For example, the ASCII
+character set 0 or quote 0 quote
 
 171
-00:31:10,280 --> 00:31:18,280
- On a machine which does not do sign extension, C is always positive because it returns a char, yet EOF is negative.
+00:09:07,950 --> 00:09:10,080
+is 48 and in ebsedic
 
 172
-00:31:18,280 --> 00:31:20,280
- As a result, this test always fails.
+00:09:10,080 --> 00:09:15,890
+quote 0 quote is 240, both quite
+different from the numeric value 0.
 
 173
-00:31:20,280 --> 00:31:30,280
- To avoid this, we have been careful to use int instead of char for any variable which holds a value returned by the function get char.
+00:09:15,890 --> 00:09:17,240
+Writing quote 0
 
 174
-00:31:30,280 --> 00:31:36,280
- The real reason for using int instead of char is not related to any questions of possible sign extensions.
+00:09:17,240 --> 00:09:21,310
+quote instead of a numeric value
+like 48 or 240 makes the program
 
 175
-00:31:36,280 --> 00:31:46,280
- It is simply that get char must return all possible characters so that it can be used to read arbitrary input and in addition a distinct EOF value.
+00:09:21,310 --> 00:09:22,920
+independent of the particular
 
 176
-00:31:46,280 --> 00:31:54,280
- Thus, its value cannot be represented as a char, but must instead be stored as an int.
+00:09:22,920 --> 00:09:28,190
+value. Character constants participate
+in numeric operations just like
 
 177
-00:31:54,280 --> 00:32:02,280
- As an aside, since the book was written before the get char function was standardized, the text is somewhat vague in this section.
+00:09:28,190 --> 00:09:29,760
+any other numbers, although
 
 178
-00:32:02,280 --> 00:32:10,280
- Shortly after the book was published, get char was put into the stdio.h library and declared to return an integer
+00:09:29,760 --> 00:09:34,840
+they are most often used in comparisons
+with other characters. A later
 
 179
-00:32:10,280 --> 00:32:17,280
- so as to accommodate all possible characters and the integer minus 1 value to indicate the end of file.
+00:09:34,840 --> 00:09:36,240
+section treats conversion
 
 180
-00:32:17,280 --> 00:32:22,280
- The above code would be better written with C declared as an integer.
+00:09:36,240 --> 00:09:42,310
+rules. Certain non-graphic characters
+can be represented in character
 
 181
-00:32:22,280 --> 00:32:33,280
- int C semicolon C equals get char open paren close paren semicolon if open paren C double equals EOF close paren dot dot dot.
+00:09:42,310 --> 00:09:43,440
+constants by escape
 
 182
-00:32:33,280 --> 00:32:42,280
- While the conversion from char to int may or may not have sign extension, and yes it still depends on the implementation 50 years later,
+00:09:43,440 --> 00:09:52,890
+sequence like \n for new line, \t for
+tab, \0 for null, \\ for \ itself,
 
 183
-00:32:42,280 --> 00:32:48,280
- the conversion from int to char is predictable with the top bits being simply discarded.
+00:09:52,890 --> 00:09:54,320
+and \quote
 
 184
-00:32:48,280 --> 00:32:55,280
- If you're using the library function get s to read a file line by line, we don't need to worry about this conversion.
+00:09:54,320 --> 00:09:59,550
+for \, etc. These look like two
+characters, but they're actually only
 
 185
-00:32:55,280 --> 00:33:08,280
- Since get s returns a pointer to a character array, i.e. a string, it indicates it has reached end of file by returning the null pointer, i.e. there is no more data to give.
+00:09:59,550 --> 00:10:01,400
+one. In addition,
 
 186
-00:33:08,280 --> 00:33:10,280
- Back to the textbook.
+00:10:01,400 --> 00:10:07,750
+arbitrary bit pattern can be generated
+by writing single quote \ and
 
 187
-00:33:10,280 --> 00:33:26,280
- Another useful form of automatic type conversions is that relational expressions like i greater than j and logical expressions constructed by double ampersand and double vertical bar and and nor respectively are defined to have the value 1 if true and 0 if false.
+00:10:07,750 --> 00:10:09,520
+then three digits
 
 188
-00:33:26,280 --> 00:33:42,280
- Thus the assignment is digit equals C greater than or equal to quote zero quote double ampersand C less than or equal to quote nine quote sets the variable is digit to 1 if C is a digit and 0 if it's not.
+00:10:09,520 --> 00:10:14,960
+single quote, where the three digits
+is one to three octal digits, as
 
 189
-00:33:42,280 --> 00:33:51,280
- In the if test of a in a test part of an if while or for true just means non zero.
+00:10:14,960 --> 00:10:16,360
+in pound define
 
 190
-00:33:51,280 --> 00:33:55,280
- Implicit arithmetic conversions would work much as expected.
+00:10:16,360 --> 00:10:23,990
+space form feed, single quote \ 014
+single quote, which is ASCII for a
 
 191
-00:33:55,280 --> 00:34:11,280
- In general, if an operator like C or asterisk for multiplication, which takes two operators, i.e. a binary operator, if it has operated operands of different types the lower type is promoted to the higher type before the operation proceeds and the result is the higher type.
+00:10:23,990 --> 00:10:25,440
+form feed. We
 
 192
-00:34:11,280 --> 00:34:18,280
- More precisely, for each arithmetic operator, the following sequence of conversion rules is applied.
+00:10:25,440 --> 00:10:30,350
+mention form feed here because in
+the 1970s we sent much of our output
 
 193
-00:34:18,280 --> 00:34:23,280
- Char and short are converted to int and float is converted to double.
+00:10:30,350 --> 00:10:31,960
+to printers, physical
 
 194
-00:34:23,280 --> 00:34:28,280
- Then if either operand is double, the other is converted to double and the result is double.
+00:10:31,960 --> 00:10:36,560
+printers. A form feed was the character
+we would send to the printer to
 
 195
-00:34:28,280 --> 00:34:33,280
- Otherwise, if either operand is long and the other is converted to long, the result is long.
+00:10:36,560 --> 00:10:37,560
+advance to the
 
 196
-00:34:33,280 --> 00:34:40,280
- Otherwise, if either operand is unsigned, the other is converted to unsigned and the result is unsigned.
+00:10:37,560 --> 00:10:44,480
+top of a new page. The character
+constant \0 quote represents the
 
 197
-00:34:40,280 --> 00:34:45,280
- Otherwise, the operands must be int and the result is int.
+00:10:44,480 --> 00:10:46,440
+character with the
 
 198
-00:34:45,280 --> 00:34:53,280
- Note that all float values in an expression are converted to double. All floating point arithmetic in C is done in double precision.
+00:10:46,440 --> 00:10:54,340
+value 0. \0 quote is often written
+instead of 0 to emphasize the
 
 199
-00:34:53,280 --> 00:34:56,280
- Conversions take place across assignments.
+00:10:54,340 --> 00:10:55,360
+character nature of
 
 200
-00:34:56,280 --> 00:35:02,280
- The value of the right side is converted to the type of the left, which is the type of the result.
+00:10:55,360 --> 00:11:00,760
+some expression. A constant
+expression is an expression that only
 
 201
-00:35:02,280 --> 00:35:07,280
- A character is converted to an integer either by sign extension or not as described above.
+00:11:00,760 --> 00:11:02,800
+involves constants.
 
 202
-00:35:07,280 --> 00:35:13,280
- The reverse operation int char is well behaved. Excess high order bits are simply discarded.
+00:11:02,800 --> 00:11:06,710
+Such expressions are evaluated at
+compile time rather than run time,
 
 203
-00:35:13,280 --> 00:35:23,280
- Thus in int i semicolon, char c semicolon, i equals c, c equals i, the value of c is unchanged.
+00:11:06,710 --> 00:11:07,720
+and accordingly
 
 204
-00:35:23,280 --> 00:35:27,280
- And this is true whether or not sign extension is involved.
+00:11:07,720 --> 00:11:14,950
+may be used in any place a constant
+may be, as in pound define max
 
 205
-00:35:27,280 --> 00:35:36,280
- If x is float and i is int, then x equals i and i equals x both cause conversions.
+00:11:14,950 --> 00:11:18,520
+line 1000, char line
 
 206
-00:35:36,280 --> 00:35:40,280
- Float to int causes truncation of any fractional part.
+00:11:18,520 --> 00:11:26,160
+open bracket max line plus one
+close bracket semicolon, or seconds
 
 207
-00:35:40,280 --> 00:35:43,280
- Double is converted to float by rounding.
+00:11:26,160 --> 00:11:29,680
+equals 60 times 60 times
 
 208
-00:35:43,280 --> 00:35:51,280
- Longer ints are converted to shorter ones or to chars by dropping excess high order bits.
+00:11:29,680 --> 00:11:35,900
+hours. A string constant is a
+sequence of zero or more characters
 
 209
-00:35:51,280 --> 00:35:58,280
- Since a function argument is an expression, type conversions also take place when arguments are passed to functions.
+00:11:35,900 --> 00:11:37,280
+surrounded by double
 
 210
-00:35:58,280 --> 00:36:02,280
- In particular, char and short become int and float becomes double.
+00:11:37,280 --> 00:11:48,560
+quotes, as in \i \am \a \ string or
+\\, which is a way to show an empty
 
 211
-00:36:02,280 --> 00:36:10,280
- And that is why we have declared function arguments to be int and double even when the function is called with char and float.
+00:11:48,560 --> 00:11:50,720
+string. The quotes
 
 212
-00:36:10,280 --> 00:36:20,280
- Finally, explicit type conversions can be forced, also we call it coerced, in any expression with a construct called the cast.
+00:11:50,720 --> 00:11:54,770
+are not part of the string, but
+only serve to delimit it. The same
 
 213
-00:36:20,280 --> 00:36:29,280
- In the construction, open parenthesis type name, close parenthesis expression, the expression is converted to the named type by the conversion rules above.
+00:11:54,770 --> 00:11:56,240
+escape sequences used
 
 214
-00:36:29,280 --> 00:36:40,280
- The precise meaning of cast is in fact as if the expression were assigned to a variable of the specified type which is then used in place of the whole construction.
+00:11:56,240 --> 00:12:00,190
+for character constants apply in
+strings. \\ quote represents the
 
 215
-00:36:40,280 --> 00:36:50,280
- For example, the library square root sqrt expects a double argument and will produce nonsense if inadvertently handed something else.
+00:12:00,190 --> 00:12:02,640
+double quote character.
 
 216
-00:36:50,280 --> 00:37:04,280
- So if n is an integer, sqrt(n) converts n to double before passing it to sqrt.
+00:12:02,640 --> 00:12:07,280
+Technically, a string is an array
+whose elements are single characters.
 
 217
-00:37:04,280 --> 00:37:08,280
- Note that the cast produces the value of n in the proper type.
+00:12:07,280 --> 00:12:09,120
+The compiler automatically
 
 218
-00:37:08,280 --> 00:37:11,280
- The actual content of n is not altered.
+00:12:09,120 --> 00:12:13,680
+places the null character \0 at
+the end of each such string, so
 
 219
-00:37:11,280 --> 00:37:21,280
- The cast operator has the same precedence as other unary operations as is summarized in the table at the end of this chapter.
+00:12:13,680 --> 00:12:15,680
+programs can conveniently
 
 220
-00:37:21,280 --> 00:37:25,280
- Section 2.8, increment and decrement operators.
+00:12:15,680 --> 00:12:19,730
+find the end. This representation
+means that there is no real limit on
 
 221
-00:37:25,280 --> 00:37:30,280
- C provides two unusual operators for incrementing and decrementing variables.
+00:12:19,730 --> 00:12:20,800
+how long a string
 
 222
-00:37:30,280 --> 00:37:34,280
- The increment operator plus plus adds one to its operand.
+00:12:20,800 --> 00:12:25,890
+can be, but programs have to scan
+one to completely determine its
 
 223
-00:37:34,280 --> 00:37:38,280
- The decrement operator minus minus subtracts one.
+00:12:25,890 --> 00:12:27,800
+length. The physical storage
 
 224
-00:37:38,280 --> 00:37:51,280
- We have frequently used plus plus to increment variables as in if open parenthesis c equals equals single quote backslash n single quote close parenthesis plus plus nl semicolon.
+00:12:27,800 --> 00:12:31,900
+required is one more location than
+the number of characters written
 
 225
-00:37:51,280 --> 00:38:04,280
- The unusual aspect is that plus plus and minus minus may be used either as prefix operators, i.e. before the variable as in plus plus n, or postfix after the variable n plus plus.
+00:12:31,900 --> 00:12:33,360
+between the quotes.
 
 226
-00:38:04,280 --> 00:38:20,280
- In both cases, the effect is to increment n, but the residual value of the expression plus plus n increments n before using its value, while n plus plus increments n after its value has been used.
+00:12:33,360 --> 00:12:37,410
+The following function, strlen,
+taking the parameter s, returns the
 
 227
-00:38:20,280 --> 00:38:29,280
- This means that in a context where the value is used, not just the effect, plus plus n and n plus plus are different.
+00:12:37,410 --> 00:12:38,820
+length of the character
 
 228
-00:38:29,280 --> 00:38:37,280
- If n is 5, then x equals n plus plus semicolon sets x to 5, the old value.
+00:12:38,820 --> 00:12:49,010
+string s, excluding the terminal \0.
+Strlen, open parenthesis, s, close
 
 229
-00:38:37,280 --> 00:38:44,280
- But x equals plus plus n semicolon sets x to 6, the new value.
+00:12:49,010 --> 00:12:51,640
+parenthesis, char,
 
 230
-00:38:44,280 --> 00:38:47,280
- In both cases, n becomes 6.
+00:12:51,640 --> 00:12:56,780
+s, open bracket, close bracket
+semicolon, open curly brace, int space i
 
 231
-00:38:47,280 --> 00:38:52,280
- The increment and decrement operators can only be applied to variables.
+00:12:56,780 --> 00:12:57,860
+semicolon, i
 
 232
-00:38:52,280 --> 00:39:01,280
- For an expression like x equals open parenthesis i plus j close parenthesis plus plus is illegal.
+00:12:57,860 --> 00:13:08,026
+equals zero semicolon, while
+parenthesis, s sub i, \0, close
 
 233
-00:39:01,280 --> 00:39:16,280
- In a context where no value is wanted, just incrementing effect as in if open parenthesis c double equals single quote backslash n single quote close parenthesis nl plus plus semicolon, choose prefix or postfix according to taste.
+00:13:08,026 --> 00:13:10,060
+parenthesis,
 
 234
-00:39:16,280 --> 00:39:21,280
- But there are situations where one or the other is specifically called for.
+00:13:10,060 --> 00:13:11,560
+plus plus
 
 235
-00:39:21,280 --> 00:39:31,280
- For example, consider the function squeeze s comma c, which removes all occurrences of the character c from the string s.
+00:13:11,560 --> 00:13:19,020
+i semicolon, return parenthesis, i
+parenthesis, semicolon, close curly
 
 236
-00:39:31,280 --> 00:39:42,280
- Squeeze open parenthesis s comma c close parenthesis char s open bracket close bracket semicolon int c semicolon.
+00:13:19,020 --> 00:13:20,600
+brace. Be careful to
 
 237
-00:39:42,280 --> 00:39:46,280
- Open curly brace int i comma j semicolon.
+00:13:20,600 --> 00:13:24,360
+distinguish between the character
+constant and the string that contains
 
 238
-00:39:46,280 --> 00:40:02,280
- For parenthesis i equals j equals 0 semicolon s sub i not equal to single quote backslash 0 single quote semicolon i plus plus close parenthesis.
+00:13:24,360 --> 00:13:26,240
+a single character.
 
 239
-00:40:02,280 --> 00:40:15,280
- If open parenthesis s sub i not equal to c close parenthesis s sub j plus plus close parenthesis equals s sub i.
+00:13:26,240 --> 00:13:30,060
+Double quote x single quote is not
+the same as double quote x double
 
 240
-00:40:15,280 --> 00:40:32,280
- And outside the for loop totally s sub j equals backslash quote s sub j equals quote backslash 0 quote semicolon close curly brace.
+00:13:30,060 --> 00:13:31,400
+quote. The former
 
 241
-00:40:32,280 --> 00:40:45,280
- Each time a non c a character other than what's in the variable c occurs is copied into the current j position and only then is j incremented to be ready for the next character.
+00:13:31,400 --> 00:13:34,810
+is a single character used to produce
+the numerical value of the letter
 
 242
-00:40:45,280 --> 00:41:02,280
- This is exactly equivalent to if open currency s sub i not equal to c close parenthesis open curly brace s sub j equals s sub i semicolon j plus plus semicolon close curly brace.
+00:13:34,810 --> 00:13:35,720
+x of the machine's
 
 243
-00:41:02,280 --> 00:41:21,280
- Another example of a similar construction comes from the get line function we wrote in chapter one where we can replace if open parentheses c double equals quote backslash and quote close parentheses open curly brace s sub i equals c semicolon plus plus i semicolon close parentheses.
+00:13:35,720 --> 00:13:39,190
+character set. The latter is a
+character string that contains one
 
 244
-00:41:21,280 --> 00:41:33,280
- This is far more compact if parentheses c double equals quote backslash and quote close parentheses s sub i plus plus equals c semicolon.
+00:13:39,190 --> 00:13:41,280
+character, the letter x,
 
 245
-00:41:33,280 --> 00:41:44,280
- In a third example the function stir cat concatenates the string t to the end of the string s stir cat does assume that there's enough space in s to hold the combination.
+00:13:41,280 --> 00:13:48,320
+and a \0. Section 2.4. All variables
+must be declared before use,
 
 246
-00:41:44,280 --> 00:42:06,280
- Here's the code stir cat open parentheses s comma t close parentheses char s open bracket close bracket comma t open bracket close bracket semicolon open curly brace int i comma j semicolon i equals j equals 0 semicolon.
+00:13:48,320 --> 00:13:49,720
+although certain declarations
 
 247
-00:42:06,280 --> 00:42:33,280
- While open print s sub i not equal single quote backslash 0 single quote close print i plus plus in this we'd find the end of s while open parentheses open parentheses s sub i plus plus equals t sub j plus plus close parentheses not equal backslash 0 close parentheses semicolon.
+00:13:49,720 --> 00:13:54,530
+can be made implicitly by context.
+A declaration specifies a type and
 
 248
-00:42:33,280 --> 00:42:49,280
- That code copies the rest of t into s close curly brace as each character is copied from t to s the post fix plus plus is applied to both i and j to make sure they are in position for the next pass through the loop.
+00:13:54,530 --> 00:13:55,960
+is followed by a list
 
 249
-00:42:49,280 --> 00:43:01,280
- Section 2.9 bitwise logical operators c provides a number of operators for bit manipulation these may not be applied to float or double.
+00:13:55,960 --> 00:14:02,000
+of one or more variables of that
+type, as in int lower comma upper
 
 250
-00:43:01,280 --> 00:43:19,280
- ampersand is bitwise and vertical bar is bitwise inclusive or caret is bitwise exclusive or less than less than is left shift and greater than greater than is right shift and tilled is one complements and it's a unary operator.
+00:14:02,000 --> 00:14:04,520
+comma step semicolon,
 
 251
-00:43:19,280 --> 00:43:35,280
- The bitwise and operator ampersand is often used to mask off some set of bits for example c equals n ampersand 0177 sets to zero all but the lower seven bits of n.
+00:14:04,520 --> 00:14:12,240
+char c comma line, open bracket 1000,
+close bracket semicolon. Variables
 
 252
-00:43:35,280 --> 00:43:47,280
- The bitwise or operator is used to turn bits on x equals x vertical bar mask sets to one the x bits that are set to one in mask.
+00:14:12,240 --> 00:14:12,840
+can be distributed
 
 253
-00:43:47,280 --> 00:43:59,280
- You should carefully distinguish the bitwise operator ampersand and vertical bar from the logical connectives double ampersand and double vertical bar which imply left to right evaluation of a truth value.
+00:14:12,840 --> 00:14:18,830
+among declaration in any fashion.
+The list above could be equally well
 
 254
-00:43:59,280 --> 00:44:13,280
- For example if x is one and y is two then x single ampersand y is zero while x double ampersand y is one think about that for a moment.
+00:14:18,830 --> 00:14:20,120
+written as int
 
 255
-00:44:13,280 --> 00:44:25,280
- The shift operators less than less than and greater than greater than perform left and right shifts respectively of their left operand by the number of bit positions given by the right operand.
+00:14:20,120 --> 00:14:26,208
+lower semicolon, int upper semicolon,
+int step semicolon, char c
 
 256
-00:44:25,280 --> 00:44:33,280
- Thus x less than less than two shifts x left by two positions filling the vacated bits with zero.
+00:14:26,208 --> 00:14:28,160
+semicolon, char line,
 
 257
-00:44:33,280 --> 00:44:53,280
- This is the equivalent to multiplication by four. Right shifting an unsigned quantity fills the vacated bits with zero. Right shifting a sign quantity will fill the sign bits arithmetic shift on some machines such as pdp11 and with zero bits logical shift on other.
+00:14:28,160 --> 00:14:32,900
+open bracket 1000, close bracket
+semicolon. The latter form takes more
 
 258
-00:44:53,280 --> 00:45:03,280
- The unary operator tilde yields the once complement of an integer that is it converts each one bit into a zero bit and vice versa.
+00:14:32,900 --> 00:14:33,840
+room, but it is
 
 259
-00:45:03,280 --> 00:45:17,280
- This operator typically finds use in expressions like x ampersand tilde zero seven seven which masks the last six bits of x to zero.
+00:14:33,840 --> 00:14:38,630
+convenient for adding a comment to
+each declaration or for subsequent
 
 260
-00:45:17,280 --> 00:45:35,280
- Note that x ampersand tilde zero seven seven is independent of word length and is thus preferable to for example x ampersand zero one seven seven seven zero zero which assumes that x is a 16 bit quantity.
+00:14:38,630 --> 00:14:39,960
+modifications. Variables
 
 261
-00:45:35,280 --> 00:45:45,280
- The portable form involves no extra cause since tilde zero seven seven is a constant expression and thus evaluated at compile time.
+00:14:39,960 --> 00:14:43,890
+may also be initialized in their
+declaration, although there are some
 
 262
-00:45:45,280 --> 00:45:59,280
- To illustrate the use of some of the bit operators consider the function getBits(x,p,n) which returns the right adjusted n bit field of x that begins at position p.
+00:14:43,890 --> 00:14:45,280
+restrictions. If the
 
 263
-00:45:59,280 --> 00:46:06,280
- We assume that bit position zero is at the right end and that n and p are sensible positive values.
+00:14:45,280 --> 00:14:50,260
+name is followed by an equal sign
+in a constant, that serves as an
 
 264
-00:46:06,280 --> 00:46:19,280
- For example getBits(x,4,3) returns the three bits in bit positions four three and two right adjusted.
+00:14:50,260 --> 00:14:52,320
+initializer, as in char
 
 265
-00:46:19,280 --> 00:46:30,280
- Here we go with the code getBits(x,p,n) unsigned x,p,n semicolon open curly brace.
+00:14:52,320 --> 00:15:09,630
+\=\\; int i=0; float EPS=1.0e-5;
+If the variable in question is
 
 266
-00:46:30,280 --> 00:46:52,280
- Return open parenthesis open parenthesis x greater than greater than open parenthesis p plus one minus n closed parenthesis closed parenthesis and ampersand tilde open parenthesis tilde zero less than less than n closed parenthesis closed parenthesis semicolon closed curly brace.
+00:15:09,630 --> 00:15:11,200
+external or static,
 
 267
-00:46:52,280 --> 00:47:01,280
- x greater than greater than parenthesis p plus one minus n closed parenthesis moves the desired field to the right end of the word.
+00:15:11,200 --> 00:15:15,890
+the initialization is done once only,
+conceptually before the program
 
 268
-00:47:01,280 --> 00:47:14,280
- Declaring the argument to be x declaring the argument x to be unsigned ensures that when it is right shifted vacated bits will be filled with zeros not sign bits regardless of the machine the program is run on.
+00:15:15,890 --> 00:15:17,400
+starts executing. Explicitly
 
 269
-00:47:14,280 --> 00:47:29,280
- Tilde zero is all one bits shifting it left n bit positions with tilde zero less than less than n creates a mask with zeros in the right most n bits and ones everywhere else.
+00:15:17,400 --> 00:15:22,110
+initialized automatic variables are
+initialized each time the function
 
 270
-00:47:29,280 --> 00:47:36,280
- Complementing that with tilde makes a mask with ones in the right most bits.
+00:15:22,110 --> 00:15:23,720
+they are in is called.
 
 271
-00:47:36,280 --> 00:47:40,280
- Bitwise operators may seem unnecessary for modern computers.
+00:15:23,720 --> 00:15:27,357
+Automatic variables for which there
+is no explicit initializer have
 
 272
-00:47:40,280 --> 00:47:47,280
- If you look at the internal structure of TCP/IP packets the values are packed very tightly into the headers in order to save space.
+00:15:27,357 --> 00:15:28,240
+undefined, that
 
 273
-00:47:47,280 --> 00:47:54,280
- C made it possible to write portable TCP/IP implementations on a wide range of hardware architectures.
+00:15:28,240 --> 00:15:32,910
+is, garbage values. External and
+static variables are initialized zero
 
 274
-00:47:54,280 --> 00:48:00,280
- Bitwise operators also play an important role in encryption, decryption, and checksum calculations.
+00:15:32,910 --> 00:15:34,320
+by default, but it is
 
 275
-00:48:00,280 --> 00:48:13,280
- Modern languages like Java and Python support bitwise operators following the same patterns that we established in C so that things like TCP/IP and encryption algorithms can also be implemented in these languages.
+00:15:34,320 --> 00:15:39,050
+a good style to state the
+initialization anyway. We will discuss
 
 276
-00:48:13,280 --> 00:48:24,280
- By defining these operators it kept software developers from needing to write non-portable assembly language to implement these low level features in operating systems and libraries.
+00:15:39,050 --> 00:15:40,440
+initialization further as
 
 277
-00:48:24,280 --> 00:48:30,280
- Section 2.10 Assignment Operators and Expressions.
+00:15:40,440 --> 00:15:44,780
+new data types are introduced.
 
 278
-00:48:30,280 --> 00:48:43,280
- Expressions such as i = i + 2 in which the left hand side is repeated on the right can be written in the compressed form i + = 2 using an assignment operator like + =.
+00:15:44,780 --> 00:15:53,070
+Section 2.5. Arithmetic Operators.
+The binary operators are plus, minus,
 
 279
-00:48:43,280 --> 00:49:12,280
- Of course, binary operators, operators like + that have a left and right operand, have a corresponding assignment operator OP = where OP is one of +, -, asterisk for multiplication, slash for division, percent for modulo, less than, less than, left shift, greater than, greater than, right shift, ampersand, bitwise and, caret, exclusive or, vertical bar, bitwise or.
+00:15:53,070 --> 00:15:55,800
+asterisk, and slash,
 
 280
-00:49:12,280 --> 00:49:30,280
- If e1 and e2 are expressions, then e1 operand = e2 is equivalent to e1 = e1 operand e2, except that e1 is only computed once. Note the parentheses around e2.
+00:15:55,800 --> 00:16:02,260
+and the modulus operator percent.
+There is a unary minus, but no unary
 
 281
-00:49:30,280 --> 00:49:49,280
- x * = y + 1 is actually x = x * (y + 1) rather than x * y + 1. As an example, function bitcount counts the number of 1 bits in its integer argument.
+00:16:02,260 --> 00:16:03,120
+plus. Integer
 
 282
-00:49:49,280 --> 00:50:01,280
- Here's the code. Bitcount(n) unsigned and semicolon. Open curly brace int b.
+00:16:03,120 --> 00:16:10,890
+division truncates any fractional
+part. The expression x%y produces the
 
 283
-00:50:01,280 --> 00:50:30,280
- For open parenthesis b = 0 semicolon n ! = 0 semicolon n > > = 1 close parenthesis. If open parenthesis n ampersand 0 1 close parenthesis b + + semicolon, return open parenthesis b close parenthesis semicolon curly brace.
+00:16:10,890 --> 00:16:12,560
+remainder when
 
 284
-00:50:30,280 --> 00:50:38,280
- Quite apart from its conciseness, assignment operators have the advantage in that they correspond better to the way people think.
+00:16:12,560 --> 00:16:19,230
+x is divided by y, and is thus
+zero when y divides x exactly. For
 
 285
-00:50:38,280 --> 00:51:05,280
- We say add 2 to i, or increment i by 2, not take i, add 2, and put the result back in i. Thus, i + = 2, in addition, for a complicated expression like yyval (yypv) (p3 + p4) + yypv (p1 + p2)
+00:16:19,230 --> 00:16:20,360
+example, a year is
 
 286
-00:51:05,280 --> 00:51:20,280
- + = 2, the assignment operator makes it code easier to understand, since the reader doesn't have to check painstakingly that two long expressions are indeed the same or wonder why they're not.
+00:16:20,360 --> 00:16:26,030
+a leap year if it is divisible by
+4 but not by 100, except that years
 
 287
-00:51:20,280 --> 00:51:25,280
- An assignment operator may even help the compiler to produce more efficient code.
+00:16:26,030 --> 00:16:27,320
+divisible by 4 are
 
 288
-00:51:25,280 --> 00:51:45,280
- We have already used the fact that the assignment statement has a side-effect value and can occur in expressions. The most common example is while, open parenthesis, open parenthesis, c = getchar, open parenthesis, close parenthesis, close parenthesis, != eof, close parenthesis, and then the rest of the loop.
+00:16:27,320 --> 00:16:41,760
+leap years. Therefore, if parentheses
+year%4==0 and year%100 not=0 or
 
 289
-00:51:45,280 --> 00:51:53,280
- Assignments using other assignment operators, +=, -=, can also occur in expressions, although it's a less frequent occurrence.
+00:16:41,760 --> 00:16:45,520
+year%400==0, it is
 
 290
-00:51:53,280 --> 00:51:57,280
- The type of an assignment expression is the type of its left operand.
+00:16:45,520 --> 00:16:52,350
+a leap year, else it is not. The
+percent operator cannot be applied to
 
 291
-00:51:57,280 --> 00:52:24,280
- Section 2.11 Conditional Expressions The statements, if a > b, close parenthesis, c = a; else z = b; of course, compute z in the maximum of a and b. The conditional expression, written with a ternary operator, which is question mark and colon, provides an alternate way to write this and similar constructions.
+00:16:52,350 --> 00:16:53,940
+float or double.
 
 292
-00:52:24,280 --> 00:52:32,280
- In the expression e1?e2?e3, the expression e1 is evaluated first.
+00:16:53,940 --> 00:16:58,220
+The plus and minus operators have
+the same precedence, which is lower
 
 293
-00:52:32,280 --> 00:52:39,280
- If it is non-zero, true, then the expression e2 is evaluated, and that is the value of the conditional expression.
+00:16:58,220 --> 00:16:59,460
+than the identical
 
 294
-00:52:39,280 --> 00:52:42,280
- Otherwise, e3 is evaluated, and that is the value.
+00:16:59,460 --> 00:17:05,510
+precedence of asterisk, slash,
+and percent, which are in turn lower
 
 295
-00:52:42,280 --> 00:52:46,280
- Only one of e2 and e3 are evaluated.
+00:17:05,510 --> 00:17:07,320
+than unary minus.
 
 296
-00:52:46,280 --> 00:53:03,280
- Thus, to set z to the maximum of a and b, we say z =?a>b?a;b; and this implements z = max of a and b.
+00:17:07,320 --> 00:17:11,390
+Arithmetic operators group from
+left to right. A table at the end of
 
 297
-00:53:03,280 --> 00:53:10,280
- It should be noted that the conditional expression is indeed an expression, and can be used just as any other expression.
+00:17:11,390 --> 00:17:12,540
+this chapter summarizes
 
 298
-00:53:10,280 --> 00:53:18,280
- If e2 and e3 are different types, their type of the result is determined by the conversion rules described earlier in this chapter.
+00:17:12,540 --> 00:17:18,160
+precedence and associativity for all
+operators. The order of evaluation
 
 299
-00:53:18,280 --> 00:53:34,280
- For example, if f is a float and n is an int, then the expression?n>0?f?n is of type double, regardless of whether n is positive or not.
+00:17:18,160 --> 00:17:19,560
+is not specified for
 
 300
-00:53:34,280 --> 00:53:44,280
- Parentheses are not necessary around the first expression of a conditional expression, since the precedence of ? colon is very low just above assignment.
+00:17:19,560 --> 00:17:24,120
+associative and commutative
+operators like asterisk and plus. The
 
 301
-00:53:44,280 --> 00:53:50,280
- They are advisable anyway, however, since they make the conditioned part of the expression easier to see.
+00:17:24,120 --> 00:17:25,760
+compiler may rearrange
 
 302
-00:53:50,280 --> 00:53:54,280
- The conditional expression often leads to succinct code.
+00:17:25,760 --> 00:17:30,550
+a parenthesized computation
+involving these. Thus, a plus open
 
 303
-00:53:54,280 --> 00:54:06,280
- For example, this loop prints n elements of an array, 10 per line, with each column separated by one blank, and with each line, including the last, terminated by exactly one new line.
+00:17:30,550 --> 00:17:32,800
+parenthesis b plus c closed
 
 304
-00:54:06,280 --> 00:54:29,280
- Here's the code.
+00:17:32,800 --> 00:17:37,660
+parenthesis can be evaluated as
+open parenthesis a plus b closed
 
 305
-00:54:29,280 --> 00:54:55,280
- A new line is printed after every 10th element, and after the nth, and all elements are followed by one blank.
+00:17:37,660 --> 00:17:40,160
+parenthesis plus c. This rarely
 
 306
-00:54:55,280 --> 00:55:01,280
- Although this might look tricky, it's instructive to try to write it without the conditional expression.
+00:17:40,160 --> 00:17:44,200
+makes any difference, but if a
+particular order is required, explicit
 
 307
-00:55:01,280 --> 00:55:05,280
- Section 2.12, precedence and order of evaluation.
+00:17:44,200 --> 00:17:45,480
+temporary variables
 
 308
-00:55:05,280 --> 00:55:13,280
- The table below summarizes the rules for precedence and associativity of all operators, including those which we have not yet discussed.
+00:17:45,480 --> 00:17:52,980
+might be used. The action on
+overflow or underflow depends on the
 
 309
-00:55:13,280 --> 00:55:16,280
- Operators on the same line have the same precedence.
+00:17:52,980 --> 00:18:01,520
+machine at hand.
 
 310
-00:55:16,280 --> 00:55:19,280
- Rows are in order of decreasing precedence.
+00:18:01,520 --> 00:18:05,550
+I would note that the above paragraph
+allowing the compiler to reorder
 
 311
-00:55:19,280 --> 00:55:29,280
- So for example, asterisk, slash, and percent all have the same precedence, which is higher than that of plus and minus.
+00:18:05,550 --> 00:18:06,760
+computations even
 
 312
-00:55:29,280 --> 00:55:40,280
- Parentheses, square brackets, the arrow operator and the dot operator are first, with left-to-right associativity.
+00:18:06,760 --> 00:18:12,730
+in the presence of parentheses
+is known as the KNR-C arrangement
 
 313
-00:55:40,280 --> 00:56:01,280
- The next precedence is exclamation, tilde, plus plus, minus minus, single minus, the cast, multiplication, bitwise and size of, with right-to-left associativity.
+00:18:12,730 --> 00:18:14,400
+license. As the authors
 
 314
-00:56:01,280 --> 00:56:07,280
- Then multiplication, division, and modulo, with left-to-right associativity.
+00:18:14,400 --> 00:18:18,410
+state, it almost never makes a
+difference unless an expression contains
 
 315
-00:56:07,280 --> 00:56:11,280
- Then plus and minus, with left-to-right associativity.
+00:18:18,410 --> 00:18:19,400
+a value computed
 
 316
-00:56:11,280 --> 00:56:20,280
- Then left shift, which is less than less than, and right shift, which is greater than greater than, with left-to-right associativity.
+00:18:19,400 --> 00:18:22,800
+in a function call or is there a
+pointered lookup to find a value for
 
 317
-00:56:20,280 --> 00:56:28,280
- Then logical operators, less than, less than or equal to, greater than or greater than or equal to, with left-to-right associativity.
+00:18:22,800 --> 00:18:23,800
+the computation
 
 318
-00:56:28,280 --> 00:56:34,280
- Then comparison, double equals, not equal, exclamation equal, left-to-right.
+00:18:23,800 --> 00:18:29,040
+that might fail. The rule was subtly
+adjusted in the ISO version of C,
 
 319
-00:56:34,280 --> 00:56:40,280
- Then we have some bitwise operators, the bitwise and, with left-to-right associativity.
+00:18:29,040 --> 00:18:30,740
+but ISO C still does
 
 320
-00:56:40,280 --> 00:56:45,280
- Then the bitwise exclusive or, with left-right associativity, which is a carat.
+00:18:30,740 --> 00:18:35,240
+not strictly force the order of
+otherwise commutative operations, even
 
 321
-00:56:45,280 --> 00:56:51,280
- Then the single vertical bar, which is bitwise or, with left-to-right associativity.
+00:18:35,240 --> 00:18:36,280
+in the presence
 
 322
-00:56:51,280 --> 00:56:57,280
- Then we have ampersand, ampersand, which is and, the logical and, left-to-right associativity.
+00:18:36,280 --> 00:18:40,150
+of parentheses. The good news
+is that as long as you keep your
 
 323
-00:56:57,280 --> 00:57:02,280
- Then double vertical bar, which is the logical or, with left-to-right associativity.
+00:18:40,150 --> 00:18:41,560
+expression simple, you don't
 
 324
-00:57:02,280 --> 00:57:08,280
- Then the ternary operator, which is question mark and colon, with right-to-left associativity.
+00:18:41,560 --> 00:18:44,980
+have to worry about this rule.
+Sometimes the real value of parentheses
 
 325
-00:57:08,280 --> 00:57:15,280
- Then the assignments, equals, plus equals, minus equals, et cetera, with right-to-left associativity.
+00:18:44,980 --> 00:18:45,920
+is to communicate
 
 326
-00:57:15,280 --> 00:57:20,280
- And then the comma, which we'll cover in the next chapter, with left-to-right associativity.
+00:18:45,920 --> 00:18:50,130
+your intentions to the human readers
+of your code. If you are writing
 
 327
-00:57:20,280 --> 00:57:26,280
- The operators, dash, greater than, and dot, are used to access members of structures.
+00:18:50,130 --> 00:18:50,980
+code that depends
 
 328
-00:57:26,280 --> 00:57:30,280
- They'll be covered in chapter six, along with size of.
+00:18:50,980 --> 00:18:55,500
+on the order of overflow, function
+calls, and pointer dereferences in a
 
 329
-00:57:30,280 --> 00:57:37,280
- And then in chapter five, we'll discuss asterisk, indirection, and ampersand, address of.
+00:18:55,500 --> 00:18:56,920
+single mathematical
 
 330
-00:57:37,280 --> 00:57:42,280
- Note that the precedence of the bitwise logical operators, ampersand, carat, and vertical bar,
+00:18:56,920 --> 00:19:01,540
+expression, perhaps you should
+break your expression into multiple
 
 331
-00:57:42,280 --> 00:57:46,280
- falls below double equals and exclamation equals.
+00:19:01,540 --> 00:19:02,640
+statements.
 
 332
-00:57:46,280 --> 00:57:52,280
- This implies that bit testing expressions, like if parentheses, parentheses,
+00:19:02,640 --> 00:19:08,040
+Section 2.6. Relational and logical
+operators. Relational operators are
 
 333
-00:57:52,280 --> 00:58:02,280
- x, ampersand, mass, close parentheses, equal equals zero, close parentheses, must be fully parenthesized to get proper results.
+00:19:08,040 --> 00:19:09,400
+greater than, greater
 
 334
-00:58:02,280 --> 00:58:07,280
- As mentioned before, expressions evolving one or more of the associative and
+00:19:09,400 --> 00:19:13,850
+than or equal, less than, less than
+or equal. They all have the same
 
 335
-00:58:07,280 --> 00:58:14,280
- commutative operators, like multiply, plus, bitwise and, bitwise or, bitwise exclusive or,
+00:19:13,850 --> 00:19:15,640
+precedence. Just below
 
 336
-00:58:14,280 --> 00:58:17,280
- can be rearranged even when parenthesized.
+00:19:15,640 --> 00:19:19,582
+them in precedence are the equality
+operators. Double equals and
 
 337
-00:58:17,280 --> 00:58:22,280
- In most cases, this makes no difference whatsoever in situations where it might,
+00:19:19,582 --> 00:19:21,240
+exclamation equals, which
 
 338
-00:58:22,280 --> 00:58:27,280
- explicit temporary variables can use to force a particular order of evaluation.
+00:19:21,240 --> 00:19:25,340
+have the same precedence. Relationals
+have lower precedence than
 
 339
-00:58:27,280 --> 00:58:33,280
- C, like most languages, does not specify in what order operands of an operator are evaluated.
+00:19:25,340 --> 00:19:26,900
+arithmetic operators,
 
 340
-00:58:33,280 --> 00:58:39,280
- For example, in a statement like x equals f, open parentheses, close parentheses,
+00:19:26,900 --> 00:19:32,370
+so expressions like i less than lim
+minus 1 are taken as i less than
 
 341
-00:58:39,280 --> 00:58:47,280
- plus g, open parentheses, close parentheses, semicolon, f may be evaluated before vg or vice versa.
+00:19:32,370 --> 00:19:33,960
+open parenthesis
 
 342
-00:58:47,280 --> 00:58:52,280
- Thus, if f or g alters an external variable that the other depends on,
+00:19:33,960 --> 00:19:38,870
+lim minus 1 closed parenthesis as
+would be expected. More interesting
 
 343
-00:58:52,280 --> 00:58:56,280
- x can depend on the order of evaluation.
+00:19:38,870 --> 00:19:40,000
+are the logical
 
 344
-00:58:56,280 --> 00:59:03,280
- Again, intermediate results can be stored in temporary variables to ensure a particular sequence.
+00:19:40,000 --> 00:19:46,610
+connectives double ampersand and
+double vertical bar, and and or.
 
 345
-00:59:03,280 --> 00:59:08,280
- Similarly, the order which function arguments are evaluated is not specified.
+00:19:46,610 --> 00:19:47,180
+Expressions connected by
 
 346
-00:59:08,280 --> 00:59:16,280
- So, the statement printf, open parentheses, double quote, percent d, space, percent d, backslash n,
+00:19:47,180 --> 00:19:51,160
+double ampersand or double vertical
+bar are evaluated left to right and
 
 347
-00:59:16,280 --> 00:59:22,280
- double quote, comma, plus plus n, comma, power, open parentheses, two, comma, n,
+00:19:51,160 --> 00:19:52,080
+the evaluation
 
 348
-00:59:22,280 --> 00:59:26,280
- close parentheses, close parentheses, is wrong.
+00:19:52,080 --> 00:19:57,570
+stops as soon as the truth or
+falsehood of the result is known. These
 
 349
-00:59:26,280 --> 00:59:29,280
- It can and often does produce different results on different machines,
+00:19:57,570 --> 00:19:58,280
+properties are
 
 350
-00:59:29,280 --> 00:59:33,280
- depending on whether or not n is incremented before power is called.
+00:19:58,280 --> 00:20:03,200
+critical in writing programs that
+work. For example, here is a loop
 
 351
-00:59:33,280 --> 00:59:40,280
- The solution, of course, is to write plus plus n, semicolon, printf, open parentheses,
+00:20:03,200 --> 00:20:04,680
+from the input function
 
 352
-00:59:40,280 --> 00:59:46,280
- double quote, percent d, space, percent d, backslash n, double quote, comma, n,
+00:20:04,680 --> 00:20:09,840
+get line which we wrote in chapter
+1. For parenthesis i equals zero
 
 353
-00:59:46,280 --> 00:59:51,280
- comma, power, open parentheses, two, comma, n, close parentheses, close parentheses.
+00:20:09,840 --> 00:20:11,400
+semicolon, i less
 
 354
-00:59:51,280 --> 00:59:57,280
- Function calls, nested assignment statements, and increment and decrement operators cause side effects.
+00:20:11,400 --> 00:20:16,320
+than lim minus 1 double ampersand,
+parenthesis c equals getchar open
 
 355
-00:59:57,280 --> 01:00:02,280
- Some variable is changed as a byproduct of the evaluation of an expression.
+00:20:16,320 --> 00:20:18,720
+parenthesis closed parenthesis
 
 356
-01:00:02,280 --> 01:00:07,280
- In any expression involving side effects, there can be subtle dependencies
+00:20:18,720 --> 00:20:24,180
+closed parenthesis not equal single
+quote backslash n single quote
 
 357
-01:00:07,280 --> 01:00:12,280
- on the order in which variables taking part in the expression are stored.
+00:20:24,180 --> 00:20:25,880
+double ampersand,
 
 358
-01:00:12,280 --> 01:00:20,280
- One unhappy situation is typified by the statement, a sub i equals i plus plus.
+00:20:25,880 --> 00:20:34,020
+c exclamation equal eof semicolon
+plus plus i closed parenthesis s sub
 
 359
-01:00:20,280 --> 01:00:25,280
- The question is whether or not the subscript is the old value of i or the new value.
+00:20:34,020 --> 00:20:37,760
+i equals c. Clearly
 
 360
-01:00:25,280 --> 01:00:32,280
- The compiler can do this in different ways and generate different answers depending on its interpretation.
+00:20:37,760 --> 00:20:40,710
+before reading a new character it
+is necessary to check that there is
 
 361
-01:00:32,280 --> 01:00:36,280
- When side effects, i.e. assignment to actual variables, takes place,
+00:20:40,710 --> 00:20:41,960
+room to store the array,
 
 362
-01:00:36,280 --> 01:00:42,280
- is left to the discretion of the compiler since the best order strongly depends on machine architecture.
+00:20:41,960 --> 00:20:48,690
+so the test i less than lim minus
+1 must be made first. Not only, but
 
 363
-01:00:42,280 --> 01:00:47,280
- The moral of this discussion is writing code which depends on the order of evaluation
+00:20:48,690 --> 00:20:50,720
+if this test fails,
 
 364
-01:00:47,280 --> 01:00:52,280
- is a bad programming practice in any language.
+00:20:50,720 --> 00:20:54,550
+we must not go on and read another
+character. Similarly, it would be
 
 365
-01:00:52,280 --> 01:00:55,280
- Naturally, it is necessary to know what things to avoid.
+00:20:54,550 --> 00:20:55,600
+unfortunate if c were
 
 366
-01:00:55,280 --> 01:01:01,280
- But if you don't know how they are done on various machines, that innocence may help to protect you.
+00:20:55,600 --> 00:21:00,260
+tested against eof before getchar
+was called. The call must occur
 
 367
-01:01:01,280 --> 01:01:07,280
- The C verifier lint will detect most dependencies on order of evaluation.
+00:21:00,260 --> 00:21:01,960
+before the character c
 
 368
-01:01:07,280 --> 01:01:13,280
- I would add that the real moral of the story is to use side effect operators very carefully.
+00:21:01,960 --> 00:21:07,800
+is checked against eof. The
+precedence of double ampersand and is
 
 369
-01:01:13,280 --> 01:01:19,280
- They are generally only used in idiomatic situations and then written using simple code.
+00:21:07,800 --> 00:21:08,640
+greater than that
 
 370
-01:01:19,280 --> 01:01:25,280
- The authors are happy to tell you everything that you can do and see in great detail.
+00:21:08,640 --> 00:21:13,170
+of double vertical bar or, and
+both are lower than the relational
 
 371
-01:01:25,280 --> 01:01:31,280
- And they are also suggesting that just because you can do something does not mean that you should do something.
+00:21:13,170 --> 00:21:15,080
+inequality operators.
 
 372
-01:01:31,280 --> 01:01:37,280
- Remember that a key aspect of writing programs is to communicate with future human readers of your code,
+00:21:15,080 --> 00:21:19,697
+So expressions like i less than
+lim minus 1 double ampersand,
 
 373
-01:01:37,280 --> 01:01:40,280
- including you reading your own code in the future.
+00:21:19,697 --> 00:21:21,640
+parenthesis c equals getchar
 
 374
-01:01:40,280 --> 01:01:47,280
- With modern day compilers and optimizers, you gain little performance by writing dense or obtuse code.
+00:21:21,640 --> 00:21:25,460
+open parenthesis closed parenthesis
+closed parenthesis not equal single
 
 375
-01:01:47,280 --> 01:01:52,280
- Write the code, describe what you want done, and let the compiler find the best way to do it.
+00:21:25,460 --> 00:21:26,320
+quote backslash
 
 376
-01:01:52,280 --> 01:01:58,280
- One of the reasons that a common senior project in many computer science degrees was to write a compiler
+00:21:26,320 --> 00:21:31,628
+n single quote double ampersand,
+c not equal eof needs no extra
 
 377
-01:01:58,280 --> 01:02:07,280
- is to make sure that all computer scientists understand that they can trust the compiler to generate great code.
+00:21:31,628 --> 00:21:32,880
+parenthesis. But since
 
 378
-01:02:07,280 --> 01:02:15,280
- This work is based on the 1978 C programming book written by Brian W. Kernighan and Dennis M. Ritchie.
+00:21:32,880 --> 00:21:37,510
+the parenthesis of not equals is
+higher than assignment, parenthesis do
 
 379
-01:02:15,280 --> 01:02:22,280
- Their book is copyright all rights reserved by AT&T, but is used in this work under fair use
+00:21:37,510 --> 00:21:38,560
+need to be added
 
 380
-01:02:22,280 --> 01:02:27,280
- because of the book's historical and scholarly significance, its lack of availability,
+00:21:38,560 --> 00:21:43,260
+in open parenthesis c equals getchar
+open parenthesis closed parenthesis
 
 381
-01:02:27,280 --> 01:02:30,280
- and the lack of an accessible version of the book.
+00:21:43,260 --> 00:21:44,600
+not equal backslash
 
 382
-01:02:30,280 --> 01:02:35,280
- The book is augmented in places to help understand its right place in a historical context
+00:21:44,600 --> 00:21:53,110
+n to achieve the desired result.
+Let's take a brief digression. One of
 
 383
-01:02:35,280 --> 01:02:42,280
- amidst the major changes of the 1970s and 1980s as computer science evolved from a hardware-first,
+00:21:53,110 --> 00:21:53,800
+the great debates
 
 384
-01:02:42,280 --> 01:02:46,280
- vendor-centered approach to a software-centered approach where portable operating systems
+00:21:53,800 --> 00:21:58,450
+of the 1970s was how to use structured
+programming to avoid any use of
 
 385
-01:02:46,280 --> 01:02:51,280
- and applications written in C could run on any hardware.
+00:21:58,450 --> 00:22:00,160
+goto statements that lead
 
 386
-01:02:51,280 --> 01:02:58,280
- This is not the ideal book to learn C programming because the 1978 edition does not reflect the modern C language.
+00:22:00,160 --> 00:22:05,010
+to completely unreadable spaghetti
+code. Structured code was easier to
 
 387
-01:02:58,280 --> 01:03:02,280
- Using an obsolete book gives us an opportunity to take students back in time
+00:22:05,010 --> 00:22:07,280
+read, debug, and validate.
 
 388
-01:03:02,280 --> 01:03:12,280
- and understand how the C language was evolving as it laid the groundwork for a future with portable applications.
+00:22:07,280 --> 00:22:11,840
+Structured code advocated for if
+then else else if while do loops and
 
+389
+00:22:11,840 --> 00:22:12,880
+do while loops
+
+390
+00:22:12,880 --> 00:22:17,260
+where the loop exit test was at
+the top or the bottom of the loops
+
+391
+00:22:17,260 --> 00:22:18,600
+respectively. There
+
+392
+00:22:18,600 --> 00:22:22,730
+was a move from flow charts with
+lines boxes and arrows to structured
+
+393
+00:22:22,730 --> 00:22:24,360
+programming techniques
+
+394
+00:22:24,360 --> 00:22:27,970
+like nasi schneiderman diagrams
+that you didn't used nested boxes to
+
+395
+00:22:27,970 --> 00:22:29,280
+emphasize the structured
+
+396
+00:22:29,280 --> 00:22:34,020
+nature of the code. The proponents
+of each approach tended to approach
+
+397
+00:22:34,020 --> 00:22:34,760
+the problem based
+
+398
+00:22:34,760 --> 00:22:38,570
+in the language they used. Algal
+and Pascal programmers were strong
+
+399
+00:22:38,570 --> 00:22:40,040
+advocates of structured
+
+400
+00:22:40,040 --> 00:22:45,550
+programming and those languages had
+syntax that encouraged the approach.
+
+401
+00:22:45,550 --> 00:22:46,880
+Fortran programs
+
+402
+00:22:46,880 --> 00:22:51,480
+had decades of flow chart use and
+style flow chart style thinking
+
+403
+00:22:51,480 --> 00:22:53,160
+intended to avoid full
+
+404
+00:22:53,160 --> 00:22:57,310
+adoption of structured programming.
+Kerdingen and Ritchie chose a
+
+405
+00:22:57,310 --> 00:22:58,720
+middle path and made it
+
+406
+00:22:58,720 --> 00:23:02,540
+so that C could support both approaches
+to avoid angering either side
+
+407
+00:23:02,540 --> 00:23:03,560
+of the structure
+
+408
+00:23:03,560 --> 00:23:08,140
+programming debate. One area where
+the structured code movement kept
+
+409
+00:23:08,140 --> 00:23:09,960
+hitting a snag was implementing
+
+410
+00:23:09,960 --> 00:23:15,340
+a loop that reads a file and processes
+data until it reaches the end of
+
+411
+00:23:15,340 --> 00:23:16,320
+file. The loop
+
+412
+00:23:16,320 --> 00:23:22,450
+must be able to handle an empty file
+or no data at all. There are three
+
+413
+00:23:22,450 --> 00:23:23,320
+ways to construct
+
+414
+00:23:23,320 --> 00:23:29,080
+a read and process until eof loop
+and none of the approaches are ideal.
+
+415
+00:23:29,080 --> 00:23:29,880
+The loop constructions
+
+416
+00:23:29,880 --> 00:23:34,600
+that you can do are a top tested
+loop with a priming read before the
+
+417
+00:23:34,600 --> 00:23:36,320
+loop, a bottom tested
+
+418
+00:23:36,320 --> 00:23:39,390
+loop with a read as the first statement
+in the loop and an if then else
+
+419
+00:23:39,390 --> 00:23:40,080
+as the rest of
+
+420
+00:23:40,080 --> 00:23:44,250
+the body of the loop, a top tested
+infinite loop with a priming read
+
+421
+00:23:44,250 --> 00:23:45,560
+and a middle tested
+
+422
+00:23:45,560 --> 00:23:49,960
+exit and a top tested loop with a
+side effect read in the test of the
+
+423
+00:23:49,960 --> 00:23:51,200
+loop which is the
+
+424
+00:23:51,200 --> 00:23:56,230
+way that Kerdingen and Ritchie chose
+to document in this chapter. All
+
+425
+00:23:56,230 --> 00:23:57,880
+of this serves to explain
+
+426
+00:23:57,880 --> 00:24:03,390
+the syntax while open parentheses,
+open parentheses, C equals getchar,
+
+427
+00:24:03,390 --> 00:24:06,600
+open parentheses, close parentheses,
+
+428
+00:24:06,600 --> 00:24:11,300
+not equal eof, close parentheses,
+open curly brace, body of the loop,
+
+429
+00:24:11,300 --> 00:24:12,680
+close curly brace.
+
+430
+00:24:12,680 --> 00:24:17,180
+This construct is a top tested loop
+which most programmers prefer and
+
+431
+00:24:17,180 --> 00:24:18,560
+it folds the priming
+
+432
+00:24:18,560 --> 00:24:24,560
+read and puts its value inside the
+variable C. But since getchar might
+
+433
+00:24:24,560 --> 00:24:26,520
+also return eof,
+
+434
+00:24:26,520 --> 00:24:29,810
+we need to check if we actually
+receive no data at all and need to
+
+435
+00:24:29,810 --> 00:24:30,680
+avoid executing the
+
+436
+00:24:30,680 --> 00:24:37,100
+body of the loop or exit the loop.
+If eof were defined as zero instead
+
+437
+00:24:37,100 --> 00:24:38,320
+of minus one,
+
+438
+00:24:38,320 --> 00:24:42,068
+the loop could have been written
+while open parentheses, C equals
+
+439
+00:24:42,068 --> 00:24:43,720
+getchar, open parentheses,
+
+440
+00:24:43,720 --> 00:24:48,290
+close parentheses, open curly brace,
+body of the loop, close curly
+
+441
+00:24:48,290 --> 00:24:51,080
+brace. Now, the getchar
+
+442
+00:24:51,080 --> 00:24:54,580
+function returns a character or zero
+and the test itself is looking at
+
+443
+00:24:54,580 --> 00:24:55,440
+the side effect
+
+444
+00:24:55,440 --> 00:24:59,080
+or residual value of the assignment
+statement to decide to start and/or
+
+445
+00:24:59,080 --> 00:25:00,080
+continue the loop
+
+446
+00:25:00,080 --> 00:25:05,460
+body. The problem with using zero
+is end of file. If you are reading a
+
+447
+00:25:05,460 --> 00:25:06,460
+binary file like
+
+448
+00:25:06,460 --> 00:25:10,890
+JPEG data, a zero character might
+make perfect sense and we would not
+
+449
+00:25:10,890 --> 00:25:12,300
+want to incorrectly
+
+450
+00:25:12,300 --> 00:25:16,940
+end the loop because of a zero
+character in input data that does not
+
+451
+00:25:16,940 --> 00:25:18,320
+end a file. So we
+
+452
+00:25:18,320 --> 00:25:22,380
+get the double parentheses syntax.
+The side effect call to getchar and
+
+453
+00:25:22,380 --> 00:25:23,240
+test the return
+
+454
+00:25:23,240 --> 00:25:28,840
+value within the while test. I'm
+quite confident that this is far more
+
+455
+00:25:28,840 --> 00:25:29,920
+detail that you wanted
+
+456
+00:25:29,920 --> 00:25:34,100
+here in chapter two, but it is as
+good a time as any to understand how
+
+457
+00:25:34,100 --> 00:25:35,320
+much thought goes
+
+458
+00:25:35,320 --> 00:25:39,710
+into a programming language, how it
+is designed and documented. By the
+
+459
+00:25:39,710 --> 00:25:40,560
+time we finish chapter
+
+460
+00:25:40,560 --> 00:25:44,220
+three and look at the break and
+continue statements, which are in
+
+461
+00:25:44,220 --> 00:25:46,200
+languages like Python and Java,
+
+462
+00:25:46,200 --> 00:25:51,100
+you will see that this 50-year-old
+structured programming debate is
+
+463
+00:25:51,100 --> 00:25:52,520
+still unresolved in
+
+464
+00:25:52,520 --> 00:25:58,754
+the minds of many software developers.
+Back to the book. The unary
+
+465
+00:25:58,754 --> 00:26:00,640
+negation operator,
+
+466
+00:26:00,640 --> 00:26:05,170
+logical negation operator, converts
+a non-zero or true operand into
+
+467
+00:26:05,170 --> 00:26:06,720
+zero and a zero or false
+
+468
+00:26:06,720 --> 00:26:12,240
+operand into one. A common use of
+exclamation, which we often call bang,
+
+469
+00:26:12,240 --> 00:26:13,480
+is in constructions
+
+470
+00:26:13,480 --> 00:26:18,900
+like if open parenthesis exclamation
+point inward close parenthesis
+
+471
+00:26:18,900 --> 00:26:20,440
+rather than if open
+
+472
+00:26:20,440 --> 00:26:24,570
+parenthesis inward equal equal zero.
+It is hard to generalize about
+
+473
+00:26:24,570 --> 00:26:25,600
+which of these two
+
+474
+00:26:25,600 --> 00:26:31,640
+forms is better. Construction like
+exclamation inward read quite nicely
+
+475
+00:26:31,640 --> 00:26:33,040
+as if not inward,
+
+476
+00:26:33,040 --> 00:26:39,530
+but more complicated ones can be
+hard to understand. Section 2.7, type
+
+477
+00:26:39,530 --> 00:26:41,240
+conversions. When operands
+
+478
+00:26:41,240 --> 00:26:44,540
+of different types appear in
+expressions, they are converted to a
+
+479
+00:26:44,540 --> 00:26:45,720
+common type according
+
+480
+00:26:45,720 --> 00:26:49,770
+to a small number of rules. In
+general, the only conversions that
+
+481
+00:26:49,770 --> 00:26:51,200
+happen automatically
+
+482
+00:26:51,200 --> 00:26:54,740
+are those that make sense, such as
+converting an integer to a floating
+
+483
+00:26:54,740 --> 00:26:55,940
+point in an expression
+
+484
+00:26:55,940 --> 00:27:01,600
+like f plus i. Expressions that don't
+make sense, like using a float in
+
+485
+00:27:01,600 --> 00:27:02,840
+a subscript,
+
+486
+00:27:02,840 --> 00:27:08,660
+are disallowed. First, chars and
+ints may be freely intermixed in
+
+487
+00:27:08,660 --> 00:27:10,740
+arithmetic expressions.
+
+488
+00:27:10,740 --> 00:27:14,600
+Every char in an expression is
+automatically converted to an int. This
+
+489
+00:27:14,600 --> 00:27:15,920
+permits considerable
+
+490
+00:27:15,920 --> 00:27:19,740
+flexibility in certain kinds of
+character transformations. One is
+
+491
+00:27:19,740 --> 00:27:20,840
+exemplified by the
+
+492
+00:27:20,840 --> 00:27:25,940
+function a to i, which converts a
+string of digits into its numeric
+
+493
+00:27:25,940 --> 00:27:28,000
+equivalent. a to y,
+
+494
+00:27:28,000 --> 00:27:33,160
+open parenthesis, close parenthesis,
+char s, open bracket, close
+
+495
+00:27:33,160 --> 00:27:34,880
+bracket, semicolon,
+
+496
+00:27:34,880 --> 00:27:40,736
+and curly brace, int i comma n
+semicolon, n equals zero, four,
+
+497
+00:27:40,736 --> 00:27:42,720
+parenthesis, i equals
+
+498
+00:27:42,720 --> 00:27:48,120
+zero semicolon, s sub i greater
+than or equal to quote zero quote
+
+499
+00:27:48,120 --> 00:27:50,320
+double ampersand, s sub
+
+500
+00:27:50,320 --> 00:27:57,990
+i less than or equal to quote nine
+quote semicolon, plus plus i, close
+
+501
+00:27:57,990 --> 00:28:02,020
+parenthesis, n equals ten
+
+502
+00:28:02,020 --> 00:28:09,040
+asterisk, n plus s sub i minus single
+quote zero single quote semicolon.
+
+503
+00:28:09,040 --> 00:28:09,840
+Return, open
+
+504
+00:28:09,840 --> 00:28:14,390
+parenthesis, n, close parenthesis,
+semicolon, close curly brace to end
+
+505
+00:28:14,390 --> 00:28:15,460
+the function. As
+
+506
+00:28:15,460 --> 00:28:20,380
+we discussed in chapter one, the
+expression s sub i minus quote zero
+
+507
+00:28:20,380 --> 00:28:22,220
+quote gives the numeric
+
+508
+00:28:22,220 --> 00:28:26,630
+value of the character stored in s
+sub i because the values zero, one,
+
+509
+00:28:26,630 --> 00:28:28,760
+et cetera, form a continuously
+
+510
+00:28:28,760 --> 00:28:34,970
+increasing positive sequence.
+Another example of the char to int
+
+511
+00:28:34,970 --> 00:28:36,600
+conversion is the function
+
+512
+00:28:36,600 --> 00:28:41,390
+lower, which means a single
+character to lowercase for the ASCII
+
+513
+00:28:41,390 --> 00:28:43,600
+character set only. If the character
+
+514
+00:28:43,600 --> 00:28:48,200
+is not an uppercase letter, lower
+is returned unchanged. Here's a
+
+515
+00:28:48,200 --> 00:28:49,760
+function. Lower, open
+
+516
+00:28:49,760 --> 00:28:56,700
+parenthesis, c, close parenthesis,
+int c, semicolon, open curly brace.
+
+517
+00:28:56,700 --> 00:28:58,820
+If, open parenthesis,
+
+518
+00:28:58,820 --> 00:29:04,610
+c greater than or equal to quote
+capital A quote double ampersand, c
+
+519
+00:29:04,610 --> 00:29:06,240
+less than or equal
+
+520
+00:29:06,240 --> 00:29:14,040
+to quote z quote, uppercase Z,
+parenthesis, return, open parenthesis, c
+
+521
+00:29:14,040 --> 00:29:15,840
+plus quote lower
+
+522
+00:29:15,840 --> 00:29:21,850
+case A quote minus quote uppercase A
+quote, close parenthesis, semicolon,
+
+523
+00:29:21,850 --> 00:29:22,860
+else return
+
+524
+00:29:22,860 --> 00:29:28,240
+c. This works for ASCII because the
+corresponding upper and lowercase
+
+525
+00:29:28,240 --> 00:29:29,980
+letters are a fixed distance
+
+526
+00:29:29,980 --> 00:29:34,100
+apart as numeric values and each
+alphabet is contiguous. There is
+
+527
+00:29:34,100 --> 00:29:35,440
+nothing but letters
+
+528
+00:29:35,440 --> 00:29:40,400
+between A and Z. This latter
+observation is not true of the EBSEDIC
+
+529
+00:29:40,400 --> 00:29:41,840
+character set on IBM
+
+530
+00:29:41,840 --> 00:29:47,400
+360 370 architectures, so this code
+fails on such systems. It converts
+
+531
+00:29:47,400 --> 00:29:48,800
+more than letters.
+
+532
+00:29:48,800 --> 00:29:52,610
+There is one subtle point about the
+conversion of characters to integer.
+
+533
+00:29:52,610 --> 00:29:53,600
+The language does
+
+534
+00:29:53,600 --> 00:29:58,750
+not specify where the variables of
+type char are signed or unsigned
+
+535
+00:29:58,750 --> 00:30:00,720
+quantities. When char
+
+536
+00:30:00,720 --> 00:30:05,880
+is converted to an int, can it
+ever produce a negative number?
+
+537
+00:30:05,880 --> 00:30:07,380
+Unfortunately, this varies
+
+538
+00:30:07,380 --> 00:30:12,260
+from machine to machine, reflecting
+differences in architecture. On
+
+539
+00:30:12,260 --> 00:30:14,200
+some machines, PDP 11,
+
+540
+00:30:14,200 --> 00:30:18,500
+for instance, a char whose leftmost
+bit is 1 will be converted to
+
+541
+00:30:18,500 --> 00:30:20,120
+negative integer using
+
+542
+00:30:20,120 --> 00:30:25,000
+sign extension. On others, a char is
+promoted to an int by adding zeros
+
+543
+00:30:25,000 --> 00:30:26,000
+at the left end
+
+544
+00:30:26,000 --> 00:30:32,740
+and is thus always positive. The
+definition of c guarantees that any
+
+545
+00:30:32,740 --> 00:30:33,680
+character in the
+
+546
+00:30:33,680 --> 00:30:37,040
+machine standard character set will
+never appear to be negative, so
+
+547
+00:30:37,040 --> 00:30:38,000
+these characters
+
+548
+00:30:38,000 --> 00:30:42,720
+may be used freely in expressions as
+positive quantities, but arbitrary
+
+549
+00:30:42,720 --> 00:30:44,080
+bit patterns stored
+
+550
+00:30:44,080 --> 00:30:49,070
+in character variables may appear
+to be negative on some machines, yet
+
+551
+00:30:49,070 --> 00:30:50,760
+positive on others.
+
+552
+00:30:50,760 --> 00:30:55,550
+The most common occurrence of this
+situation is when the value -1 is
+
+553
+00:30:55,550 --> 00:30:57,240
+used for EOF. Consider
+
+554
+00:30:57,240 --> 00:31:11,540
+the code, char c semicolon. c =
+getchar(); if() c == EOF; On a machine
+
+555
+00:31:11,540 --> 00:31:12,240
+which does not
+
+556
+00:31:12,240 --> 00:31:17,380
+do sign extension, c is always
+positive because it returns a char, yet
+
+557
+00:31:17,380 --> 00:31:19,040
+EOF is negative. As
+
+558
+00:31:19,040 --> 00:31:23,040
+a result, this test always fails.
+To avoid this, we have been careful
+
+559
+00:31:23,040 --> 00:31:24,120
+to use int instead
+
+560
+00:31:24,120 --> 00:31:30,090
+of char for any variable which holds
+a value returned by the function
+
+561
+00:31:30,090 --> 00:31:31,240
+getchar.
+
+562
+00:31:31,240 --> 00:31:34,530
+The real reason for using int
+instead of char is not related to any
+
+563
+00:31:34,530 --> 00:31:35,520
+questions of possible
+
+564
+00:31:35,520 --> 00:31:39,660
+sign extensions. It is simply that
+getchar must return all possible
+
+565
+00:31:39,660 --> 00:31:40,880
+characters so that
+
+566
+00:31:40,880 --> 00:31:45,770
+it can be used to read arbitrary
+input, and in addition, a distinct EOF
+
+567
+00:31:45,770 --> 00:31:47,260
+value. Thus, its
+
+568
+00:31:47,260 --> 00:31:54,610
+value cannot be represented as a char,
+but must instead be stored as an
+
+569
+00:31:54,610 --> 00:31:55,420
+int.
+
+570
+00:31:55,420 --> 00:31:58,720
+As an aside, since the book was
+written before the getchar function was
+
+571
+00:31:58,720 --> 00:31:59,760
+standardized, the
+
+572
+00:31:59,760 --> 00:32:03,430
+text is somewhat vague in this
+section. Shortly after the book was
+
+573
+00:32:03,430 --> 00:32:04,880
+published, getchar was
+
+574
+00:32:04,880 --> 00:32:10,930
+put into the stdio.h library and
+declared to return an integer so as to
+
+575
+00:32:10,930 --> 00:32:12,160
+accommodate
+
+576
+00:32:12,160 --> 00:32:17,410
+all possible characters and the
+integer-1 value to indicate the end of
+
+577
+00:32:17,410 --> 00:32:18,360
+file. The above
+
+578
+00:32:18,360 --> 00:32:25,310
+code would be better written with c
+declared as an integer. int c; c =
+
+579
+00:32:25,310 --> 00:32:30,240
+getchar {}; if
+
+580
+00:32:30,240 --> 00:32:37,590
+{}; While the conversion from char
+to int may or may not have sign
+
+581
+00:32:37,590 --> 00:32:39,240
+extension, and yes,
+
+582
+00:32:39,240 --> 00:32:43,300
+it still depends on the implementation
+50 years later, the conversion
+
+583
+00:32:43,300 --> 00:32:44,200
+from int to char
+
+584
+00:32:44,200 --> 00:32:48,640
+is predictable, with the top
+bits being simply discarded.
+
+585
+00:32:48,640 --> 00:32:52,770
+If you are using the library function
+get_s to read a file line by line,
+
+586
+00:32:52,770 --> 00:32:53,440
+we don't need
+
+587
+00:32:53,440 --> 00:32:57,270
+to worry about this conversion.
+Since get_s returns a pointer to a
+
+588
+00:32:57,270 --> 00:32:58,840
+character array, i.e.
+
+589
+00:32:58,840 --> 00:33:02,790
+a string, it indicates it has reached
+end of file by returning the null
+
+590
+00:33:02,790 --> 00:33:04,040
+pointer, i.e.
+
+591
+00:33:04,040 --> 00:33:08,440
+there is no more data to give.
+
+592
+00:33:08,440 --> 00:33:13,280
+Back to the textbook. Another useful
+form of automatic type conversions
+
+593
+00:33:13,280 --> 00:33:17,270
+is that relational expressions
+like i > j and logical expressions
+
+594
+00:33:17,270 --> 00:33:18,720
+constructed by double
+
+595
+00:33:18,720 --> 00:33:22,200
+ampersand and double vertical bar
+(and and nor, respectively) are
+
+596
+00:33:22,200 --> 00:33:23,320
+defined to have the
+
+597
+00:33:23,320 --> 00:33:31,940
+value 1 if true and 0 if false. Thus,
+the assignment is_digit = c > or
+
+598
+00:33:31,940 --> 00:33:34,360
+= "double ampersand,
+
+599
+00:33:34,360 --> 00:33:41,800
+c < or = "9", sets the variable
+is_digit to 1 if c is a digit and 0 if
+
+600
+00:33:41,800 --> 00:33:43,200
+it's not.
+
+601
+00:33:43,200 --> 00:33:52,000
+In the if test part of an if, while,
+or for, true just means non-zero.
+
+602
+00:33:52,000 --> 00:33:52,840
+Implicit arithmetic
+
+603
+00:33:52,840 --> 00:33:58,660
+conversions work much as expected.
+In general, if an operator like c or
+
+604
+00:33:58,660 --> 00:34:00,200
+* for multiplication,
+
+605
+00:34:00,200 --> 00:34:04,700
+which takes two operators, i.e. a
+binary operator, if it has operands
+
+606
+00:34:04,700 --> 00:34:06,080
+of different types, the
+
+607
+00:34:06,080 --> 00:34:09,620
+lower type is promoted to the higher
+type before the operation proceeds
+
+608
+00:34:09,620 --> 00:34:10,400
+and the result
+
+609
+00:34:10,400 --> 00:34:15,200
+is the higher type. More precisely,
+for each arithmetic operator, the
+
+610
+00:34:15,200 --> 00:34:16,340
+following sequence
+
+611
+00:34:16,340 --> 00:34:21,440
+of conversion rules is applied. Char
+and short are converted to int and
+
+612
+00:34:21,440 --> 00:34:22,320
+float is converted
+
+613
+00:34:22,320 --> 00:34:26,600
+to double. Then, if either operand
+is double, the other is converted to
+
+614
+00:34:26,600 --> 00:34:27,480
+double and the result
+
+615
+00:34:27,480 --> 00:34:30,910
+is double. Otherwise, if either
+operand is long and the other is
+
+616
+00:34:30,910 --> 00:34:32,240
+converted to long, the
+
+617
+00:34:32,240 --> 00:34:36,830
+result is long. Otherwise, if either
+operand is unsigned, the other is
+
+618
+00:34:36,830 --> 00:34:38,360
+converted to unsigned
+
+619
+00:34:38,360 --> 00:34:44,220
+and the result is unsigned. Otherwise,
+the operands must be int and the
+
+620
+00:34:44,220 --> 00:34:45,680
+result is int.
+
+621
+00:34:45,680 --> 00:34:48,970
+Note that all float values in an
+expression are converted to double.
+
+622
+00:34:48,970 --> 00:34:49,800
+All floating point
+
+623
+00:34:49,800 --> 00:34:55,940
+arithmetic in c is done in double
+precision. Conversions take place
+
+624
+00:34:55,940 --> 00:34:57,160
+across assignments.
+
+625
+00:34:57,160 --> 00:35:00,720
+The value of the right side is
+converted to the type of the left, which
+
+626
+00:35:00,720 --> 00:35:01,520
+is the type of
+
+627
+00:35:01,520 --> 00:35:05,160
+the result. A character is converted
+to an integer, either by sign
+
+628
+00:35:05,160 --> 00:35:06,460
+extension or not as
+
+629
+00:35:06,460 --> 00:35:11,171
+described above. The reverse
+operation, int char, is well behaved.
+
+630
+00:35:11,171 --> 00:35:12,560
+Excess high order bits
+
+631
+00:35:12,560 --> 00:35:22,090
+are simply discarded. Thus in int i;
+char c; i = c; c = i, the value of
+
+632
+00:35:22,090 --> 00:35:23,920
+c is unchanged.
+
+633
+00:35:23,920 --> 00:35:29,430
+This is true whether or not sign
+extension is involved. If x is float
+
+634
+00:35:29,430 --> 00:35:30,840
+and i is int, then
+
+635
+00:35:30,840 --> 00:35:37,450
+x = i and i = x both cause conversions.
+Float to int causes truncation
+
+636
+00:35:37,450 --> 00:35:39,280
+of any fractional
+
+637
+00:35:39,280 --> 00:35:44,370
+part. Double is converted to
+float by rounding. Longer ints are
+
+638
+00:35:44,370 --> 00:35:46,400
+converted to shorter ones
+
+639
+00:35:46,400 --> 00:35:51,780
+or to chars by dropping excess
+high order bits. Since a function
+
+640
+00:35:51,780 --> 00:35:54,200
+argument is an expression,
+
+641
+00:35:54,200 --> 00:35:58,430
+type conversions also take place when
+arguments are passed to functions.
+
+642
+00:35:58,430 --> 00:35:59,680
+In particular, char
+
+643
+00:35:59,680 --> 00:36:03,270
+and short become int and float becomes
+double. And that is why we have
+
+644
+00:36:03,270 --> 00:36:04,360
+declared function
+
+645
+00:36:04,360 --> 00:36:09,000
+arguments to be int and double even
+when the function is called with
+
+646
+00:36:09,000 --> 00:36:11,920
+char and float. Finally,
+
+647
+00:36:11,920 --> 00:36:16,990
+the type conversions can be forced,
+also we call it coerced, in any
+
+648
+00:36:16,990 --> 00:36:18,400
+expression with a
+
+649
+00:36:18,400 --> 00:36:23,280
+construct called the cast. In the
+construction, open parenthesis type
+
+650
+00:36:23,280 --> 00:36:24,760
+name, closed parenthesis
+
+651
+00:36:24,760 --> 00:36:28,230
+expression, the expression is
+converted to the named type by the
+
+652
+00:36:28,230 --> 00:36:29,760
+conversion rules above.
+
+653
+00:36:29,760 --> 00:36:33,950
+The precise meaning of cast is
+in fact as if the expression were
+
+654
+00:36:33,950 --> 00:36:35,560
+assigned to a variable
+
+655
+00:36:35,560 --> 00:36:39,780
+of the specified type which is
+then used in place of the whole
+
+656
+00:36:39,780 --> 00:36:42,040
+construction. For example,
+
+657
+00:36:42,040 --> 00:36:47,050
+the library square root sqrt expects
+a double argument and will produce
+
+658
+00:36:47,050 --> 00:36:49,040
+nonsense if inadvertently
+
+659
+00:36:49,040 --> 00:36:54,940
+handed something else. So if n is
+an integer, sqrt open parenthesis
+
+660
+00:36:54,940 --> 00:36:57,080
+open parenthesis double
+
+661
+00:36:57,080 --> 00:37:02,880
+closed parenthesis n closed
+parenthesis converts n to double before
+
+662
+00:37:02,880 --> 00:37:04,720
+passing it to sqrt. Note
+
+663
+00:37:04,720 --> 00:37:09,010
+that the cast produces the value
+of n in the proper type, the actual
+
+664
+00:37:09,010 --> 00:37:10,280
+content of n is not
+
+665
+00:37:10,280 --> 00:37:15,430
+altered. The cast operator has
+the same precedence as other unary
+
+666
+00:37:15,430 --> 00:37:17,680
+operations as is summarized
+
+667
+00:37:17,680 --> 00:37:24,530
+in the table at the end of this
+chapter. Section 2.8, increment and
+
+668
+00:37:24,530 --> 00:37:26,120
+decrement operators. C
+
+669
+00:37:26,120 --> 00:37:29,800
+provides two unusual operators
+for incrementing and decrementing
+
+670
+00:37:29,800 --> 00:37:31,440
+variables. The increment
+
+671
+00:37:31,440 --> 00:37:36,330
+operator plus plus adds 1 to its
+operand. The decrement operator minus
+
+672
+00:37:36,330 --> 00:37:37,560
+minus subtracts
+
+673
+00:37:37,560 --> 00:37:42,660
+1. We have frequently used plus
+plus to increment variables as in if
+
+674
+00:37:42,660 --> 00:37:44,600
+open parenthesis c equals
+
+675
+00:37:44,600 --> 00:37:50,110
+equals single quote backslash n
+single quote closed parenthesis plus
+
+676
+00:37:50,110 --> 00:37:51,640
+plus nl semicolon.
+
+677
+00:37:51,640 --> 00:37:56,450
+The unusual aspect is that plus plus
+and minus minus may be used either
+
+678
+00:37:56,450 --> 00:37:57,960
+as prefix operators,
+
+679
+00:37:57,960 --> 00:38:02,920
+i.e. before the variable as in
+plus plus n or postfix after the
+
+680
+00:38:02,920 --> 00:38:04,720
+variable n plus plus.
+
+681
+00:38:04,720 --> 00:38:09,290
+In both cases, the effect is to
+increment n, but the expression, the
+
+682
+00:38:09,290 --> 00:38:10,440
+residual value
+
+683
+00:38:10,440 --> 00:38:16,000
+of the expression plus plus n increments
+n before using its value while
+
+684
+00:38:16,000 --> 00:38:17,880
+n plus plus increments
+
+685
+00:38:17,880 --> 00:38:23,330
+n after its value has been used. This
+means that in a context where the
+
+686
+00:38:23,330 --> 00:38:25,200
+value is used,
+
+687
+00:38:25,200 --> 00:38:29,890
+not just the effect, plus plus n and
+n plus plus are different. If n is
+
+688
+00:38:29,890 --> 00:38:32,400
+5, then x equals
+
+689
+00:38:32,400 --> 00:38:39,320
+n plus plus semicolon sets x to 5,
+the old value. But x equals plus
+
+690
+00:38:39,320 --> 00:38:41,040
+plus n semicolon
+
+691
+00:38:41,040 --> 00:38:47,560
+sets x to 6, the new value. In both
+cases, n becomes 6. The increment
+
+692
+00:38:47,560 --> 00:38:48,560
+and decrement operators
+
+693
+00:38:48,560 --> 00:38:53,720
+can only be applied to variables.
+An expression like x equals open
+
+694
+00:38:53,720 --> 00:38:55,680
+parenthesis i plus j close
+
+695
+00:38:55,680 --> 00:39:03,250
+parenthesis plus plus is illegal. In
+a context where no value is wanted,
+
+696
+00:39:03,250 --> 00:39:04,080
+just incrementing
+
+697
+00:39:04,080 --> 00:39:09,390
+effect as in if open parenthesis c
+double equals single quote backslash
+
+698
+00:39:09,390 --> 00:39:10,560
+n single quote
+
+699
+00:39:10,560 --> 00:39:14,990
+close parenthesis nl plus plus
+semicolon, choose prefix or postfix
+
+700
+00:39:14,990 --> 00:39:16,560
+according to taste.
+
+701
+00:39:16,560 --> 00:39:20,490
+But there are situations where one
+or the other is specifically called
+
+702
+00:39:20,490 --> 00:39:21,700
+for. For example,
+
+703
+00:39:21,700 --> 00:39:26,010
+consider the function squeeze s comma
+c, which removes all occurrences
+
+704
+00:39:26,010 --> 00:39:27,160
+of the character c
+
+705
+00:39:27,160 --> 00:39:36,850
+from the string s. Squeeze open
+parenthesis s comma c close parenthesis
+
+706
+00:39:36,850 --> 00:39:38,640
+char s open bracket
+
+707
+00:39:38,640 --> 00:39:45,590
+close bracket semicolon int c semicolon.
+Open curly brace int i comma j
+
+708
+00:39:45,590 --> 00:39:48,080
+semicolon for parenthesis
+
+709
+00:39:48,080 --> 00:39:56,484
+i equals j equals zero semicolon
+s sub i not equal to single quote
+
+710
+00:39:56,484 --> 00:39:57,630
+backslash
+
+711
+00:39:57,630 --> 00:39:58,640
+zero single
+
+712
+00:39:58,640 --> 00:40:05,420
+quote semicolon i plus plus close
+parenthesis. If open parenthesis s
+
+713
+00:40:05,420 --> 00:40:07,440
+sub i not equal to c
+
+714
+00:40:07,440 --> 00:40:16,120
+close parenthesis, s sub j plus plus
+close parenthesis equals s sub i.
+
+715
+00:40:16,120 --> 00:40:16,840
+And outside the
+
+716
+00:40:16,840 --> 00:40:26,830
+for loop totally, s sub j equals
+backslash quote s sub j equals quote
+
+717
+00:40:26,830 --> 00:40:28,240
+backslash zero
+
+718
+00:40:28,240 --> 00:40:36,110
+quote semicolon close curly brace.
+Each time a non c, a character other
+
+719
+00:40:36,110 --> 00:40:36,920
+than what's in
+
+720
+00:40:36,920 --> 00:40:41,730
+the variable c occurs, is copied
+into the current j position and only
+
+721
+00:40:41,730 --> 00:40:43,320
+then is j incremented
+
+722
+00:40:43,320 --> 00:40:47,650
+to be ready for the next character.
+This is exactly equivalent to if
+
+723
+00:40:47,650 --> 00:40:48,960
+open parenthesis
+
+724
+00:40:48,960 --> 00:40:55,320
+s sub i not equal to c close
+parenthesis open curly brace s sub j
+
+725
+00:40:55,320 --> 00:40:57,920
+equals s sub i semicolon
+
+726
+00:40:57,920 --> 00:41:03,610
+j plus plus semicolon close curly
+brace. Another example of a similar
+
+727
+00:41:03,610 --> 00:41:04,560
+construction comes from
+
+728
+00:41:04,560 --> 00:41:08,100
+the getline function we wrote in
+chapter one where we can replace if
+
+729
+00:41:08,100 --> 00:41:09,240
+open parenthesis c
+
+730
+00:41:09,240 --> 00:41:14,400
+double equals quote backslash end
+quote close parenthesis open curly
+
+731
+00:41:14,400 --> 00:41:15,840
+brace s sub i equals
+
+732
+00:41:15,840 --> 00:41:22,100
+c semicolon plus plus i semicolon
+close parenthesis by the far more
+
+733
+00:41:22,100 --> 00:41:24,280
+compact. If parenthesis c
+
+734
+00:41:24,280 --> 00:41:31,110
+double equals quote backslash end
+quote close parenthesis s sub i plus
+
+735
+00:41:31,110 --> 00:41:33,520
+plus equals c semicolon.
+
+736
+00:41:33,520 --> 00:41:37,840
+In a third example, the function
+strcat concatenates the string t to
+
+737
+00:41:37,840 --> 00:41:39,920
+the end of the string s. Strcat
+
+738
+00:41:39,920 --> 00:41:44,640
+does assume that there's enough
+space in s to hold the combination.
+
+739
+00:41:44,640 --> 00:41:46,520
+Here's the code.
+
+740
+00:41:46,520 --> 00:41:52,970
+Strcat open parenthesis s comma t
+close parenthesis char s open bracket
+
+741
+00:41:52,970 --> 00:41:55,000
+close bracket comma t
+
+742
+00:41:55,000 --> 00:42:01,520
+open bracket close bracket semicolon
+open curly brace int i comma j
+
+743
+00:42:01,520 --> 00:42:03,480
+semicolon i equals
+
+744
+00:42:03,480 --> 00:42:11,340
+j equals zero semicolon while open
+paren s sub i not equal single quote
+
+745
+00:42:11,340 --> 00:42:13,240
+backslash zero
+
+746
+00:42:13,240 --> 00:42:20,120
+single quote close paren i plus plus.
+In this we'd find the end of s.
+
+747
+00:42:20,120 --> 00:42:21,760
+While open parenthesis
+
+748
+00:42:21,760 --> 00:42:27,300
+open parenthesis s sub i plus plus
+equals t sub j plus plus close
+
+749
+00:42:27,300 --> 00:42:29,420
+parenthesis not equal
+
+750
+00:42:29,420 --> 00:42:36,030
+backslash zero close parenthesis
+semicolon. That code copies the rest
+
+751
+00:42:36,030 --> 00:42:37,600
+of t into s. Close
+
+752
+00:42:37,600 --> 00:42:42,300
+curly brace. As each character is
+copied from t to s, the postfix plus
+
+753
+00:42:42,300 --> 00:42:43,480
+plus is applied to
+
+754
+00:42:43,480 --> 00:42:48,860
+both i and j to make sure they
+are in position for the next pass
+
+755
+00:42:48,860 --> 00:42:50,800
+through the loop.
+
+756
+00:42:50,800 --> 00:42:55,750
+Function 2.9, bitwise logical
+operators. C provides a number of
+
+757
+00:42:55,750 --> 00:42:58,240
+operators for bit manipulation.
+
+758
+00:42:58,240 --> 00:43:04,080
+These may not be applied to float
+or double. Ampersand is bitwise and.
+
+759
+00:43:04,080 --> 00:43:05,280
+Vertical bar is
+
+760
+00:43:05,280 --> 00:43:11,260
+bitwise inclusive or. Caret is
+bitwise exclusive OR. Less than less
+
+761
+00:43:11,260 --> 00:43:13,080
+than is left shift and
+
+762
+00:43:13,080 --> 00:43:16,950
+greater than greater than is right
+shift and tilde is one complement
+
+763
+00:43:16,950 --> 00:43:17,960
+and it's a unary
+
+764
+00:43:17,960 --> 00:43:23,840
+operator. The bitwise and operator
+ampersand is often used to mask off
+
+765
+00:43:23,840 --> 00:43:25,120
+some set of bits.
+
+766
+00:43:25,120 --> 00:43:32,690
+For example, C equals n ampersand
+0 1 7 7 sets to zero all but the
+
+767
+00:43:32,690 --> 00:43:34,520
+lower seven bits
+
+768
+00:43:34,520 --> 00:43:40,550
+of n. The bitwise or operator is
+used to turn bits on. X equals x
+
+769
+00:43:40,550 --> 00:43:43,600
+vertical bar mask. Sets
+
+770
+00:43:43,600 --> 00:43:49,000
+to one the x bits that are set to
+one in mask. You should carefully
+
+771
+00:43:49,000 --> 00:43:50,180
+distinguish the bitwise
+
+772
+00:43:50,180 --> 00:43:53,940
+operator ampersand and vertical bar
+from the logical connectives double
+
+773
+00:43:53,940 --> 00:43:55,140
+ampersand and double
+
+774
+00:43:55,140 --> 00:44:00,080
+vertical bar, which imply left to
+right evaluation of a truth value.
+
+775
+00:44:00,080 --> 00:44:02,320
+For example, if x is one
+
+776
+00:44:02,320 --> 00:44:10,310
+and y is two, then x single ampersand
+y is zero while x double ampersand
+
+777
+00:44:10,310 --> 00:44:11,640
+y is one. Think
+
+778
+00:44:11,640 --> 00:44:16,520
+about that for a moment. The shift
+operators less than less than and
+
+779
+00:44:16,520 --> 00:44:17,280
+greater than greater
+
+780
+00:44:17,280 --> 00:44:21,390
+than performed left and right shifts
+respectively of their left operand
+
+781
+00:44:21,390 --> 00:44:22,520
+by the number of bit
+
+782
+00:44:22,520 --> 00:44:28,320
+positions given by the right operand.
+Thus, x less than less than two
+
+783
+00:44:28,320 --> 00:44:29,640
+shifts x left by
+
+784
+00:44:29,640 --> 00:44:33,560
+two positions, filling the vacated
+bits with zero. This is the
+
+785
+00:44:33,560 --> 00:44:35,520
+equivalent to multiplication
+
+786
+00:44:35,520 --> 00:44:40,580
+by four. Right shifting an unsigned
+quantity fills the vacated bits
+
+787
+00:44:40,580 --> 00:44:42,720
+with zero. Right shifting
+
+788
+00:44:42,720 --> 00:44:47,140
+a signed quantity will fill the signed
+bits or arithmetic shift on some
+
+789
+00:44:47,140 --> 00:44:48,120
+machines such
+
+790
+00:44:48,120 --> 00:44:55,570
+as PDP-11 and with zero bits logical
+shift on other. The unary operator
+
+791
+00:44:55,570 --> 00:44:56,540
+tilde yields
+
+792
+00:44:56,540 --> 00:45:01,530
+the once complement of an integer.
+That is, it converts each one bit
+
+793
+00:45:01,530 --> 00:45:02,760
+into a zero bit and
+
+794
+00:45:02,760 --> 00:45:08,860
+vice versa. This operator typically
+finds use in expressions like x
+
+795
+00:45:08,860 --> 00:45:10,840
+ampersand tilled
+
+796
+00:45:10,840 --> 00:45:20,190
+077, which masks the last six bits
+of x to zero. Note that x ampersand
+
+797
+00:45:20,190 --> 00:45:21,800
+tilled 077 is
+
+798
+00:45:21,800 --> 00:45:28,740
+independent of word length and is
+thus preferable to, for example, x
+
+799
+00:45:28,740 --> 00:45:32,720
+ampersand 0177700, which
+
+800
+00:45:32,720 --> 00:45:37,870
+assumes that x is a 16-bit quantity.
+The portable form involves no
+
+801
+00:45:37,870 --> 00:45:39,680
+extra cause since tilled
+
+802
+00:45:39,680 --> 00:45:46,350
+077 is a constant expression and
+thus evaluated at compile time. To
+
+803
+00:45:46,350 --> 00:45:47,320
+illustrate the use of
+
+804
+00:45:47,320 --> 00:45:53,350
+some of the bit operators, consider
+the function getBits(x,p,n), which
+
+805
+00:45:53,350 --> 00:45:55,600
+returns the right adjusted
+
+806
+00:45:55,600 --> 00:46:01,360
+n-bit field of x that begins at
+position p. We assume that bit position
+
+807
+00:46:01,360 --> 00:46:02,920
+0 is at the right
+
+808
+00:46:02,920 --> 00:46:10,070
+end and that n and p are sensible
+positive values. For example,
+
+809
+00:46:10,070 --> 00:46:11,660
+getBits(x,4,3)
+
+810
+00:46:11,660 --> 00:46:12,900
+returns
+
+811
+00:46:12,900 --> 00:46:19,990
+the three bits in bit positions 4,
+3, and 2 right adjusted. Here we go
+
+812
+00:46:19,990 --> 00:46:21,400
+with the code.
+
+813
+00:46:21,400 --> 00:46:32,290
+getBits(x,p,n) unsigned x,p,n
+semicolon open curly brace return open
+
+814
+00:46:32,290 --> 00:46:34,240
+parenthesis open parenthesis
+
+815
+00:46:34,240 --> 00:46:38,620
+x greater than greater than open
+parenthesis p plus 1 minus n close
+
+816
+00:46:38,620 --> 00:46:40,840
+parenthesis close parenthesis
+
+817
+00:46:40,840 --> 00:46:47,450
+and ampersand tilled open parenthesis
+tilled zero less than less than n
+
+818
+00:46:47,450 --> 00:46:49,280
+close parenthesis
+
+819
+00:46:49,280 --> 00:46:54,220
+close parenthesis semicolon close
+curly brace x greater than greater
+
+820
+00:46:54,220 --> 00:46:55,640
+than parenthesis p
+
+821
+00:46:55,640 --> 00:47:00,110
+plus 1 minus n close parenthesis
+moves the desired field to the right
+
+822
+00:47:00,110 --> 00:47:01,100
+end of the word
+
+823
+00:47:01,100 --> 00:47:05,440
+declaring the argument to be x
+declaring the argument x to be unsigned
+
+824
+00:47:05,440 --> 00:47:06,560
+ensures that when
+
+825
+00:47:06,560 --> 00:47:10,540
+it is right shifted vacated bits
+will be filled with zeros not sign
+
+826
+00:47:10,540 --> 00:47:12,000
+bits regardless of the
+
+827
+00:47:12,000 --> 00:47:17,870
+machine the program is run on tilled
+zero is all one bits shifting it
+
+828
+00:47:17,870 --> 00:47:19,740
+left n bit positions
+
+829
+00:47:19,740 --> 00:47:25,570
+with tilled zero less than less than
+n creates a mask with zeros in the
+
+830
+00:47:25,570 --> 00:47:27,100
+rightmost n bits
+
+831
+00:47:27,100 --> 00:47:31,760
+and ones everywhere else complementing
+that with tilled makes a mask
+
+832
+00:47:31,760 --> 00:47:32,920
+with ones in the
+
+833
+00:47:32,920 --> 00:47:38,700
+rightmost bits. Bitwise operators
+may seem unnecessary for modern
+
+834
+00:47:38,700 --> 00:47:40,380
+computers but if you
+
+835
+00:47:40,380 --> 00:47:43,920
+look at the internal structure of
+TCP/IP packets the values are packed
+
+836
+00:47:43,920 --> 00:47:45,040
+very tightly into the
+
+837
+00:47:45,040 --> 00:47:49,860
+headers in order to save space.
+C made it possible to write portable
+
+838
+00:47:49,860 --> 00:47:51,320
+TCP/IP implementations on
+
+839
+00:47:51,320 --> 00:47:55,980
+a wide range of hardware architectures.
+Bitwise operators also play an
+
+840
+00:47:55,980 --> 00:47:57,760
+important role in encryption
+
+841
+00:47:57,760 --> 00:48:01,950
+decryption and checksum calculations.
+Modern languages like Java and
+
+842
+00:48:01,950 --> 00:48:03,300
+Python support bitwise
+
+843
+00:48:03,300 --> 00:48:08,030
+operators following the same patterns
+that we established in C so that
+
+844
+00:48:08,030 --> 00:48:09,380
+things like TCP/IP
+
+845
+00:48:09,380 --> 00:48:13,940
+and encryption algorithms can also
+be implemented in these languages.
+
+846
+00:48:13,940 --> 00:48:15,640
+By defining these operators
+
+847
+00:48:15,640 --> 00:48:19,230
+it kept software developers from
+needing to write non-portable assembly
+
+848
+00:48:19,230 --> 00:48:20,440
+language to implement
+
+849
+00:48:20,440 --> 00:48:25,580
+these low-level features in
+operating systems and libraries.
+
+850
+00:48:25,580 --> 00:48:32,020
+Section 2.10 Assignment Operators
+and Expressions. Expressions such as
+
+851
+00:48:32,020 --> 00:48:33,360
+i = i + 2 in which the
+
+852
+00:48:33,360 --> 00:48:37,770
+left hand side is repeated on
+the right can be written in the
+
+853
+00:48:37,770 --> 00:48:39,640
+compressed form i + = 2
+
+854
+00:48:39,640 --> 00:48:45,250
+using an assignment operator like +
+=. Most binary operators, operators
+
+855
+00:48:45,250 --> 00:48:46,040
+like + that have
+
+856
+00:48:46,040 --> 00:48:51,570
+a left and right operand, have a
+corresponding assignment operator op =
+
+857
+00:48:51,570 --> 00:48:52,920
+where op is one of
+
+858
+00:48:52,920 --> 00:49:02,080
+plus, minus, asterisk for multiplication,
+slash for division, percent
+
+859
+00:49:02,080 --> 00:49:05,040
+for modulo, less than less than, left
+shift, greater than greater than,
+
+860
+00:49:05,040 --> 00:49:11,490
+right shift, ampersand, bitwise and,
+caret exclusive or, vertical bar,
+
+861
+00:49:11,490 --> 00:49:13,120
+bitwise or.
+
+862
+00:49:13,120 --> 00:49:21,760
+If e1 and e2 are expressions then e1
+operand = e2 is equivalent to e1 =
+
+863
+00:49:21,760 --> 00:49:24,280
+e1 operand e2 except
+
+864
+00:49:24,280 --> 00:49:31,600
+that e1 is only computed once.
+Note the parentheses around e2.
+
+865
+00:49:31,600 --> 00:49:44,080
+x * = y + 1 is actually x = x * (y
++ 1) rather than x * y + 1. As an
+
+866
+00:49:44,080 --> 00:49:45,720
+example, function bitcount
+
+867
+00:49:45,720 --> 00:49:50,020
+counts the number of 1 bits
+in its integer argument.
+
+868
+00:49:50,020 --> 00:50:03,700
+Here's the code. bitcount(n) unsigned
+and semicolon open curly brace
+
+869
+00:50:03,700 --> 00:50:11,160
+int b for (b = 0; n) greater
+
+870
+00:50:11,160 --> 00:50:21,490
+than greater than equal 1 close
+parenthesis if n ampersand 0 1 close
+
+871
+00:50:21,490 --> 00:50:31,560
+parenthesis b++ semicolon return b;
+semicolon curly brace.
+
+872
+00:50:31,560 --> 00:50:34,850
+Quite apart from its conciseness,
+assignment operators have the
+
+873
+00:50:34,850 --> 00:50:36,000
+advantage in that they
+
+874
+00:50:36,000 --> 00:50:42,400
+correspond better to the way
+people think. We say add 2 to i or
+
+875
+00:50:42,400 --> 00:50:42,720
+increment i by 2, not
+
+876
+00:50:42,720 --> 00:50:48,710
+take i, add 2 and put the result
+back in i. Thus, i + = 2 in addition
+
+877
+00:50:48,710 --> 00:50:50,560
+for a complicated
+
+878
+00:50:50,560 --> 00:51:09,720
+expression like yyval yypv p3 + p4
++ yypv p1 + p2 + = 2, the assignment
+
+879
+00:51:09,720 --> 00:51:10,400
+operator makes
+
+880
+00:51:10,400 --> 00:51:14,020
+it code easier to understand since
+the reader doesn't have to check
+
+881
+00:51:14,020 --> 00:51:15,160
+painstakingly that
+
+882
+00:51:15,160 --> 00:51:20,670
+two long expressions are indeed the
+same or wonder why they're not. An
+
+883
+00:51:20,670 --> 00:51:21,440
+assignment operator
+
+884
+00:51:21,440 --> 00:51:25,740
+may even help the compiler to
+produce more efficient code. We have
+
+885
+00:51:25,740 --> 00:51:26,800
+already used the fact
+
+886
+00:51:26,800 --> 00:51:31,150
+that the assignment statement has a
+side effect value and can occur in
+
+887
+00:51:31,150 --> 00:51:32,520
+expressions. The most
+
+888
+00:51:32,520 --> 00:51:36,960
+common example is while open
+parenthesis open parenthesis c = getchar
+
+889
+00:51:36,960 --> 00:51:38,440
+open parenthesis close
+
+890
+00:51:38,440 --> 00:51:46,040
+parenthesis close parenthesis !=
+eof close parenthesis and then the
+
+891
+00:51:46,040 --> 00:51:46,320
+rest of the loop.
+
+892
+00:51:46,320 --> 00:51:50,130
+Assignments using other assignment
+operators + = - = can also occur in
+
+893
+00:51:50,130 --> 00:51:51,640
+expressions, although
+
+894
+00:51:51,640 --> 00:51:55,460
+it's a less frequent occurrence.
+The type of an assignment expression
+
+895
+00:51:55,460 --> 00:51:56,160
+is the type of
+
+896
+00:51:56,160 --> 00:52:02,680
+its left operand. Section 2.11
+conditional expressions. The statements
+
+897
+00:52:02,680 --> 00:52:04,480
+if parenthesis
+
+898
+00:52:04,480 --> 00:52:11,720
+a > b close parenthesis c = a semicolon
+else z = b semicolon of course
+
+899
+00:52:11,720 --> 00:52:13,520
+compute z in the
+
+900
+00:52:13,520 --> 00:52:18,090
+maximum of a and b. The conditional
+expression written with a ternary
+
+901
+00:52:18,090 --> 00:52:19,840
+operator which is question
+
+902
+00:52:19,840 --> 00:52:23,710
+mark and colon provides an alternate
+way to write this and similar
+
+903
+00:52:23,710 --> 00:52:25,560
+constructions. In the
+
+904
+00:52:25,560 --> 00:52:33,040
+expression e1 question mark e2 colon
+e3, the expression e1 is evaluated
+
+905
+00:52:33,040 --> 00:52:35,920
+first. If it is non-zero,
+true, then the expression
+
+906
+00:52:35,920 --> 00:52:39,920
+e2 is evaluated and that is the
+value of the conditional expression.
+
+907
+00:52:39,920 --> 00:52:41,600
+Otherwise, e3 is evaluated
+
+908
+00:52:41,600 --> 00:52:47,690
+and that is the value. Only one of
+e2 and e3 are evaluated. Thus, to
+
+909
+00:52:47,690 --> 00:52:49,520
+set z to the maximum
+
+910
+00:52:49,520 --> 00:52:58,230
+of a and b, we say z = parenthesis
+a > b close parenthesis question
+
+911
+00:52:58,230 --> 00:53:00,360
+mark a colon b and this
+
+912
+00:53:00,360 --> 00:53:05,610
+implements z = max of a and b. It
+should be noted that the conditional
+
+913
+00:53:05,610 --> 00:53:06,760
+expression is indeed
+
+914
+00:53:06,760 --> 00:53:12,790
+an expression and can be used just
+as any other expression. If e2 and e3
+
+915
+00:53:12,790 --> 00:53:14,040
+are different
+
+916
+00:53:14,040 --> 00:53:17,330
+types, their type of the result is
+determined by the conversion rules
+
+917
+00:53:17,330 --> 00:53:18,120
+described earlier
+
+918
+00:53:18,120 --> 00:53:22,910
+in this chapter. For example, if f
+is a float and n is an int, then the
+
+919
+00:53:22,910 --> 00:53:24,480
+expression parenthesis
+
+920
+00:53:24,480 --> 00:53:30,650
+n > 0 close parenthesis question
+mark f colon n is of type double
+
+921
+00:53:30,650 --> 00:53:32,920
+regardless of whether
+
+922
+00:53:32,920 --> 00:53:37,520
+n is positive or not. Parenthesis
+are not necessary around the first
+
+923
+00:53:37,520 --> 00:53:38,200
+expression of a
+
+924
+00:53:38,200 --> 00:53:42,400
+conditional expression since the
+precedence of question mark colon is
+
+925
+00:53:42,400 --> 00:53:43,560
+very low just above
+
+926
+00:53:43,560 --> 00:53:47,160
+assignment. They are advisable
+anyway, however since they make the
+
+927
+00:53:47,160 --> 00:53:48,280
+condition part of the
+
+928
+00:53:48,280 --> 00:53:53,280
+expression easier to see. The
+conditional expression often leads to
+
+929
+00:53:53,280 --> 00:53:55,040
+succinct code. For
+
+930
+00:53:55,040 --> 00:54:00,200
+example, this loop prints n elements
+of an array 10 per line with each
+
+931
+00:54:00,200 --> 00:54:01,520
+column separated
+
+932
+00:54:01,520 --> 00:54:05,620
+by one blank and with each line
+including the last terminated by
+
+933
+00:54:05,620 --> 00:54:07,280
+exactly one new line.
+
+934
+00:54:07,280 --> 00:54:14,730
+Here's the code. For parenthesis i
+= 0 semicolon i < n semicolon i++
+
+935
+00:54:14,730 --> 00:54:16,800
+close parenthesis. Print
+
+936
+00:54:16,800 --> 00:54:27,180
+f open parenthesis double quote %6d
+%c double quote comma a sub i comma
+
+937
+00:54:27,180 --> 00:54:29,880
+open parenthesis
+
+938
+00:54:29,880 --> 00:54:37,060
+i %10 double equal 9 or double
+vertical bar i double equal n minus 1
+
+939
+00:54:37,060 --> 00:54:39,000
+close parenthesis
+
+940
+00:54:39,000 --> 00:54:45,010
+question mark single quote backslash
+n single quote colon single quote
+
+941
+00:54:45,010 --> 00:54:46,720
+space single quote
+
+942
+00:54:46,720 --> 00:54:51,350
+close parenthesis semicolon. A new
+line is printed after every 10th
+
+943
+00:54:51,350 --> 00:54:52,320
+element and after
+
+944
+00:54:52,320 --> 00:54:56,340
+the nth and all elements are followed
+by one blank. Although this might
+
+945
+00:54:56,340 --> 00:54:57,360
+look tricky, it's
+
+946
+00:54:57,360 --> 00:55:01,670
+instructive to try to write it
+without the conditional expression.
+
+947
+00:55:01,670 --> 00:55:03,360
+Section 2.12 precedence
+
+948
+00:55:03,360 --> 00:55:07,600
+and order of evaluation. The table
+below summarizes the rules for
+
+949
+00:55:07,600 --> 00:55:09,280
+precedence and associativity
+
+950
+00:55:09,280 --> 00:55:13,048
+of all operators including those
+which we have not yet discussed.
+
+951
+00:55:13,048 --> 00:55:14,240
+Operators on the same
+
+952
+00:55:14,240 --> 00:55:18,231
+line have the same precedence.
+Rows are in order of decreasing
+
+953
+00:55:18,231 --> 00:55:19,880
+precedence. So for example
+
+954
+00:55:19,880 --> 00:55:25,730
+asterisk, slash and percent all
+have the same precedence which is
+
+955
+00:55:25,730 --> 00:55:27,920
+higher than that of plus
+
+956
+00:55:27,920 --> 00:55:34,430
+and minus. Parentheses, square brackets,
+the arrow operator and the dot
+
+957
+00:55:34,430 --> 00:55:36,200
+operator are first
+
+958
+00:55:36,200 --> 00:55:43,650
+with the left to right associativity.
+Next precedence is exclamation
+
+959
+00:55:43,650 --> 00:55:45,160
+tilde plus plus
+
+960
+00:55:45,160 --> 00:55:56,540
+minus minus single minus the cast
+multiplication bitwise and size of
+
+961
+00:55:56,540 --> 00:55:59,080
+with left with right to
+
+962
+00:55:59,080 --> 00:56:05,750
+left associativity then multiplication
+division and modulo with left
+
+963
+00:56:05,750 --> 00:56:08,260
+right associativity then
+
+964
+00:56:08,260 --> 00:56:13,290
+plus and minus with left to right
+associativity then left shift which
+
+965
+00:56:13,290 --> 00:56:14,920
+is less than less than
+
+966
+00:56:14,920 --> 00:56:19,580
+and right shift which is greater
+than greater than with left to right
+
+967
+00:56:19,580 --> 00:56:21,040
+associativity then
+
+968
+00:56:21,040 --> 00:56:24,330
+logical operators less than less
+than or equal to greater than or
+
+969
+00:56:24,330 --> 00:56:25,400
+greater than or equal to
+
+970
+00:56:25,400 --> 00:56:30,810
+with left to right associativity
+then comparison double equals not
+
+971
+00:56:30,810 --> 00:56:32,880
+equal exclamation equal
+
+972
+00:56:32,880 --> 00:56:37,950
+left to right then we have some
+bitwise operators the bitwise and with
+
+973
+00:56:37,950 --> 00:56:40,200
+left to right associativity
+
+974
+00:56:40,200 --> 00:56:45,016
+then the bitwise exclusive or with
+left right associativity which is a
+
+975
+00:56:45,016 --> 00:56:45,360
+caret
+
+976
+00:56:45,360 --> 00:56:47,120
+then the single
+
+977
+00:56:47,120 --> 00:56:51,510
+vertical bar which is bitwise or
+with left to right associativity then
+
+978
+00:56:51,510 --> 00:56:52,680
+we have ampersand
+
+979
+00:56:52,680 --> 00:56:56,920
+ampersand which is and the logical
+and left to right associativity then
+
+980
+00:56:56,920 --> 00:56:58,040
+double vertical
+
+981
+00:56:58,040 --> 00:57:02,388
+bar which is the logical or with
+left to right associativity then the
+
+982
+00:57:02,388 --> 00:57:03,880
+ternary operator which
+
+983
+00:57:03,880 --> 00:57:09,580
+is question mark and colon with
+right to left associativity then the
+
+984
+00:57:09,580 --> 00:57:11,360
+assignments equals
+
+985
+00:57:11,360 --> 00:57:15,670
+plus equals minus equals etc with
+right to left associativity and then
+
+986
+00:57:15,670 --> 00:57:16,720
+the comma which
+
+987
+00:57:16,720 --> 00:57:21,140
+we'll cover in the next chapter
+with left to right associativity the
+
+988
+00:57:21,140 --> 00:57:22,960
+operators dash
+
+989
+00:57:22,960 --> 00:57:26,260
+greater than and dot are used to
+access members of structures they'll
+
+990
+00:57:26,260 --> 00:57:27,340
+be covered in chapter
+
+991
+00:57:27,340 --> 00:57:34,060
+six along with size of and then in
+chapter five we'll discuss asterisk
+
+992
+00:57:34,060 --> 00:57:35,160
+indirection and
+
+993
+00:57:35,160 --> 00:57:39,950
+ampersand address of note that the
+precedence of the bitwise logical
+
+994
+00:57:39,950 --> 00:57:41,480
+operators ampersand,
+caret, and vertical bar
+
+995
+00:57:41,480 --> 00:57:46,120
+falls below double
+equals and exclamation
+
+996
+00:57:46,120 --> 00:57:47,920
+equals that this implies
+
+997
+00:57:47,920 --> 00:57:53,359
+that this bit testing expressions
+like if parentheses parentheses x
+
+998
+00:57:53,359 --> 00:57:54,090
+ampersand
+
+999
+00:57:54,090 --> 00:58:00,020
+mass close parentheses equal equals
+zero close parentheses must be fully
+
+1000
+00:58:00,020 --> 00:58:02,880
+parentheses to get proper results
+
+1001
+00:58:02,880 --> 00:58:06,930
+as mentioned before expressions
+evolving one or more of the associative
+
+1002
+00:58:06,930 --> 00:58:07,940
+and commutative
+
+1003
+00:58:07,940 --> 00:58:14,050
+operators like multiply plus bitwise
+and bitwise or bitwise exclusive
+
+1004
+00:58:14,050 --> 00:58:16,160
+or can be rearranged even
+
+1005
+00:58:16,160 --> 00:58:20,320
+when parentheses in most cases this
+makes no difference whatsoever in
+
+1006
+00:58:20,320 --> 00:58:21,440
+situations where
+
+1007
+00:58:21,440 --> 00:58:26,270
+it might explicit temporary variables
+can use to force a particular
+
+1008
+00:58:26,270 --> 00:58:27,800
+order of evaluation
+
+1009
+00:58:27,800 --> 00:58:31,920
+see like most languages does not
+specify in what order operands of an
+
+1010
+00:58:31,920 --> 00:58:33,440
+operator are evaluated
+
+1011
+00:58:33,440 --> 00:58:38,230
+for example in a statement like
+x equals f open parentheses close
+
+1012
+00:58:38,230 --> 00:58:39,820
+parentheses plus g
+
+1013
+00:58:39,820 --> 00:58:45,920
+open parentheses close parentheses
+semicolon f may be evaluated before
+
+1014
+00:58:45,920 --> 00:58:47,240
+vg or vice versa
+
+1015
+00:58:47,240 --> 00:58:52,840
+thus if f or g alters an external
+variable that the other depends on x
+
+1016
+00:58:52,840 --> 00:58:54,000
+can depend on
+
+1017
+00:58:54,000 --> 00:58:58,690
+the order value of evaluation again
+intermediate results can be stored
+
+1018
+00:58:58,690 --> 00:59:00,360
+in temporary variables
+
+1019
+00:59:00,360 --> 00:59:04,830
+to ensure a particular sequence
+similarly the order which function
+
+1020
+00:59:04,830 --> 00:59:06,560
+arguments are evaluated
+
+1021
+00:59:06,560 --> 00:59:13,170
+is not specified so the statement
+printf open parentheses double quote
+
+1022
+00:59:13,170 --> 00:59:17,000
+percent d space percent
+d backslash n double
+
+1023
+00:59:17,000 --> 00:59:22,420
+quote comma plus plus n comma power
+open parentheses two comma n close
+
+1024
+00:59:22,420 --> 00:59:25,140
+parentheses close parentheses
+
+1025
+00:59:25,140 --> 00:59:29,240
+is wrong it can and often does
+produce different results on different
+
+1026
+00:59:29,240 --> 00:59:30,680
+machines depending on
+
+1027
+00:59:30,680 --> 00:59:35,180
+whether or not n is incremented
+before power is called the solution of
+
+1028
+00:59:35,180 --> 00:59:36,440
+course is to write
+
+1029
+00:59:36,440 --> 00:59:41,620
+plus plus n semicolon printf open
+parentheses double quote percent d
+
+1030
+00:59:41,620 --> 00:59:43,640
+space percent d backslash
+
+1031
+00:59:43,640 --> 00:59:48,860
+n double quote comma n comma power
+open parentheses two comma n close
+
+1032
+00:59:48,860 --> 00:59:52,240
+parentheses close parentheses
+
+1033
+00:59:52,240 --> 00:59:55,530
+function calls nested assignment
+statements and increment and decrement
+
+1034
+00:59:55,530 --> 00:59:56,200
+operators cause
+
+1035
+00:59:56,200 --> 01:00:01,190
+side effects some variable is changed
+as a byproduct of the evaluation
+
+1036
+01:00:01,190 --> 01:00:02,440
+of an expression
+
+1037
+01:00:02,440 --> 01:00:06,350
+in any expression involving side
+side effects there can be subtle
+
+1038
+01:00:06,350 --> 01:00:08,000
+dependencies on the order
+
+1039
+01:00:08,000 --> 01:00:13,400
+in which variables taking part in
+the expression are stored one unhappy
+
+1040
+01:00:13,400 --> 01:00:14,560
+situation is typified
+
+1041
+01:00:14,560 --> 01:00:20,960
+by the statement a sub i equals i
+plus plus the question is whether or
+
+1042
+01:00:20,960 --> 01:00:22,760
+not the subscript
+
+1043
+01:00:22,760 --> 01:00:26,850
+is the old value of i or the new
+value the compiler can do this in
+
+1044
+01:00:26,850 --> 01:00:28,240
+different ways and
+
+1045
+01:00:28,240 --> 01:00:32,820
+generate different answers depending
+on its interpretation when side
+
+1046
+01:00:32,820 --> 01:00:34,800
+effects i.e. assignment
+
+1047
+01:00:34,800 --> 01:00:38,370
+to actual variables takes place
+is left to the discretion of the
+
+1048
+01:00:38,370 --> 01:00:39,800
+compiler since the best
+
+1049
+01:00:39,800 --> 01:00:43,750
+order strongly depends on machine
+architecture the moral of this
+
+1050
+01:00:43,750 --> 01:00:45,480
+discussion is writing code
+
+1051
+01:00:45,480 --> 01:00:51,180
+which depends on the order of
+evaluation is a bad programming practice
+
+1052
+01:00:51,180 --> 01:00:52,520
+in any language
+
+1053
+01:00:52,520 --> 01:00:56,220
+naturally it is necessary to know
+what things to avoid but if you don't
+
+1054
+01:00:56,220 --> 01:00:57,160
+know how they are
+
+1055
+01:00:57,160 --> 01:01:02,120
+done on various machines that
+innocence may help to protect you the c
+
+1056
+01:01:02,120 --> 01:01:03,600
+verifier lint will
+
+1057
+01:01:03,600 --> 01:01:08,340
+detect most dependencies on order
+of evaluation i would add that the
+
+1058
+01:01:08,340 --> 01:01:10,000
+real moral of the story
+
+1059
+01:01:10,000 --> 01:01:14,680
+is to use side effect operators very
+carefully they are generally only
+
+1060
+01:01:14,680 --> 01:01:15,920
+used in idiomatic
+
+1061
+01:01:15,920 --> 01:01:20,710
+situations and then use it written
+using simple code the authors are
+
+1062
+01:01:20,710 --> 01:01:22,760
+happy to tell you everything
+
+1063
+01:01:22,760 --> 01:01:26,760
+that you can do and see in great
+detail and they are also suggesting
+
+1064
+01:01:26,760 --> 01:01:27,920
+that just because
+
+1065
+01:01:27,920 --> 01:01:31,590
+you can do something does not
+mean that you should do something
+
+1066
+01:01:31,590 --> 01:01:33,240
+remember that a key aspect
+
+1067
+01:01:33,240 --> 01:01:37,500
+of writing programs is to communicate
+with future human readers of your
+
+1068
+01:01:37,500 --> 01:01:38,500
+code including
+
+1069
+01:01:38,500 --> 01:01:43,140
+you reading your own code in the
+future with modern-day compilers and
+
+1070
+01:01:43,140 --> 01:01:44,540
+optimizers you gain
+
+1071
+01:01:44,540 --> 01:01:48,780
+little performance by writing
+dense or obtuse code write the code
+
+1072
+01:01:48,780 --> 01:01:50,320
+describe what you want
+
+1073
+01:01:50,320 --> 01:01:54,240
+done and let the compiler find the
+best way to do it one of the reasons
+
+1074
+01:01:54,240 --> 01:01:55,040
+that a common
+
+1075
+01:01:55,040 --> 01:01:58,860
+senior project in many computer
+science degrees was to write a compiler
+
+1076
+01:01:58,860 --> 01:01:59,960
+is to make sure that
+
+1077
+01:01:59,960 --> 01:02:06,720
+all computer scientists understand
+that they can trust the compiler to
+
+1078
+01:02:06,720 --> 01:02:08,680
+generate great code
+
+1079
+01:02:08,680 --> 01:02:13,540
+this work is based on the 1978 c
+programming book written by brian w
+
+1080
+01:02:13,540 --> 01:02:14,880
+kernegan and denis
+
+1081
+01:02:14,880 --> 01:02:19,960
+m richey their book is copyright
+all rights reserved by at&t but is
+
+1082
+01:02:19,960 --> 01:02:21,360
+used in this work
+
+1083
+01:02:21,360 --> 01:02:25,230
+under fair use because of the
+book's historical and scholarly
+
+1084
+01:02:25,230 --> 01:02:27,800
+significance its
+lack of availability
+
+1085
+01:02:27,800 --> 01:02:31,360
+and the lack of an accessible version
+of the book the book is augmented
+
+1086
+01:02:31,360 --> 01:02:32,320
+in places to help
+
+1087
+01:02:32,320 --> 01:02:36,400
+understand its right place in a
+historical context amidst the major
+
+1088
+01:02:36,400 --> 01:02:38,280
+changes of the 1970s
+
+1089
+01:02:38,280 --> 01:02:42,380
+and 1980s as computer science
+evolved from a hardware first vendor
+
+1090
+01:02:42,380 --> 01:02:43,480
+centered approach
+
+1091
+01:02:43,480 --> 01:02:46,770
+to a software centered approach
+where portable operating systems and
+
+1092
+01:02:46,770 --> 01:02:47,860
+applications written
+
+1093
+01:02:47,860 --> 01:02:52,650
+in c could run on any hardware this
+is not the ideal book to learn c
+
+1094
+01:02:52,650 --> 01:02:54,160
+programming because
+
+1095
+01:02:54,160 --> 01:02:58,700
+the 1978 edition does not reflect
+the modern c language using an
+
+1096
+01:02:58,700 --> 01:03:00,200
+obsolete book gives us
+
+1097
+01:03:00,200 --> 01:03:04,640
+an opportunity to take students back
+in time and understand how the c
+
+1098
+01:03:04,640 --> 01:03:06,240
+language was evolving
+
+1099
+01:03:06,240 --> 01:03:24,200
+as it laid the groundwork for a
+future with portable applications

@@ -1,0 +1,3042 @@
+1
+00:00:00,000 --> 00:00:04,700
+Welcome to C Programming for Everybody.
+My name is Charles Severance,
+
+2
+00:00:04,700 --> 00:00:05,660
+and this is my
+
+3
+00:00:05,660 --> 00:00:09,660
+reading of the 1978 C Programming
+book written by Brian Kernighan and
+
+4
+00:00:09,660 --> 00:00:11,200
+Dennis Riitchi. At
+
+5
+00:00:11,200 --> 00:00:16,380
+times, I add my own interpretation
+of the material from a historical
+
+6
+00:00:16,380 --> 00:00:17,680
+perspective.
+
+7
+00:00:17,680 --> 00:00:21,820
+Chapter 8. The UNIX System Interface.
+The material in this chapter is
+
+8
+00:00:21,820 --> 00:00:22,360
+concerned with
+
+9
+00:00:22,360 --> 00:00:26,910
+the interface between C programs
+and the UNIX operating system. Since
+
+10
+00:00:26,910 --> 00:00:27,880
+most C programs are
+
+11
+00:00:27,880 --> 00:00:31,880
+on UNIX systems, this should be
+helpful to a majority of the readers.
+
+12
+00:00:31,880 --> 00:00:32,820
+Even if you see
+
+13
+00:00:32,820 --> 00:00:36,110
+on a different machine, however,
+you should be able to glean more
+
+14
+00:00:36,110 --> 00:00:37,200
+insight into C programming
+
+15
+00:00:37,200 --> 00:00:41,760
+from studying these examples. This
+chapter is divided into three major
+
+16
+00:00:41,760 --> 00:00:44,080
+areas, input/output,
+
+17
+00:00:44,080 --> 00:00:48,420
+file system, and a storage allocator.
+The first two parts assume a
+
+18
+00:00:48,420 --> 00:00:49,800
+modest familiarity
+
+19
+00:00:49,800 --> 00:00:55,070
+with the external characteristics of
+UNIX. Chapter 7 was concerned with
+
+20
+00:00:55,070 --> 00:00:55,840
+a system interface
+
+21
+00:00:55,840 --> 00:00:59,250
+that is uniform across a variety
+of operating systems. On any
+
+22
+00:00:59,250 --> 00:01:01,180
+particular system, the routines
+
+23
+00:01:01,180 --> 00:01:03,890
+of the standard library have to
+be written in terms of the I/O
+
+24
+00:01:03,890 --> 00:01:05,320
+facilities that are actually
+
+25
+00:01:05,320 --> 00:01:09,680
+available on the host system. In the
+next few sections, we'll describe
+
+26
+00:01:09,680 --> 00:01:10,920
+the basic system
+
+27
+00:01:10,920 --> 00:01:14,510
+entry points for I/O on the UNIX
+operating system and illustrate how
+
+28
+00:01:14,510 --> 00:01:15,740
+parts of the standard
+
+29
+00:01:15,740 --> 00:01:23,680
+library can be implemented with them.
+As an aside, the dual nature of C
+
+30
+00:01:23,680 --> 00:01:24,600
+and UNIX has been
+
+31
+00:01:24,600 --> 00:01:28,396
+on display throughout the book,
+and while this chapter is called the
+
+32
+00:01:28,396 --> 00:01:28,620
+UNIX
+
+33
+00:01:28,620 --> 00:01:29,760
+system interface,
+
+34
+00:01:29,760 --> 00:01:35,040
+in a sense, it's less about UNIX
+itself and very much about why C is
+
+35
+00:01:35,040 --> 00:01:36,560
+such a great programming
+
+36
+00:01:36,560 --> 00:01:43,230
+language. Let me explain. Before
+UNIX and C became the norm, operating
+
+37
+00:01:43,230 --> 00:01:44,160
+systems and operating
+
+38
+00:01:44,160 --> 00:01:47,580
+system utilities, those commands
+we used interactively and in batch
+
+39
+00:01:47,580 --> 00:01:49,240
+jobs, were quite often written
+
+40
+00:01:49,240 --> 00:01:52,840
+in the assembly language of the
+computer which it was supporting. Often,
+
+41
+00:01:52,840 --> 00:01:53,760
+they were not well
+
+42
+00:01:53,760 --> 00:01:57,250
+documented API calls between
+utilities in assembly language and the
+
+43
+00:01:57,250 --> 00:01:58,280
+assembly language
+
+44
+00:01:58,280 --> 00:02:03,070
+which implemented the operating
+system. Smart vendor programmers would
+
+45
+00:02:03,070 --> 00:02:04,120
+just look at the
+
+46
+00:02:04,120 --> 00:02:08,170
+operating system code and write
+their utility code to work with it.
+
+47
+00:02:08,170 --> 00:02:10,360
+This section shows that
+
+48
+00:02:10,360 --> 00:02:15,518
+a language that has features like
+structures, arrays, pointers, a
+
+49
+00:02:15,518 --> 00:02:16,550
+preprocessor,
+
+50
+00:02:16,550 --> 00:02:17,400
+and unions
+
+51
+00:02:17,400 --> 00:02:21,530
+was sufficiently rich so that we
+could document all the intricate
+
+52
+00:02:21,530 --> 00:02:23,520
+interfaces with an operating
+
+53
+00:02:23,520 --> 00:02:28,400
+system using a relatively high-level
+language, and then we could write
+
+54
+00:02:28,400 --> 00:02:29,760
+our utility code,
+
+55
+00:02:29,760 --> 00:02:35,140
+like CAD, in a high-level language
+as well. In this chapter, the
+
+56
+00:02:35,140 --> 00:02:37,200
+authors are almost shouting,
+
+57
+00:02:37,200 --> 00:02:40,680
+"Quit using assembly language to
+build your operating system and
+
+58
+00:02:40,680 --> 00:02:42,480
+utility code!" Further,
+
+59
+00:02:42,480 --> 00:02:45,780
+they are showing us examples designed
+to answer the question that might
+
+60
+00:02:45,780 --> 00:02:46,920
+come from programmers
+
+61
+00:02:46,920 --> 00:02:53,209
+used to the old ways like, "Can we
+do X, Y, Z, and C?" The authors'
+
+62
+00:02:53,209 --> 00:02:53,960
+emphatic
+
+63
+00:02:53,960 --> 00:02:54,380
+answer
+
+64
+00:02:54,380 --> 00:02:59,050
+in the increasingly intricate code
+samples is, "C is not a toy language
+
+65
+00:02:59,050 --> 00:02:59,720
+that's only
+
+66
+00:02:59,720 --> 00:03:04,140
+something used by a few AT&T computer
+scientists in a research lab. If
+
+67
+00:03:04,140 --> 00:03:05,560
+you're doing serious
+
+68
+00:03:05,560 --> 00:03:10,960
+system stuff that needs maximum
+performance and readability and
+
+69
+00:03:10,960 --> 00:03:13,120
+reliability, use C."
+
+70
+00:03:13,120 --> 00:03:17,920
+This chapter shows C in all its
+glory and shows why it was such an
+
+71
+00:03:17,920 --> 00:03:19,600
+important language
+
+72
+00:03:19,600 --> 00:03:23,960
+to enable the world of technology we
+have 40 years later. At the end of
+
+73
+00:03:23,960 --> 00:03:24,520
+the chapter,
+
+74
+00:03:24,520 --> 00:03:28,445
+we'll talk a little bit about
+how C enabled the creation of
+
+75
+00:03:28,445 --> 00:03:29,310
+easier-to-use
+
+76
+00:03:29,310 --> 00:03:30,120
+programming
+
+77
+00:03:30,120 --> 00:03:34,850
+languages and why it was so important
+to invent C-inspired languages
+
+78
+00:03:34,850 --> 00:03:37,680
+like Python, PHP, and
+
+79
+00:03:37,680 --> 00:03:43,960
+Java once C became the established
+systems programming language.
+
+80
+00:03:43,960 --> 00:03:49,960
+Section 8.1. File Descriptors. In
+the Unix operating system, all input
+
+81
+00:03:49,960 --> 00:03:51,120
+and output is
+
+82
+00:03:51,120 --> 00:03:55,170
+done by reading or writing files,
+because all peripheral devices, even
+
+83
+00:03:55,170 --> 00:03:56,440
+the user's terminal,
+
+84
+00:03:56,440 --> 00:04:00,580
+are files in the file system.
+This means that a single homogeneous
+
+85
+00:04:00,580 --> 00:04:02,080
+interface handles all
+
+86
+00:04:02,080 --> 00:04:06,790
+communications between a program
+and peripheral devices. In the most
+
+87
+00:04:06,790 --> 00:04:08,360
+general case, before
+
+88
+00:04:08,360 --> 00:04:12,180
+reading or writing a file, it is
+necessary to inform the system of your
+
+89
+00:04:12,180 --> 00:04:12,920
+intent to do
+
+90
+00:04:12,920 --> 00:04:17,610
+so, a process called opening the
+file. If you're going to write on a
+
+91
+00:04:17,610 --> 00:04:18,600
+file, it may
+
+92
+00:04:18,600 --> 00:04:23,610
+also be necessary to create it. The
+system checks for your write to do
+
+93
+00:04:23,610 --> 00:04:24,520
+so. Does the file
+
+94
+00:04:24,520 --> 00:04:28,570
+exist? Do you have permission to
+access it? And if all is well, returns
+
+95
+00:04:28,570 --> 00:04:29,420
+to the program
+
+96
+00:04:29,420 --> 00:04:34,080
+a small positive integer called the
+file descriptor. Whenever I/O is to
+
+97
+00:04:34,080 --> 00:04:35,680
+be done on the file, the
+
+98
+00:04:35,680 --> 00:04:40,400
+file descriptor is used instead of
+the name to identify the file. This
+
+99
+00:04:40,400 --> 00:04:41,480
+is roughly analogous
+
+100
+00:04:41,480 --> 00:04:46,190
+to the use of read openparen 5 comma
+dot dot dot and write openparen 6
+
+101
+00:04:46,190 --> 00:04:47,760
+comma dot dot dot
+
+102
+00:04:47,760 --> 00:04:52,560
+in Fortran. All information
+about an open file is maintained
+
+103
+00:04:52,560 --> 00:04:58,480
+by the system. The user refers to
+the file only by the file descriptor.
+
+104
+00:04:58,480 --> 00:04:59,160
+Since input and
+
+105
+00:04:59,160 --> 00:05:03,340
+output involving the user's terminal
+is so common, special arrangements
+
+106
+00:05:03,340 --> 00:05:04,040
+exist to make
+
+107
+00:05:04,040 --> 00:05:08,230
+this convenient. When the command
+interpreter, the shell, runs a
+
+108
+00:05:08,230 --> 00:05:09,880
+program, it opens three
+
+109
+00:05:09,880 --> 00:05:15,080
+files with file descriptors 0, 1,
+and 2, called the standard input,
+
+110
+00:05:15,080 --> 00:05:17,320
+standard output, and standard
+
+111
+00:05:17,320 --> 00:05:21,860
+error output. All of these are
+normally connected with a terminal, so
+
+112
+00:05:21,860 --> 00:05:23,320
+if a program reads file
+
+113
+00:05:23,320 --> 00:05:26,970
+descriptor 0 and writes to file
+descriptors 1 and 2, it can do terminal
+
+114
+00:05:26,970 --> 00:05:28,080
+I/O without worrying
+
+115
+00:05:28,080 --> 00:05:32,960
+about opening the files.
+The user of the program can redirect
+
+116
+00:05:32,960 --> 00:05:33,920
+input/output
+
+117
+00:05:33,920 --> 00:05:34,920
+to and from files
+
+118
+00:05:34,920 --> 00:05:40,850
+with less than and greater than.
+For example, prog less than in file,
+
+119
+00:05:40,850 --> 00:05:43,080
+greater than out file.
+
+120
+00:05:43,080 --> 00:05:46,810
+In this case, the shell changes
+the default assignments for file
+
+121
+00:05:46,810 --> 00:05:48,560
+descriptors 0 and 1 from
+
+122
+00:05:48,560 --> 00:05:52,800
+the terminal to the named files.
+Normally, file descriptor 2 remains
+
+123
+00:05:52,800 --> 00:05:53,560
+attached to the
+
+124
+00:05:53,560 --> 00:05:58,570
+terminal so error messages can go
+there. Similar observations hold if
+
+125
+00:05:58,570 --> 00:06:00,100
+the input or output is
+
+126
+00:06:00,100 --> 00:06:04,600
+associated with a pipe. In all cases,
+it must be noted that the file
+
+127
+00:06:04,600 --> 00:06:06,340
+assignments are changed
+
+128
+00:06:06,340 --> 00:06:10,330
+by the shell, not the program.
+The program does not know where its
+
+129
+00:06:10,330 --> 00:06:11,560
+input comes from nor
+
+130
+00:06:11,560 --> 00:06:17,570
+where its output goes, so long as
+it uses file 0 for input and 1 and 2
+
+131
+00:06:17,570 --> 00:06:18,560
+for out.
+
+132
+00:06:18,560 --> 00:06:24,980
+Question 8.2 Low level I/O, read and
+write. This lowest level of I/O in
+
+133
+00:06:24,980 --> 00:06:25,760
+Unix provides
+
+134
+00:06:25,760 --> 00:06:30,440
+no buffering or any other services.
+It is, in fact, a direct entry into
+
+135
+00:06:30,440 --> 00:06:31,440
+the operating
+
+136
+00:06:31,440 --> 00:06:36,600
+system. All input and output is done
+by two functions called read and
+
+137
+00:06:36,600 --> 00:06:38,200
+write. For both,
+
+138
+00:06:38,200 --> 00:06:41,890
+the first argument is a file
+descriptor. The second argument is a
+
+139
+00:06:41,890 --> 00:06:43,220
+buffer in your program
+
+140
+00:06:43,220 --> 00:06:46,770
+where the data is to come from or
+go to. The third argument is the
+
+141
+00:06:46,770 --> 00:06:48,000
+number of bytes to be
+
+142
+00:06:48,000 --> 00:07:01,020
+transferred. The calls are n read
+= read(fd, buff, n); n written =
+
+143
+00:07:01,020 --> 00:07:06,800
+write(fd, buff, n);
+
+144
+00:07:06,800 --> 00:07:10,660
+Each call returns a byte count,
+which is the number of bytes actually
+
+145
+00:07:10,660 --> 00:07:13,120
+transferred. On reading,
+
+146
+00:07:13,120 --> 00:07:17,840
+the number of bytes returned may be
+less than the number asked for. A
+
+147
+00:07:17,840 --> 00:07:19,240
+return value of 0
+
+148
+00:07:19,240 --> 00:07:23,840
+bytes implies end of file and -1
+indicates an error of some sort. For
+
+149
+00:07:23,840 --> 00:07:24,800
+writing, the return
+
+150
+00:07:24,800 --> 00:07:28,940
+value is the actual number of bytes
+written. It is generally an error
+
+151
+00:07:28,940 --> 00:07:30,400
+if this isn't equal
+
+152
+00:07:30,400 --> 00:07:35,400
+to the supposed number that
+was asked to be written.
+
+153
+00:07:35,400 --> 00:07:39,460
+The number of bytes to be read or
+written is quite arbitrary. The two
+
+154
+00:07:39,460 --> 00:07:40,600
+most common values
+
+155
+00:07:40,600 --> 00:07:45,460
+are 1, which means one character
+at a time, or unbuffered, and 512,
+
+156
+00:07:45,460 --> 00:07:46,760
+which corresponds
+
+157
+00:07:46,760 --> 00:07:51,670
+to the physical block size on many
+early peripheral devices. This
+
+158
+00:07:51,670 --> 00:07:54,320
+latter size will be most efficient,
+
+159
+00:07:54,320 --> 00:07:59,640
+but even a character at a time
+I/O is not inordinately expensive.
+
+160
+00:07:59,640 --> 00:08:03,330
+Putting these facts together, we can
+write a simple program to copy its
+
+161
+00:08:03,330 --> 00:08:04,040
+input to its
+
+162
+00:08:04,040 --> 00:08:09,960
+output, the equivalent of a file
+copying program written for Chapter 1.
+
+163
+00:08:09,960 --> 00:08:11,800
+In Unix, this program
+
+164
+00:08:11,800 --> 00:08:16,760
+will copy anything to anything, since
+input and output can be redirected
+
+165
+00:08:16,760 --> 00:08:17,720
+to any file or
+
+166
+00:08:17,720 --> 00:08:23,920
+device. This example is on page 161
+of the textbook, which you can view
+
+167
+00:08:23,920 --> 00:08:28,200
+at www.cc4e.com/code.
+
+168
+00:08:28,200 --> 00:08:36,800
+That includes STDIO.h, #define buff
+size, 512. This is the best size
+
+169
+00:08:36,800 --> 00:08:38,560
+for PDP-11 Unix.
+
+170
+00:08:38,560 --> 00:08:42,827
+Modern computers should probably
+be larger. Main, open paren, close
+
+171
+00:08:42,827 --> 00:08:43,210
+paren,
+
+172
+00:08:43,210 --> 00:08:43,960
+open curly
+
+173
+00:08:43,960 --> 00:08:49,230
+brace, char, buff, open square bracket,
+buff size, close square bracket,
+
+174
+00:08:49,230 --> 00:08:50,440
+semicolon, int
+
+175
+00:08:50,440 --> 00:08:58,060
+n, semicolon. While, open paren,
+open paren, n = read, open paren, 0,
+
+176
+00:08:58,060 --> 00:09:00,080
+buff, buff size,
+
+177
+00:09:00,080 --> 00:09:05,213
+close paren, close paren, greater
+than 0, close paren, write, open
+
+178
+00:09:05,213 --> 00:09:05,680
+paren,
+
+179
+00:09:05,680 --> 00:09:07,600
+1, buff, n,
+
+180
+00:09:07,600 --> 00:09:13,040
+close paren, semicolon, close curly
+brace. If the file size is not an
+
+181
+00:09:13,040 --> 00:09:13,940
+exact multiple
+
+182
+00:09:13,940 --> 00:09:18,370
+of buff size, some read will return
+a smaller number of bytes to be
+
+183
+00:09:18,370 --> 00:09:19,840
+written by write. The
+
+184
+00:09:19,840 --> 00:09:24,550
+next call after that read will return
+0. It is instructive to see how
+
+185
+00:09:24,550 --> 00:09:25,740
+read and write can
+
+186
+00:09:25,740 --> 00:09:29,440
+be used to construct higher level
+routines like getchar and putchar.
+
+187
+00:09:29,440 --> 00:09:30,400
+For example, here
+
+188
+00:09:30,400 --> 00:09:36,150
+is a version of getchar which does
+unbuffered input. This is the second
+
+189
+00:09:36,150 --> 00:09:37,400
+example on page
+
+190
+00:09:37,400 --> 00:09:47,410
+162 of the textbook. #include STDIO.h,
+#define cmask, 0377. This is a
+
+191
+00:09:47,410 --> 00:09:49,400
+mask, an octal mask,
+
+192
+00:09:49,400 --> 00:09:55,180
+to make sure characters are greater
+than 0. getchar, open paren, close
+
+193
+00:09:55,180 --> 00:09:56,160
+paren, open curly
+
+194
+00:09:56,160 --> 00:10:04,660
+brace, char, c, semicolon, return,
+open paren, open paren, read, open
+
+195
+00:10:04,660 --> 00:10:05,400
+paren,
+
+196
+00:10:05,400 --> 00:10:07,900
+0, &c, 1, close
+
+197
+00:10:07,900 --> 00:10:15,776
+paren, greater than 0, close paren,
+question mark, c, &cmask, colon,
+
+198
+00:10:15,776 --> 00:10:16,240
+eof,
+
+199
+00:10:16,240 --> 00:10:18,260
+semicolon, close
+
+200
+00:10:18,260 --> 00:10:23,450
+curly brace. c must be declared char
+because read accepts a character
+
+201
+00:10:23,450 --> 00:10:24,800
+pointer. The character
+
+202
+00:10:24,800 --> 00:10:29,790
+being returned must be masked with
+0377 to ensure that it is positive,
+
+203
+00:10:29,790 --> 00:10:30,960
+otherwise, sign
+
+204
+00:10:30,960 --> 00:10:37,010
+extension might make it negative.
+The constant 0377 is appropriate for
+
+205
+00:10:37,010 --> 00:10:38,800
+ASCII and the PDP-11,
+
+206
+00:10:38,800 --> 00:10:44,568
+but not necessarily for every other
+machine. The second version of
+
+207
+00:10:44,568 --> 00:10:45,180
+getchar
+
+208
+00:10:45,180 --> 00:10:46,080
+does its input
+
+209
+00:10:46,080 --> 00:10:52,320
+in big chunks and hands out the
+characters one at a time. This is the
+
+210
+00:10:52,320 --> 00:10:53,520
+first example on
+
+211
+00:10:53,520 --> 00:11:02,000
+page 162 of the textbook which
+you can see at www.cc4e.com/code.
+
+212
+00:11:02,000 --> 00:11:03,060
+#include
+
+213
+00:11:03,060 --> 00:11:04,760
+STDIO.h, #define
+
+214
+00:11:04,760 --> 00:11:13,710
+cmask, 0377, #define buff size, 512.
+Now we do the buffered version of
+
+215
+00:11:13,710 --> 00:11:15,400
+getchar. getchar,
+
+216
+00:11:15,400 --> 00:11:19,660
+open paren, close paren, open curly
+brace, static char, buff, open
+
+217
+00:11:19,660 --> 00:11:21,080
+square bracket, buff
+
+218
+00:11:21,080 --> 00:11:28,930
+size, close square bracket, static
+char, star buff, p = buff, semicolon,
+
+219
+00:11:28,930 --> 00:11:30,840
+static int n = 0,
+
+220
+00:11:30,840 --> 00:11:36,640
+semicolon. Those variables are static
+so that they are long-lived and
+
+221
+00:11:36,640 --> 00:11:38,040
+exist from call to
+
+222
+00:11:38,040 --> 00:11:44,980
+call. The meaning of the code, if,
+open paren, n = 0, close paren, open
+
+223
+00:11:44,980 --> 00:11:47,880
+curly brace, n = read,
+
+224
+00:11:47,880 --> 00:11:54,110
+open paren, 0, buff, buff size, close
+paren, semicolon, buff p = buff,
+
+225
+00:11:54,110 --> 00:11:55,760
+semicolon, close
+
+226
+00:11:55,760 --> 00:12:02,630
+curly brace, return, open paren,
+open paren, - - n >= 0, close paren,
+
+227
+00:12:02,630 --> 00:12:04,360
+question mark, star
+
+228
+00:12:04,360 --> 00:12:12,020
+buff, p++, ampersand, cmask, colon,
+eof, close paren, semicolon, close
+
+229
+00:12:12,020 --> 00:12:13,600
+curly brace.
+
+230
+00:12:13,600 --> 00:12:19,440
+Section 8.3, open, create, close,
+unlink. Create is not create, it's
+
+231
+00:12:19,440 --> 00:12:21,200
+create without the e,
+
+232
+00:12:21,200 --> 00:12:26,950
+so I'll just call it create for now.
+Other than the default standard
+
+233
+00:12:26,950 --> 00:12:28,100
+input and output
+
+234
+00:12:28,100 --> 00:12:31,070
+and error files, you must explicitly
+open files in order to read or
+
+235
+00:12:31,070 --> 00:12:32,080
+write them. There
+
+236
+00:12:32,080 --> 00:12:37,530
+are two system entry points for this,
+open and create. Open is rather
+
+237
+00:12:37,530 --> 00:12:38,200
+like the fopen
+
+238
+00:12:38,200 --> 00:12:42,450
+discussed in chapter 7, except that
+instead of returning a file pointer,
+
+239
+00:12:42,450 --> 00:12:43,200
+it returns a
+
+240
+00:12:43,200 --> 00:12:50,950
+file descriptor, which is just an
+int. Int fd, semicolon, fd = open,
+
+241
+00:12:50,950 --> 00:12:53,520
+open paren, name,
+
+242
+00:12:53,520 --> 00:12:57,340
+comma, rw mode, close paren,
+semicolon. As with fopen, the name
+
+243
+00:12:57,340 --> 00:12:58,580
+argument is a character
+
+244
+00:12:58,580 --> 00:13:02,120
+string corresponding to the
+external file name. The access mode
+
+245
+00:13:02,120 --> 00:13:03,520
+argument is different,
+
+246
+00:13:03,520 --> 00:13:08,540
+however. rw mode is 0 for read,
+1 for write, and 2 for read/write
+
+247
+00:13:08,540 --> 00:13:09,800
+access. Open returns
+
+248
+00:13:09,800 --> 00:13:15,740
+-1 if any error occurs, otherwise
+it returns a valid file descriptor.
+
+249
+00:13:15,740 --> 00:13:16,560
+It is an error to
+
+250
+00:13:16,560 --> 00:13:20,820
+open a file that does not exist.
+The entry point, create, is provided
+
+251
+00:13:20,820 --> 00:13:22,000
+to create new files
+
+252
+00:13:22,000 --> 00:13:27,940
+or to rewrite old ones. fd = create,
+open paren, name, comma, p mode,
+
+253
+00:13:27,940 --> 00:13:30,520
+close paren, semicolon.
+
+254
+00:13:30,520 --> 00:13:34,820
+Returns a file descriptor if it was
+able to create the file name, and -1
+
+255
+00:13:34,820 --> 00:13:35,880
+if not. If the
+
+256
+00:13:35,880 --> 00:13:40,260
+file already exists, create will
+truncate it to 0 length. It is not an
+
+257
+00:13:40,260 --> 00:13:41,280
+error to create
+
+258
+00:13:41,280 --> 00:13:45,960
+a file that already exists. If the
+file is brand new, create creates it
+
+259
+00:13:45,960 --> 00:13:46,760
+with the protection
+
+260
+00:13:46,760 --> 00:13:51,070
+mode specified in the p mode argument.
+In the Unix file system there
+
+261
+00:13:51,070 --> 00:13:52,800
+are 9 bits of protection
+
+262
+00:13:52,800 --> 00:13:57,500
+information associated with each
+file, controlling read, write, and
+
+263
+00:13:57,500 --> 00:13:59,320
+execute permission for the
+
+264
+00:13:59,320 --> 00:14:03,750
+owner of the file, for the owner's
+group, and for all others. Thus, a
+
+265
+00:14:03,750 --> 00:14:04,200
+3-digit
+
+266
+00:14:04,200 --> 00:14:04,680
+octal
+
+267
+00:14:04,680 --> 00:14:10,930
+number is the most convenient format
+for specifying permissions. For
+
+268
+00:14:10,930 --> 00:14:14,560
+example, 0755 specifies read,
+
+269
+00:14:14,560 --> 00:14:18,380
+write, and execute permission for
+the owner, and read and execute
+
+270
+00:14:18,380 --> 00:14:19,720
+permission for group
+
+271
+00:14:19,720 --> 00:14:25,900
+and for everyone else. To illustrate
+here, a simplified version of the
+
+272
+00:14:25,900 --> 00:14:27,520
+Unix utility cp,
+
+273
+00:14:27,520 --> 00:14:32,350
+a program that copies one file to
+another. The main simplification is
+
+274
+00:14:32,350 --> 00:14:33,560
+that our version
+
+275
+00:14:33,560 --> 00:14:37,740
+only copies one file and does not
+permit the second argument to be a
+
+276
+00:14:37,740 --> 00:14:39,240
+directory. This example
+
+277
+00:14:39,240 --> 00:14:47,110
+code is on page 163 of the
+textbook which you can see at
+
+278
+00:14:47,110 --> 00:14:49,640
+www.cc4e.com/code.
+
+279
+00:14:49,640 --> 00:14:56,511
+Pound include stdio.h, pound include
+stdlib.h, pound define buff size
+
+280
+00:14:56,511 --> 00:14:56,910
+512,
+
+281
+00:14:56,910 --> 00:14:58,160
+pound define p
+
+282
+00:14:58,160 --> 00:15:04,870
+mode 0644, rw read and write for owner,
+read for group, and others. Int,
+
+283
+00:15:04,870 --> 00:15:06,860
+open paren argc,
+
+284
+00:15:06,860 --> 00:15:11,970
+comma argv, close paren. The format
+will be, we're going to have two
+
+285
+00:15:11,970 --> 00:15:13,480
+files, copy file 1,
+
+286
+00:15:13,480 --> 00:15:18,330
+file 2. Int, argc, semicolon, char,
+star, argv, open square bracket,
+
+287
+00:15:18,330 --> 00:15:20,160
+close square bracket,
+
+288
+00:15:20,160 --> 00:15:26,370
+semicolon, open curly brace. Int,
+f1, comma f2, comma n, semicolon,
+
+289
+00:15:26,370 --> 00:15:29,280
+char buff, buff size,
+
+290
+00:15:29,280 --> 00:15:35,710
+semicolon. If, open paren, argc,
+not equal to 3, close paren. Error,
+
+291
+00:15:35,710 --> 00:15:37,440
+open paren, double
+
+292
+00:15:37,440 --> 00:15:44,210
+quote, usage, colon, cp, from 2,
+double quote, comma null, close paren,
+
+293
+00:15:44,210 --> 00:15:46,560
+semicolon. If, open
+
+294
+00:15:46,560 --> 00:15:52,590
+paren, open paren f1, equals open,
+open paren argv, sub 1, comma 0,
+
+295
+00:15:52,590 --> 00:15:55,080
+close paren, close paren,
+
+296
+00:15:55,080 --> 00:16:00,760
+equal, equal, minus 1, close paren,
+error, open paren, double quote, cp,
+
+297
+00:16:00,760 --> 00:16:01,800
+colon, can't
+
+298
+00:16:01,800 --> 00:16:08,610
+open percent s, double quote, comma
+argv, sub 1, close paren, semicolon.
+
+299
+00:16:08,610 --> 00:16:10,120
+If, open paren,
+
+300
+00:16:10,120 --> 00:16:15,260
+open paren f2, equals create, open
+paren argv, sub 2, comma p mode,
+
+301
+00:16:15,260 --> 00:16:17,080
+close paren, close paren,
+
+302
+00:16:17,080 --> 00:16:23,440
+equal, equal, minus 1, close paren,
+error, open paren, quote, cp, colon,
+
+303
+00:16:23,440 --> 00:16:25,120
+can't create,
+
+304
+00:16:25,120 --> 00:16:32,000
+percent s, double quote, comma argv,
+sub 2, close paren, semicolon.
+
+305
+00:16:32,000 --> 00:16:32,800
+While, open paren,
+
+306
+00:16:32,800 --> 00:16:37,490
+open paren, n equals read, open paren,
+f1, comma buff, comma buff size,
+
+307
+00:16:37,490 --> 00:16:38,400
+close paren,
+
+308
+00:16:38,400 --> 00:16:43,331
+close paren, greater than 0, close
+paren. If, open paren, write, open
+
+309
+00:16:43,331 --> 00:16:43,760
+paren,
+
+310
+00:16:43,760 --> 00:16:44,720
+f2, comma
+
+311
+00:16:44,720 --> 00:16:49,844
+buff, comma n, close paren, not
+equal, n, close paren, error, open
+
+312
+00:16:49,844 --> 00:16:50,310
+paren,
+
+313
+00:16:50,310 --> 00:16:51,600
+double quote,
+
+314
+00:16:51,600 --> 00:16:57,192
+cp, colon, write error, double
+quote, comma, null, close paren,
+
+315
+00:16:57,192 --> 00:16:58,080
+semicolon,
+
+316
+00:16:58,080 --> 00:16:59,680
+exit, open paren,
+
+317
+00:16:59,680 --> 00:17:04,110
+0, close paren, semicolon, close
+curly brace. That's the end of the
+
+318
+00:17:04,110 --> 00:17:06,160
+main program. The error
+
+319
+00:17:06,160 --> 00:17:12,560
+routine is going to print the error
+message. Error, open paren, s1,
+
+320
+00:17:12,560 --> 00:17:15,040
+comma s2, close paren,
+
+321
+00:17:15,040 --> 00:17:21,620
+char, star, s1, comma star, s2,
+semicolon, open paren, printf, open
+
+322
+00:17:21,620 --> 00:17:22,210
+paren,
+
+323
+00:17:22,210 --> 00:17:23,320
+s1, comma
+
+324
+00:17:23,320 --> 00:17:28,240
+s2, close paren, semicolon, printf,
+double quote, backslash, and double
+
+325
+00:17:28,240 --> 00:17:29,200
+quote, close
+
+326
+00:17:29,200 --> 00:17:35,100
+paren, semicolon, exit, open paren,
+1, close paren, semicolon, close
+
+327
+00:17:35,100 --> 00:17:36,340
+curly brace. There
+
+328
+00:17:36,340 --> 00:17:39,840
+is a limit on the number of files
+which the program may have open
+
+329
+00:17:39,840 --> 00:17:42,100
+simultaneously. According,
+
+330
+00:17:42,100 --> 00:17:45,910
+any program which intends to process
+many files must be prepared to
+
+331
+00:17:45,910 --> 00:17:47,560
+reuse file descriptors.
+
+332
+00:17:47,560 --> 00:17:51,710
+The routine close breaks the connection
+between a file descriptor and
+
+333
+00:17:51,710 --> 00:17:53,200
+an open file, and frees
+
+334
+00:17:53,200 --> 00:17:57,470
+the file descriptor for use with
+some other file. Termination of a
+
+335
+00:17:57,470 --> 00:17:58,500
+program by exit or
+
+336
+00:17:58,500 --> 00:18:05,850
+return from the main program closes
+all open files. The function, unlink
+
+337
+00:18:05,850 --> 00:18:06,700
+open paren file
+
+338
+00:18:06,700 --> 00:18:11,900
+name, close paren, removes the
+file name from the file system.
+
+339
+00:18:11,900 --> 00:18:18,570
+Section 8.4, random access,
+seek and lseek. File I/O is normally
+
+340
+00:18:18,570 --> 00:18:19,920
+sequential. Each read
+
+341
+00:18:19,920 --> 00:18:23,840
+or write takes place at a position
+in the file right after the previous
+
+342
+00:18:23,840 --> 00:18:25,240
+one. When necessary,
+
+343
+00:18:25,240 --> 00:18:30,030
+however, a file can be read or
+written in any arbitrary order. The
+
+344
+00:18:30,030 --> 00:18:31,480
+system called lseek
+
+345
+00:18:31,480 --> 00:18:35,310
+provides a way to move around in
+a file without actually reading or
+
+346
+00:18:35,310 --> 00:18:37,960
+writing. Lseek, open paren,
+
+347
+00:18:37,960 --> 00:18:43,480
+fd, offset, origin, close paren,
+semicolon, forces the current position
+
+348
+00:18:43,480 --> 00:18:44,720
+in the file whose
+
+349
+00:18:44,720 --> 00:18:48,980
+descriptor is fd to move to the
+position offset, which is taken
+
+350
+00:18:48,980 --> 00:18:51,480
+relative to the location specified
+
+351
+00:18:51,480 --> 00:18:56,520
+by origin. Subsequent reading or
+writing will begin at that position.
+
+352
+00:18:56,520 --> 00:18:58,040
+Offset is along, fd
+
+353
+00:18:58,040 --> 00:19:03,000
+and origin are ints, origin can
+be 0, 1, or 2 to specify that the
+
+354
+00:19:03,000 --> 00:19:04,800
+offset is to be measured
+
+355
+00:19:04,800 --> 00:19:08,820
+from the beginning, from current
+position, or from the end of file
+
+356
+00:19:08,820 --> 00:19:09,960
+respectively. For
+
+357
+00:19:09,960 --> 00:19:15,240
+example, to append to a file, seek
+to the end before writing. lseek,
+
+358
+00:19:15,240 --> 00:19:17,000
+open paren, ft,
+
+359
+00:19:17,000 --> 00:19:23,090
+comma, 0, l, comma, 2, close paren,
+semicolon. To get back to the
+
+360
+00:19:23,090 --> 00:19:24,800
+beginning, i.e. rewind
+
+361
+00:19:24,800 --> 00:19:31,755
+to the beginning, lseek, open paren,
+fd, comma, 0, l, comma, 0,
+
+362
+00:19:31,755 --> 00:19:33,080
+parenthesis,
+
+363
+00:19:33,080 --> 00:19:34,880
+semicolon. Note
+
+364
+00:19:34,880 --> 00:19:40,980
+that the 0, l argument could also be
+written as open paren, long, close
+
+365
+00:19:40,980 --> 00:19:42,360
+paren, 0.
+
+366
+00:19:42,360 --> 00:19:46,280
+With lseek, it's possible to treat
+files more or less like large arrays
+
+367
+00:19:46,280 --> 00:19:47,020
+at the price
+
+368
+00:19:47,020 --> 00:19:52,060
+of slower access. For example, the
+following simple function reads any
+
+369
+00:19:52,060 --> 00:19:53,160
+number of bytes
+
+370
+00:19:53,160 --> 00:19:59,770
+from any arbitrary place in a file.
+Get, open paren, fd, comma, pause,
+
+371
+00:19:59,770 --> 00:20:01,600
+comma, buff, comma,
+
+372
+00:20:01,600 --> 00:20:09,740
+n, close paren, int, fd, comma, n,
+long, pause, semicolon, char, star,
+
+373
+00:20:09,740 --> 00:20:12,400
+buff, semicolon, open
+
+374
+00:20:12,400 --> 00:20:17,730
+curly brace. lseek, open parenthesis,
+fd, comma, pause, comma, 0, close
+
+375
+00:20:17,730 --> 00:20:19,480
+paren, semicolon.
+
+376
+00:20:19,480 --> 00:20:25,100
+Return, open paren, read, open paren,
+fd, comma, buff, comma, n, close
+
+377
+00:20:25,100 --> 00:20:26,280
+paren, close
+
+378
+00:20:26,280 --> 00:20:29,760
+paren, semicolon, close curly brace.
+
+379
+00:20:29,760 --> 00:20:34,030
+In pre-version 7 Unix, the basic
+entry point to the I/O system is
+
+380
+00:20:34,030 --> 00:20:35,240
+called seek. Seek is
+
+381
+00:20:35,240 --> 00:20:39,480
+identical to lseek, except that its
+offset argument is an int rather
+
+382
+00:20:39,480 --> 00:20:41,280
+than a long. Accordingly,
+
+383
+00:20:41,280 --> 00:20:47,160
+since PDP 11 integers only have 16
+bits, the offset specified for seek
+
+384
+00:20:47,160 --> 00:20:50,020
+is limited to 65,535.
+
+385
+00:20:50,020 --> 00:20:54,330
+For this reason, origin values of 3,
+4, and 5 cause seek to multiply
+
+386
+00:20:54,330 --> 00:20:55,400
+the given offset
+
+387
+00:20:55,400 --> 00:20:59,660
+by 512, which is the number of bytes
+in one physical block on a PDP 11,
+
+388
+00:20:59,660 --> 00:21:00,820
+and then interpret
+
+389
+00:21:00,820 --> 00:21:04,950
+origin as if it were 0, 1, or 2
+respectively. Thus, to get to an
+
+390
+00:21:04,950 --> 00:21:06,640
+arbitrary place in a large
+
+391
+00:21:06,640 --> 00:21:11,290
+file requires two seeks. The first
+one selects the block, then one
+
+392
+00:21:11,290 --> 00:21:12,920
+which has origin equal
+
+393
+00:21:12,920 --> 00:21:19,080
+to 1, and then moves to the
+desired byte within the block.
+
+394
+00:21:19,080 --> 00:21:22,370
+Once again, we see C and Unix
+straddling a major improvement in
+
+395
+00:21:22,370 --> 00:21:23,560
+computer hardware in
+
+396
+00:21:23,560 --> 00:21:27,840
+1978. The natural name for a function
+to randomly move around a file
+
+397
+00:21:27,840 --> 00:21:29,520
+would be seek. But in early
+
+398
+00:21:29,520 --> 00:21:32,900
+versions of Unix, seek took an integer
+as the offset, but on small word
+
+399
+00:21:32,900 --> 00:21:33,720
+computers like
+
+400
+00:21:33,720 --> 00:21:37,800
+PDP 11 have an integer that can't
+represent a large number, so seek
+
+401
+00:21:37,800 --> 00:21:38,960
+used a complex set
+
+402
+00:21:38,960 --> 00:21:42,690
+of rules to handle larger files. The
+only logical thing was to have the
+
+403
+00:21:42,690 --> 00:21:43,200
+offset be a
+
+404
+00:21:43,200 --> 00:21:47,717
+long, and then for upwards compatibility,
+make a new function called
+
+405
+00:21:47,717 --> 00:21:48,050
+lseek
+
+406
+00:21:48,050 --> 00:21:51,000
+that we use to this day.
+
+407
+00:21:51,000 --> 00:21:57,450
+Function 8.5, an example implementation
+of fopen and getc. Let us
+
+408
+00:21:57,450 --> 00:21:58,120
+illustrate how some
+
+409
+00:21:58,120 --> 00:22:01,410
+of these pieces fit together by
+showing an implementation of the
+
+410
+00:22:01,410 --> 00:22:02,640
+standard library routines
+
+411
+00:22:02,640 --> 00:22:06,880
+fopen and getc on the PDP 11.
+
+412
+00:22:06,880 --> 00:22:09,650
+Call that files in the standard
+library are described by file pointers
+
+413
+00:22:09,650 --> 00:22:10,360
+rather than file
+
+414
+00:22:10,360 --> 00:22:14,410
+descriptors. A file pointer is a
+pointer to a structure that contains
+
+415
+00:22:14,410 --> 00:22:15,440
+several pieces of
+
+416
+00:22:15,440 --> 00:22:19,490
+information about the file. A pointer
+to a buffer, so the file can read
+
+417
+00:22:19,490 --> 00:22:20,680
+in large chunks,
+
+418
+00:22:20,680 --> 00:22:23,520
+one of the number of characters
+left in the buffer, a pointer to the
+
+419
+00:22:23,520 --> 00:22:24,680
+next character position
+
+420
+00:22:24,680 --> 00:22:28,940
+in the buffer, and some flags
+describing read/write mode and the file
+
+421
+00:22:28,940 --> 00:22:29,960
+descriptor.
+
+422
+00:22:29,960 --> 00:22:33,708
+The data structure that describes
+a file is contained in the file
+
+423
+00:22:33,708 --> 00:22:34,170
+stdio.h,
+
+424
+00:22:34,170 --> 00:22:34,880
+which must
+
+425
+00:22:34,880 --> 00:22:39,100
+be included by #include in any source
+file that uses routines from the
+
+426
+00:22:39,100 --> 00:22:40,520
+standard library.
+
+427
+00:22:40,520 --> 00:22:45,310
+It is also included by functions
+in that library. In the following
+
+428
+00:22:45,310 --> 00:22:48,480
+expert, from the PDP 11 stdio.h,
+
+429
+00:22:48,480 --> 00:22:52,720
+names that are intended for use only
+by functions of the library begin
+
+430
+00:22:52,720 --> 00:22:54,040
+with underscore, so they
+
+431
+00:22:54,040 --> 00:22:59,160
+are less likely to collide with
+the names of the user program.
+
+432
+00:22:59,160 --> 00:23:03,400
+As a side note, I won't read the
+underscores because they confuse your
+
+433
+00:23:03,400 --> 00:23:04,680
+understanding, so
+
+434
+00:23:04,680 --> 00:23:08,110
+the underscores are there in the
+code, you can look at it online, but
+
+435
+00:23:08,110 --> 00:23:08,260
+I'm
+
+436
+00:23:08,260 --> 00:23:11,800
+not going to read the underscores.
+
+437
+00:23:11,800 --> 00:23:19,470
+So this is basically some definitions
+for stdio.h. Pound define, buff
+
+438
+00:23:19,470 --> 00:23:20,120
+size 512. Pound
+
+439
+00:23:20,120 --> 00:23:28,371
+define, end file 20. Type def struct
+iobuf open curly brace char star
+
+440
+00:23:28,371 --> 00:23:28,730
+ptr
+
+441
+00:23:28,730 --> 00:23:30,920
+int cnt semicolon
+
+442
+00:23:30,920 --> 00:23:37,980
+char star base semicolon int flag
+semicolon int fd semicolon close
+
+443
+00:23:37,980 --> 00:23:41,000
+curly brace file semicolon
+
+444
+00:23:41,000 --> 00:23:47,794
+extern file iob open square bracket
+end file close square bracket
+
+445
+00:23:47,794 --> 00:23:48,840
+semicolon.
+
+446
+00:23:48,840 --> 00:23:49,120
+Pound define
+
+447
+00:23:49,120 --> 00:23:56,640
+stdin open paren ampersand iob sub
+0 close paren. Pound define std out
+
+448
+00:23:56,640 --> 00:23:58,520
+open paren ampersand
+
+449
+00:23:58,520 --> 00:24:04,670
+iob sub 1 close paren. Pound define
+std air open paren ampersand iob
+
+450
+00:24:04,670 --> 00:24:06,760
+sub 2 close paren.
+
+451
+00:24:06,760 --> 00:24:13,261
+Pound define read 01. Pound define
+write 02. Pound define unbuff 04.
+
+452
+00:24:13,261 --> 00:24:13,740
+Pound
+
+453
+00:24:13,740 --> 00:24:15,020
+define big buff
+
+454
+00:24:15,020 --> 00:24:25,146
+010. Pound define eof 020. Pound
+define air 040. Pound define null 0.
+
+455
+00:24:25,146 --> 00:24:25,880
+Pound
+
+456
+00:24:25,880 --> 00:24:27,100
+define eof
+
+457
+00:24:27,100 --> 00:24:35,008
+open paren minus 1 close paren.
+Pound define getc open paren p close
+
+458
+00:24:35,008 --> 00:24:35,590
+paren
+
+459
+00:24:35,590 --> 00:24:37,360
+open paren minus
+
+460
+00:24:37,360 --> 00:24:43,160
+minus open paren p close paren right
+arrow cnt greater than or equal to
+
+461
+00:24:43,160 --> 00:24:44,760
+0 question mark
+
+462
+00:24:44,760 --> 00:24:52,580
+star open paren p close paren right
+arrow ptr plus plus ampersand 0377
+
+463
+00:24:52,580 --> 00:24:54,240
+colon fill buff
+
+464
+00:24:54,240 --> 00:25:01,390
+open paren p close paren close paren.
+Pound define getchar open paren
+
+465
+00:25:01,390 --> 00:25:03,460
+close paren getc
+
+466
+00:25:03,460 --> 00:25:09,840
+open paren stdin close paren. Pound
+define putc open paren x comma p
+
+467
+00:25:09,840 --> 00:25:11,440
+close paren open
+
+468
+00:25:11,440 --> 00:25:17,220
+paren minus minus open paren p close
+paren right arrow cnt greater than
+
+469
+00:25:17,220 --> 00:25:18,520
+or equal to 0
+
+470
+00:25:18,520 --> 00:25:24,510
+question mark star open paren p
+close paren right arrow ptr plus plus
+
+471
+00:25:24,510 --> 00:25:26,180
+equals open paren
+
+472
+00:25:26,180 --> 00:25:31,410
+x close paren colon flush buff
+open paren open paren x close paren
+
+473
+00:25:31,410 --> 00:25:33,120
+comma p close paren
+
+474
+00:25:33,120 --> 00:25:39,333
+close paren. Pound define putchar
+open paren x close paren putc open
+
+475
+00:25:39,333 --> 00:25:39,790
+paren
+
+476
+00:25:39,790 --> 00:25:40,760
+x comma std
+
+477
+00:25:40,760 --> 00:25:46,320
+out close paren. The getc macro
+normally just decrements the counts
+
+478
+00:25:46,320 --> 00:25:47,260
+advances the pointer
+
+479
+00:25:47,260 --> 00:25:51,930
+and returns the character. We do
+this in a very long define continued
+
+480
+00:25:51,930 --> 00:25:53,160
+by a backslash.
+
+481
+00:25:53,160 --> 00:25:57,340
+If the count goes negative however
+getc calls the function fill buff to
+
+482
+00:25:57,340 --> 00:25:58,720
+replenish the buffer
+
+483
+00:25:58,720 --> 00:26:02,320
+real initialize the structure
+contents and return a character. A
+
+484
+00:26:02,320 --> 00:26:03,520
+function may present
+
+485
+00:26:03,520 --> 00:26:08,290
+a portable interface yet itself
+contain non portable constructs. getc
+
+486
+00:26:08,290 --> 00:26:09,360
+masks the character
+
+487
+00:26:09,360 --> 00:26:14,140
+with 0377 which defeats the sign
+extension done by the pdp 11 and
+
+488
+00:26:14,140 --> 00:26:15,960
+ensures that all characters
+
+489
+00:26:15,960 --> 00:26:20,230
+will be positive. Although we will
+not discuss any details we have
+
+490
+00:26:20,230 --> 00:26:21,360
+included the definition
+
+491
+00:26:21,360 --> 00:26:25,960
+of putc to show that it operates in
+much the same way as getc calling a
+
+492
+00:26:25,960 --> 00:26:27,120
+function flush
+
+493
+00:26:27,120 --> 00:26:32,210
+buff when its output buffer is full.
+The function fopen and fill buff
+
+494
+00:26:32,210 --> 00:26:33,820
+can now be written. Most
+
+495
+00:26:33,820 --> 00:26:37,640
+of fopen is concerned with getting
+a file opened and positioned at the
+
+496
+00:26:37,640 --> 00:26:38,620
+right place and
+
+497
+00:26:38,620 --> 00:26:42,860
+setting the flag bits to indicate
+the proper state. fopen does not
+
+498
+00:26:42,860 --> 00:26:44,240
+allocate any buffer
+
+499
+00:26:44,240 --> 00:26:50,000
+space this is done by fill buff
+when the file is first read. You can
+
+500
+00:26:50,000 --> 00:26:50,680
+look at this sample
+
+501
+00:26:50,680 --> 00:26:57,630
+code from page 167 at www.cc4e.com/code.
+I won't read it here because
+
+502
+00:26:57,630 --> 00:26:59,240
+it's pretty long
+
+503
+00:26:59,240 --> 00:27:05,910
+and intricate so you'll have to go
+watch it online or view it online.
+
+504
+00:27:05,910 --> 00:27:06,900
+Back to the text.
+
+505
+00:27:06,900 --> 00:27:10,190
+The function of fill buff is
+rather more complicated. The main
+
+506
+00:27:10,190 --> 00:27:11,360
+complexity lies in the fact that
+
+507
+00:27:11,360 --> 00:27:15,350
+fill buff attempts to permit access
+to the file even though there may
+
+508
+00:27:15,350 --> 00:27:16,600
+not be enough memory
+
+509
+00:27:16,600 --> 00:27:21,700
+to buffer the io. If the space for
+a new buffer cannot be obtained from
+
+510
+00:27:21,700 --> 00:27:22,560
+calloc all
+
+511
+00:27:22,560 --> 00:27:27,480
+is well. If not fill buff does
+unbuffered io using a single character
+
+512
+00:27:27,480 --> 00:27:28,920
+stored in a private
+
+513
+00:27:28,920 --> 00:27:33,730
+array. The first call to getc for a
+particular file finds a count of 0
+
+514
+00:27:33,730 --> 00:27:34,880
+which forces a call
+
+515
+00:27:34,880 --> 00:27:40,290
+of fill buff. If fill buff finds
+that the file is not open for reading
+
+516
+00:27:40,290 --> 00:27:41,520
+it returns eof immediately.
+
+517
+00:27:41,520 --> 00:27:45,670
+Otherwise it tries to allocate a
+large buffer and failing that a single
+
+518
+00:27:45,670 --> 00:27:46,800
+character buffer
+
+519
+00:27:46,800 --> 00:27:51,750
+setting the buffering information
+in flag appropriately. Once the
+
+520
+00:27:51,750 --> 00:27:52,740
+buffer is established
+
+521
+00:27:52,740 --> 00:27:57,290
+fill buff simply calls read to fill
+it and sets the count and pointers
+
+522
+00:27:57,290 --> 00:27:58,400
+and returns the
+
+523
+00:27:58,400 --> 00:28:02,420
+character at the beginning of the
+buffer. Subsequent calls to fill buff
+
+524
+00:28:02,420 --> 00:28:03,120
+will find a
+
+525
+00:28:03,120 --> 00:28:07,020
+buffer already allocated.
+The only remaining loose end is how
+
+526
+00:28:07,020 --> 00:28:08,680
+everything gets started.
+
+527
+00:28:08,680 --> 00:28:17,964
+The array ioB must be defined and
+initialized for stdin, stdout, and
+
+528
+00:28:17,964 --> 00:28:18,920
+stderr.
+
+529
+00:28:18,920 --> 00:28:22,080
+File ioB(n)
+
+530
+00:28:22,080 --> 00:28:31,130
+= open curly brace. open curly brace
+null, 0, null, underscore read, 0,
+
+531
+00:28:31,130 --> 00:28:33,400
+close curly brace,
+
+532
+00:28:33,400 --> 00:28:39,770
+and that's the stdin. The next one
+is open curly brace null, 0, null,
+
+533
+00:28:39,770 --> 00:28:45,240
+underscore write, 1, close curly
+brace, and that's the stdout
+
+534
+00:28:45,240 --> 00:28:50,760
+definition, the sub1 position.
+And then the next one is open curly
+
+535
+00:28:50,760 --> 00:28:58,290
+brace null, 0, null, underscore write,
+vertical bar, underscore unbuff,
+
+536
+00:28:58,290 --> 00:29:00,640
+2, close print, and
+
+537
+00:29:00,640 --> 00:29:05,529
+that is the stderr entry,
+close curly brace semicolon. The
+
+538
+00:29:05,529 --> 00:29:06,710
+initialization
+
+539
+00:29:06,710 --> 00:29:07,160
+of the flag
+
+540
+00:29:07,160 --> 00:29:12,320
+part of the structure shows that
+stdin is to be read, stdout is to be
+
+541
+00:29:12,320 --> 00:29:14,080
+written, and stderr
+
+542
+00:29:14,080 --> 00:29:21,440
+is to be written unbuffered. Section
+8.6 example, listing directories.
+
+543
+00:29:21,440 --> 00:29:22,120
+I would note that the
+
+544
+00:29:22,120 --> 00:29:26,600
+sample code in section 8.6 shows how
+we can write applications like ls
+
+545
+00:29:26,600 --> 00:29:27,660
+to interact with
+
+546
+00:29:27,660 --> 00:29:31,070
+directories in a Unix file system.
+However, the code in this section is
+
+547
+00:29:31,070 --> 00:29:32,280
+not portable to
+
+548
+00:29:32,280 --> 00:29:36,920
+modern Unix systems, so we'll leave
+the code as it is in this section.
+
+549
+00:29:36,920 --> 00:29:37,440
+It's a good idea
+
+550
+00:29:37,440 --> 00:29:40,730
+to read the code and get an outline
+of how to work with directories on
+
+551
+00:29:40,730 --> 00:29:41,640
+Unix. If you want
+
+552
+00:29:41,640 --> 00:29:46,430
+to write code to handle directories,
+you'll need to consult more modern
+
+553
+00:29:46,430 --> 00:29:47,560
+documentation.
+
+554
+00:29:47,560 --> 00:29:52,120
+Given the complexity of the code in
+this section, we are not going to
+
+555
+00:29:52,120 --> 00:29:53,640
+include it in the copy
+
+556
+00:29:53,640 --> 00:29:59,290
+of this book in this particular media.
+Similarly, section 8.7 example,
+
+557
+00:29:59,290 --> 00:30:01,600
+a storage allocator consists
+
+558
+00:30:01,600 --> 00:30:09,270
+of a lot of really complex code,
+and so we will leave that for you to
+
+559
+00:30:09,270 --> 00:30:16,720
+see online at
+www.cc4e.com/book/chap08.md.
+
+560
+00:30:16,720 --> 00:30:22,120
+Dynamic memory is hard. Modern
+languages like Python, Ruby, and Java
+
+561
+00:30:22,120 --> 00:30:22,840
+give us high-level
+
+562
+00:30:22,840 --> 00:30:27,070
+objects like strings, lists,
+and dictionaries. These structures
+
+563
+00:30:27,070 --> 00:30:28,720
+automatically expand and
+
+564
+00:30:28,720 --> 00:30:32,530
+contract and can be copied into a
+temporary variable, used, and then
+
+565
+00:30:32,530 --> 00:30:33,360
+discarded. Modern
+
+566
+00:30:33,360 --> 00:30:38,740
+languages depend on efficient memory
+allocation. A problem when dynamic
+
+567
+00:30:38,740 --> 00:30:40,000
+memory is heavily used
+
+568
+00:30:40,000 --> 00:30:43,290
+is the fragmentation of the free
+space. You can get to the point where
+
+569
+00:30:43,290 --> 00:30:43,980
+you have plenty
+
+570
+00:30:43,980 --> 00:30:47,530
+of memory, but each of the free memory
+areas is so small that you can't
+
+571
+00:30:47,530 --> 00:30:48,400
+allocate a new
+
+572
+00:30:48,400 --> 00:30:52,730
+memory block. When this happens,
+the runtime implementations of these
+
+573
+00:30:52,730 --> 00:30:53,640
+systems run a step
+
+574
+00:30:53,640 --> 00:30:57,760
+called garbage collection, where
+everything pauses and free areas are
+
+575
+00:30:57,760 --> 00:30:58,700
+moved around to
+
+576
+00:30:58,700 --> 00:31:02,750
+make sure that the free memory is
+in a few large contiguous areas
+
+577
+00:31:02,750 --> 00:31:04,280
+rather than many small
+
+578
+00:31:04,280 --> 00:31:08,140
+non-contiguous areas. Language
+developers have been improving garbage
+
+579
+00:31:08,140 --> 00:31:09,480
+collection algorithms
+
+580
+00:31:09,480 --> 00:31:15,440
+for the past 40 years and there is
+still much work to do. Now that the
+
+581
+00:31:15,440 --> 00:31:16,380
+authors have established
+
+582
+00:31:16,380 --> 00:31:20,130
+all the reasons that make C the
+ideal portable systems programming
+
+583
+00:31:20,130 --> 00:31:21,660
+language, which I hardly
+
+584
+00:31:21,660 --> 00:31:25,780
+agree with, it's time to talk about
+where C comes up short as a general
+
+585
+00:31:25,780 --> 00:31:26,940
+purpose language
+
+586
+00:31:26,940 --> 00:31:30,750
+for those of us not working on
+the source code to Linux. The most
+
+587
+00:31:30,750 --> 00:31:31,560
+challenging aspect
+
+588
+00:31:31,560 --> 00:31:35,520
+of C is the lack of dynamic structures
+that we can use without the need
+
+589
+00:31:35,520 --> 00:31:37,080
+to carefully allocate,
+
+590
+00:31:37,080 --> 00:31:40,560
+use without regard to the length of
+dynamically allocated memory, and
+
+591
+00:31:40,560 --> 00:31:41,820
+not worry about calling
+
+592
+00:31:41,820 --> 00:31:45,830
+C free every single time we call
+C alloc. If a programmer without
+
+593
+00:31:45,830 --> 00:31:47,160
+strong programming
+
+594
+00:31:47,160 --> 00:31:50,870
+skills, a good understanding of
+a testing regimen, and a proper
+
+595
+00:31:50,870 --> 00:31:52,360
+defensive programming
+
+596
+00:31:52,360 --> 00:31:57,370
+attitude is let loose in C, they will
+invariably write poor code. Their
+
+597
+00:31:57,370 --> 00:31:58,840
+C code will make poor
+
+598
+00:31:58,840 --> 00:32:02,440
+use of resources, run the system out
+of memory, or produce code that is
+
+599
+00:32:02,440 --> 00:32:03,600
+riddled with security
+
+600
+00:32:03,600 --> 00:32:09,160
+holes and bugs that seem to randomly
+appear. A decade after C emerged
+
+601
+00:32:09,160 --> 00:32:10,480
+and became popular,
+
+602
+00:32:10,480 --> 00:32:14,320
+Guido van Rossum designed a language
+called Python. It was one of a
+
+603
+00:32:14,320 --> 00:32:15,640
+number of languages
+
+604
+00:32:15,640 --> 00:32:19,560
+that was built using C and added an
+object oriented layer that greatly
+
+605
+00:32:19,560 --> 00:32:20,800
+simplified writing
+
+606
+00:32:20,800 --> 00:32:24,700
+programs that use dynamic memory
+and added guardrails so programmers
+
+607
+00:32:24,700 --> 00:32:26,160
+did not unintentionally
+
+608
+00:32:26,160 --> 00:32:30,400
+write dangerous or insecure code.
+The key value add features that make
+
+609
+00:32:30,400 --> 00:32:31,760
+Python more appropriate
+
+610
+00:32:31,760 --> 00:32:35,970
+for general purpose programming are
+the string object, list object, and
+
+611
+00:32:35,970 --> 00:32:36,960
+disk object that
+
+612
+00:32:36,960 --> 00:32:42,560
+handle all aspects of creating and
+using variables and collections of
+
+613
+00:32:42,560 --> 00:32:44,100
+variables. The book has
+
+614
+00:32:44,100 --> 00:32:50,060
+one footnote, Unix is a trademark
+of Bell Laboratories. But of course,
+
+615
+00:32:50,060 --> 00:32:51,400
+there's more.
+
+616
+00:32:51,400 --> 00:32:54,970
+Actually, the trademark for Unix
+is no longer owned by AT&T, it is
+
+617
+00:32:54,970 --> 00:32:56,440
+owned by the Open Group.
+
+618
+00:32:56,440 --> 00:33:00,860
+But that is a story for another day.
+The Unix story arc includes AT&T
+
+619
+00:33:00,860 --> 00:33:02,400
+Unix, Berkley Software
+
+620
+00:33:02,400 --> 00:33:07,300
+Distribution, which we call BSD,
+Sun Microsystems, Minix, Linux, the
+
+621
+00:33:07,300 --> 00:33:09,280
+Open Software Foundation,
+
+622
+00:33:09,280 --> 00:33:13,970
+Unix International, and others. The
+short version of that story is that
+
+623
+00:33:13,970 --> 00:33:14,720
+AT&T Unix was
+
+624
+00:33:14,720 --> 00:33:19,050
+poised to take over the world as an
+open source product long before the
+
+625
+00:33:19,050 --> 00:33:20,240
+words open source
+
+626
+00:33:20,240 --> 00:33:26,400
+were ever spoken. AT&T should have
+and could have defined open source
+
+627
+00:33:26,400 --> 00:33:28,000
+and changed everything
+
+628
+00:33:28,000 --> 00:33:33,320
+by the early 1980s, except for a few
+AT&T intellectual property lawyers.
+
+629
+00:33:33,320 --> 00:33:33,780
+It took over
+
+630
+00:33:33,780 --> 00:33:39,500
+a decade for computer science to
+pivot away from a nearly exclusive
+
+631
+00:33:39,500 --> 00:33:41,120
+focus on C and AT&T
+
+632
+00:33:41,120 --> 00:33:45,030
+Unix. The Linux operating system was
+open source from its inception and
+
+633
+00:33:45,030 --> 00:33:46,120
+became the standard
+
+634
+00:33:46,120 --> 00:33:50,160
+bearer for Unix-like operating systems
+and continues to be the way most
+
+635
+00:33:50,160 --> 00:33:51,160
+of us encounter
+
+636
+00:33:51,160 --> 00:33:56,360
+"Unix". It is almost certain that
+the computer that served this media
+
+637
+00:33:56,360 --> 00:33:58,000
+to you runs Linux.
+
+638
+00:33:58,000 --> 00:34:04,750
+But that is a story for another time.
+In 1978, Unix and C were in their
+
+639
+00:34:04,750 --> 00:34:06,240
+glory days and showed
+
+640
+00:34:06,240 --> 00:34:10,780
+the entire computer science field
+and technology industry the right way
+
+641
+00:34:10,780 --> 00:34:12,200
+forward. From that
+
+642
+00:34:12,200 --> 00:34:16,230
+point forward, hardware could evolve
+independently from software. With
+
+643
+00:34:16,230 --> 00:34:17,580
+the systems programming
+
+644
+00:34:17,580 --> 00:34:21,790
+language and operating systems
+patterns sorted, the previous 40 years
+
+645
+00:34:21,790 --> 00:34:22,960
+have seen an amazing
+
+646
+00:34:22,960 --> 00:34:28,260
+innovation in hardware capability
+and performance. This 1978 C
+
+647
+00:34:28,260 --> 00:34:31,160
+programming book by
+Brian W. Kernigan
+
+648
+00:34:31,160 --> 00:34:36,690
+and Dennis M. Ritchie was the big
+bang moment for modern computing and
+
+649
+00:34:36,690 --> 00:34:38,440
+computer science.
+
+650
+00:34:38,440 --> 00:34:42,660
+We owe them a debt of gratitude
+for making whatever we do today
+
+651
+00:34:42,660 --> 00:34:43,920
+possible. If you have
+
+652
+00:34:43,920 --> 00:34:46,990
+made it to the end of this chapter
+in this book, as your narrator, I
+
+653
+00:34:46,990 --> 00:34:48,340
+would like to congratulate
+
+654
+00:34:48,340 --> 00:34:52,970
+and thank you. It has been an honor
+to record and narrate a book of
+
+655
+00:34:52,970 --> 00:34:55,280
+such historical significance
+
+656
+00:34:55,280 --> 00:34:59,080
+for you. Cheers.
+
+657
+00:34:59,080 --> 00:35:03,920
+This work is based on the 1978 C
+programming book written by Brian W.
+
+658
+00:35:03,920 --> 00:35:05,280
+Kernigan and Dennis
+
+659
+00:35:05,280 --> 00:35:10,500
+M. Ritchie. Their book is copyright
+all rights reserved by AT&T but is
+
+660
+00:35:10,500 --> 00:35:11,760
+used in this work
+
+661
+00:35:11,760 --> 00:35:15,540
+under fair use because of the
+book's historical and scholarly
+
+662
+00:35:15,540 --> 00:35:18,200
+significance,
+its lack of availability
+
+663
+00:35:18,200 --> 00:35:21,570
+and the lack of an accessible
+version of the book. The book is
+
+664
+00:35:21,570 --> 00:35:22,720
+augmented in places to help
+
+665
+00:35:22,720 --> 00:35:26,660
+understand its right place in
+historical context amidst the major
+
+666
+00:35:26,660 --> 00:35:28,720
+changes of the 1970s and
+
+667
+00:35:28,720 --> 00:35:33,160
+1980s as computer science evolved
+from a hardware-first vendor-centered
+
+668
+00:35:33,160 --> 00:35:35,000
+approach to a software-centered
+
+669
+00:35:35,000 --> 00:35:38,910
+approach where portable operating
+systems and applications written in C
+
+670
+00:35:38,910 --> 00:35:39,600
+could run on
+
+671
+00:35:39,600 --> 00:35:44,710
+any hardware. This is not the ideal
+book to learn C programming because
+
+672
+00:35:44,710 --> 00:35:46,200
+the 1978 edition
+
+673
+00:35:46,200 --> 00:35:50,530
+does not reflect the modern C language.
+Using an obsolete book gives us
+
+674
+00:35:50,530 --> 00:35:51,680
+an opportunity to
+
+675
+00:35:51,680 --> 00:35:55,800
+take students back in time and
+understand how the C language was
+
+676
+00:35:55,800 --> 00:35:57,140
+evolving as it laid
+
+677
+00:35:57,140 --> 00:36:00,200
+the groundwork for a future
+with portable applications.
+
+678
+00:36:16,200 --> 00:36:24,200
+[BLANK_AUDIO]

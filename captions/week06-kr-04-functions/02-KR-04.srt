@@ -1,1836 +1,2555 @@
 1
 00:00:00,000 --> 00:00:04,000
- Welcome to Chapter Four, Functions and Program Structure.
+Welcome to Chapter Four,
+Functions and Program Structure.
 
 2
 00:00:04,000 --> 00:00:08,000
- In this chapter, we're going to start digging a little deeper.
+In this chapter, we're going to
+start digging a little deeper.
 
 3
-00:00:08,000 --> 00:00:14,000
- Part of the goal of this course is to get you to the point where we can talk about how things really work.
+00:00:08,000 --> 00:00:11,980
+Part of the goal of this course is
+to get you to the point where we can
 
 4
-00:00:14,000 --> 00:00:19,000
- Eventually, in the next course, we'll even go down to hardware and architecture and gates.
+00:00:11,980 --> 00:00:14,000
+talk about how things really work.
 
 5
-00:00:19,000 --> 00:00:24,000
- And so it's time to start opening things up and looking at how things work.
+00:00:14,000 --> 00:00:17,610
+Eventually, in the next course,
+we'll even go down to hardware and
 
 6
-00:00:24,000 --> 00:00:26,000
- And so this is a good time to do so.
+00:00:17,610 --> 00:00:19,000
+architecture and gates.
 
 7
-00:00:26,000 --> 00:00:31,000
- And the big thing we're going to learn, among other things, is the concept of a stack.
+00:00:19,000 --> 00:00:23,330
+And so it's time to start opening
+things up and looking at how things
 
 8
-00:00:31,000 --> 00:00:38,000
- How pass-by reference works, how pass-by value and pass-by reference work, a little bit about recursion.
+00:00:23,330 --> 00:00:24,000
+work.
 
 9
-00:00:38,000 --> 00:00:43,000
- Recursion is a thing that I worry about a lot.
+00:00:24,000 --> 00:00:27,640
+And so this is a good time to do so.
+And the big thing we're going to
 
 10
-00:00:43,000 --> 00:00:45,000
- Well, we'll get there.
+00:00:27,640 --> 00:00:31,000
+learn, among other things,
+is the concept of a stack.
 
 11
-00:00:45,000 --> 00:00:48,000
- And preprocessors. These are all things where we're really starting.
+00:00:31,000 --> 00:00:36,380
+How pass-by-reference works, how
+pass-by-value and pass-by-reference
 
 12
-00:00:48,000 --> 00:00:54,000
- It's not so much about just how functions work, but how functions are implemented
+00:00:36,380 --> 00:00:38,000
+work, a little bit about recursion.
 
 13
-00:00:54,000 --> 00:00:57,000
- and how that affects how they work.
+00:00:38,000 --> 00:00:45,000
+Recursion is a thing that I worry
+about a lot. Well, we'll get there.
 
 14
-00:00:57,000 --> 00:01:03,000
- So the first thing I want to talk to you about is a really nifty computer science concept called a stack.
+00:00:45,000 --> 00:00:48,000
+And preprocessors. These are all
+things where we're really starting.
 
 15
-00:01:03,000 --> 00:01:11,000
- A stack is a data structure that we use, and it has a couple of attributes.
+00:00:48,000 --> 00:00:52,990
+It's not so much about just how
+functions work, but how functions are
 
 16
-00:01:11,000 --> 00:01:18,000
- The idea of a stack is we start with an empty stack, and we put things on the stack, and then we take things off.
+00:00:52,990 --> 00:00:57,000
+implemented and how that
+affects how they work.
 
 17
-00:01:18,000 --> 00:01:22,000
- We take them off, the last thing we put on is the first thing we get off.
+00:00:57,000 --> 00:01:00,320
+So the first thing I want to talk
+to you about is a really nifty
 
 18
-00:01:22,000 --> 00:01:27,000
- They go up and they go down. You can push things onto them and take things off of them.
+00:01:00,320 --> 00:01:03,000
+computer science
+concept called a stack.
 
 19
-00:01:27,000 --> 00:01:30,000
- We can approximate this with a Python list.
+00:01:03,000 --> 00:01:09,410
+A stack is a data structure that
+we use, and it has a couple of
 
 20
-00:01:30,000 --> 00:01:35,000
- So we start with an empty list, we append the string 1 to it, and the stack has a 1 on it.
+00:01:09,410 --> 00:01:11,000
+attributes.
 
 21
-00:01:35,000 --> 00:01:38,000
- It's kind of growing up from the bottom, and it's going to shrink from the top.
+00:01:11,000 --> 00:01:15,150
+The idea of a stack is we start with
+an empty stack, and we put things
 
 22
-00:01:38,000 --> 00:01:43,000
- And then we append a 2 to it, and then our stack is now 1 and 2.
+00:01:15,150 --> 00:01:18,000
+on the stack,
+and then we take things off.
 
 23
-00:01:43,000 --> 00:01:47,000
- So the bottom thing in the stack is 1, and the top one is 2.
+00:01:18,000 --> 00:01:21,610
+We take them off. The last thing
+we put on is the first thing we get
 
 24
-00:01:47,000 --> 00:01:51,000
- And then we append a 3 to it, and we have 1, 2, 3 on the stack.
+00:01:21,610 --> 00:01:23,000
+off, and they go up
+and they go down.
 
 25
-00:01:51,000 --> 00:01:52,000
- At that point, we pop.
+00:01:23,000 --> 00:01:26,000
+You can push things onto them
+and take things off of them.
 
 26
-00:01:52,000 --> 00:01:57,000
- Pop says, "Give me the most recent pushed thing," and then take it off.
+00:01:26,000 --> 00:01:30,450
+We can approximate this with a Python
+list. So we start with an empty
 
 27
-00:01:57,000 --> 00:02:01,000
- So we pop off 3, and the stack remains with 1 and 2.
+00:01:30,450 --> 00:01:34,000
+list. We append the string 1 to it,
+and the stack has a 1 on it.
 
 28
-00:02:01,000 --> 00:02:06,000
- Again, this is also known as a last in, first out, or LIFO queue.
+00:01:34,000 --> 00:01:37,310
+It's kind of growing up from the
+bottom, and it's going to shrink from
 
 29
-00:02:06,000 --> 00:02:10,000
- Queue is like a line of things, and so the last thing in is the first thing you got out.
+00:01:37,310 --> 00:01:38,000
+the top.
 
 30
-00:02:10,000 --> 00:02:16,000
- So that's a stack, and we're going to use stacks in function calls.
+00:01:38,000 --> 00:01:43,000
+And then we append a 2 to it,
+and then our stack is now 1 and 2.
 
 31
-00:02:16,000 --> 00:02:20,000
- So historically, when we talk about call by value and call by reference,
+00:01:43,000 --> 00:01:46,000
+So the bottom thing in the stack
+is 1, and the top one is 2.
 
 32
-00:02:20,000 --> 00:02:24,000
- we basically say that call by value means that somehow this value,
+00:01:46,000 --> 00:01:50,000
+And then we append a 3 to it,
+and we have 1, 2, 3 on the stack.
 
 33
-00:02:24,000 --> 00:02:31,000
- like in the main program MA with a value 42, ends up being copied into the function.
+00:01:50,000 --> 00:01:55,000
+At that point, we pop. Pop says, "Give
+me the most recent pushed thing,"
 
 34
-00:02:31,000 --> 00:02:36,000
- And the parameter OP has got a copy of the 42.
+00:01:55,000 --> 00:01:57,000
+and then take it off.
 
 35
-00:02:36,000 --> 00:02:40,000
- It's not the original MA, it's the copy of 42.
+00:01:57,000 --> 00:02:01,000
+So we pop off 3,
+and the stack remains with 1 and 2.
 
 36
-00:02:40,000 --> 00:02:45,000
- So 42 gets passed in the function 1, and OP is a copy of 42.
+00:02:01,000 --> 00:02:06,050
+Again, this is also known as a last
+in, first out, or LIFO queue. Queue
 
 37
-00:02:45,000 --> 00:02:51,000
- Inside the function, we can subtract 10 from it, and then we can see that.
+00:02:06,050 --> 00:02:08,000
+is like a line of things.
 
 38
-00:02:51,000 --> 00:02:55,000
- But then when we get back in the main function, we see that MA has been unchanged.
+00:02:08,000 --> 00:02:11,000
+And so the last thing in is
+the first thing you got out.
 
 39
-00:02:55,000 --> 00:02:58,000
- It's like, oh, we built a little wall around the function,
+00:02:11,000 --> 00:02:16,000
+So that's a stack, and we're going
+to use stacks in function calls.
 
 40
-00:02:58,000 --> 00:03:00,000
- and nothing inside the function happens.
+00:02:16,000 --> 00:02:20,000
+So historically, when we talk about
+call by value and call by reference,
 
 41
-00:03:00,000 --> 00:03:02,000
- The outside world is unaffected by it.
+00:02:20,000 --> 00:02:24,270
+we basically say that call by value
+means that somehow this value, like
 
 42
-00:03:02,000 --> 00:03:06,000
- And that's a great oversimplification of call by value.
+00:02:24,270 --> 00:02:28,000
+in the main program
+ma with a value 42,
 
 43
-00:03:06,000 --> 00:03:09,000
- Of course, call by reference means the stuff you do in this function
+00:02:28,000 --> 00:02:33,800
+ends up being copied into the function,
+and the parameter op has got a
 
 44
-00:03:09,000 --> 00:03:11,000
- can affect outside the function.
+00:02:33,800 --> 00:02:36,000
+copy of the 42.
 
 45
-00:03:11,000 --> 00:03:16,000
- But let's talk a little bit about how a stack is used to accomplish this.
+00:02:36,000 --> 00:02:40,000
+It's not the original ma.
+It's the copy of 42.
 
 46
-00:03:16,000 --> 00:03:19,000
- So just to use some terminology,
+00:02:40,000 --> 00:02:45,000
+So 42 gets passed in the function 1,
+and op is a copy of 42.
 
 47
-00:03:19,000 --> 00:03:24,000
- C calls these variables that are allocated inside the function
+00:02:45,000 --> 00:02:49,210
+So then inside the function, we can
+subtract 10 from it, and then we
 
 48
-00:03:24,000 --> 00:03:28,000
- before the function starts as the automatic variables.
+00:02:49,210 --> 00:02:51,000
+can see that.
 
 49
-00:03:28,000 --> 00:03:34,000
- And frankly, int MA equals 42 in main is an automatic variable inside the main,
+00:02:51,000 --> 00:02:54,230
+But then when we get back in the main
+function, we see that ma has been
 
 50
-00:03:34,000 --> 00:03:37,000
- because main is a function inside a C program
+00:02:54,230 --> 00:02:55,000
+unchanged.
 
 51
-00:03:37,000 --> 00:03:40,000
- that happens to be the one that starts everything out.
+00:02:55,000 --> 00:02:58,540
+It's like, oh, we built a little
+wall around the function, and nothing
 
 52
-00:03:40,000 --> 00:03:43,000
- So if we get to the point where it says int MA equals 42,
+00:02:58,540 --> 00:03:00,000
+inside the function happens.
 
 53
-00:03:43,000 --> 00:03:49,000
- and then it prints MA being 42, at that point on the stack,
+00:03:00,000 --> 00:03:02,000
+The outside world
+is unaffected by it.
 
 54
-00:03:49,000 --> 00:03:54,000
- the C runtime is allocated one integer, and we've assigned 42 to it.
+00:03:02,000 --> 00:03:06,000
+And that's a great
+oversimplification of call by value.
 
 55
-00:03:54,000 --> 00:03:58,000
- So that's what the stack looks like at that first print statement in main.
+00:03:06,000 --> 00:03:09,190
+Of course, call by reference means
+the stuff you do in this function
 
 56
-00:03:58,000 --> 00:04:02,000
- Then we call the function 1 and pass MA in.
+00:03:09,190 --> 00:03:11,000
+can affect outside the function.
 
 57
-00:04:02,000 --> 00:04:09,000
- And this is where the C runtime library kind of before everything starts out
+00:03:11,000 --> 00:03:15,230
+But let's talk a little bit about
+how a stack is used to accomplish
 
 58
-00:04:09,000 --> 00:04:13,000
- in function 1, it allocates what's called a stack frame.
+00:03:15,230 --> 00:03:20,970
+this. So just to use some terminology,
+C calls these variables that are
 
 59
-00:04:13,000 --> 00:04:18,000
- And a stack frame includes the parameters OP
+00:03:20,970 --> 00:03:26,240
+allocated inside the function
+before the function starts as the
 
 60
-00:04:18,000 --> 00:04:22,000
- and the automatic variables that are inside of that function.
+00:03:26,240 --> 00:03:28,000
+automatic variables.
 
 61
-00:04:22,000 --> 00:04:25,000
- And so in this case, we're going to get two variables.
+00:03:28,000 --> 00:03:32,410
+And frankly, int ma equals 42 in
+main is an automatic variable inside
 
 62
-00:04:25,000 --> 00:04:29,000
- We're going to get OP as an integer and TN as an integer.
+00:03:32,410 --> 00:03:33,000
+the main,
 
 63
-00:04:29,000 --> 00:04:36,000
- And before the program starts up, the value 42 is copied from MA into OP.
+00:03:33,000 --> 00:03:36,710
+because main is a function inside
+a C program that happens to be the
 
 64
-00:04:36,000 --> 00:04:41,000
- And so the stack frame is the context in which that function operates.
+00:03:36,710 --> 00:03:39,000
+one that starts everything out.
 
 65
-00:04:41,000 --> 00:04:44,000
- So when it first starts, you see that OP has 42.
+00:03:39,000 --> 00:03:44,040
+So if we get to the point where it
+says int ma equals 42, and then it
 
 66
-00:04:44,000 --> 00:04:47,000
- You also see we have two copies of the number 42.
+00:03:44,040 --> 00:03:46,000
+prints ma being 42,
 
 67
-00:04:47,000 --> 00:04:55,000
- And we have a parameter OP, and then we have the automatic variable, the TN.
+00:03:46,000 --> 00:03:52,290
+at that point on the stack, the C
+runtime is allocated one integer, and
 
 68
-00:04:55,000 --> 00:04:59,000
- Then the next line runs.
+00:03:52,290 --> 00:03:54,000
+we've assigned 42 to it.
 
 69
-00:04:59,000 --> 00:05:03,000
- And at that point, OP is changed. OP equals OP minus TN.
+00:03:54,000 --> 00:03:57,480
+So that's what the stack looks like
+at that first print statement in
 
 70
-00:05:03,000 --> 00:05:09,000
- And so OP becomes 32, but you'll notice that on the stack, beyond the stack frame,
+00:03:57,480 --> 00:04:02,000
+main. Then we call the
+function 1 and pass ma in.
 
 71
-00:05:09,000 --> 00:05:13,000
- the stack frame is our current execution of the function 1.
+00:04:02,000 --> 00:04:07,410
+And this is where the C runtime
+library kind of before everything
 
 72
-00:05:13,000 --> 00:05:15,000
- Beyond the stack frame, the 42 is still there.
+00:04:07,410 --> 00:04:10,000
+starts out in the function 1,
 
 73
-00:05:15,000 --> 00:05:18,000
- We can't see it. We're in the function right now.
+00:04:10,000 --> 00:04:13,000
+it allocates what's
+called a stack frame.
 
 74
-00:05:18,000 --> 00:05:20,000
- And we're only seeing the top part of the stack.
+00:04:13,000 --> 00:04:19,290
+And a stack frame includes the
+parameters, op, and the automatic
 
 75
-00:05:20,000 --> 00:05:23,000
- We're not seeing the part of the stack that belongs to the main program.
+00:04:19,290 --> 00:04:22,000
+variables that are
+inside of that function.
 
 76
-00:05:23,000 --> 00:05:25,000
- So that's where it prints out 32.
+00:04:22,000 --> 00:04:24,000
+And so in this case,
+we're going to get two variables.
 
 77
-00:05:25,000 --> 00:05:30,000
- So 32 in the function says OP is 32, and that's fine.
+00:04:24,000 --> 00:04:28,000
+We're going to get op as an
+integer and tn as an integer.
 
 78
-00:05:30,000 --> 00:05:35,000
- And then we return, and that's when the C Runtime removes the stack frame,
+00:04:28,000 --> 00:04:35,320
+And before the program starts up,
+the value 42 is copied from ma into
 
 79
-00:05:35,000 --> 00:05:37,000
- pops those things off the stack.
+00:04:35,320 --> 00:04:36,000
+op.
 
 80
-00:05:37,000 --> 00:05:42,000
- It remembers how much it put on, and it pops all the stuff off the stack that it put on.
+00:04:36,000 --> 00:04:41,000
+And so the stack frame is the context
+in which that function operates.
 
 81
-00:05:42,000 --> 00:05:47,000
- And then it basically comes back into MA, and the stack frame for the main program
+00:04:41,000 --> 00:04:44,000
+So when it first starts,
+you see that op has 42.
 
 82
-00:05:47,000 --> 00:05:51,000
- has one variable in it, and it's MA, and it has 42.
+00:04:44,000 --> 00:04:47,000
+You also see we have two
+copies of the number 42.
 
 83
-00:05:51,000 --> 00:05:54,000
- And that's because 1 operated in its stack frame,
+00:04:47,000 --> 00:04:53,990
+And we have a parameter, op, and
+then we have the automatic variable,
 
 84
-00:05:54,000 --> 00:05:58,000
- and now the main program is back to operating in the same stack frame.
+00:04:53,990 --> 00:04:55,000
+the tn.
 
 85
-00:05:58,000 --> 00:06:03,000
- You can almost think of this as like 1 never happened, right?
+00:04:55,000 --> 00:04:59,000
+Then the next line runs, OK?
 
 86
-00:06:03,000 --> 00:06:06,000
- From main's perspective, it had some variables.
+00:04:59,000 --> 00:05:01,000
+And at that point, op is changed.
 
 87
-00:06:06,000 --> 00:06:09,000
- 1 ran, and a stack frame was created.
+00:05:01,000 --> 00:05:03,000
+op equals op minus tn.
 
 88
-00:06:09,000 --> 00:06:12,000
- Some of the main data was copied into the 1 stack frame.
+00:05:03,000 --> 00:05:05,000
+And so op becomes 32.
 
 89
-00:06:12,000 --> 00:06:16,000
- 1 operated in its stack frame, and then the stack frame went away
+00:05:05,000 --> 00:05:09,000
+But you'll notice that on the stack,
+beyond the stack frame,
 
 90
-00:06:16,000 --> 00:06:20,000
- right at the moment that 1 returned.
+00:05:09,000 --> 00:05:13,000
+the stack frame is our current
+execution of the function 1.
 
 91
-00:06:20,000 --> 00:06:22,000
- And the return value ends up in the stack frame, too.
+00:05:13,000 --> 00:05:15,000
+Beyond the stack frame,
+the 42 is still there.
 
 92
-00:06:22,000 --> 00:06:26,000
- I just haven't shown you that, and these don't send return value.
+00:05:15,000 --> 00:05:16,000
+We can't see it.
 
 93
-00:06:26,000 --> 00:06:29,000
- So the return value comes back from the stack frame.
+00:05:16,000 --> 00:05:18,000
+We're in the function right now.
 
 94
-00:06:29,000 --> 00:06:34,000
- But you can see how main started with a stack with 1 variable on it,
+00:05:18,000 --> 00:05:20,000
+And we're only seeing the
+top part of the stack.
 
 95
-00:06:34,000 --> 00:06:39,000
- and then 1 ran, and all that stuff happened, and then it kind of was undone.
+00:05:20,000 --> 00:05:23,000
+We're not seeing the part of the stack
+that belongs to the main program.
 
 96
-00:06:39,000 --> 00:06:42,000
- And that's where the changed variable just kind of went away.
+00:05:23,000 --> 00:05:25,000
+So that's where it prints out 32.
 
 97
-00:06:42,000 --> 00:06:45,000
- And so the stack, it's as if nothing ever happened, except it went up,
+00:05:25,000 --> 00:05:29,000
+So 32 in the function says op is 32,
+and that's fine.
 
 98
-00:06:45,000 --> 00:06:48,000
- and then it went back down.
+00:05:29,000 --> 00:05:31,000
+And then we return.
 
 99
-00:06:48,000 --> 00:06:51,000
- Now, one thing we notice, and in Python we see this, too,
+00:05:31,000 --> 00:05:35,940
+And that's when the C Runtime
+removes the stack frame, pops those
 
 100
-00:06:51,000 --> 00:06:55,000
- where you say everything is called by value, which implies a copy.
+00:05:35,940 --> 00:05:37,000
+things off the stack.
 
 101
-00:06:55,000 --> 00:07:00,000
- Except for things like certain objects and calling methods and objects.
+00:05:37,000 --> 00:05:39,880
+It remembers how much it put on,
+and it pops all the stuff off the
 
 102
-00:07:00,000 --> 00:07:05,000
- But if you look at, say, this function zap, and we pass in x,
+00:05:39,880 --> 00:05:41,000
+stack that it put on.
 
 103
-00:07:05,000 --> 00:07:11,000
- and x starts out as original, and then it calls the zap function,
+00:05:41,000 --> 00:05:44,000
+And then it basically
+comes back into ma.
 
 104
-00:07:11,000 --> 00:07:13,000
- and it passes in, and it's got the original.
+00:05:44,000 --> 00:05:48,996
+And the stack frame for the main
+program has one variable in it, and
 
 105
-00:07:13,000 --> 00:07:19,000
- Then it gets changed inside the zap function, and that change prints out.
+00:05:48,996 --> 00:05:49,290
+it's
 
 106
-00:07:19,000 --> 00:07:23,000
- But then when it comes back, it is back to the original.
+00:05:49,290 --> 00:05:54,000
+ma, and it has 42. And that's because
+1 operated in its stack frame.
 
 107
-00:07:23,000 --> 00:07:26,000
- So x is back to the original in the main code.
+00:05:54,000 --> 00:05:58,000
+And now the main program is back to
+operating in the same stack frame.
 
 108
-00:07:26,000 --> 00:07:28,000
- And you might say, "Oh, that looks right."
+00:05:58,000 --> 00:06:03,000
+You can almost think of this as
+like one never happened, right?
 
 109
-00:07:28,000 --> 00:07:32,000
- And that's actually quite intuitive in that Python has made it so a call
+00:06:03,000 --> 00:06:06,000
+From main's perspective,
+it had some variables.
 
 110
-00:07:32,000 --> 00:07:38,000
- by value to the zap function happened.
+00:06:06,000 --> 00:06:09,000
+One ran, and a stack
+frame was created.
 
 111
-00:07:38,000 --> 00:07:42,000
- Meaning that nothing changed outside of the zap function,
+00:06:09,000 --> 00:06:12,000
+Some of the main data was
+copied into the one stack frame.
 
 112
-00:07:42,000 --> 00:07:45,000
- and it was a call by value, not a call by reference.
+00:06:12,000 --> 00:06:14,000
+One operated in its stack frame.
 
 113
-00:07:45,000 --> 00:07:48,000
- Now, I'm not going to go into it, at least not right now,
+00:06:14,000 --> 00:06:18,940
+And then the stack frame went
+away right at the moment that one
 
 114
-00:07:48,000 --> 00:07:50,000
- talking about why that really worked.
+00:06:18,940 --> 00:06:20,000
+returned.
 
 115
-00:07:50,000 --> 00:07:52,000
- And it's less about call by value and call by reference,
+00:06:20,000 --> 00:06:22,000
+And the return value ends
+up in the stack frame, too.
 
 116
-00:07:52,000 --> 00:07:57,000
- and more about the fact that y is really a pointer to an object.
+00:06:22,000 --> 00:06:26,000
+I just haven't shown you that,
+and these don't send return value.
 
 117
-00:07:57,000 --> 00:08:00,000
- And when y equals changed executes inside of zap,
+00:06:26,000 --> 00:06:29,000
+So the return value comes
+back from the stack frame.
 
 118
-00:08:00,000 --> 00:08:03,000
- the object pointer, it points to a different object,
+00:06:29,000 --> 00:06:34,000
+But you can see how main started
+with a stack with one variable on it.
 
 119
-00:08:03,000 --> 00:08:05,000
- but x never changed.
+00:06:34,000 --> 00:06:37,000
+And then one ran,
+and all that stuff happened.
 
 120
-00:08:05,000 --> 00:08:08,000
- And so Python has a slightly different runtime,
+00:06:37,000 --> 00:06:39,000
+And then it kind of was undone.
 
 121
-00:08:08,000 --> 00:08:15,000
- but it leads to this notion that seems like a string variable in Python
+00:06:39,000 --> 00:06:42,000
+And that's where the changed
+variable just kind of went away.
 
 122
-00:08:15,000 --> 00:08:17,000
- is call by value.
+00:06:42,000 --> 00:06:46,180
+And so the stack, it's as if nothing
+ever happened except it went up,
 
 123
-00:08:17,000 --> 00:08:23,000
- Now, if we look at the similar but quite different code inside of C,
+00:06:46,180 --> 00:06:48,000
+and then it went back down.
 
 124
-00:08:23,000 --> 00:08:28,000
- we see the main has a character array x of unknown length,
+00:06:48,000 --> 00:06:51,990
+Now one thing we notice, and in
+Python we see this, too, where you say
 
 125
-00:08:28,000 --> 00:08:31,000
- which is original, and that just unknown length
+00:06:51,990 --> 00:06:54,000
+everything is called by value,
 
 126
-00:08:31,000 --> 00:08:36,000
- means that it looks like eight characters plus a backslash zero,
+00:06:54,000 --> 00:06:59,200
+which implies a copy, except for
+things like certain objects and
 
 127
-00:08:36,000 --> 00:08:38,000
- which is nine characters.
+00:06:59,200 --> 00:07:01,000
+calling methods and objects.
 
 128
-00:08:38,000 --> 00:08:40,000
- And it prints out kind of like a string.
+00:07:01,000 --> 00:07:06,710
+But if you look at, say, this
+function zap, and we pass in x, and x
 
 129
-00:08:40,000 --> 00:08:42,000
- It's a character array with a terminator.
+00:07:06,710 --> 00:07:09,000
+starts out as original,
 
 130
-00:08:42,000 --> 00:08:47,000
- And then we call zap, pass x in.
+00:07:09,000 --> 00:07:12,540
+and then it calls the zap function,
+and it passes in, and it's got the
 
 131
-00:08:47,000 --> 00:08:53,000
- And then inside of zap, zap takes a character array as its parameter,
+00:07:12,540 --> 00:07:13,000
+original.
 
 132
-00:08:53,000 --> 00:08:55,000
- and it can print out the word original when it starts,
+00:07:13,000 --> 00:07:18,300
+Then it gets changed inside the zap
+function, and that change prints
 
 133
-00:08:55,000 --> 00:08:59,000
- and then it copies changed into it.
+00:07:18,300 --> 00:07:23,000
+out. But then when it comes back,
+it is back to the original.
 
 134
-00:08:59,000 --> 00:09:04,000
- And then it says at the end, y is at the end is changed.
+00:07:23,000 --> 00:07:26,000
+So x is back to the
+original in the main code.
 
 135
-00:09:04,000 --> 00:09:08,000
- But then we come back, and back in the main program, it got changed.
+00:07:26,000 --> 00:07:27,000
+And you might say,
+oh, that looks right.
 
 136
-00:09:08,000 --> 00:09:13,000
- So does that mean it was called by reference or what?
+00:07:27,000 --> 00:07:31,940
+And that's actually quite intuitive
+in that Python has made it so a
 
 137
-00:09:13,000 --> 00:09:18,000
- And the answer is sort of, and this is where it kind of helps.
+00:07:31,940 --> 00:07:35,000
+call by value inside of this,
 
 138
-00:09:18,000 --> 00:09:27,000
- So it turns out that when you are passing an array into a function in C,
+00:07:35,000 --> 00:07:39,940
+a call by value to the zap function,
+it happened, meaning that nothing
 
 139
-00:09:27,000 --> 00:09:30,000
- you're not actually passing the contents of the array.
+00:07:39,940 --> 00:07:42,000
+changed outside of the zap function,
 
 140
-00:09:30,000 --> 00:09:33,000
- So most of the time, we think of that 42 being copied if it's an integer.
+00:07:42,000 --> 00:07:44,000
+and it was a call by value,
+not a call by reference.
 
 141
-00:09:33,000 --> 00:09:37,000
- If it's just like a scalar thing like a float or an int or a char or something,
+00:07:44,000 --> 00:07:48,870
+Now I'm not going to go into it, at
+least not right now, talking about
 
 142
-00:09:37,000 --> 00:09:39,000
- that's being copied.
+00:07:48,870 --> 00:07:50,000
+why that really worked.
 
 143
-00:09:39,000 --> 00:09:41,000
- But when you have an array, that could be gigantic.
+00:07:50,000 --> 00:07:53,240
+And it's less about call by value
+and call by reference and more about
 
 144
-00:09:41,000 --> 00:09:44,000
- So it doesn't actually copy in the whole array.
+00:07:53,240 --> 00:07:57,000
+the fact that y is really
+a pointer to an object.
 
 145
-00:09:44,000 --> 00:09:49,000
- So when x is being passed into zap and being received as y,
+00:07:57,000 --> 00:08:01,000
+And when y equals changed executes
+inside of zap, the object pointer,
 
 146
-00:09:49,000 --> 00:09:52,000
- we're not actually passing the string,
+00:08:01,000 --> 00:08:03,000
+it points to a different object,
 
 147
-00:09:52,000 --> 00:09:54,000
- because that could be a million characters for all we know.
+00:08:03,000 --> 00:08:05,000
+but x never changed.
 
 148
-00:09:54,000 --> 00:09:59,000
- So it's not like it makes an extra copy of a million characters.
+00:08:05,000 --> 00:08:09,940
+And so Python has a slightly different
+runtime, but it leads to this
 
 149
-00:09:59,000 --> 00:10:04,000
- What it's doing is it's passing in the address of the start of the string,
+00:08:09,940 --> 00:08:17,000
+notion that seems like a string
+variable in Python is call by value.
 
 150
-00:10:04,000 --> 00:10:07,000
- not on the stack, but somewhere else.
+00:08:17,000 --> 00:08:23,000
+Now, if we look at the similar but
+quite different code inside of C,
 
 151
-00:10:07,000 --> 00:10:09,000
- It actually could be on the stack somewhere,
+00:08:23,000 --> 00:08:28,460
+we see the main has a character
+array x of unknown length, which is
 
 152
-00:10:09,000 --> 00:10:15,000
- but it's not in the stack frame and the word original is not copied into the stack frame.
+00:08:28,460 --> 00:08:29,000
+original,
 
 153
-00:10:15,000 --> 00:10:19,000
- The stack frame only includes a pointer or the address.
+00:08:29,000 --> 00:08:34,000
+and that just a little length means
+that it says it looks like eight
 
 154
-00:10:19,000 --> 00:10:25,000
- x is the address of the letter o, and then y is also the address of the letter o,
+00:08:34,000 --> 00:08:36,000
+characters plus a backslash zero,
 
 155
-00:10:25,000 --> 00:10:30,000
- which means when we're calling strcopy, we are overwriting those characters.
+00:08:36,000 --> 00:08:40,000
+which is nine characters, and it
+prints out kind of like a string.
 
 156
-00:10:30,000 --> 00:10:35,000
- Oh, and by the way, I carefully made sure that the string changed was shorter than the string original,
+00:08:40,000 --> 00:08:42,000
+It's a character array
+with a terminator.
 
 157
-00:10:35,000 --> 00:10:42,000
- or my program could have blown up, because this is C and arrays don't get bigger.
+00:08:42,000 --> 00:08:49,160
+And then we call zap, pass x in,
+and then inside of zap, zap takes a
 
 158
-00:10:42,000 --> 00:10:46,000
- Python strings get bigger, but arrays don't.
+00:08:49,160 --> 00:08:52,000
+character array as its parameter,
 
 159
-00:10:46,000 --> 00:10:50,000
- In a couple more lectures, we will build a data structure where it's like a Python string,
+00:08:52,000 --> 00:08:55,940
+and it can print out the word
+original when it starts, and then it
 
 160
-00:10:50,000 --> 00:10:55,000
- and we can add to it, and you'll see that the code is very complex.
+00:08:55,940 --> 00:08:58,000
+copies changed into it.
 
 161
-00:10:55,000 --> 00:10:59,000
- A character array is very simple.
+00:08:58,000 --> 00:09:03,000
+And then it says at the end,
+it's the y is at the end is changed.
 
 162
-00:10:59,000 --> 00:11:05,000
- And so, it's not exactly a pass by reference.
+00:09:03,000 --> 00:09:07,000
+But then we come back and back in
+the main program, it got changed.
 
 163
-00:11:05,000 --> 00:11:10,000
- It is a pass by location, and if you happen to misuse that location,
+00:09:07,000 --> 00:09:12,000
+So does that mean it was
+called by reference or what?
 
 164
-00:11:10,000 --> 00:11:13,000
- meaning you write to that location, you write to location.
+00:09:12,000 --> 00:09:17,000
+And the answer is sort of,
+and this is where it kind of helps.
 
 165
-00:11:13,000 --> 00:11:15,000
- Now, this might have been in like read-only memory something.
+00:09:17,000 --> 00:09:26,000
+So it turns out that when you are
+passing an array into a function in C,
 
 166
-00:11:15,000 --> 00:11:19,000
- Your program might have blown up, so you better be sure what you're doing
+00:09:26,000 --> 00:09:30,000
+you're not actually passing
+the contents of the array.
 
 167
-00:11:19,000 --> 00:11:23,000
- when you start messing inside of a function with an array that's been passed to you.
+00:09:30,000 --> 00:09:33,000
+So most of the time we think of that
+42 being copied if it's an integer,
 
 168
-00:11:23,000 --> 00:11:25,000
- Now, sometimes you're supposed to.
+00:09:33,000 --> 00:09:36,210
+if it's just like a scalar thing
+like a float or an int or a char or
 
 169
-00:11:25,000 --> 00:11:28,000
- Sometimes we tell you to write that.
+00:09:36,210 --> 00:09:38,000
+something, that's being copied.
 
 170
-00:11:28,000 --> 00:11:32,000
- Another thing that you're going to see in this is the reference to register variables.
+00:09:38,000 --> 00:09:40,000
+But when you have an array,
+that could be gigantic.
 
 171
-00:11:32,000 --> 00:11:36,000
- This is another rather historical notion, and in my opinion,
+00:09:40,000 --> 00:09:44,000
+So it doesn't actually
+copy in the whole array.
 
 172
-00:11:36,000 --> 00:11:42,000
- it really had to do with convincing really skilled assembly language programmers
+00:09:44,000 --> 00:09:49,740
+So when x is being passed into zap
+and being received as y, we're not
 
 173
-00:11:42,000 --> 00:11:45,000
- that they could get the same performance out of C
+00:09:49,740 --> 00:09:52,000
+actually passing the string,
 
 174
-00:11:45,000 --> 00:11:48,000
- that they were used to getting inside assembly language.
+00:09:52,000 --> 00:09:54,000
+because that could be a million
+characters for all we know.
 
 175
-00:11:48,000 --> 00:11:50,000
- And so, what are registers?
+00:09:54,000 --> 00:09:58,000
+So it's not like it makes an extra
+copy of a million characters.
 
 176
-00:11:50,000 --> 00:11:54,000
- Well, when you have a central processing unit and you have memory,
+00:09:58,000 --> 00:10:02,940
+What it's doing is it's passing
+in the address of the start of the
 
 177
-00:11:54,000 --> 00:11:57,000
- the data lives in the memory and the registers live in the central processing unit,
+00:10:02,940 --> 00:10:06,000
+string, not on the stack,
+but somewhere else.
 
 178
-00:11:57,000 --> 00:12:01,000
- and depending on the speed of things, a register might be, you know,
+00:10:06,000 --> 00:10:10,940
+It actually could be on the stack
+somewhere, but it's not in the stack
 
 179
-00:12:01,000 --> 00:12:04,000
- 40 times faster than regular memory.
+00:10:10,940 --> 00:10:15,000
+frame. And the word original is
+not copied into the stack frame.
 
 180
-00:12:04,000 --> 00:12:08,000
- And so, if you could keep a variable like i in a loop,
+00:10:15,000 --> 00:10:19,000
+The stack frame only includes
+a pointer or the address.
 
 181
-00:12:08,000 --> 00:12:11,000
- you could keep that in a register that's faster.
+00:10:19,000 --> 00:10:24,070
+x is the address of the letter o,
+and then y is also the address of the
 
 182
-00:12:11,000 --> 00:12:14,000
- And so, what we can do with saying register int x is say,
+00:10:24,070 --> 00:10:25,000
+letter o,
 
 183
-00:12:14,000 --> 00:12:18,000
- hey, by the way, next few lines, x is a really important variable,
+00:10:25,000 --> 00:10:28,680
+which means when we're calling
+str copy, we are overriding those
 
 184
-00:12:18,000 --> 00:12:20,000
- and I expect to use it a lot.
+00:10:28,680 --> 00:10:30,000
+characters.
 
 185
-00:12:20,000 --> 00:12:24,000
- So, if you can possibly not store this in memory, please do so.
+00:10:30,000 --> 00:10:33,250
+Oh, and by the way, I carefully made
+sure that the string changed was
 
 186
-00:12:24,000 --> 00:12:27,000
- And that's why the only kind of weird thing about the register
+00:10:33,250 --> 00:10:35,000
+shorter than the string original,
 
 187
-00:12:27,000 --> 00:12:31,000
- is you can't get the memory address of a register variable.
+00:10:35,000 --> 00:10:40,610
+or my program could have blown up,
+because this is C and arrays don't
 
 188
-00:12:31,000 --> 00:12:36,000
- Now, in modern compilers, we have runtime optimizers that are miraculous.
+00:10:40,610 --> 00:10:42,000
+get bigger.
 
 189
-00:12:36,000 --> 00:12:39,000
- I mean, they border on--even the simplest of runtime optimizers
+00:10:42,000 --> 00:10:46,000
+Python strings get bigger,
+but arrays don't.
 
 190
-00:12:39,000 --> 00:12:42,000
- that speed the code up at runtime are miraculous,
+00:10:46,000 --> 00:10:49,000
+In a couple more lectures, we will
+build a data structure where it's
 
 191
-00:12:42,000 --> 00:12:48,000
- and saying this is a register or that's a register might actually confuse things.
+00:10:49,000 --> 00:10:50,000
+like a Python string,
 
 192
-00:12:48,000 --> 00:12:53,000
- So, all the register does is, hey, I am never going to ask you the address of this variable,
+00:10:50,000 --> 00:10:55,000
+and we can add to it, and you'll
+see that the code is very complex.
 
 193
-00:12:53,000 --> 00:12:56,000
- so don't bother putting it in memory if you don't feel like it, okay?
+00:10:55,000 --> 00:10:59,000
+A character array is very simple.
 
 194
-00:12:56,000 --> 00:13:03,000
- And so, it's probably--but I also think it's kind of fascinating and fun to think about this,
+00:10:59,000 --> 00:11:05,000
+And so it's not exactly
+a pass-by reference.
 
 195
-00:13:03,000 --> 00:13:08,000
- think about how early C developers were so deeply connected
+00:11:05,000 --> 00:11:07,000
+It is a pass-by location.
 
 196
-00:13:08,000 --> 00:13:13,000
- to their assembly language that is at the runtime.
+00:11:07,000 --> 00:11:11,330
+And if you happen to misuse that
+location, meaning you write to that
 
 197
-00:13:13,000 --> 00:13:17,000
- Recursion, recursion, recursion, recursion.
+00:11:11,330 --> 00:11:13,000
+location, you write to location.
 
 198
-00:13:17,000 --> 00:13:19,000
- When a function calls itself, it's called recursion.
+00:11:13,000 --> 00:11:16,130
+Now, this might have been in like
+read-only memory something, your
 
 199
-00:13:19,000 --> 00:13:22,000
- It's a powerful, it's a beautiful concept.
+00:11:16,130 --> 00:11:17,000
+program might have blown up.
 
 200
-00:13:22,000 --> 00:13:26,000
- There is places when if you're given a tree-like structure,
+00:11:17,000 --> 00:11:20,670
+So you better be sure what you're
+doing when you start messing inside
 
 201
-00:13:26,000 --> 00:13:30,000
- like you parse some XML or something and you're reading through the XML,
+00:11:20,670 --> 00:11:24,000
+of a function with an array
+that's been passed to you.
 
 202
-00:13:30,000 --> 00:13:34,000
- recursion is such a pretty way to write code.
+00:11:24,000 --> 00:11:25,000
+Now, sometimes you're supposed to.
 
 203
-00:13:34,000 --> 00:13:40,000
- I'm about to show you a very simple recursion example that are two things.
+00:11:25,000 --> 00:11:28,000
+Sometimes we tell you to write that.
 
 204
-00:13:40,000 --> 00:13:44,000
- First, they're really inefficient and silly uses of recursion,
+00:11:28,000 --> 00:11:30,880
+Another thing that you're going
+to see in this is the reference to
 
 205
-00:13:44,000 --> 00:13:48,000
- and they mislead you as to why you should use recursion.
+00:11:30,880 --> 00:11:32,000
+register variables.
 
 206
-00:13:48,000 --> 00:13:51,000
- And they misleadingly kind of tell you that, like, recursion is great.
+00:11:32,000 --> 00:11:35,000
+This is another rather
+historical notion.
 
 207
-00:13:51,000 --> 00:13:55,000
- Let's use it for something it is not well used for.
+00:11:35,000 --> 00:11:40,290
+And in my opinion, it really had to
+do with convincing really skilled
 
 208
-00:13:55,000 --> 00:14:02,000
- So, really, in this section, I'm not trying to show you what recursion is used for well.
+00:11:40,290 --> 00:11:42,000
+assembly language programmers
 
 209
-00:14:02,000 --> 00:14:08,000
- I'm more interested in giving you a really artificial synthetic example
+00:11:42,000 --> 00:11:45,760
+that they could get the same
+performance out of C that they were used
 
 210
-00:14:08,000 --> 00:14:15,000
- to show how the call stack works and how recursion works with the call stack.
+00:11:45,760 --> 00:11:48,000
+to getting inside assembly language.
 
 211
-00:14:15,000 --> 00:14:22,000
- So, here we have, I mean, some tortured code. It is not pretty code.
+00:11:48,000 --> 00:11:50,000
+And so what are registers?
 
 212
-00:14:22,000 --> 00:14:30,000
- This is a, I'm writing code that if given a number like 3, adds up 1 plus 2 plus 3.
+00:11:50,000 --> 00:11:54,000
+Well, when you have a central
+processing unit and you have memory,
 
 213
-00:14:30,000 --> 00:14:32,000
- Okay? And gives me 6.
+00:11:54,000 --> 00:11:57,100
+the data lives in the memory and
+the registers live in the central
 
 214
-00:14:32,000 --> 00:14:34,000
- There are so many ways to do this.
+00:11:57,100 --> 00:11:58,000
+processing unit.
 
 215
-00:14:34,000 --> 00:14:37,000
- There's even a closed form solution that doesn't even require a loop.
+00:11:58,000 --> 00:12:01,530
+And depending on the speed of
+things, a register might be 40 times
 
 216
-00:14:37,000 --> 00:14:39,000
- That's called algebra.
+00:12:01,530 --> 00:12:04,000
+faster than regular memory.
 
 217
-00:14:39,000 --> 00:14:42,000
- But we're going to use recursion.
+00:12:04,000 --> 00:12:09,620
+And so if you could keep a variable
+like i in a loop, you could keep
 
 218
-00:14:42,000 --> 00:14:47,000
- So, if you look at the int main, I'm going to say sum up 3.
+00:12:09,620 --> 00:12:11,000
+that in a register that's faster.
 
 219
-00:14:47,000 --> 00:14:50,000
- That means sum up things 1, 2, 3.
+00:12:11,000 --> 00:12:15,220
+And so what we can do with saying
+register int x is say, hey, by the
 
 220
-00:14:50,000 --> 00:14:53,000
- So, sum up is being called from main, and then I've got the return value.
+00:12:15,220 --> 00:12:16,000
+way, next few lines,
 
 221
-00:14:53,000 --> 00:14:54,000
- And I say sup.
+00:12:16,000 --> 00:12:19,000
+x is a really important variable
+and I expect to use it a lot.
 
 222
-00:14:54,000 --> 00:14:58,000
- And you'll notice in the printout that sup is the very last thing that comes out.
+00:12:19,000 --> 00:12:24,000
+So if you can possibly not store
+this in memory, please do so.
 
 223
-00:14:58,000 --> 00:15:05,000
- And so, if you walk through sum up, you see that there is a parameter called above
+00:12:24,000 --> 00:12:27,360
+And that's why the only kind of
+weird thing about the register is you
 
 224
-00:15:05,000 --> 00:15:09,000
- that's coming, I call that above because it's coming from whoever's calling us.
+00:12:27,360 --> 00:12:31,000
+can't get the memory address
+of a register variable.
 
 225
-00:15:09,000 --> 00:15:13,000
- There's a parameter below which is we're going to compute a value and send it down
+00:12:31,000 --> 00:12:34,910
+Now, in modern compilers,
+we have runtime optimizers that are
 
 226
-00:15:13,000 --> 00:15:15,000
- to the next copy of ourselves down.
+00:12:34,910 --> 00:12:36,000
+miraculous.
 
 227
-00:15:15,000 --> 00:15:21,000
- And then sum is the sum of the above value and the sum of the below values.
+00:12:36,000 --> 00:12:39,540
+I mean, they border on, even the
+simplest of runtime optimizers that
 
 228
-00:15:21,000 --> 00:15:27,000
- And then repval is, I mean, actually sum is just coming back from the call to ourselves.
+00:12:39,540 --> 00:12:43,000
+speed the code up at
+runtime are miraculous.
 
 229
-00:15:27,000 --> 00:15:30,000
- And then repval is adding those two things together.
+00:12:43,000 --> 00:12:46,670
+And saying this is a register or
+that's a register might actually
 
 230
-00:15:30,000 --> 00:15:34,000
- And I do this in exceedingly slow motion with print statements everywhere
+00:12:46,670 --> 00:12:48,000
+confuse things.
 
 231
-00:15:34,000 --> 00:15:36,000
- that just makes this look ugly.
+00:12:48,000 --> 00:12:51,670
+So all the register does is, hey,
+I am never going to ask you the
 
 232
-00:15:36,000 --> 00:15:40,000
- So, really the only thing that matters is where it says sum equals sum up below.
+00:12:51,670 --> 00:12:53,000
+address of this variable.
 
 233
-00:15:40,000 --> 00:15:44,000
- And what we're doing is we're calling the same function again.
+00:12:53,000 --> 00:12:56,000
+So don't bother putting it in
+memory if you don't feel like it.
 
 234
-00:15:44,000 --> 00:15:50,000
- So, if you look in main and you see the sum up call, that is going to create a stack frame.
+00:12:56,000 --> 00:13:00,940
+OK, so it's probably, but I also
+think it's kind of fascinating and fun
 
 235
-00:15:50,000 --> 00:15:54,000
- And in that stack frame, it's going to have whatever the 3 number is.
+00:13:00,940 --> 00:13:03,000
+to think about this.
 
 236
-00:15:54,000 --> 00:15:57,000
- We're going to make an above variable, copy 3 into the above variable,
+00:13:03,000 --> 00:13:08,610
+Think about how early C developers
+were so deeply connected to their
 
 237
-00:15:57,000 --> 00:16:00,000
- and allocate it below sum and repval.
+00:13:08,610 --> 00:13:13,000
+assembly language that
+is at the runtime.
 
 238
-00:16:00,000 --> 00:16:03,000
- So, our stack frame is going to have four integers on it.
+00:13:13,000 --> 00:13:17,000
+Recursion, recursion,
+recursion, recursion.
 
 239
-00:16:03,000 --> 00:16:06,000
- And then the function starts working.
+00:13:17,000 --> 00:13:19,000
+When a function calls itself,
+it's called recursion.
 
 240
-00:16:06,000 --> 00:16:11,000
- And the way the recursion works is there's always got to be a time at which it stops.
+00:13:19,000 --> 00:13:22,000
+It's a powerful,
+it's a beautiful concept.
 
 241
-00:16:11,000 --> 00:16:13,000
- This is kind of like going down, down, down.
+00:13:22,000 --> 00:13:26,940
+There is places when if you're given
+a tree like structure, like you
 
 242
-00:16:13,000 --> 00:16:15,000
- And it has to work its way back up.
+00:13:26,940 --> 00:13:30,000
+parse some XML or something and
+you're reading through the XML,
 
 243
-00:16:15,000 --> 00:16:17,000
- If it goes down forever, that's called a stack overflow.
+00:13:30,000 --> 00:13:34,000
+recursion is such a
+pretty way to write code.
 
 244
-00:16:17,000 --> 00:16:20,000
- And then your computer runs out of memory and your application blows up.
+00:13:34,000 --> 00:13:39,090
+I'm about to show you a very simple
+recursion example that are two
 
 245
-00:16:20,000 --> 00:16:26,000
- So, you have to have a time at which the stack algorithm stops.
+00:13:39,090 --> 00:13:40,000
+things.
 
 246
-00:16:26,000 --> 00:16:31,000
- So, what we're saying is if we're being told to sum up one or less,
+00:13:40,000 --> 00:13:44,460
+First, they're really inefficient
+and silly uses of recursion and they
 
 247
-00:16:31,000 --> 00:16:33,000
- well, we define the sum of that as 1.
+00:13:44,460 --> 00:13:48,000
+mislead you as to why
+you should use recursion.
 
 248
-00:16:33,000 --> 00:16:36,000
- So, we just return the sum of everything up to 1 as 1.
+00:13:48,000 --> 00:13:51,000
+And they misleadingly kind of tell
+you that, like, recursion is great.
 
 249
-00:16:36,000 --> 00:16:39,000
- And that's our way of stopping the recursion at the bottom.
+00:13:51,000 --> 00:13:54,000
+Let's use it for something
+it is not well used for.
 
 250
-00:16:39,000 --> 00:16:42,000
- And then what we do is we take below and we subtract 1 from it.
+00:13:54,000 --> 00:14:00,410
+So really in this section, I'm not
+trying to show you what recursion is
 
 251
-00:16:42,000 --> 00:16:45,000
- So, if we're being called with 3, below becomes 2.
+00:14:00,410 --> 00:14:02,000
+used for well.
 
 252
-00:16:45,000 --> 00:16:47,000
- And so, you see that over in the lower stack frame.
+00:14:02,000 --> 00:14:08,290
+I'm more interested in giving you a
+really artificial synthetic example
 
 253
-00:16:47,000 --> 00:16:50,000
- Below is 2, right?
+00:14:08,290 --> 00:14:14,140
+to show how the call stack works and
+how recursion works with the call
 
 254
-00:16:50,000 --> 00:16:55,000
- Below is 2 and we're about to go down deeper into the call tree.
+00:14:14,140 --> 00:14:19,000
+stack. So here we have,
+I mean, some tortured code.
 
 255
-00:16:55,000 --> 00:17:00,000
- And so, we're going to call sum equals sum up below.
+00:14:19,000 --> 00:14:21,000
+It is not pretty code.
 
 256
-00:17:00,000 --> 00:17:04,000
- So, what happens now is we're passing 2 in to another stack frame.
+00:14:21,000 --> 00:14:28,190
+This is a--I'm writing code that
+if given a number like 3, adds up 1
 
 257
-00:17:04,000 --> 00:17:07,000
- And so, there's not really another copy of the code,
+00:14:28,190 --> 00:14:32,000
+plus 2 plus 3, okay, and gives me 6.
 
 258
-00:17:07,000 --> 00:17:09,000
- but there's another stack frame.
+00:14:32,000 --> 00:14:34,000
+There are so many ways to do this.
 
 259
-00:17:09,000 --> 00:17:13,000
- And so, now we're calling sum up with 2 as the parameter.
+00:14:34,000 --> 00:14:36,880
+There's even a closed form solution
+that doesn't even require a loop
 
 260
-00:17:13,000 --> 00:17:14,000
- That's our below.
+00:14:36,880 --> 00:14:38,000
+that's called algebra.
 
 261
-00:17:14,000 --> 00:17:16,000
- But then we see the stack frame.
+00:14:38,000 --> 00:14:41,000
+But we're going to use recursion.
 
 262
-00:17:16,000 --> 00:17:19,000
- And now this is the stack frame that's kind of on the left-hand side there.
+00:14:41,000 --> 00:14:47,000
+So if you look at the int main,
+I'm going to say sum up 3.
 
 263
-00:17:19,000 --> 00:17:22,000
- Above in this stack frame is 2.
+00:14:47,000 --> 00:14:49,000
+That means sum up things 1, 2, 3.
 
 264
-00:17:22,000 --> 00:17:26,000
- And then execution begins and we subtract 1 from below.
+00:14:49,000 --> 00:14:52,900
+So sum up is being called from main
+and then I've got the return value
 
 265
-00:17:26,000 --> 00:17:29,000
- Well, above is not less than 1.
+00:14:52,900 --> 00:14:54,000
+and I say sup.
 
 266
-00:17:29,000 --> 00:17:35,000
- We subtract 1 and below becomes 1 because it's 2 minus 1.
+00:14:54,000 --> 00:14:57,260
+And you'll notice in the printout
+that sup is the very last thing that
 
 267
-00:17:35,000 --> 00:17:36,000
- And we're going to go down.
+00:14:57,260 --> 00:14:58,000
+comes out.
 
 268
-00:17:36,000 --> 00:17:41,000
- So, it says down 1, which means it's going to again say sum equals sum up below.
+00:14:58,000 --> 00:15:04,410
+And so if you walk through sum up,
+you see that there is a parameter
 
 269
-00:17:41,000 --> 00:17:44,000
- And below in this case is 1.
+00:15:04,410 --> 00:15:07,980
+called above that's coming--I call
+that above because it's coming from
 
 270
-00:17:44,000 --> 00:17:47,000
- And so, it makes another stack frame.
+00:15:07,980 --> 00:15:09,000
+whoever's calling us.
 
 271
-00:17:47,000 --> 00:17:51,000
- So, we're actually--there's a maximum of like 3 calls here
+00:15:09,000 --> 00:15:12,540
+There's a parameter below which is
+we're going to compute a value and
 
 272
-00:17:51,000 --> 00:17:53,000
- and then it's going to work its way out.
+00:15:12,540 --> 00:15:15,000
+send it down to the next
+copy of ourselves down.
 
 273
-00:17:53,000 --> 00:17:58,000
- So, then it calls another stack frame that's not shown on the right-hand side.
+00:15:15,000 --> 00:15:20,330
+And then sum is the sum of the
+above value and the sum of the below
 
 274
-00:17:58,000 --> 00:18:02,000
- And then it runs with 1 as above and then above is less than or equal to 1.
+00:15:20,330 --> 00:15:21,000
+values.
 
 275
-00:18:02,000 --> 00:18:05,000
- So, it returns 1 and that's why it says in 1.
+00:15:21,000 --> 00:15:25,940
+And then repval is--I mean actually
+sum is just coming back from the
 
 276
-00:18:05,000 --> 00:18:09,000
- And it doesn't say anything because then it's returned and it returned the value 1.
+00:15:25,940 --> 00:15:27,000
+call to ourselves.
 
 277
-00:18:09,000 --> 00:18:13,000
- So, now the third stack frame comes off.
+00:15:27,000 --> 00:15:30,000
+And then repval is adding
+those two things together.
 
 278
-00:18:13,000 --> 00:18:18,000
- And now we're in the other stack frame and sum is what the return value of the sum up call was.
+00:15:30,000 --> 00:15:33,640
+And I do this in exceedingly
+slow motion with print statements
 
 279
-00:18:18,000 --> 00:18:20,000
- So, it says back 1.
+00:15:33,640 --> 00:15:36,000
+everywhere that just
+makes us look ugly.
 
 280
-00:18:20,000 --> 00:18:22,000
- And then it says above.
+00:15:36,000 --> 00:15:39,360
+Because really the only thing that
+matters is where it says sum equals
 
 281
-00:18:22,000 --> 00:18:25,000
- Now we're in the stack frame that's on the right-hand side.
+00:15:39,360 --> 00:15:40,000
+sum up below.
 
 282
-00:18:25,000 --> 00:18:28,000
- So, sum is 1, below is 1, above is 2.
+00:15:40,000 --> 00:15:44,000
+And what we're doing is we're
+calling the same function again.
 
 283
-00:18:28,000 --> 00:18:33,000
- And so, we compute retval which is 1 plus 2 and that's 3.
+00:15:44,000 --> 00:15:48,940
+So if you look in main and you see
+the sum up call, that is going to
 
 284
-00:18:33,000 --> 00:18:36,000
- And we print that out and that's kind of where we're indicating.
+00:15:48,940 --> 00:15:50,000
+create a stack frame.
 
 285
-00:18:36,000 --> 00:18:40,000
- And then we return the 3, right?
+00:15:50,000 --> 00:15:53,600
+And in that stack frame, it's going
+to have whatever the three number
 
 286
-00:18:40,000 --> 00:18:43,000
- And then it returns retval and it runs some more.
+00:15:53,600 --> 00:15:56,460
+is. We're going to make an above
+variable, copy three into the above
 
 287
-00:18:43,000 --> 00:18:45,000
- It gets 3 back.
+00:15:56,460 --> 00:15:59,000
+variable, and allocate
+it below sum and repval.
 
 288
-00:18:45,000 --> 00:18:51,000
- Then it adds the 3 to it and returns one more time and the stack all pops up.
+00:15:59,000 --> 00:16:03,000
+So our stack frame is going
+to have four integers on it.
 
 289
-00:18:51,000 --> 00:18:54,000
- And eventually you get 6.
+00:16:03,000 --> 00:16:05,000
+And then the function
+starts working.
 
 290
-00:18:54,000 --> 00:19:01,000
- This is a--I mean, you can look at this as long as you like.
+00:16:05,000 --> 00:16:08,750
+And the way the recursion works is
+there's always got to be a time at
 
 291
-00:19:01,000 --> 00:19:08,000
- This code is like a foolish way to make this calculation like most artificial recursion examples.
+00:16:08,750 --> 00:16:10,000
+which it stops.
 
 292
-00:19:08,000 --> 00:19:11,000
- The key thing here is just think about the stack frame, right?
+00:16:10,000 --> 00:16:13,210
+This is kind of like going down,
+down, down, and then has to work its
 
 293
-00:19:11,000 --> 00:19:14,000
- Every time you call in, another stack frame happens.
+00:16:13,210 --> 00:16:17,000
+way back up. If it goes down forever,
+that's called a stack overflow.
 
 294
-00:19:14,000 --> 00:19:16,000
- Call in, stack frame happens.
+00:16:17,000 --> 00:16:20,000
+And then your computer runs out of
+memory and your application blows up.
 
 295
-00:19:16,000 --> 00:19:19,000
- And then when the return value happens, it goes back to that stack frame.
+00:16:20,000 --> 00:16:26,000
+So you have to have a time at
+which the stack algorithm stops.
 
 296
-00:19:19,000 --> 00:19:23,000
- So, the stack frame is a way of pausing execution at the moment.
+00:16:26,000 --> 00:16:31,340
+So what we're saying is if we're being
+told to sum up one or less, well,
 
 297
-00:19:23,000 --> 00:19:25,000
- Create a new stack frame, execute in that stack frame.
+00:16:31,340 --> 00:16:33,000
+we define the sum of that as one.
 
 298
-00:19:25,000 --> 00:19:28,000
- And if you need to, have a yet another stack frame.
+00:16:33,000 --> 00:16:36,000
+So we just return the sum of
+everything up to one as one.
 
 299
-00:19:28,000 --> 00:19:32,000
- And so, this idea of creating a stack frame with the parameters and automatic variables
+00:16:36,000 --> 00:16:39,000
+And that's our way of stopping
+the recursion at the bottom.
 
 300
-00:19:32,000 --> 00:19:36,000
- each time you call a function, copying the parameters into that stack frame,
+00:16:39,000 --> 00:16:42,000
+And then what we do is we take
+below and we subtract one from it.
 
 301
-00:19:36,000 --> 00:19:38,000
- and then executing the function in that stack frame.
+00:16:42,000 --> 00:16:45,000
+So if we're being called with three,
+below becomes two.
 
 302
-00:19:38,000 --> 00:19:41,000
- We're not making extra copies of the function.
+00:16:45,000 --> 00:16:47,000
+And so you see that over
+in the lower stack frame.
 
 303
-00:19:41,000 --> 00:19:45,000
- We are just creating a new stack frame.
+00:16:47,000 --> 00:16:50,000
+Below is two, right?
 
 304
-00:19:45,000 --> 00:19:50,000
- That's what the essence of recursion is, is the fact that you have a stack
+00:16:50,000 --> 00:16:55,000
+Below is two and we're about to
+go down deeper into the call tree.
 
 305
-00:19:50,000 --> 00:19:52,000
- and each call makes a stack frame.
+00:16:55,000 --> 00:17:00,000
+And so we're going to call
+sum equals sum up below.
 
 306
-00:19:52,000 --> 00:19:56,000
- And if you recursively call again, you just make another stack frame.
+00:17:00,000 --> 00:17:04,000
+So what happens now is we're passing
+two in to another stack frame.
 
 307
-00:19:56,000 --> 00:20:01,000
- And so, it's almost easier in my mind to think through how stack frames work
+00:17:04,000 --> 00:17:07,550
+And so there's not really another
+copy of the code, but there's another
 
 308
-00:20:01,000 --> 00:20:05,000
- than it is to think through how recursive code works.
+00:17:07,550 --> 00:17:13,000
+stack frame. And so now we're calling
+sum up with two as the parameter.
 
 309
-00:20:05,000 --> 00:20:08,000
- Now, I want to talk a little bit about the C preprocessor.
+00:17:13,000 --> 00:17:14,000
+That's our below.
 
 310
-00:20:08,000 --> 00:20:11,000
- It's the last thing in this chapter.
+00:17:14,000 --> 00:17:15,000
+But then we see the stack frame.
 
 311
-00:20:11,000 --> 00:20:14,000
- And it's in some ways orthogonal to functions and program structure.
+00:17:15,000 --> 00:17:17,680
+And now this is the stack frame
+that's kind of on the left-hand side
 
 312
-00:20:14,000 --> 00:20:17,000
- I mean, it is part of program structure.
+00:17:17,680 --> 00:17:21,000
+there. Above in this
+stack frame is two.
 
 313
-00:20:17,000 --> 00:20:22,000
- And so, I've talked a lot about how wonderfully the C compiler
+00:17:21,000 --> 00:17:26,000
+And then execution begins and
+we subtract one from below.
 
 314
-00:20:22,000 --> 00:20:29,000
- and eventually Unix solve so many problems of software source code portability.
+00:17:26,000 --> 00:17:28,000
+Well, above is not less than one.
 
 315
-00:20:29,000 --> 00:20:36,000
- And things like endianess and character arrays and masking and shifting
+00:17:28,000 --> 00:17:34,000
+So we subtract one and below becomes
+one because it's two minus one.
 
 316
-00:20:36,000 --> 00:20:38,000
- not being necessary, those were awesome.
+00:17:34,000 --> 00:17:35,000
+And we're going to go down.
 
 317
-00:20:38,000 --> 00:20:43,000
- But the problem was is that C has always operated in an environment.
+00:17:35,000 --> 00:17:39,280
+So it says down one, which means
+it's going to, again, say sum equals
 
 318
-00:20:43,000 --> 00:20:50,000
- The language has changed. In the early days, it wasn't standardized.
+00:17:39,280 --> 00:17:41,000
+sum up below.
 
 319
-00:20:50,000 --> 00:20:53,000
- By '84, it got standardized. ANSI C came out.
+00:17:41,000 --> 00:17:44,000
+And below in this case is one.
 
 320
-00:20:53,000 --> 00:20:56,000
- A lot of people used it outside its original creation.
+00:17:44,000 --> 00:17:46,000
+And so it makes another stack frame.
 
 321
-00:20:56,000 --> 00:21:00,000
- And so, a lot of things got fixed in the first decade of C's use.
+00:17:46,000 --> 00:17:50,170
+So we're actually -- there is a
+maximum of like three calls here and
 
 322
-00:21:00,000 --> 00:21:02,000
- The language evolved a lot.
+00:17:50,170 --> 00:17:52,000
+then it's going to work its way out.
 
 323
-00:21:02,000 --> 00:21:04,000
- The language kept evolving.
+00:17:52,000 --> 00:17:56,940
+So then it calls another stack frame
+that's not shown on the right-hand
 
 324
-00:21:04,000 --> 00:21:07,000
- And a lot of the things that would make it evolve are things like
+00:17:56,940 --> 00:18:00,000
+side. And then it runs
+with one as above.
 
 325
-00:21:07,000 --> 00:21:11,000
- integers went from 32 bits in some situations to 64 bits.
+00:18:00,000 --> 00:18:02,000
+And then above is less
+than or equal to one.
 
 326
-00:21:11,000 --> 00:21:14,000
- And then you have to say, well, what is a long?
+00:18:02,000 --> 00:18:03,000
+So it returns one.
 
 327
-00:21:14,000 --> 00:21:16,000
- Is long 64 or long 32?
+00:18:03,000 --> 00:18:05,000
+And that's why it says in one.
 
 328
-00:21:16,000 --> 00:21:20,000
- Because it started with int being 16 bits and long being 32
+00:18:05,000 --> 00:18:07,000
+And it doesn't say anything
+because then it's returned.
 
 329
-00:21:20,000 --> 00:21:22,000
- and then long was 64.
+00:18:07,000 --> 00:18:09,000
+And it returned the value one.
 
 330
-00:21:22,000 --> 00:21:25,000
- Well, for a while then ints were 32 and longs were 32
+00:18:09,000 --> 00:18:13,000
+So now the third
+stack frame comes off.
 
 331
-00:21:25,000 --> 00:21:28,000
- and then ints were 32 and longs were 64.
+00:18:13,000 --> 00:18:14,000
+And now we're in the
+other stack frame.
 
 332
-00:21:28,000 --> 00:21:30,000
- And what would happen if ints were 64?
+00:18:14,000 --> 00:18:18,000
+And sum is what the return
+value of the sum up call was.
 
 333
-00:21:30,000 --> 00:21:34,000
- And it had to do with computer architecture, 64 bits, right?
+00:18:18,000 --> 00:18:20,000
+So it says back one.
 
 334
-00:21:34,000 --> 00:21:38,000
- And so, sometimes you would have a bit of code
+00:18:20,000 --> 00:18:22,000
+And then it says above.
 
 335
-00:21:38,000 --> 00:21:42,000
- and you knew you wanted a 32-bit thing
+00:18:22,000 --> 00:18:25,000
+Now we're in the stack frame
+that's on the right-hand side.
 
 336
-00:21:42,000 --> 00:21:45,000
- and you weren't sure if an int or a long or a short was going to give you 32.
+00:18:25,000 --> 00:18:26,000
+So sum is one.
 
 337
-00:21:45,000 --> 00:21:48,000
- And so, you had to say, you know, I really need different source code.
+00:18:26,000 --> 00:18:27,000
+Below is one.
 
 338
-00:21:48,000 --> 00:21:52,000
- Like if I'm working on a PDP 11, I got one thing.
+00:18:27,000 --> 00:18:28,000
+Above is two.
 
 339
-00:21:52,000 --> 00:21:55,000
- And if I'm working on an Interdata 732, I want another thing
+00:18:28,000 --> 00:18:31,000
+And so we compute retval,
+which is one plus two.
 
 340
-00:21:55,000 --> 00:21:58,000
- because really I want a 32-bit integer.
+00:18:31,000 --> 00:18:32,000
+And that's three.
 
 341
-00:21:58,000 --> 00:22:00,000
- And now there's actually int 32 in some of these things
+00:18:32,000 --> 00:18:33,000
+And we print that out.
 
 342
-00:22:00,000 --> 00:22:04,000
- because you do need to know sometimes you're using 32-bit integer.
+00:18:33,000 --> 00:18:36,000
+And that's kind of
+where we're indicating.
 
 343
-00:22:04,000 --> 00:22:06,000
- Then libraries changed.
+00:18:36,000 --> 00:18:40,000
+And then we return the three, right?
 
 344
-00:22:06,000 --> 00:22:09,000
- There were calling sequences that changed because, again,
+00:18:40,000 --> 00:18:41,000
+And then it returns retval.
 
 345
-00:22:09,000 --> 00:22:13,000
- as computers got bigger and bigger and memory got bigger and disk drives got bigger,
+00:18:41,000 --> 00:18:43,000
+And it runs some more.
 
 346
-00:22:13,000 --> 00:22:16,000
- you would be in a certain version of an operating system
+00:18:43,000 --> 00:18:44,000
+It gets three back.
 
 347
-00:22:16,000 --> 00:22:20,000
- and the calls to reading files might be slightly different.
+00:18:44,000 --> 00:18:49,000
+Then it adds the three to it
+and returns one more time.
 
 348
-00:22:20,000 --> 00:22:23,000
- And so, it's not really that the source code was portable.
+00:18:49,000 --> 00:18:51,000
+And the stack all pops up.
 
 349
-00:22:23,000 --> 00:22:28,000
- It's that the calling sequences to libraries started to change.
+00:18:51,000 --> 00:18:53,000
+And eventually you get six.
 
 350
-00:22:28,000 --> 00:22:31,000
- Hardware evolved. Operating systems evolved.
+00:18:53,000 --> 00:19:00,000
+And this is a -- I mean, you can
+look at this as long as you like.
 
 351
-00:22:31,000 --> 00:22:35,000
- C started running on non-UNIX because C originally started on UNIX,
+00:19:00,000 --> 00:19:05,000
+This code is like a foolish way to
+make this calculation, like most
 
 352
-00:22:35,000 --> 00:22:39,000
- it quickly went to other operating systems because it was such a powerful concept.
+00:19:05,000 --> 00:19:07,000
+artificial recursion examples.
 
 353
-00:22:39,000 --> 00:22:41,000
- But sometimes in these other operating systems,
+00:19:07,000 --> 00:19:11,000
+The key thing here is just think
+about the stack frame, right?
 
 354
-00:22:41,000 --> 00:22:45,000
- just things were kind of different because they weren't working on UNIX.
+00:19:11,000 --> 00:19:14,000
+Every time you call in,
+another stack frame happens.
 
 355
-00:22:45,000 --> 00:22:50,000
- And so, the preprocessor really was an effective way to patch your source code
+00:19:14,000 --> 00:19:15,000
+Call in, stack frame happens.
 
 356
-00:22:50,000 --> 00:22:53,000
- so that you could say, look, I wrote this source code 10 years ago
+00:19:15,000 --> 00:19:17,680
+And then when the return value
+happens, it goes back to that stack
 
 357
-00:22:53,000 --> 00:23:00,000
- and it worked on a PDP 11 and now I'm going to run this on an IBM 360 architecture.
+00:19:17,680 --> 00:19:18,000
+frame.
 
 358
-00:23:00,000 --> 00:23:05,000
- And I don't want to change that there's a few changes I need to make
+00:19:18,000 --> 00:19:22,540
+So the stack frame is a way of pausing
+execution at the moment, create
 
 359
-00:23:05,000 --> 00:23:08,000
- that have nothing to do with sort of what a for loop looks like,
+00:19:22,540 --> 00:19:25,000
+a new stack frame,
+execute in that stack frame.
 
 360
-00:23:08,000 --> 00:23:13,000
- but it has to do with like what library I'm calling or what the return type for that library might be.
+00:19:25,000 --> 00:19:28,000
+And if you need to,
+have a yet another stack frame.
 
 361
-00:23:13,000 --> 00:23:19,000
- So, the preprocessor allowed us to put variations in the source code.
+00:19:28,000 --> 00:19:30,940
+And so this idea of creating a
+stack frame with the parameters and
 
 362
-00:23:19,000 --> 00:23:25,000
- And the preprocessor, it really feels weird because its syntax is very different
+00:19:30,940 --> 00:19:34,000
+automatic variables each
+time you call a function,
 
 363
-00:23:25,000 --> 00:23:28,000
- because the preprocessor is kind of a line-oriented processor
+00:19:34,000 --> 00:19:36,880
+copying the parameters into that
+stack frame, and then executing the
 
 364
-00:23:28,000 --> 00:23:31,000
- and it has these pound things, right?
+00:19:36,880 --> 00:19:38,000
+function in that stack frame.
 
 365
-00:23:31,000 --> 00:23:38,000
- These like pound if def, pound define, pound else, pound end if, and pound include.
+00:19:38,000 --> 00:19:41,000
+We're not making extra
+copies of the function.
 
 366
-00:23:38,000 --> 00:23:40,000
- That's even a preprocessor.
+00:19:41,000 --> 00:19:45,000
+We are just creating
+a new stack frame.
 
 367
-00:23:40,000 --> 00:23:44,000
- So, what the preprocessor is is not a compiler at all.
+00:19:45,000 --> 00:19:49,940
+That's what the essence of recursion
+is, is the fact that you have a
 
 368
-00:23:44,000 --> 00:23:47,000
- It is a source code to source code translator.
+00:19:49,940 --> 00:19:52,000
+stack and each call
+makes a stack frame.
 
 369
-00:23:47,000 --> 00:23:50,000
- It expands the include files and then it makes changes.
+00:19:52,000 --> 00:19:56,000
+And if you recursively call again,
+you just make another stack frame.
 
 370
-00:23:50,000 --> 00:23:54,000
- So, in the top example where you see pound include stdio.h,
+00:19:56,000 --> 00:20:01,610
+And so it's almost easier in my mind
+to think through how stack frames
 
 371
-00:23:54,000 --> 00:23:59,000
- you can actually run GCC minus capital E and says just run the preprocessor
+00:20:01,610 --> 00:20:05,000
+work than it is to think through
+how recursive code works.
 
 372
-00:23:59,000 --> 00:24:00,000
- and shows me what comes out.
+00:20:05,000 --> 00:20:09,000
+Now I want to talk a little
+bit about the C preprocessor.
 
 373
-00:24:00,000 --> 00:24:04,000
- You take, you know, 10, 12 lines of code on the left
+00:20:09,000 --> 00:20:11,000
+It's the last thing in this chapter.
 
 374
-00:24:04,000 --> 00:24:07,000
- and it puts out hundreds and hundreds of lines of code on the right.
+00:20:11,000 --> 00:20:14,000
+And it's in some ways orthogonal
+to functions and program structure.
 
 375
-00:24:07,000 --> 00:24:09,000
- I'm only showing you a subset of it.
+00:20:14,000 --> 00:20:17,000
+I mean, it is part
+of program structure.
 
 376
-00:24:09,000 --> 00:24:14,000
- But the biggest part is the fact that include stdio.h is literally expanded.
+00:20:17,000 --> 00:20:22,470
+And so I've talked a lot about
+how wonderfully the C compiler and
 
 377
-00:24:14,000 --> 00:24:18,000
- And then that is C code without the pound include, okay?
+00:20:22,470 --> 00:20:27,941
+eventually Unix solve so many
+problems of software source code
 
 378
-00:24:18,000 --> 00:24:20,000
- So, that's the preprocessor.
+00:20:27,941 --> 00:20:29,000
+portability.
 
 379
-00:24:20,000 --> 00:24:25,000
- But then another example here is I'm creating this use_long.
+00:20:29,000 --> 00:20:35,290
+And things like endianness and character
+arrays and masking and shifting
 
 380
-00:24:25,000 --> 00:24:26,000
- This is not really a variable.
+00:20:35,290 --> 00:20:38,000
+not being necessary,
+those were awesome.
 
 381
-00:24:26,000 --> 00:24:28,000
- This is a compile time variable.
+00:20:38,000 --> 00:20:43,000
+But the problem was is that C has
+always operated in an environment.
 
 382
-00:24:28,000 --> 00:24:32,000
- So, I'm going to create a new string called int_32.
+00:20:43,000 --> 00:20:49,000
+The language has changed. In the
+early days, it wasn't standardized.
 
 383
-00:24:32,000 --> 00:24:38,000
- And if use_long has been defined, I'm going to make int 32 be a long.
+00:20:49,000 --> 00:20:51,000
+By '84, it got standardized.
 
 384
-00:24:38,000 --> 00:24:41,000
- Else, I'm going to make int_32 be an int.
+00:20:51,000 --> 00:20:53,000
+ANSI C came out.
 
 385
-00:24:41,000 --> 00:24:44,000
- And again, this could be a thing where I'm compiling for different architectures
+00:20:53,000 --> 00:20:56,000
+A lot of people used it
+outside its original creation.
 
 386
-00:24:44,000 --> 00:24:49,000
- and I want this variable IP address to be a 32-bit integer.
+00:20:56,000 --> 00:21:00,000
+And so a lot of things got fixed
+in the first decade of C's use.
 
 387
-00:24:49,000 --> 00:24:53,000
- And I need it to work on different operating systems.
+00:21:00,000 --> 00:21:02,000
+The language evolved a lot.
 
 388
-00:24:53,000 --> 00:24:58,000
- So, in this case, because use_long is not defined,
+00:21:02,000 --> 00:21:04,000
+The language kept evolving.
 
 389
-00:24:58,000 --> 00:25:02,000
- int 32 as a string substitution, like a macro string substitution
+00:21:04,000 --> 00:21:07,260
+And a lot of the things that would
+make it evolve are things like
 
 390
-00:25:02,000 --> 00:25:07,000
- before the compiler even does anything, turns int 32 into int.
+00:21:07,260 --> 00:21:11,000
+integers went from 32 bits in
+some situations to 64 bits.
 
 391
-00:25:07,000 --> 00:25:11,000
- And so, that's what the five lines of pound if def and all that stuff do
+00:21:11,000 --> 00:21:14,000
+And then you have to say,
+well, what is a long?
 
 392
-00:25:11,000 --> 00:25:17,000
- is it says change this int 32 string in my source code into int.
+00:21:14,000 --> 00:21:16,000
+Is long 64 or long 32?
 
 393
-00:25:17,000 --> 00:25:20,000
- So, what we see on the right is really C code.
+00:21:16,000 --> 00:21:20,940
+Because it started with int being
+16 bits and long being 32 and then
 
 394
-00:25:20,000 --> 00:25:25,000
- What we see on the left is kind of C preprocessor plus C code.
+00:21:20,940 --> 00:21:22,000
+long was 64.
 
 395
-00:25:25,000 --> 00:25:30,000
- And so, the preprocessor transforms source code to source code.
+00:21:22,000 --> 00:21:25,000
+Well, for a while,
+then ints were 32 and longs were 32.
 
 396
-00:25:30,000 --> 00:25:33,000
- So, I was looking around at some old code that I happened to have grabbed
+00:21:25,000 --> 00:21:28,000
+And then ints were
+32 and longs were 64.
 
 397
-00:25:33,000 --> 00:25:41,000
- and put into GitHub, which was some code from 1994 from xMosaic 1.2.
+00:21:28,000 --> 00:21:30,000
+And what would happen
+if ints were 64?
 
 398
-00:25:41,000 --> 00:25:44,000
- And for those of you who took my internet history, technology, and security,
+00:21:30,000 --> 00:21:34,000
+And it had to do with computer
+architecture, 64 bits, right?
 
 399
-00:25:44,000 --> 00:25:50,000
- you know that xMosaic was the first web browser that was portable
+00:21:34,000 --> 00:21:40,410
+And so sometimes you would have a
+bit of code and you knew you wanted a
 
 400
-00:25:50,000 --> 00:25:52,000
- across multiple operating systems.
+00:21:40,410 --> 00:21:44,110
+32-bit thing and you weren't sure
+if an int or a long or a short was
 
 401
-00:25:52,000 --> 00:25:57,000
- And eventually, mosaic ended up on Unix systems with xWindows.
+00:21:44,110 --> 00:21:45,000
+going to give you 32.
 
 402
-00:25:57,000 --> 00:25:58,000
- That's why it's called xMosaic.
+00:21:45,000 --> 00:21:48,000
+And so you had to say, you know,
+I really need different source code.
 
 403
-00:25:58,000 --> 00:26:00,000
- And it went to the Mac and went to the PC.
+00:21:48,000 --> 00:21:52,000
+Like if I'm working on a PDP-11,
+I got one thing.
 
 404
-00:26:00,000 --> 00:26:04,000
- And so, it was really many Unixes, Mac, and PC.
+00:21:52,000 --> 00:21:55,680
+And if I'm working on an Interdata
+732, I want another thing because
 
 405
-00:26:04,000 --> 00:26:07,000
- And what we're seeing here on the right-hand side is actual source code
+00:21:55,680 --> 00:21:58,000
+really I want a 32-bit integer.
 
 406
-00:26:07,000 --> 00:26:11,000
- from that, which was written in like 1993, 1994.
+00:21:58,000 --> 00:22:00,680
+And now there's actually int 32 in
+some of these things because you do
 
 407
-00:26:11,000 --> 00:26:16,000
- And what you see is a bunch of if-defs, and if-and-defs, and some comments,
+00:22:00,680 --> 00:22:03,000
+need to know sometimes
+you're using 32-bit integer.
 
 408
-00:26:16,000 --> 00:26:19,000
- and like there's an if-defs, Solaris 9 broken.
+00:22:03,000 --> 00:22:05,000
+Then libraries changed.
 
 409
-00:26:19,000 --> 00:26:23,000
- And it has to do with like where do we find the error messages on this
+00:22:05,000 --> 00:22:08,940
+There's calling sequences that changed
+because, again, as computers got
 
 410
-00:26:23,000 --> 00:26:26,000
- across all these weird operating systems?
+00:22:08,940 --> 00:22:12,000
+bigger and bigger and memory got
+bigger and disk drives got bigger,
 
 411
-00:26:26,000 --> 00:26:30,000
- Because the way they put error messages, sometimes they would use extern,
+00:22:12,000 --> 00:22:15,760
+you would be in a certain version
+of an operating system and the calls
 
 412
-00:26:30,000 --> 00:26:33,000
- which are global variables defined inside the runtime,
+00:22:15,760 --> 00:22:19,000
+to reading files might
+be slightly different.
 
 413
-00:26:33,000 --> 00:26:35,000
- and we would just look at those variables.
+00:22:19,000 --> 00:22:22,000
+And so it's not really that
+the source code was portable.
 
 414
-00:26:35,000 --> 00:26:38,000
- We would make a function call, and it would write into these global variables.
+00:22:22,000 --> 00:22:27,000
+It's the calling sequences to
+libraries started to change.
 
 415
-00:26:38,000 --> 00:26:40,000
- But then that global variable might be different.
+00:22:27,000 --> 00:22:31,763
+Hardware evolved. Operating systems
+evolved. C started running on
 
 416
-00:26:40,000 --> 00:26:47,000
- So this is actually from some code that was HTTP and C.
+00:22:31,763 --> 00:22:34,000
+non-UNIX because C
+originally started on UNIX,
 
 417
-00:26:47,000 --> 00:26:49,000
- That was some early network connections.
+00:22:34,000 --> 00:22:36,960
+but then it quickly went to other
+operating systems because it was such
 
 418
-00:26:49,000 --> 00:26:54,000
- Now these days, you know, we just do this stuff in like the pound import requests in Python.
+00:22:36,960 --> 00:22:38,000
+a powerful concept.
 
 419
-00:26:54,000 --> 00:27:00,000
- But in those days, the C libraries for network connections were really different,
+00:22:38,000 --> 00:22:41,590
+But sometimes in these other operating
+systems, just things were kind
 
 420
-00:27:00,000 --> 00:27:02,000
- meaning that they were just, you know, here comes the network.
+00:22:41,590 --> 00:22:44,000
+of different because they
+weren't working on UNIX.
 
 421
-00:27:02,000 --> 00:27:08,000
- Here's this language C. It's been around by, you know, '89, '90, '91.
+00:22:44,000 --> 00:22:49,000
+And so the preprocessor really
+was an effective way to patch your
 
 422
-00:27:08,000 --> 00:27:12,000
- The network was there, and so we were building libraries,
+00:22:49,000 --> 00:22:51,000
+source code so that you could say,
 
 423
-00:27:12,000 --> 00:27:16,000
- but then how each library worked in each operating system was a little wonky.
+00:22:51,000 --> 00:22:55,230
+look, I wrote this source code 10
+years ago and it worked on a PDP-11
 
 424
-00:27:16,000 --> 00:27:22,000
- And so they had to write different C code to compensate for the different operating systems
+00:22:55,230 --> 00:22:59,000
+and now I'm going to run this
+on an IBM 360 architecture.
 
 425
-00:27:22,000 --> 00:27:27,000
- that this C program, a web browser, would be running on.
+00:22:59,000 --> 00:23:02,000
+And I don't want to change that.
 
 426
-00:27:27,000 --> 00:27:34,000
- And so all these if-defs mean that one source code with a few predefined constants,
+00:23:02,000 --> 00:23:06,020
+There's a few changes I need to make
+that have nothing to do with sort
 
 427
-00:27:34,000 --> 00:27:39,000
- compile time constants, could then work on a wide range of operating systems.
+00:23:06,020 --> 00:23:08,000
+of what a for loop looks like,
 
 428
-00:27:39,000 --> 00:27:46,000
- And so, yes, the C language itself is portable, but we also want to be portable over time.
+00:23:08,000 --> 00:23:11,200
+but it has to do with like what
+library I'm calling or what the return
 
 429
-00:27:46,000 --> 00:27:51,000
- And so sometimes libraries change, operating systems change,
+00:23:11,200 --> 00:23:13,000
+type for that library might be.
 
 430
-00:27:51,000 --> 00:27:54,000
- and we want to be able to compensate for that.
+00:23:13,000 --> 00:23:18,000
+So the preprocessor allowed us to
+put variations in the source code.
 
 431
-00:27:54,000 --> 00:27:59,000
- And so this is an important part of C. These days it's less important
+00:23:18,000 --> 00:23:23,160
+And the preprocessor, it really feels
+weird because its syntax is very
 
 432
-00:27:59,000 --> 00:28:03,000
- because a lot of the libraries have stabilized, and they don't change quite so much.
+00:23:23,160 --> 00:23:24,000
+different
 
 433
-00:28:03,000 --> 00:28:07,000
- And so this code here would probably just be a bit of socket code,
+00:23:24,000 --> 00:23:28,410
+because the preprocessor is kind
+of a line oriented processor and it
 
 434
-00:28:07,000 --> 00:28:10,000
- and the errors would come back the same way no matter what version.
+00:23:28,410 --> 00:23:31,000
+has these pound things, right?
 
 435
-00:28:10,000 --> 00:28:16,000
- Like, VMS is an operating system that doesn't exist anymore.
+00:23:31,000 --> 00:23:36,330
+These like pound if def, pound
+define, pound else, pound end if, and
 
 436
-00:28:16,000 --> 00:28:20,000
- ThinkC doesn't exist anymore. Next doesn't exist anymore.
+00:23:36,330 --> 00:23:38,000
+pound include.
 
 437
-00:28:20,000 --> 00:28:25,000
- Solaris doesn't exist anymore. So these are all operating systems that don't even exist anymore.
+00:23:38,000 --> 00:23:40,000
+That's even a preprocessor.
 
 438
-00:28:25,000 --> 00:28:28,000
- But this code was portable across all those things.
+00:23:40,000 --> 00:23:44,150
+So what the preprocessor is is not
+a compiler at all. It is a source
 
 439
-00:28:28,000 --> 00:28:31,000
- And actually I compiled all this, and you can kind of take a look at it.
+00:23:44,150 --> 00:23:47,000
+code to source code translator.
 
 440
-00:28:31,000 --> 00:28:37,000
- I made a video where I resurrected this code, it's got to be eight or nine years ago,
+00:23:47,000 --> 00:23:50,000
+It expands the include files
+and then it makes changes.
 
 441
-00:28:37,000 --> 00:28:41,000
- on a Macintosh, which is evolved from Next.
+00:23:50,000 --> 00:23:54,940
+So in the top example where you
+see pound include stdio.h, you can
 
 442
-00:28:41,000 --> 00:28:45,000
- I don't know if I could get it to work again, but back then I got it to work on a Macintosh,
+00:23:54,940 --> 00:23:57,000
+actually run GCC minus capital E
 
 443
-00:28:45,000 --> 00:28:48,000
- and I said, defined it as Next.
+00:23:57,000 --> 00:24:00,000
+and says just run the preprocessor
+and shows me what comes out.
 
 444
-00:28:48,000 --> 00:28:53,000
- And so I compiled the C code, and there is an X Windows on Macintosh,
+00:24:00,000 --> 00:24:05,000
+You take, you know, 10, 12 lines
+of code on the left and it puts out
 
 445
-00:28:53,000 --> 00:28:56,000
- so I got the X Windows library, got all this stuff working, and I told it,
+00:24:05,000 --> 00:24:07,000
+hundreds and hundreds of
+lines of code on the right.
 
 446
-00:28:56,000 --> 00:29:01,000
- you're a Next, and I recompiled the C code, and eventually something came up.
+00:24:07,000 --> 00:24:09,000
+I'm only showing you a subset of it.
 
 447
-00:29:01,000 --> 00:29:06,000
- And I made a video about it, because I knew that it would be very difficult
+00:24:09,000 --> 00:24:13,940
+But the biggest part is the fact
+that include stdio.h is literally
 
 448
-00:29:06,000 --> 00:29:09,000
- to keep this thing working over time.
+00:24:13,940 --> 00:24:18,000
+expanded. And then that is C code
+without the pound include, okay?
 
 449
-00:29:09,000 --> 00:29:16,000
- But to go from 1994 to 2014, and recompile something 20 years later,
+00:24:18,000 --> 00:24:20,000
+So that's the preprocessor.
 
 450
-00:29:16,000 --> 00:29:20,000
- that's still pretty impressive, that Next code would still work.
+00:24:20,000 --> 00:24:24,000
+But then another example here
+is I'm creating this use_long.
 
 451
-00:29:20,000 --> 00:29:25,000
- Things like the VMS code, there's no VMS computers that I know of,
+00:24:24,000 --> 00:24:28,000
+This is not really a variable.
+This is a compile time variable.
 
 452
-00:29:25,000 --> 00:29:27,000
- these days.
+00:24:28,000 --> 00:24:32,000
+So I'm going to create a
+new string called int_32.
 
 453
-00:29:27,000 --> 00:29:39,000
- So it just shows that the idea of portability, some of it is simple and elegant,
+00:24:32,000 --> 00:24:37,000
+And if use_long has been defined,
+I'm going to make int_32 be a long.
 
 454
-00:29:39,000 --> 00:29:44,000
- and was laid down in 1978, but then there are things outside the programming language
+00:24:37,000 --> 00:24:40,000
+Else, I'm going to
+make int_32 be an int.
 
 455
-00:29:44,000 --> 00:29:48,000
- that were evolving, and still are evolving to this day.
+00:24:40,000 --> 00:24:43,150
+And again, this could be a thing
+where I'm compiling for different
 
 456
-00:29:48,000 --> 00:29:52,000
- And if you are doing C coding today, or C++ coding today,
+00:24:43,150 --> 00:24:44,000
+architectures.
 
 457
-00:29:52,000 --> 00:29:55,000
- you may be using things that start with pound sign,
+00:24:44,000 --> 00:24:49,000
+And I want this variable IP
+address to be a 32-bit integer.
 
 458
-00:29:55,000 --> 00:30:00,000
- which are compiler directives rather than C code.
+00:24:49,000 --> 00:24:53,000
+And I need it to work on
+different operating systems.
 
 459
-00:30:00,000 --> 00:30:07,000
- So, with that, dive into Chapter 4 and learn about functions.
+00:24:53,000 --> 00:24:59,410
+So in this case, because use_long
+is not defined, int_32 as a string
 
+460
+00:24:59,410 --> 00:25:00,000
+substitution,
+
+461
+00:25:00,000 --> 00:25:04,000
+like a macro string substitution
+before the compiler even does anything,
+
+462
+00:25:04,000 --> 00:25:06,000
+turns int_32 into int.
+
+463
+00:25:06,000 --> 00:25:11,000
+And so that's what the five lines of
+pound if def and all that stuff do,
+
+464
+00:25:11,000 --> 00:25:17,000
+is it says change this int_32
+string in my source code into int.
+
+465
+00:25:17,000 --> 00:25:20,000
+And so what we see on the
+right is really C code.
+
+466
+00:25:20,000 --> 00:25:25,000
+What we see on the left is kind
+of preprocessor plus C code.
+
+467
+00:25:25,000 --> 00:25:30,000
+And so the preprocessor transforms
+source code to source code.
+
+468
+00:25:30,000 --> 00:25:34,070
+So I was looking around at some
+old code that I happened to have
+
+469
+00:25:34,070 --> 00:25:36,000
+grabbed and put into GitHub,
+
+470
+00:25:36,000 --> 00:25:41,000
+which was some code from 1994,
+from xMosaic 1.2.
+
+471
+00:25:41,000 --> 00:25:43,680
+And for those of you who took my
+internet history, technology, and
+
+472
+00:25:43,680 --> 00:25:44,000
+security,
+
+473
+00:25:44,000 --> 00:25:50,290
+you know that xMosaic was the
+first web browser that was portable
+
+474
+00:25:50,290 --> 00:25:52,000
+across multiple operating systems.
+
+475
+00:25:52,000 --> 00:25:57,000
+And eventually, Mosaic ended up
+on UNIX systems with xWindows.
+
+476
+00:25:57,000 --> 00:26:00,000
+It's called xMosaic, and it went
+to the Mac and went to the PC.
+
+477
+00:26:00,000 --> 00:26:04,000
+And so it was really many UNIXes,
+Mac, and PC.
+
+478
+00:26:04,000 --> 00:26:07,000
+And what we're seeing here on the
+right-hand side is actual source code
+
+479
+00:26:07,000 --> 00:26:08,000
+from that,
+
+480
+00:26:08,000 --> 00:26:11,000
+which was written
+in like 1993, 1994.
+
+481
+00:26:11,000 --> 00:26:15,940
+And what you see is a bunch of if
+defs, and if and defs, and some
+
+482
+00:26:15,940 --> 00:26:20,000
+comments, and there's an
+if def Solaris 9 broken.
+
+483
+00:26:20,000 --> 00:26:23,670
+And it has to do with where do we
+find the error messages across all
+
+484
+00:26:23,670 --> 00:26:26,000
+these weird operating systems?
+
+485
+00:26:26,000 --> 00:26:29,530
+Because the way they put error
+messages, sometimes they would use
+
+486
+00:26:29,530 --> 00:26:33,000
+extern, which are global variables
+defined inside the runtime.
+
+487
+00:26:33,000 --> 00:26:35,000
+And we would just look
+at those variables.
+
+488
+00:26:35,000 --> 00:26:38,100
+We would make a function call,
+and it would write into these global
+
+489
+00:26:38,100 --> 00:26:41,000
+variables. But then that global
+variable might be different.
+
+490
+00:26:41,000 --> 00:26:48,000
+So this is actually from some
+code that was HTTP and C.
+
+491
+00:26:48,000 --> 00:26:50,000
+That was some early
+network connections.
+
+492
+00:26:50,000 --> 00:26:53,170
+Now these days, you know, we just
+do this stuff in like the pound
+
+493
+00:26:53,170 --> 00:26:55,000
+import requests in Python.
+
+494
+00:26:55,000 --> 00:26:59,940
+But in those days, the C libraries
+for network connections were really
+
+495
+00:26:59,940 --> 00:27:00,000
+different,
+
+496
+00:27:00,000 --> 00:27:03,000
+meaning that they were just,
+you know, here comes the network.
+
+497
+00:27:03,000 --> 00:27:08,000
+Here's this language C. It's been
+around by, you know, 89, 90, 91.
+
+498
+00:27:08,000 --> 00:27:12,000
+The network was there,
+and so we were building libraries.
+
+499
+00:27:12,000 --> 00:27:15,480
+But then how each library worked in
+each operating system was a little
+
+500
+00:27:15,480 --> 00:27:21,180
+wonky. And so they had to write
+different C code to compensate for the
+
+501
+00:27:21,180 --> 00:27:22,000
+different operating systems
+
+502
+00:27:22,000 --> 00:27:27,000
+that this C program,
+a web browser, would be running on.
+
+503
+00:27:27,000 --> 00:27:32,310
+And so all these if-defs mean that
+one source code with a few predefined
+
+504
+00:27:32,310 --> 00:27:34,000
+constants,
+
+505
+00:27:34,000 --> 00:27:38,230
+compile time constants, could then
+work on a wide range of operating
+
+506
+00:27:38,230 --> 00:27:39,000
+systems.
+
+507
+00:27:39,000 --> 00:27:44,390
+And so, yes, the C language itself
+is portable, but we also want to be
+
+508
+00:27:44,390 --> 00:27:46,000
+portable over time.
+
+509
+00:27:46,000 --> 00:27:51,000
+And so sometimes libraries change,
+operating systems change,
+
+510
+00:27:51,000 --> 00:27:54,000
+and we want to be able
+to compensate for that.
+
+511
+00:27:54,000 --> 00:27:59,000
+And so this is an important part of
+C. These days it's less important
+
+512
+00:27:59,000 --> 00:28:02,260
+because a lot of the libraries have
+stabilized and they don't change
+
+513
+00:28:02,260 --> 00:28:03,000
+quite so much.
+
+514
+00:28:03,000 --> 00:28:07,000
+And so this code here would probably
+just be a bit of socket code,
+
+515
+00:28:07,000 --> 00:28:10,000
+and the errors would come back the
+same way no matter what version.
+
+516
+00:28:10,000 --> 00:28:16,000
+Like VMS is an operating system
+that doesn't exist anymore.
+
+517
+00:28:16,000 --> 00:28:20,000
+ThinkC doesn't exist anymore.
+Next doesn't exist anymore.
+
+518
+00:28:20,000 --> 00:28:23,280
+Solaris doesn't exist anymore. So
+these are all operating systems that
+
+519
+00:28:23,280 --> 00:28:25,000
+don't even exist anymore.
+
+520
+00:28:25,000 --> 00:28:28,000
+But this code was portable
+across all those things.
+
+521
+00:28:28,000 --> 00:28:31,000
+And actually I compiled all this and
+you can kind of take a look at it.
+
+522
+00:28:31,000 --> 00:28:36,180
+I made a video where I resurrected
+this code, it's got to be eight or
+
+523
+00:28:36,180 --> 00:28:41,000
+nine years ago, on a Macintosh,
+which is evolved from Next.
+
+524
+00:28:41,000 --> 00:28:43,880
+I don't know if I could get it to
+work again, but back then I got it to
+
+525
+00:28:43,880 --> 00:28:45,000
+work on a Macintosh,
+
+526
+00:28:45,000 --> 00:28:50,000
+and I said, defined it as Next.
+And so I compiled the C code,
+
+527
+00:28:50,000 --> 00:28:54,160
+and there is an X Windows on Macintosh,
+so I got the X Windows library,
+
+528
+00:28:54,160 --> 00:28:56,000
+got all this stuff working,
+
+529
+00:28:56,000 --> 00:28:59,330
+and I told it, you're a Next, and
+then I recompiled the C code, and
+
+530
+00:28:59,330 --> 00:29:01,000
+eventually something came up.
+
+531
+00:29:01,000 --> 00:29:05,940
+And I made a video about it,
+because I knew that it would be very
+
+532
+00:29:05,940 --> 00:29:09,000
+difficult to keep this
+thing working over time.
+
+533
+00:29:09,000 --> 00:29:17,000
+But to go from 1994 to 2014 and
+recompile something 20 years later,
+
+534
+00:29:17,000 --> 00:29:20,000
+that's still pretty impressive that
+that Next code would still work.
+
+535
+00:29:20,000 --> 00:29:25,700
+Things like the VM code, VMS code,
+there's no VMS computers that I know
+
+536
+00:29:25,700 --> 00:29:27,000
+of these days.
+
+537
+00:29:27,000 --> 00:29:37,090
+So, it just shows that the idea of
+portability, some of it is simple
+
+538
+00:29:37,090 --> 00:29:42,000
+and elegant,
+and was laid down in 1978,
+
+539
+00:29:42,000 --> 00:29:45,480
+but then there are things outside
+the programming language that were
+
+540
+00:29:45,480 --> 00:29:48,000
+evolving, and still are
+evolving to this day.
+
+541
+00:29:48,000 --> 00:29:52,940
+And if you are doing C coding today,
+or C++ coding today, you may be
+
+542
+00:29:52,940 --> 00:29:55,000
+using things that
+start with PoundSign,
+
+543
+00:29:55,000 --> 00:30:00,000
+which are compiler directives,
+rather than C code.
+
+544
+00:30:00,000 --> 00:30:07,000
+So, with that, dive into Chapter
+4 and learn about functions.

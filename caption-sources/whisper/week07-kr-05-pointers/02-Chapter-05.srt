@@ -1,0 +1,7088 @@
+1
+00:00:00,000 --> 00:00:04,440
+Welcome to C Programming for Everybody.
+My name is Charles Severance
+
+2
+00:00:04,440 --> 00:00:05,720
+and this is my
+
+3
+00:00:05,720 --> 00:00:09,880
+reading of the 1978 C Programming
+book written by Brian Kernighan and
+
+4
+00:00:09,880 --> 00:00:10,160
+Dennis
+
+5
+00:00:10,160 --> 00:00:14,520
+Ritchie. At times I add my own
+interpretation of the material from a
+
+6
+00:00:14,520 --> 00:00:21,360
+historical perspective. Chapter 5
+- Pointers and Arrays. Before we
+
+7
+00:00:21,360 --> 00:00:22,480
+start chapter 5, a
+
+8
+00:00:22,480 --> 00:00:26,660
+quick note from your narrator.
+From time to time I have been adding
+
+9
+00:00:26,660 --> 00:00:27,120
+some of my
+
+10
+00:00:27,120 --> 00:00:31,080
+interpretation to this book, but
+I won't be adding anything to this
+
+11
+00:00:31,080 --> 00:00:32,000
+chapter. I
+
+12
+00:00:32,000 --> 00:00:38,360
+think that sections 5.1 through 5.6
+contain some of the most elegantly
+
+13
+00:00:38,360 --> 00:00:43,220
+written text in the book. Concepts
+are clearly stated and the example
+
+14
+00:00:43,220 --> 00:00:43,720
+code is
+
+15
+00:00:43,720 --> 00:00:48,800
+short, direct, and easy to understand.
+Pointers are the essential
+
+16
+00:00:48,800 --> 00:00:49,720
+difference
+
+17
+00:00:49,720 --> 00:00:54,600
+between C and any other modern
+programming language, so pay close
+
+18
+00:00:54,600 --> 00:00:58,400
+attention to this chapter and make
+sure that you understand it before
+
+19
+00:00:58,400 --> 00:00:59,360
+continuing.
+
+20
+00:00:59,360 --> 00:01:05,450
+This chapter is as strong now as it
+was in 1978 and so without further
+
+21
+00:01:05,450 --> 00:01:06,240
+ado we
+
+22
+00:01:06,240 --> 00:01:10,760
+read and listen as Kernighan and
+Ritchie teach us about pointers and
+
+23
+00:01:10,760 --> 00:01:12,960
+arrays. A
+
+24
+00:01:12,960 --> 00:01:17,684
+pointer is a variable that contains
+the address of another variable.
+
+25
+00:01:17,684 --> 00:01:18,240
+Pointers
+
+26
+00:01:18,240 --> 00:01:18,480
+are
+
+27
+00:01:18,480 --> 00:01:23,400
+very much used in C, partly because
+they are sometimes the only way to
+
+28
+00:01:23,400 --> 00:01:23,960
+express a
+
+29
+00:01:23,960 --> 00:01:28,450
+computation, partly because they
+usually lead to more compact and
+
+30
+00:01:28,450 --> 00:01:29,360
+efficient code
+
+31
+00:01:29,360 --> 00:01:34,800
+than can be obtained in other ways.
+Pointers have been lumped with a
+
+32
+00:01:34,800 --> 00:01:35,200
+go-to
+
+33
+00:01:35,200 --> 00:01:38,830
+statement as a marvelous way to
+create impossible to understand
+
+34
+00:01:38,830 --> 00:01:40,480
+programs. This
+
+35
+00:01:40,480 --> 00:01:45,000
+is certainly true when they are used
+carelessly and it is easy to create
+
+36
+00:01:45,000 --> 00:01:49,560
+pointers that point somewhere
+unexpected. With discipline, however,
+
+37
+00:01:49,560 --> 00:01:50,640
+pointers can
+
+38
+00:01:50,640 --> 00:01:57,080
+also be used to achieve clarity and
+simplicity. This is the aspect that
+
+39
+00:01:57,080 --> 00:02:05,760
+we will try to illustrate. Section
+5.1, Pointers and Addresses. Since a
+
+40
+00:02:05,760 --> 00:02:06,160
+pointer
+
+41
+00:02:06,160 --> 00:02:11,170
+contains the address of an object,
+it is possible to access the object
+
+42
+00:02:11,170 --> 00:02:11,960
+indirectly
+
+43
+00:02:11,960 --> 00:02:17,620
+through the pointer. Suppose that X
+is a variable, say int, and that PX
+
+44
+00:02:17,620 --> 00:02:25,120
+is a pointer created in some as yet
+unspecified way. The unary operator
+
+45
+00:02:25,120 --> 00:02:30,720
+ampersand gives the address of an
+object, so the statement PX equals
+
+46
+00:02:30,720 --> 00:02:31,680
+ampersand X
+
+47
+00:02:31,680 --> 00:02:38,640
+semicolon assigns the address of X
+to the variable PX. PX is now said
+
+48
+00:02:38,640 --> 00:02:39,280
+to point
+
+49
+00:02:39,280 --> 00:02:45,080
+to X. The ampersand operator can be
+applied only to variables and array
+
+50
+00:02:45,080 --> 00:02:50,480
+elements. Constructs like ampersand
+open paren X plus one close paren
+
+51
+00:02:50,480 --> 00:02:50,720
+and
+
+52
+00:02:50,720 --> 00:02:56,680
+ampersand three are illegal. It is
+also illegal to take the address of a
+
+53
+00:02:56,680 --> 00:03:03,120
+register variable. The unary operator
+asterisk treats its operand as
+
+54
+00:03:03,120 --> 00:03:07,520
+the address of the ultimate target
+and accesses that address to fetch
+
+55
+00:03:07,520 --> 00:03:07,800
+the
+
+56
+00:03:07,800 --> 00:03:17,840
+contents. Thus, if Y is also an int,
+Y equals star PX semicolon assigns
+
+57
+00:03:17,840 --> 00:03:18,280
+to Y
+
+58
+00:03:18,280 --> 00:03:24,943
+the contents of whatever PX points
+to. So the sequence PX equals
+
+59
+00:03:24,943 --> 00:03:25,880
+ampersand
+
+60
+00:03:25,880 --> 00:03:32,800
+X semicolon, Y equals star PX semicolon,
+assigns the same value to Y as
+
+61
+00:03:32,800 --> 00:03:38,880
+does Y equals X. It is also necessary
+to declare the variables that
+
+62
+00:03:38,880 --> 00:03:40,080
+participate
+
+63
+00:03:40,080 --> 00:03:47,960
+in all of this. Int X comma Y
+semicolon int star PX semicolon. The
+
+64
+00:03:47,960 --> 00:03:48,600
+declaration of
+
+65
+00:03:48,600 --> 00:03:53,370
+X and Y is what we have seen all
+along. The declaration of the pointer
+
+66
+00:03:53,370 --> 00:03:54,240
+PX is new.
+
+67
+00:03:54,240 --> 00:04:01,120
+Int star PX semicolon is intended
+as a mnemonic. It says that the
+
+68
+00:04:01,120 --> 00:04:01,840
+combination
+
+69
+00:04:01,840 --> 00:04:09,600
+star PX is an int. That is, if PX
+occurs in the context star PX it is
+
+70
+00:04:09,600 --> 00:04:10,200
+equivalent
+
+71
+00:04:10,200 --> 00:04:15,840
+to a variable type int. In effect,
+the syntax of the declaration for a
+
+72
+00:04:15,840 --> 00:04:20,400
+variable mimics the syntax of
+expressions in which the variable might
+
+73
+00:04:20,400 --> 00:04:25,320
+appear. This reasoning is useful
+in all cases involving complicated
+
+74
+00:04:25,320 --> 00:04:26,240
+declarations.
+
+75
+00:04:26,240 --> 00:04:31,720
+For example, double A to F open
+parenthesis close parenthesis comma
+
+76
+00:04:31,720 --> 00:04:32,920
+star DP
+
+77
+00:04:32,920 --> 00:04:38,000
+semicolon says that in a particular
+expression A to F open parenthesis
+
+78
+00:04:38,000 --> 00:04:38,160
+close
+
+79
+00:04:38,160 --> 00:04:44,340
+parenthesis and star DP have values
+of type double. You should also
+
+80
+00:04:44,340 --> 00:04:44,960
+note the
+
+81
+00:04:44,960 --> 00:04:49,350
+implication in the direction declaration
+that a pointer is constrained
+
+82
+00:04:49,350 --> 00:04:49,800
+to point
+
+83
+00:04:49,800 --> 00:04:55,400
+to a particular kind of objects.
+Pointers can occur in expressions. For
+
+84
+00:04:55,400 --> 00:04:56,000
+example,
+
+85
+00:04:56,000 --> 00:05:03,280
+if PX points to the integer X then
+star PX can occur in any context
+
+86
+00:05:03,280 --> 00:05:03,720
+where X
+
+87
+00:05:03,720 --> 00:05:14,480
+could. Y equals star PX plus one sets
+Y to one more than X. Print F open
+
+88
+00:05:14,480 --> 00:05:19,440
+parenthesis double quote percent D
+backslash N double quote comma star
+
+89
+00:05:19,440 --> 00:05:26,520
+PX close parenthesis prints the
+current value of X and D equals square
+
+90
+00:05:26,520 --> 00:05:27,840
+root open
+
+91
+00:05:27,840 --> 00:05:31,660
+parenthesis open parenthesis double
+close parenthesis star PX close
+
+92
+00:05:31,660 --> 00:05:34,000
+parenthesis produces in D
+
+93
+00:05:34,000 --> 00:05:38,840
+the square root of X which is coerced
+into a double before being passed
+
+94
+00:05:38,840 --> 00:05:46,560
+to square root. In expressions like
+Y equals star PX plus one the unary
+
+95
+00:05:46,560 --> 00:05:51,880
+operators star and ampersand
+bind more tightly than arithmetic
+
+96
+00:05:51,880 --> 00:05:53,320
+operators so this
+
+97
+00:05:53,320 --> 00:05:59,000
+expression takes whatever PX points
+at adds one and assigns it to Y. We
+
+98
+00:05:59,000 --> 00:05:59,160
+will
+
+99
+00:05:59,160 --> 00:06:05,400
+return shortly to what Y equals star
+open paren PX plus one close paren
+
+100
+00:06:05,400 --> 00:06:06,080
+might
+
+101
+00:06:06,080 --> 00:06:12,280
+mean. Pointer references can also
+occur on the left side of assignments.
+
+102
+00:06:12,280 --> 00:06:13,400
+If PX
+
+103
+00:06:13,400 --> 00:06:21,570
+points to X then star PX equals
+zero sets X to zero and star PX plus
+
+104
+00:06:21,570 --> 00:06:22,360
+equals
+
+105
+00:06:22,360 --> 00:06:29,640
+one increments it as does open paren
+star PX close paren plus plus. The
+
+106
+00:06:29,640 --> 00:06:34,440
+parentheses are necessary in this
+last example. Without them the
+
+107
+00:06:34,440 --> 00:06:35,280
+expression
+
+108
+00:06:35,280 --> 00:06:39,750
+would increment PX instead of what
+it points to because unary operators
+
+109
+00:06:39,750 --> 00:06:40,000
+like
+
+110
+00:06:40,000 --> 00:06:47,800
+star and plus plus are evaluated
+right to left. Finally since pointers
+
+111
+00:06:47,800 --> 00:06:52,830
+are variables they can be manipulated
+as other variables can. If PY is
+
+112
+00:06:52,830 --> 00:06:53,840
+another
+
+113
+00:06:53,840 --> 00:07:02,320
+pointer to int then PY equals PX
+copies the contents of PX into PY thus
+
+114
+00:07:02,320 --> 00:07:02,740
+making
+
+115
+00:07:02,740 --> 00:07:10,520
+PY point to whatever PX points to.
+Section 5.2 pointers and function
+
+116
+00:07:10,520 --> 00:07:17,960
+arguments. Since C passes arguments
+to functions by call by value there
+
+117
+00:07:17,960 --> 00:07:18,320
+is no
+
+118
+00:07:18,320 --> 00:07:22,680
+direct way for the called function
+to alter the variable in the calling
+
+119
+00:07:22,680 --> 00:07:28,360
+function. What do you do if you
+really have to change an ordinary
+
+120
+00:07:28,360 --> 00:07:29,320
+argument? For
+
+121
+00:07:29,320 --> 00:07:33,320
+example the sorting routine might
+exchange two out-of-order elements
+
+122
+00:07:33,320 --> 00:07:33,440
+with
+
+123
+00:07:33,440 --> 00:07:38,440
+a function called swap. It's not
+enough to write swap open parentheses
+
+124
+00:07:38,440 --> 00:07:39,200
+A comma B
+
+125
+00:07:39,200 --> 00:07:44,050
+close parentheses semicolon for
+the swap function is defined as and
+
+126
+00:07:44,050 --> 00:07:45,120
+this is sample
+
+127
+00:07:45,120 --> 00:07:51,634
+source code on page 91 of the
+textbook and you can see it at
+
+128
+00:07:51,634 --> 00:07:53,480
+www.cc4e.com/code
+
+129
+00:07:53,480 --> 00:07:58,070
+This is a wrong swap by the way this
+this is showing you the code that
+
+130
+00:07:58,070 --> 00:07:58,200
+you're
+
+131
+00:07:58,200 --> 00:08:05,480
+not supposed to do. Swap open paren
+X comma Y close paren int X comma Y
+
+132
+00:08:05,480 --> 00:08:13,040
+semicolon open curly brace int temp
+semicolon temp equals X X equals Y
+
+133
+00:08:13,040 --> 00:08:19,650
+semicolon Y equals temp semicolon
+close curly brace. Because of call by
+
+134
+00:08:19,650 --> 00:08:20,080
+value
+
+135
+00:08:20,080 --> 00:08:25,440
+swap can't affect the arguments A
+and B in the routine that called it.
+
+136
+00:08:25,440 --> 00:08:31,200
+Fortunately there is a way to obtain
+the desired effect. The calling
+
+137
+00:08:31,200 --> 00:08:32,000
+point program
+
+138
+00:08:32,000 --> 00:08:38,070
+passes pointers to the values to
+be changed. The call is swap open
+
+139
+00:08:38,070 --> 00:08:38,640
+parentheses
+
+140
+00:08:38,640 --> 00:08:44,200
+ampersand A comma ampersand B close
+parentheses semicolon. Since the
+
+141
+00:08:44,200 --> 00:08:48,680
+operator ampersand gives the address
+of a variable ampersand A is a
+
+142
+00:08:48,680 --> 00:08:49,640
+pointer to A.
+
+143
+00:08:49,640 --> 00:08:54,200
+In swap itself the arguments are
+declared to be pointers and the actual
+
+144
+00:08:54,200 --> 00:09:02,240
+operands are accessed through them.
+So the correct code is on page 92.
+
+145
+00:09:02,240 --> 00:09:03,200
+Swap open
+
+146
+00:09:03,200 --> 00:09:11,400
+paren PX comma PY close paren int
+star PX comma star PY semicolon open
+
+147
+00:09:11,400 --> 00:09:11,720
+curly
+
+148
+00:09:11,720 --> 00:09:20,040
+brace int temp semicolon temp equals
+star PX semicolon star PX equals
+
+149
+00:09:20,040 --> 00:09:20,920
+star PY
+
+150
+00:09:20,920 --> 00:09:31,160
+semicolon star PY equals temp
+semicolon and close curly brace. One
+
+151
+00:09:31,160 --> 00:09:31,900
+common use of
+
+152
+00:09:31,900 --> 00:09:35,240
+pointer arguments is in functions
+that must return more than a single
+
+153
+00:09:35,240 --> 00:09:36,360
+value. You
+
+154
+00:09:36,360 --> 00:09:39,880
+might say that swap actually returns
+two values the new values of its
+
+155
+00:09:39,880 --> 00:09:40,440
+arguments.
+
+156
+00:09:40,440 --> 00:09:45,820
+As an example consider a function
+get int which performs a free format
+
+157
+00:09:45,820 --> 00:09:46,240
+input
+
+158
+00:09:46,240 --> 00:09:50,240
+conversion by breaking a stream of
+characters into integer values one
+
+159
+00:09:50,240 --> 00:09:55,880
+integer per call. Get int has to
+return the value that it found or an
+
+160
+00:09:55,880 --> 00:09:59,850
+end of file signal when there is no
+more input. These values have to be
+
+161
+00:09:59,850 --> 00:10:00,640
+returned as
+
+162
+00:10:00,640 --> 00:10:05,300
+separate objects for no matter what
+value is used for EOF that could
+
+163
+00:10:05,300 --> 00:10:11,710
+also be a value of the integer. One
+solution which is based on the input
+
+164
+00:10:11,710 --> 00:10:12,080
+function
+
+165
+00:10:12,080 --> 00:10:17,480
+scanf that we will describe in chapter
+7 is to have get int return EOF
+
+166
+00:10:17,480 --> 00:10:22,840
+as its function value it finds end
+of file and any other returned value
+
+167
+00:10:22,840 --> 00:10:27,640
+signals a normal integer. The numeric
+value of the integer it found is
+
+168
+00:10:27,640 --> 00:10:28,040
+returned
+
+169
+00:10:28,040 --> 00:10:32,310
+through an argument which then must
+be a pointer to an integer. This
+
+170
+00:10:32,310 --> 00:10:33,160
+organization
+
+171
+00:10:33,160 --> 00:10:39,260
+separates the end of file status
+from the returned numeric value. The
+
+172
+00:10:39,260 --> 00:10:39,760
+following
+
+173
+00:10:39,760 --> 00:10:45,150
+loop fills an array with integers
+by calls to get int. Int comma n
+
+174
+00:10:45,150 --> 00:10:46,320
+comma array
+
+175
+00:10:46,320 --> 00:10:54,520
+open paren size closed paren semicolon.
+For n equals 0 n less than size
+
+176
+00:10:54,520 --> 00:10:55,520
+double
+
+177
+00:10:55,520 --> 00:11:00,920
+ampersand get int open paren
+ampersand v closed paren not equal EOF
+
+178
+00:11:00,920 --> 00:11:02,000
+semicolon n
+
+179
+00:11:02,000 --> 00:11:10,840
+plus plus closed parentheses array
+sub n equals v. Each call sets v to
+
+180
+00:11:10,840 --> 00:11:11,240
+the next
+
+181
+00:11:11,240 --> 00:11:16,660
+integer found in the input. Notice
+that is essential to write ampersand
+
+182
+00:11:16,660 --> 00:11:21,920
+v instead of v as the argument to
+get int. Using plain v is likely to
+
+183
+00:11:21,920 --> 00:11:22,720
+cause an
+
+184
+00:11:22,720 --> 00:11:27,000
+addressing error since get int
+believes that it's been handed a valid
+
+185
+00:11:27,000 --> 00:11:27,920
+pointer.
+
+186
+00:11:27,920 --> 00:11:33,560
+Get int is an obvious modification
+to a to I which we wrote earlier.
+
+187
+00:11:33,560 --> 00:11:34,760
+The sample
+
+188
+00:11:34,760 --> 00:11:39,880
+code is on page 93 of the textbook
+and you can see this sample code at
+
+189
+00:11:39,880 --> 00:11:50,397
+www.cc4e.com/code. Pound include
+stdio.h get int open paren pn closed
+
+190
+00:11:50,397 --> 00:11:51,160
+paren
+
+191
+00:11:51,160 --> 00:11:52,160
+int
+
+192
+00:11:52,160 --> 00:12:02,400
+star pn semicolon open curly brace
+int c comma sign while open paren
+
+193
+00:12:02,400 --> 00:12:03,280
+open paren c
+
+194
+00:12:03,280 --> 00:12:08,750
+equals get ch open paren closed paren
+closed paren double equals quote
+
+195
+00:12:08,750 --> 00:12:09,920
+space quote or
+
+196
+00:12:09,920 --> 00:12:17,520
+c double equals quote backslash n
+quote or c double equals backslash t
+
+197
+00:12:17,520 --> 00:12:19,240
+quote
+
+198
+00:12:19,240 --> 00:12:24,200
+closed paren semicolon. This loop
+we've done before and it skips the
+
+199
+00:12:24,200 --> 00:12:25,400
+white space.
+
+200
+00:12:25,400 --> 00:12:32,100
+Sign equals one semicolon if open
+paren c double equals quote plus
+
+201
+00:12:32,100 --> 00:12:33,160
+quote or c
+
+202
+00:12:33,160 --> 00:12:38,560
+double equals quote minus quote
+closed paren open curly brace sign
+
+203
+00:12:38,560 --> 00:12:39,920
+equals open
+
+204
+00:12:39,920 --> 00:12:44,710
+paren c double equals quote plus
+quote closed paren question mark one
+
+205
+00:12:44,710 --> 00:12:45,360
+colon
+
+206
+00:12:45,360 --> 00:12:53,240
+minus one semicolon. C equals get ch
+to advance the character semicolon
+
+207
+00:12:53,240 --> 00:12:54,360
+and then
+
+208
+00:12:54,360 --> 00:13:01,810
+close curly brace that those four
+lines record the sign. Now for star pn
+
+209
+00:13:01,810 --> 00:13:02,280
+equals
+
+210
+00:13:02,280 --> 00:13:06,740
+zero c greater than or equal to
+quote zero quote and c less than or
+
+211
+00:13:06,740 --> 00:13:07,400
+equal to
+
+212
+00:13:07,400 --> 00:13:13,800
+quote nine quote colon semicolon c
+equals get ch open paren closed paren
+
+213
+00:13:13,800 --> 00:13:22,880
+closed curly brace. Star pn equals
+ten times star pn plus c minus quote
+
+214
+00:13:22,880 --> 00:13:23,200
+zero
+
+215
+00:13:23,200 --> 00:13:35,200
+quote. Star pn star equals sign if
+open paren c not equal to eof closed
+
+216
+00:13:35,200 --> 00:13:35,600
+paren
+
+217
+00:13:35,600 --> 00:13:46,300
+unget ch open paren c closed paren
+semicolon return c. Throughout get
+
+218
+00:13:46,300 --> 00:13:46,480
+int
+
+219
+00:13:46,480 --> 00:13:52,750
+star pn is used as an ordinary int
+variable. We have also used get ch
+
+220
+00:13:52,750 --> 00:13:53,160
+and
+
+221
+00:13:53,160 --> 00:13:57,500
+unget ch as described in chapter
+four so the one extra character that
+
+222
+00:13:57,500 --> 00:13:58,040
+must be
+
+223
+00:13:58,040 --> 00:14:03,040
+read can be pushed back down to
+the input. Section 5.3 pointers and
+
+224
+00:14:03,040 --> 00:14:03,280
+arrays
+
+225
+00:14:03,280 --> 00:14:07,080
+and see there is a strong relationship
+between pointers and arrays
+
+226
+00:14:07,080 --> 00:14:07,760
+strong
+
+227
+00:14:07,760 --> 00:14:12,560
+enough that pointers and arrays should
+really be treated simultaneously.
+
+228
+00:14:12,560 --> 00:14:13,480
+Any
+
+229
+00:14:13,480 --> 00:14:17,920
+operation which can be achieved by
+array subscripting can also be done
+
+230
+00:14:17,920 --> 00:14:18,240
+with
+
+231
+00:14:18,240 --> 00:14:24,360
+pointers. The pointer version will
+in general be faster but at least to
+
+232
+00:14:24,360 --> 00:14:24,480
+the
+
+233
+00:14:24,480 --> 00:14:30,520
+uninitiated somewhat harder to grasp
+immediately. The declaration int a
+
+234
+00:14:30,520 --> 00:14:32,120
+sub 10
+
+235
+00:14:32,120 --> 00:14:38,440
+defines an array a of size 10 that
+is a block of 10 consecutive objects
+
+236
+00:14:38,440 --> 00:14:38,960
+named a
+
+237
+00:14:38,960 --> 00:14:46,080
+sub zero a sub one dot dot dot a
+sub nine. The notation a sub i means
+
+238
+00:14:46,080 --> 00:14:46,280
+the
+
+239
+00:14:46,280 --> 00:14:55,800
+element of the array i positions from
+the beginning. If pa is a pointer
+
+240
+00:14:55,800 --> 00:14:56,080
+to an
+
+241
+00:14:56,080 --> 00:15:06,440
+integer declared as int star pa then
+the assignment pa equals ampersand
+
+242
+00:15:06,440 --> 00:15:07,440
+a sub
+
+243
+00:15:07,440 --> 00:15:16,280
+zero sets pa to point to the zero
+element of a that is pa contains the
+
+244
+00:15:16,280 --> 00:15:24,730
+address of a sub zero. Now the
+assignment x equals star pa will copy
+
+245
+00:15:24,730 --> 00:15:25,600
+the contents
+
+246
+00:15:25,600 --> 00:15:32,960
+of a sub zero into x. If pa points
+to a particular element of array a
+
+247
+00:15:32,960 --> 00:15:34,040
+then by
+
+248
+00:15:34,040 --> 00:15:45,000
+definition pa points to the next
+element. No. If pa points to a
+
+249
+00:15:45,000 --> 00:15:46,080
+particular element
+
+250
+00:15:46,080 --> 00:15:52,120
+of an array a then by definition pa
+plus one points to the next element
+
+251
+00:15:52,120 --> 00:15:53,080
+and in
+
+252
+00:15:53,080 --> 00:16:00,350
+general pa minus i points to i
+elements before pa and pa plus i points
+
+253
+00:16:00,350 --> 00:16:09,440
+to i elements after. Thus if pa points
+to a sub zero star parenthesis pa
+
+254
+00:16:09,440 --> 00:16:10,400
+plus one
+
+255
+00:16:10,400 --> 00:16:18,400
+close parenthesis refers to the
+contents of a sub one. pa plus i is the
+
+256
+00:16:18,400 --> 00:16:19,240
+address of
+
+257
+00:16:19,240 --> 00:16:33,600
+a sub i and star open print pa plus
+i is the contents of a sub i. These
+
+258
+00:16:33,600 --> 00:16:38,361
+remarks are true regardless of the
+type of the variables in the array a.
+
+259
+00:16:38,361 --> 00:16:38,560
+The
+
+260
+00:16:38,560 --> 00:16:43,350
+definition of adding one to a
+pointer and by extension all pointer
+
+261
+00:16:43,350 --> 00:16:43,960
+arithmetic
+
+262
+00:16:43,960 --> 00:16:47,900
+is that the increment is scaled
+by the size of the storage of the
+
+263
+00:16:47,900 --> 00:16:48,720
+object that
+
+264
+00:16:48,720 --> 00:16:56,240
+is pointed to. Thus in pa plus i
+i is multiplied by the size of the
+
+265
+00:16:56,240 --> 00:16:56,640
+objects
+
+266
+00:16:56,640 --> 00:17:02,020
+that pa points to before being added
+to pa. The correspondence between
+
+267
+00:17:02,020 --> 00:17:02,960
+indexing
+
+268
+00:17:02,960 --> 00:17:08,580
+and pointer arithmetic is evidently
+very close. In fact a reference to
+
+269
+00:17:08,580 --> 00:17:09,520
+an array is
+
+270
+00:17:09,520 --> 00:17:14,000
+converted by the compiler to a
+pointer to the beginning of the array.
+
+271
+00:17:14,000 --> 00:17:15,360
+The effect
+
+272
+00:17:15,360 --> 00:17:19,900
+is that the array name is a pointer
+expression. This has quite a few
+
+273
+00:17:19,900 --> 00:17:20,400
+useful
+
+274
+00:17:20,400 --> 00:17:25,860
+implications. Since the name of an
+array is a synonym for the location
+
+275
+00:17:25,860 --> 00:17:26,340
+of the
+
+276
+00:17:26,340 --> 00:17:34,640
+zeroth element the assignment pa
+equals ampersand a sub zero can also
+
+277
+00:17:34,640 --> 00:17:35,160
+be written
+
+278
+00:17:35,160 --> 00:17:44,000
+as pa equals a. Rather more surprising
+at least at first sight is the
+
+279
+00:17:44,000 --> 00:17:44,760
+fact that a
+
+280
+00:17:44,760 --> 00:17:50,760
+reference to a sub i can also be
+written as star open print a plus i
+
+281
+00:17:50,760 --> 00:17:52,040
+closed print.
+
+282
+00:17:52,040 --> 00:17:59,420
+In evaluating a sub i c converts it
+to star open print a plus i closed
+
+283
+00:17:59,420 --> 00:18:04,720
+print immediately. The two forms are
+completely equivalent. Applying the
+
+284
+00:18:04,720 --> 00:18:05,200
+operator
+
+285
+00:18:05,200 --> 00:18:09,240
+ampersand to both parts of this
+equivalence it follows that ampersand a
+
+286
+00:18:09,240 --> 00:18:15,850
+sub i and a plus i are also identical.
+a plus i is the address of the
+
+287
+00:18:15,850 --> 00:18:16,720
+ife element
+
+288
+00:18:16,720 --> 00:18:22,320
+beyond a. As on the other side
+of this coin if pa is a pointer
+
+289
+00:18:22,320 --> 00:18:23,520
+expressions may
+
+290
+00:18:23,520 --> 00:18:30,680
+use it with a subscript. pa sub i
+is identical to star open print pa
+
+291
+00:18:30,680 --> 00:18:31,480
+plus i
+
+292
+00:18:31,480 --> 00:18:38,010
+closed print. In short any array and
+index expression can be rewritten
+
+293
+00:18:38,010 --> 00:18:38,280
+as a
+
+294
+00:18:38,280 --> 00:18:44,750
+pointer and an offset and vice versa
+even in the same statement. There
+
+295
+00:18:44,750 --> 00:18:45,320
+is one
+
+296
+00:18:45,320 --> 00:18:48,860
+difference between an array name
+and a pointer that must be kept in
+
+297
+00:18:48,860 --> 00:18:49,440
+mind. A
+
+298
+00:18:49,440 --> 00:18:57,280
+pointer is a variable so pa equals
+a and pa plus plus are sensible
+
+299
+00:18:57,280 --> 00:18:58,160
+operations
+
+300
+00:18:58,160 --> 00:19:03,680
+but an array name is a constant not
+a variable. Constructions like a
+
+301
+00:19:03,680 --> 00:19:04,480
+equals pa
+
+302
+00:19:04,480 --> 00:19:13,570
+or a plus plus or p equals ampersand
+a are illegal. When an array name
+
+303
+00:19:13,570 --> 00:19:14,080
+is passed
+
+304
+00:19:14,080 --> 00:19:18,400
+to a function what is passed is the
+location of the beginning of the
+
+305
+00:19:18,400 --> 00:19:19,060
+array.
+
+306
+00:19:19,060 --> 00:19:23,840
+Within the called function this
+argument is a variable just like any
+
+307
+00:19:23,840 --> 00:19:23,960
+other
+
+308
+00:19:23,960 --> 00:19:29,140
+variable and so an array name
+argument is truly a pointer that is a
+
+309
+00:19:29,140 --> 00:19:30,080
+variable
+
+310
+00:19:30,080 --> 00:19:35,460
+containing an address. We can use
+this fact to write a new version of
+
+311
+00:19:35,460 --> 00:19:35,900
+sterlin
+
+312
+00:19:35,900 --> 00:19:41,110
+which computes the length of the
+string. The sample code is on page 95
+
+313
+00:19:41,110 --> 00:19:41,600
+of the
+
+314
+00:19:41,600 --> 00:19:52,360
+book and you can see it in
+www.cc4e.com/code page 95 int sterlin open
+
+315
+00:19:52,360 --> 00:20:01,127
+paren s close paren char star s
+semicolon open curly brace int n
+
+316
+00:20:01,127 --> 00:20:02,360
+semicolon
+
+317
+00:20:02,360 --> 00:20:04,000
+for
+
+318
+00:20:04,000 --> 00:20:10,125
+open parentheses n equals zero
+semicolon star s not equal quote
+
+319
+00:20:10,125 --> 00:20:11,000
+backslash
+
+320
+00:20:11,000 --> 00:20:11,320
+zero
+
+321
+00:20:11,320 --> 00:20:20,370
+quote semicolon s plus plus close
+paren n plus plus return open paren n
+
+322
+00:20:20,370 --> 00:20:20,840
+close
+
+323
+00:20:20,840 --> 00:20:27,800
+paren semicolon close curly brace.
+Incrementing s is perfectly legal
+
+324
+00:20:27,800 --> 00:20:33,640
+since it's a pointer variable s plus
+plus has no effect on the character
+
+325
+00:20:33,640 --> 00:20:34,040
+string in
+
+326
+00:20:34,040 --> 00:20:38,160
+function that called sterlin but
+merely increments the sterlin's
+
+327
+00:20:38,160 --> 00:20:39,200
+private copy of
+
+328
+00:20:39,200 --> 00:20:45,920
+the address. As the formal parameters
+in a function definition char s
+
+329
+00:20:45,920 --> 00:20:46,440
+open square
+
+330
+00:20:46,440 --> 00:20:52,880
+bracket close square bracket semicolon
+and char star s semicolon are
+
+331
+00:20:52,880 --> 00:20:53,800
+exactly
+
+332
+00:20:53,800 --> 00:20:58,680
+equivalent. Which one should be
+written is determined largely by how
+
+333
+00:20:58,680 --> 00:20:59,320
+expressions
+
+334
+00:20:59,320 --> 00:21:02,890
+will be written in the function.
+When an array name is passed to a
+
+335
+00:21:02,890 --> 00:21:04,040
+function the
+
+336
+00:21:04,040 --> 00:21:07,580
+function can at its convenience
+believe that has been handed either an
+
+337
+00:21:07,580 --> 00:21:08,160
+array or
+
+338
+00:21:08,160 --> 00:21:12,560
+a pointer and manipulated accordingly.
+It can even use both kinds of
+
+339
+00:21:12,560 --> 00:21:13,200
+operations
+
+340
+00:21:13,200 --> 00:21:19,920
+if it seems appropriate and clear.
+It is possible to pass part of an
+
+341
+00:21:19,920 --> 00:21:20,440
+array to a
+
+342
+00:21:20,440 --> 00:21:25,750
+function by passing a pointer to
+the beginning of the sub array. For
+
+343
+00:21:25,750 --> 00:21:26,680
+example
+
+344
+00:21:26,680 --> 00:21:36,520
+if a is an array f open paren ampersand
+a sub 2 close paren and f open
+
+345
+00:21:36,520 --> 00:21:36,960
+paren a
+
+346
+00:21:36,960 --> 00:21:42,450
+plus 2 close paren both pass to
+the function f the address of the
+
+347
+00:21:42,450 --> 00:21:43,480
+element a sub 2
+
+348
+00:21:43,480 --> 00:21:49,480
+because ampersand a sub 2 and a
+plus 2 are both pointer expressions
+
+349
+00:21:49,480 --> 00:21:50,520
+that refer
+
+350
+00:21:50,520 --> 00:21:59,440
+to the third element of a. Within f
+the argument declaration can read f
+
+351
+00:21:59,440 --> 00:21:59,720
+open
+
+352
+00:21:59,720 --> 00:22:07,760
+paren array close paren int array
+open bracket close bracket semicolon
+
+353
+00:22:07,760 --> 00:22:08,160
+dot dot
+
+354
+00:22:08,160 --> 00:22:17,440
+dot or f open paren array close paren
+int star array semicolon dot dot
+
+355
+00:22:17,440 --> 00:22:18,640
+dot. So
+
+356
+00:22:18,640 --> 00:22:23,010
+far as f is concerned the fact that
+the argument really refers to a
+
+357
+00:22:23,010 --> 00:22:31,400
+part of a larger array is really of
+no consequence. Section 5.4 address
+
+358
+00:22:31,400 --> 00:22:33,440
+arithmetic. If p is a
+
+359
+00:22:33,440 --> 00:22:38,520
+pointer then p plus plus increments
+p to point to the next element of
+
+360
+00:22:38,520 --> 00:22:38,880
+whatever
+
+361
+00:22:38,880 --> 00:22:44,890
+kind of object p points to and p
+plus equals i increments p to the
+
+362
+00:22:44,890 --> 00:22:45,920
+point i
+
+363
+00:22:45,920 --> 00:22:50,140
+elements beyond where it currently
+does. These and similar constructions
+
+364
+00:22:50,140 --> 00:22:50,520
+are the
+
+365
+00:22:50,520 --> 00:22:56,400
+simplest and most common forms of
+pointer or address arithmetic. C is
+
+366
+00:22:56,400 --> 00:23:00,480
+consistent and regular in its
+approach to address arithmetic. Its
+
+367
+00:23:00,480 --> 00:23:01,480
+integration of
+
+368
+00:23:01,480 --> 00:23:05,920
+pointers arrays and address arithmetic
+is one of the major strengths of
+
+369
+00:23:05,920 --> 00:23:06,200
+the
+
+370
+00:23:06,200 --> 00:23:10,048
+language. Let us illustrate some
+of the properties by writing a
+
+371
+00:23:10,048 --> 00:23:10,720
+rudimentary
+
+372
+00:23:10,720 --> 00:23:15,330
+storage allocator but useful in spite
+of its simplicity. There are two
+
+373
+00:23:15,330 --> 00:23:16,040
+routines
+
+374
+00:23:16,040 --> 00:23:21,880
+alloc open paren and close paren
+returns a pointer p to end consecutive
+
+375
+00:23:21,880 --> 00:23:26,040
+character positions which can be used
+by the caller of alloc for storing
+
+376
+00:23:26,040 --> 00:23:26,920
+characters.
+
+377
+00:23:26,920 --> 00:23:32,480
+Free open paren p close paren releases
+the storage thus acquired so it
+
+378
+00:23:32,480 --> 00:23:38,060
+can later be reused. These routines
+are rudimentary because the calls to
+
+379
+00:23:38,060 --> 00:23:43,130
+free must be made in the opposite
+order to the calls on alloc. That is
+
+380
+00:23:43,130 --> 00:23:44,080
+storage
+
+381
+00:23:44,080 --> 00:23:49,460
+managed by alloc and free is a stack
+or last in first out. The standard
+
+382
+00:23:49,460 --> 00:23:49,760
+seed
+
+383
+00:23:49,760 --> 00:23:53,660
+library provides analogous functions
+which have no such restrictions
+
+384
+00:23:53,660 --> 00:23:54,040
+and in
+
+385
+00:23:54,040 --> 00:23:57,640
+chapter 8 will show how improved
+versions as well. In the meantime
+
+386
+00:23:57,640 --> 00:23:57,840
+however
+
+387
+00:23:57,840 --> 00:24:01,970
+many applications really only need
+a trivial alloc to dispense little
+
+388
+00:24:01,970 --> 00:24:02,440
+pieces
+
+389
+00:24:02,440 --> 00:24:08,640
+of storage of unpredictable sizes
+at unpredictable times. The simplest
+
+390
+00:24:08,640 --> 00:24:12,990
+implementation is to have alloc
+hand out pieces of a large character
+
+391
+00:24:12,990 --> 00:24:13,520
+array which
+
+392
+00:24:13,520 --> 00:24:18,520
+we will call alloc buff. This array
+is private to alloc and free. Since
+
+393
+00:24:18,520 --> 00:24:18,680
+they
+
+394
+00:24:18,680 --> 00:24:22,760
+deal in pointers and not array
+indices no other routine need know the
+
+395
+00:24:22,760 --> 00:24:23,120
+name of
+
+396
+00:24:23,120 --> 00:24:27,160
+the array which can be declared as
+external static that is local to the
+
+397
+00:24:27,160 --> 00:24:31,390
+source file containing alloc and
+free and invisible outside it. In
+
+398
+00:24:31,390 --> 00:24:32,080
+practical
+
+399
+00:24:32,080 --> 00:24:36,870
+implementations the array may well
+not even have a name it might be
+
+400
+00:24:36,870 --> 00:24:37,880
+obtained by
+
+401
+00:24:37,880 --> 00:24:41,360
+asking the operating system for a
+pointer to some unnamed block of
+
+402
+00:24:41,360 --> 00:24:42,240
+storage.
+
+403
+00:24:42,240 --> 00:24:47,130
+The other information needed is how
+much alloc buff has been used. We
+
+404
+00:24:47,130 --> 00:24:47,560
+use a
+
+405
+00:24:47,560 --> 00:24:52,210
+pointer to the next free element
+called alloc CP. When alloc is asked
+
+406
+00:24:52,210 --> 00:24:52,760
+for n
+
+407
+00:24:52,760 --> 00:24:57,360
+characters it checks to see if there
+is enough room left in alloc buff.
+
+408
+00:24:57,360 --> 00:24:58,480
+If so
+
+409
+00:24:58,480 --> 00:25:02,790
+alloc returns the current value alloc
+P i.e. the beginning of the free
+
+410
+00:25:02,790 --> 00:25:03,280
+block and
+
+411
+00:25:03,280 --> 00:25:08,960
+then increments it by n to point to
+the next free area. Free P merely
+
+412
+00:25:08,960 --> 00:25:09,680
+sets alloc
+
+413
+00:25:09,680 --> 00:25:17,280
+P to P if P is inside alloc buff.
+This next code example is on page 97
+
+414
+00:25:17,280 --> 00:25:17,600
+of the
+
+415
+00:25:17,600 --> 00:25:26,966
+textbook. You can see the code at
+www.cc4e.com/code. Pound include
+
+416
+00:25:26,966 --> 00:25:27,960
+STDIO.H
+
+417
+00:25:27,960 --> 00:25:33,440
+Pound define null 0 it's a pointer
+value for in the error report. Pound
+
+418
+00:25:33,440 --> 00:25:33,760
+define
+
+419
+00:25:33,760 --> 00:25:40,320
+alloc size 1000 the size of the
+available space. Static char alloc buff
+
+420
+00:25:40,320 --> 00:25:45,110
+open square bracket alloc size close
+square bracket semicolon static
+
+421
+00:25:45,110 --> 00:25:45,560
+chair
+
+422
+00:25:45,560 --> 00:25:52,200
+char star alloc P equals alloc buff
+next free position initialized to
+
+423
+00:25:52,200 --> 00:25:52,480
+the start
+
+424
+00:25:52,480 --> 00:25:59,400
+of the array. Char star alloc open
+paren and close paren return a
+
+425
+00:25:59,400 --> 00:26:00,160
+pointer to n
+
+426
+00:26:00,160 --> 00:26:08,920
+characters int n semicolon open
+curly brace. If alloc CP plus n less
+
+427
+00:26:08,920 --> 00:26:14,920
+than or equal to alloc buff plus alloc
+size close paren open curly brace
+
+428
+00:26:14,920 --> 00:26:15,960
+meaning we
+
+429
+00:26:15,960 --> 00:26:22,089
+have space alloc CP plus equals
+n return alloc CP minus n close
+
+430
+00:26:22,089 --> 00:26:23,160
+parenthesis
+
+431
+00:26:23,160 --> 00:26:29,580
+semicolon close curly brace else if
+there's not enough room return open
+
+432
+00:26:29,580 --> 00:26:29,880
+paren
+
+433
+00:26:29,880 --> 00:26:36,183
+null close paren semicolon close
+curly brace. Free open paren p close
+
+434
+00:26:36,183 --> 00:26:36,640
+paren
+
+435
+00:26:36,640 --> 00:26:42,480
+this function will free the storage
+22 by p. Char star p open curly
+
+436
+00:26:42,480 --> 00:26:43,400
+brace if
+
+437
+00:26:43,400 --> 00:26:49,360
+open paren p greater than equal to
+alloc buff and p less than alloc
+
+438
+00:26:49,360 --> 00:26:49,920
+buff plus
+
+439
+00:26:49,920 --> 00:26:57,600
+alloc size alloc CP equals p close
+curly brace. Some explanations in
+
+440
+00:26:57,600 --> 00:26:58,920
+general a
+
+441
+00:26:58,920 --> 00:27:02,210
+pointer can be initialized just
+as any other variable can though
+
+442
+00:27:02,210 --> 00:27:02,960
+normally only
+
+443
+00:27:02,960 --> 00:27:07,380
+meaningful values are null discussed
+below or an expression involving
+
+444
+00:27:07,380 --> 00:27:11,170
+the address of a previously defined
+data of the appropriate type. The
+
+445
+00:27:11,170 --> 00:27:12,240
+declaration
+
+446
+00:27:12,240 --> 00:27:20,440
+static char star alloc CP equals
+alloc buff defines alloc CP to be a
+
+447
+00:27:20,440 --> 00:27:21,000
+character
+
+448
+00:27:21,000 --> 00:27:25,440
+pointer and initializes it to point
+to alloc buff which is the next free
+
+449
+00:27:25,440 --> 00:27:29,800
+position when the program starts.
+This could also have been written
+
+450
+00:27:29,800 --> 00:27:31,400
+static char
+
+451
+00:27:31,400 --> 00:27:38,040
+star alloc CP equals ampersand alloc
+buff sub zero semicolon since the
+
+452
+00:27:38,040 --> 00:27:42,830
+array name is the address of the
+zeroth element whichever is more
+
+453
+00:27:42,830 --> 00:27:44,360
+natural. The
+
+454
+00:27:44,360 --> 00:27:52,320
+test if open paren alloc p plus n
+less than or equal to alloc buff plus
+
+455
+00:27:52,320 --> 00:27:56,320
+alloc size checks if there's enough
+room to satisfy a request for n
+
+456
+00:27:56,320 --> 00:27:57,400
+characters. If
+
+457
+00:27:57,400 --> 00:28:02,800
+there is the new value of alloc p
+would be at most one beyond the end
+
+458
+00:28:02,800 --> 00:28:03,280
+of alloc
+
+459
+00:28:03,280 --> 00:28:08,320
+buff. If the request can be satisfied
+alloc returns a normal pointer
+
+460
+00:28:08,320 --> 00:28:09,200
+notice
+
+461
+00:28:09,200 --> 00:28:13,810
+the declaration of the function
+itself. If not alloc must return some
+
+462
+00:28:13,810 --> 00:28:14,320
+kind of
+
+463
+00:28:14,320 --> 00:28:18,840
+signal that there's no space left.
+C guarantees that no pointer that
+
+464
+00:28:18,840 --> 00:28:19,240
+validly
+
+465
+00:28:19,240 --> 00:28:23,910
+points to data will ever contain a
+zero. So a return value of zero can
+
+466
+00:28:23,910 --> 00:28:24,600
+be used to
+
+467
+00:28:24,600 --> 00:28:30,160
+signal an abnormal event in this
+case no space. We write null instead
+
+468
+00:28:30,160 --> 00:28:30,560
+of zero
+
+469
+00:28:30,560 --> 00:28:34,710
+however to indicate more clearly
+that this is a special value for a
+
+470
+00:28:34,710 --> 00:28:36,120
+pointer. In
+
+471
+00:28:36,120 --> 00:28:40,860
+general integers cannot be meaningfully
+assigned to pointers but zero
+
+472
+00:28:40,860 --> 00:28:48,000
+is a special case. Tests like if open
+for an alloc p plus n less than or
+
+473
+00:28:48,000 --> 00:28:48,440
+equal to
+
+474
+00:28:48,440 --> 00:28:54,960
+alloc buff plus alloc size and if
+open p greater than or equal to alloc
+
+475
+00:28:54,960 --> 00:29:00,360
+buff and p less than alloc buff plus
+alloc size shows several important
+
+476
+00:29:00,360 --> 00:29:05,720
+facets of pointer arithmetic. First
+pointers may be compared on certain
+
+477
+00:29:05,720 --> 00:29:11,000
+circumstances. If p and q point
+to members of the same array then
+
+478
+00:29:11,000 --> 00:29:11,560
+relations
+
+479
+00:29:11,560 --> 00:29:19,010
+like less than greater than equal
+etc work properly. p greater than q
+
+480
+00:29:19,010 --> 00:29:19,840
+is true
+
+481
+00:29:19,840 --> 00:29:25,360
+for example if p points to an earlier
+member of the array than q. The
+
+482
+00:29:25,360 --> 00:29:30,040
+relations double equals and not
+equals exclamation equals also work.
+
+483
+00:29:30,040 --> 00:29:31,120
+Any pointer
+
+484
+00:29:31,120 --> 00:29:37,940
+can be meaningfully compared for
+equality or inequality with null. But
+
+485
+00:29:37,940 --> 00:29:37,960
+all
+
+486
+00:29:37,960 --> 00:29:41,920
+bets are off if you do arithmetic
+or compute comparisons with pointers
+
+487
+00:29:41,920 --> 00:29:42,120
+that
+
+488
+00:29:42,120 --> 00:29:46,670
+point to different arrays. If you're
+lucky you get obvious nonsense on
+
+489
+00:29:46,670 --> 00:29:50,830
+all machines. If you're unlucky your
+code will work on one machine but
+
+490
+00:29:50,830 --> 00:29:51,080
+collapse
+
+491
+00:29:51,080 --> 00:29:56,480
+mysteriously on another. Second
+we've already observed that a pointer
+
+492
+00:29:56,480 --> 00:29:56,920
+and an
+
+493
+00:29:56,920 --> 00:30:02,830
+integer can be added or subtracted.
+The construction p plus n means the
+
+494
+00:30:02,830 --> 00:30:03,200
+nth
+
+495
+00:30:03,200 --> 00:30:08,480
+object beyond the one p currently
+points to. This is true regardless of
+
+496
+00:30:08,480 --> 00:30:08,880
+the kind
+
+497
+00:30:08,880 --> 00:30:13,880
+of object p is declared to point at.
+The compiler scales n according to
+
+498
+00:30:13,880 --> 00:30:14,240
+the size
+
+499
+00:30:14,240 --> 00:30:19,960
+of the objects p points to which is
+determined by the declaration of p.
+
+500
+00:30:19,960 --> 00:30:26,110
+For example on the PDP 11 the factors
+are 1 for char 2 for int and short
+
+501
+00:30:26,110 --> 00:30:27,040
+and 4 for
+
+502
+00:30:27,040 --> 00:30:32,480
+long float and float and 8 for
+double. Pointer subtraction is also
+
+503
+00:30:32,480 --> 00:30:38,720
+valid. If p and q point to members
+of the same array p minus q is the
+
+504
+00:30:38,720 --> 00:30:39,080
+number of
+
+505
+00:30:39,080 --> 00:30:44,720
+elements between p and q. This fact
+can be used to write yet another
+
+506
+00:30:44,720 --> 00:30:45,320
+version of
+
+507
+00:30:45,320 --> 00:30:54,000
+sterling. Sterling open for an s
+close paren char star s semicolon open
+
+508
+00:30:54,000 --> 00:30:54,360
+curly
+
+509
+00:30:54,360 --> 00:31:02,400
+brace char star p equals s semicolon
+while star p not equal backslash a
+
+510
+00:31:02,400 --> 00:31:08,640
+single quote backslash zero single
+quote close paren p++ semicolon
+
+511
+00:31:08,640 --> 00:31:10,600
+return open
+
+512
+00:31:10,600 --> 00:31:16,880
+paren p minus s close paren
+semicolon close curly brace. In its
+
+513
+00:31:16,880 --> 00:31:21,670
+declaration p is initialized s that
+is to point to the first character.
+
+514
+00:31:21,670 --> 00:31:22,800
+In the
+
+515
+00:31:22,800 --> 00:31:27,100
+while loop each character in turn
+is examined until backslash zero at
+
+516
+00:31:27,100 --> 00:31:32,760
+the end is seen. Since backslash zero
+is zero and since while tests only
+
+517
+00:31:32,760 --> 00:31:33,200
+whether the
+
+518
+00:31:33,200 --> 00:31:37,990
+expression is zero it is possible
+to omit the explicit test and such
+
+519
+00:31:37,990 --> 00:31:38,520
+loops
+
+520
+00:31:38,520 --> 00:31:45,480
+are often written as while open paren
+star p close paren p++ semicolon.
+
+521
+00:31:45,480 --> 00:31:51,720
+Because p points to characters p++
+advances p up to the next character
+
+522
+00:31:51,720 --> 00:31:56,600
+each time and p minus f's gives the
+number of characters advanced over
+
+523
+00:31:56,600 --> 00:31:56,840
+that
+
+524
+00:31:56,840 --> 00:32:01,520
+is the string length. Pointer
+arithmetic is consistent if we've been
+
+525
+00:32:01,520 --> 00:32:01,800
+dealing with
+
+526
+00:32:01,800 --> 00:32:06,040
+floats which occupy more storage than
+chars and if p were a pointer to a
+
+527
+00:32:06,040 --> 00:32:10,960
+float p++ would advance to the next
+float. Thus we could write another
+
+528
+00:32:10,960 --> 00:32:14,800
+version of alloc which maintains say
+floats instead of chars merely by
+
+529
+00:32:14,800 --> 00:32:19,433
+changing char to float throughout
+alloc and free. All the pointer
+
+530
+00:32:19,433 --> 00:32:20,360
+manipulations
+
+531
+00:32:20,360 --> 00:32:24,610
+automatically take into the account
+the size of the object pointed to
+
+532
+00:32:24,610 --> 00:32:25,320
+so nothing
+
+533
+00:32:25,320 --> 00:32:30,300
+else has to be altered. Other than
+the operations mentioned here adding
+
+534
+00:32:30,300 --> 00:32:33,600
+or subtracting a pointer in an
+integer subtracting or comparing two
+
+535
+00:32:33,600 --> 00:32:33,960
+pointers
+
+536
+00:32:33,960 --> 00:32:39,240
+all other pointer arithmetic is
+illegal. It is not permitted to add two
+
+537
+00:32:39,240 --> 00:32:39,680
+pointers
+
+538
+00:32:39,680 --> 00:32:44,550
+or to multiply or divide or shift
+or mask them or add float or double
+
+539
+00:32:44,550 --> 00:32:46,960
+to them.
+
+540
+00:32:47,120 --> 00:32:53,600
+Section 5.5 character pointers and
+functions. A string constant written
+
+541
+00:32:53,600 --> 00:32:58,890
+as double quote I am a string double
+quote is an array of characters. In
+
+542
+00:32:58,890 --> 00:33:02,220
+the internal representation the
+compiler terminates the array with the
+
+543
+00:33:02,220 --> 00:33:02,560
+character
+
+544
+00:33:02,560 --> 00:33:07,000
+backslash zero so programs can find
+the end. The length in storage is
+
+545
+00:33:07,000 --> 00:33:07,880
+thus one
+
+546
+00:33:07,880 --> 00:33:12,090
+more than the number of characters
+between the double quotes. Perhaps
+
+547
+00:33:12,090 --> 00:33:12,440
+the
+
+548
+00:33:12,440 --> 00:33:15,980
+most common occurrence of a string
+constant is arguments to functions
+
+549
+00:33:15,980 --> 00:33:16,520
+as in
+
+550
+00:33:16,520 --> 00:33:21,480
+printf open print double quote hello
+comma world backslash in double
+
+551
+00:33:21,480 --> 00:33:21,840
+quote.
+
+552
+00:33:21,840 --> 00:33:26,240
+When a character string appears like
+this in a program access to it is
+
+553
+00:33:26,240 --> 00:33:30,920
+through a character pointer. What
+printf receives is a pointer to the
+
+554
+00:33:30,920 --> 00:33:31,320
+character
+
+555
+00:33:31,320 --> 00:33:36,820
+array. Character arrays of course
+need not be function arguments. If
+
+556
+00:33:36,820 --> 00:33:37,640
+message is
+
+557
+00:33:37,640 --> 00:33:43,640
+declared as char star message then
+the statement message equals double
+
+558
+00:33:43,640 --> 00:33:44,080
+quote now
+
+559
+00:33:44,080 --> 00:33:49,120
+is the time double quote semicolon
+assigns message to a pointer to the
+
+560
+00:33:49,120 --> 00:33:55,000
+actual characters. This is not a
+string copy only pointers are involved.
+
+561
+00:33:55,000 --> 00:33:55,920
+C does
+
+562
+00:33:55,920 --> 00:34:00,200
+not provide any operators for processing
+an entire string of characters
+
+563
+00:34:00,200 --> 00:34:01,120
+as a unit
+
+564
+00:34:01,120 --> 00:34:06,560
+in the language. We will illustrate
+more aspects of pointers and arrays
+
+565
+00:34:06,560 --> 00:34:10,090
+by studying two useful functions
+from the standard IO library to be
+
+566
+00:34:10,090 --> 00:34:10,840
+discussed in
+
+567
+00:34:10,840 --> 00:34:16,320
+chapter 7. The first function is
+stir copy open print s comma t which
+
+568
+00:34:16,320 --> 00:34:16,720
+copies
+
+569
+00:34:16,720 --> 00:34:22,080
+the string t to the string s. The
+arguments are written in this order by
+
+570
+00:34:22,080 --> 00:34:28,040
+analogy to assignment where one would
+say s equals t to assign t to s.
+
+571
+00:34:28,040 --> 00:34:28,100
+The
+
+572
+00:34:28,100 --> 00:34:36,000
+array version is first. Stir copy
+open print s comma t close print char
+
+573
+00:34:36,000 --> 00:34:37,200
+s open
+
+574
+00:34:37,200 --> 00:34:40,680
+square bracket close square bracket
+comma t open square bracket close
+
+575
+00:34:40,680 --> 00:34:40,920
+square
+
+576
+00:34:40,920 --> 00:34:48,400
+bracket semicolon open curly brace
+int i semicolon i equals 0 semicolon
+
+577
+00:34:48,400 --> 00:34:50,080
+while open
+
+578
+00:34:50,080 --> 00:34:56,750
+print open print s sub i equals t
+sub i close print not equal quote
+
+579
+00:34:56,750 --> 00:34:57,720
+backslash 0
+
+580
+00:34:57,720 --> 00:35:05,320
+quote close parentheses i plus plus
+semicolon close curly brace. You'll
+
+581
+00:35:05,320 --> 00:35:08,870
+note in that while statement that
+there is a copying of the actual
+
+582
+00:35:08,870 --> 00:35:09,960
+characters as an
+
+583
+00:35:09,960 --> 00:35:12,800
+assignment and then the side effect
+of the result of that assignment is
+
+584
+00:35:12,800 --> 00:35:17,260
+compared to the new line to the
+end of string which terminates the
+
+585
+00:35:17,260 --> 00:35:18,320
+while loop.
+
+586
+00:35:18,320 --> 00:35:23,630
+For contrast here is a version of
+stir copy with pointers and this is
+
+587
+00:35:23,630 --> 00:35:24,080
+on page
+
+588
+00:35:24,080 --> 00:35:30,939
+100 of the textbook and you can
+see all the code in the textbook at
+
+589
+00:35:30,939 --> 00:35:32,680
+www.cc4e.com/code
+
+590
+00:35:32,680 --> 00:35:39,120
+and again this is example number two
+on page 100. Stir copy open print
+
+591
+00:35:39,120 --> 00:35:39,960
+s comma t
+
+592
+00:35:39,960 --> 00:35:47,480
+close print char star s comma star
+t semicolon open curly brace while
+
+593
+00:35:47,480 --> 00:35:53,810
+open print open print star s equals
+star t close print not equal single
+
+594
+00:35:53,810 --> 00:35:54,200
+quote
+
+595
+00:35:54,200 --> 00:35:59,640
+backslash 0 single quote close print
+open curly brace s plus plus comma
+
+596
+00:35:59,640 --> 00:36:05,560
+semicolon t plus plus semicolon close
+curly brace close curly brace to
+
+597
+00:36:05,560 --> 00:36:05,840
+end the
+
+598
+00:36:05,840 --> 00:36:11,850
+function. Because the arguments are
+passed by value stir copy can use s
+
+599
+00:36:11,850 --> 00:36:16,680
+and t in any way it pleases. Here
+they are conveniently initialized
+
+600
+00:36:16,680 --> 00:36:17,480
+pointers which
+
+601
+00:36:17,480 --> 00:36:21,560
+are marched along the arrays a
+character at a time until the backslash
+
+602
+00:36:21,560 --> 00:36:22,680
+terminates
+
+603
+00:36:22,680 --> 00:36:28,800
+then t has been copied to s. In
+practice stir copy would not be written
+
+604
+00:36:28,800 --> 00:36:33,370
+as we showed above a second possibility
+might be and this is the third
+
+605
+00:36:33,370 --> 00:36:34,200
+example on page
+
+606
+00:36:34,200 --> 00:36:40,240
+100 of the textbook. Stir copy open
+print s comma t close print char
+
+607
+00:36:40,240 --> 00:36:41,640
+star s comma
+
+608
+00:36:41,640 --> 00:36:48,800
+star t semicolon open curly brace
+while print print star s plus plus
+
+609
+00:36:48,800 --> 00:36:50,360
+equals star
+
+610
+00:36:50,360 --> 00:36:58,340
+t plus plus close print not equal
+quote backslash 0 quote close print
+
+611
+00:36:58,340 --> 00:36:59,640
+semicolon
+
+612
+00:36:59,640 --> 00:37:04,280
+curly brace. This moves the increment
+and s and t into the test part
+
+613
+00:37:04,280 --> 00:37:05,240
+the value of
+
+614
+00:37:05,240 --> 00:37:10,616
+star t plus plus is the character
+that t pointed to before t was
+
+615
+00:37:10,616 --> 00:37:11,960
+incremented. The
+
+616
+00:37:11,960 --> 00:37:16,800
+post fix plus plus doesn't change t
+until after this character has been
+
+617
+00:37:16,800 --> 00:37:21,640
+fetched. In the same way the character
+stored in the old position of s
+
+618
+00:37:21,640 --> 00:37:22,320
+before s
+
+619
+00:37:22,320 --> 00:37:27,040
+is incremented the character is also
+the value that is compared against
+
+620
+00:37:27,040 --> 00:37:27,560
+backslash
+
+621
+00:37:27,560 --> 00:37:33,000
+0 to control the loop. The net effect
+is that the characters are copied
+
+622
+00:37:33,000 --> 00:37:34,320
+from t to
+
+623
+00:37:34,320 --> 00:37:39,964
+s up to and including the
+terminating backslash 0. As the final
+
+624
+00:37:39,964 --> 00:37:41,040
+abbreviation
+
+625
+00:37:41,040 --> 00:37:42,840
+of
+
+626
+00:37:42,840 --> 00:37:48,080
+this solving this problem we can
+observe that the comparison against
+
+627
+00:37:48,080 --> 00:37:48,880
+backslash 0
+
+628
+00:37:48,880 --> 00:37:52,500
+is redundant so the function is
+often written as and now this is the
+
+629
+00:37:52,500 --> 00:37:52,880
+first
+
+630
+00:37:52,880 --> 00:38:01,000
+sample code on page 101 of the textbook.
+Stir copy open print s comma t
+
+631
+00:38:01,000 --> 00:38:01,360
+close
+
+632
+00:38:01,360 --> 00:38:08,530
+print char star s comma star t
+semicolon open curly brace while open
+
+633
+00:38:08,530 --> 00:38:10,360
+print star s
+
+634
+00:38:10,360 --> 00:38:19,320
+plus plus equals star t plus plus
+close print semicolon curly brace.
+
+635
+00:38:19,320 --> 00:38:20,320
+Although
+
+636
+00:38:20,320 --> 00:38:24,400
+this may seem cryptic at first
+the notational convenience is
+
+637
+00:38:24,400 --> 00:38:25,280
+considerable
+
+638
+00:38:25,280 --> 00:38:29,330
+and the idiom should be mastered if
+for no other reason than you will
+
+639
+00:38:29,330 --> 00:38:29,760
+see it
+
+640
+00:38:29,760 --> 00:38:35,960
+frequently in C programs. The second
+routine is stir comp open print s
+
+641
+00:38:35,960 --> 00:38:36,600
+comma
+
+642
+00:38:36,600 --> 00:38:44,320
+t which compares the character
+strings s and t and returns negative
+
+643
+00:38:44,320 --> 00:38:45,000
+zero or
+
+644
+00:38:45,000 --> 00:38:49,740
+positive according to as s is
+lexicographically less than equal to or
+
+645
+00:38:49,740 --> 00:38:53,550
+greater than t. The value returned
+is obtained by subtracting the
+
+646
+00:38:53,550 --> 00:38:53,960
+characters
+
+647
+00:38:53,960 --> 00:38:59,560
+at the first position where s and
+t disagree. This is the second
+
+648
+00:38:59,560 --> 00:39:00,600
+example on
+
+649
+00:39:00,600 --> 00:39:10,920
+page 101 of the textbook which you
+can see at www.cc4e.com/code. Stir
+
+650
+00:39:10,920 --> 00:39:16,800
+comp open print s comma t close print
+char s open square bracket closed
+
+651
+00:39:16,800 --> 00:39:17,480
+square
+
+652
+00:39:17,480 --> 00:39:22,880
+bracket comma t open square bracket
+closed square bracket semicolon open
+
+653
+00:39:22,880 --> 00:39:30,760
+curly brace int i semicolon i equals
+zero semicolon while s sub i double
+
+654
+00:39:30,760 --> 00:39:37,370
+equals t sub i close paren open
+paren s sub i plus plus double equals
+
+655
+00:39:37,370 --> 00:39:37,960
+single
+
+656
+00:39:37,960 --> 00:39:42,995
+quote backslash zero single quote
+close paren return zero return open
+
+657
+00:39:42,995 --> 00:39:43,360
+paren
+
+658
+00:39:43,360 --> 00:39:50,270
+s sub i minus t sub i close paren
+semicolon close curly brace. The
+
+659
+00:39:50,270 --> 00:39:50,600
+pointer
+
+660
+00:39:50,600 --> 00:39:56,040
+version of stir comp is the first
+example on page 102 of the textbook.
+
+661
+00:39:56,040 --> 00:40:03,240
+Stir comp open print s comma t
+close paren char star s comma star t
+
+662
+00:40:03,240 --> 00:40:04,240
+open
+
+663
+00:40:04,240 --> 00:40:11,656
+curly brace for open print semicolon
+star s double equals star t
+
+664
+00:40:11,656 --> 00:40:12,700
+semicolon
+
+665
+00:40:12,700 --> 00:40:13,400
+s plus
+
+666
+00:40:13,400 --> 00:40:20,480
+plus comma t plus plus close paren.
+If open paren star s equal equal
+
+667
+00:40:20,480 --> 00:40:21,360
+single
+
+668
+00:40:21,360 --> 00:40:25,910
+quote backslash zero single quote
+close paren return open print zero
+
+669
+00:40:25,910 --> 00:40:26,200
+close
+
+670
+00:40:26,200 --> 00:40:32,810
+paren return open print star s minus
+star t close paren semicolon close
+
+671
+00:40:32,810 --> 00:40:33,160
+curly
+
+672
+00:40:33,160 --> 00:40:38,240
+brace. Since plus plus and minus
+minus are either prefix or postfix
+
+673
+00:40:38,240 --> 00:40:38,800
+operators
+
+674
+00:40:38,800 --> 00:40:45,100
+the combination of star and plus
+plus and minus minus occur although
+
+675
+00:40:45,100 --> 00:40:45,360
+less
+
+676
+00:40:45,360 --> 00:40:53,720
+frequently. For example, star plus
+plus p increments p before fetching
+
+677
+00:40:53,720 --> 00:41:01,370
+the character that p points to. Star
+minus minus p decrements p first.
+
+678
+00:41:01,370 --> 00:41:03,120
+Section 5.6
+
+679
+00:41:03,120 --> 00:41:08,800
+pointers are not integers. You may
+notice in older C programs a rather
+
+680
+00:41:08,800 --> 00:41:09,600
+cavalier
+
+681
+00:41:09,600 --> 00:41:14,240
+attitude towards copying pointers.
+It has generally been true that on
+
+682
+00:41:14,240 --> 00:41:15,080
+most machines
+
+683
+00:41:15,080 --> 00:41:18,820
+a pointer may be assigned to an
+integer and back again without changing
+
+684
+00:41:18,820 --> 00:41:19,840
+it. No
+
+685
+00:41:19,840 --> 00:41:24,070
+scaling or conversion takes place
+and no bits are lost. Regrettably
+
+686
+00:41:24,070 --> 00:41:25,080
+this has led
+
+687
+00:41:25,080 --> 00:41:28,680
+to the taking of liberties with
+routines that return pointers which are
+
+688
+00:41:28,680 --> 00:41:28,800
+then
+
+689
+00:41:28,800 --> 00:41:32,760
+merely passed to other routines. The
+requisite pointer declarations are
+
+690
+00:41:32,760 --> 00:41:33,100
+often
+
+691
+00:41:33,100 --> 00:41:37,800
+left out. For example, consider
+the function stir save open paren s
+
+692
+00:41:37,800 --> 00:41:38,240
+close
+
+693
+00:41:38,240 --> 00:41:42,740
+paren which copies the string s into
+a safe place obtained by a call to
+
+694
+00:41:42,740 --> 00:41:43,040
+Alec
+
+695
+00:41:43,040 --> 00:41:47,960
+and returns a pointer to it. Properly
+this should be written as, this
+
+696
+00:41:47,960 --> 00:41:48,320
+is the
+
+697
+00:41:48,320 --> 00:41:52,040
+first example on page 103 of the
+textbook, you can see the sample code
+
+698
+00:41:52,040 --> 00:42:01,950
+at www.cc4e.com/code. Pound include
+std live dot h char star serve stir
+
+699
+00:42:01,950 --> 00:42:03,280
+save open
+
+700
+00:42:03,280 --> 00:42:09,920
+paren s close paren save a string
+somewhere. Char star s semicolon open
+
+701
+00:42:09,920 --> 00:42:15,680
+curly brace char star p star Alec
+open paren close paren semicolon. If
+
+702
+00:42:15,680 --> 00:42:16,440
+open
+
+703
+00:42:16,440 --> 00:42:21,209
+paren open paren p equals Alec open
+paren sterlin open paren s close
+
+704
+00:42:21,209 --> 00:42:21,560
+paren
+
+705
+00:42:21,560 --> 00:42:27,080
+plus one close paren close paren
+not equal null close paren stir copy
+
+706
+00:42:27,080 --> 00:42:27,680
+open
+
+707
+00:42:27,680 --> 00:42:35,000
+paren p comma s close paren semicolon
+return open paren p close paren
+
+708
+00:42:35,000 --> 00:42:41,130
+semicolon curly brace. In practice
+there would be a strong tendency,
+
+709
+00:42:41,130 --> 00:42:42,000
+mistaken
+
+710
+00:42:42,000 --> 00:42:48,030
+tendency that is, to omit declarations.
+This is the example 2 on page
+
+711
+00:42:48,030 --> 00:42:50,080
+103. Pound
+
+712
+00:42:50,080 --> 00:42:56,750
+include std live dot h stir save
+open paren s close paren open curly
+
+713
+00:42:56,750 --> 00:42:56,920
+brace
+
+714
+00:42:56,920 --> 00:43:05,000
+char star p semicolon if parentheses
+parentheses p equals Alec open paren
+
+715
+00:43:05,000 --> 00:43:10,480
+sterlin open paren s close paren
+plus one close paren close paren not
+
+716
+00:43:10,480 --> 00:43:10,720
+equal
+
+717
+00:43:10,720 --> 00:43:16,400
+null close paren stir copy open
+paren p comma s close paren semicolon
+
+718
+00:43:16,400 --> 00:43:17,000
+return
+
+719
+00:43:17,000 --> 00:43:22,520
+open paren p close paren semicolon.
+This will work on many machines
+
+720
+00:43:22,520 --> 00:43:23,240
+since
+
+721
+00:43:23,240 --> 00:43:28,640
+the default type for functions and
+arguments is int. An int and pointer
+
+722
+00:43:28,640 --> 00:43:28,880
+can
+
+723
+00:43:28,880 --> 00:43:33,760
+usually be safely signed back and
+forth. Nonetheless this kind of code
+
+724
+00:43:33,760 --> 00:43:37,990
+is inherently risky for it depends
+on the details of the implementation
+
+725
+00:43:37,990 --> 00:43:38,160
+and
+
+726
+00:43:38,160 --> 00:43:42,530
+machine architecture which may not
+hold for the particular compiler you
+
+727
+00:43:42,530 --> 00:43:43,920
+use. It is
+
+728
+00:43:43,920 --> 00:43:48,600
+wiser to be complete in all declarations.
+The program lint will warrant
+
+729
+00:43:48,600 --> 00:43:54,400
+such constructions in case they
+creep in inadvertently. Section 5.7
+
+730
+00:43:54,400 --> 00:44:00,120
+multi-dimensional arrays. In general
+rectangular multi-dimensional
+
+731
+00:44:00,120 --> 00:44:00,680
+arrays are
+
+732
+00:44:00,680 --> 00:44:05,840
+used in computational programs like
+a weather simulation and were a way
+
+733
+00:44:05,840 --> 00:44:06,720
+back
+
+734
+00:44:06,720 --> 00:44:10,400
+in the day to write C code that could
+accept Fortran multi-dimensional
+
+735
+00:44:10,400 --> 00:44:10,680
+arrays
+
+736
+00:44:10,680 --> 00:44:14,420
+as parameters so that computational
+or statistical libraries can be
+
+737
+00:44:14,420 --> 00:44:14,960
+written in
+
+738
+00:44:14,960 --> 00:44:19,800
+C. Arrays of pointers are a better
+mapping to the typical operating
+
+739
+00:44:19,800 --> 00:44:24,220
+system and string manipulation use
+cases that are more the core of C
+
+740
+00:44:24,220 --> 00:44:25,480
+applications. We
+
+741
+00:44:25,480 --> 00:44:28,440
+also call these ragged arrays
+because each row can be a different
+
+742
+00:44:28,440 --> 00:44:29,920
+length. This
+
+743
+00:44:29,920 --> 00:44:33,660
+also works well as data is dynamically
+allocated in C as compared to
+
+744
+00:44:33,660 --> 00:44:34,200
+the more
+
+745
+00:44:34,200 --> 00:44:38,560
+static allocation approach that's
+typical in Fortran's multi-dimensional
+
+746
+00:44:38,560 --> 00:44:43,785
+arrays. Now to the textbook.
+C provides for rectangular
+
+747
+00:44:43,785 --> 00:44:45,400
+multi-dimensional
+
+748
+00:44:45,400 --> 00:44:45,600
+arrays
+
+749
+00:44:45,600 --> 00:44:49,760
+although in practice they tend to
+be much less used than the arrays of
+
+750
+00:44:49,760 --> 00:44:53,050
+pointers. In this section we will
+show some of their properties.
+
+751
+00:44:53,050 --> 00:44:53,800
+Consider the
+
+752
+00:44:53,800 --> 00:44:57,170
+problem of date conversion from the
+day of the month to the day of the
+
+753
+00:44:57,170 --> 00:44:57,640
+year and
+
+754
+00:44:57,640 --> 00:45:03,400
+vice versa. For example, March 1st
+is the 60th day of a non leap year
+
+755
+00:45:03,400 --> 00:45:05,020
+and 61st day
+
+756
+00:45:05,020 --> 00:45:09,380
+of a leap year. Let us define two
+functions to do the conversions. Day
+
+757
+00:45:09,380 --> 00:45:13,170
+of year converts month and day to
+the day of the year and month day
+
+758
+00:45:13,170 --> 00:45:13,920
+converts the
+
+759
+00:45:13,920 --> 00:45:17,210
+day of the year into the month and
+the day. Since this latter function
+
+760
+00:45:17,210 --> 00:45:17,560
+returns
+
+761
+00:45:17,560 --> 00:45:23,100
+two values the month and day arguments
+will be pointers. Month day open
+
+762
+00:45:23,100 --> 00:45:29,160
+parentheses 1977 comma 60 ampersand
+M comma ampersand D closed
+
+763
+00:45:29,160 --> 00:45:31,540
+parentheses sets M to
+
+764
+00:45:31,540 --> 00:45:37,280
+three and D to one which is March
+1st. These functions both need the
+
+765
+00:45:37,280 --> 00:45:37,480
+same
+
+766
+00:45:37,480 --> 00:45:42,000
+information a table of the number
+of days in each month 30 days half
+
+767
+00:45:42,000 --> 00:45:46,870
+September etc. Since the number
+of days per month differs for leap
+
+768
+00:45:46,870 --> 00:45:47,760
+years and
+
+769
+00:45:47,760 --> 00:45:50,884
+non leap years it's easier to
+separate them into two rows of a
+
+770
+00:45:50,884 --> 00:45:51,640
+two-dimensional
+
+771
+00:45:51,640 --> 00:45:55,520
+array rather than try to keep track
+of what happens in February during
+
+772
+00:45:55,520 --> 00:45:59,560
+computation. The array and the
+functions performing the transformations
+
+773
+00:45:59,560 --> 00:45:59,860
+are as
+
+774
+00:45:59,860 --> 00:46:06,670
+follows. This is example number one
+on page 104 of the textbook and you
+
+775
+00:46:06,670 --> 00:46:13,440
+can see the code at
+www.cc4e.com/code
+
+776
+00:46:13,440 --> 00:46:23,000
+static int day tab open paren to
+closed paren open paren 13 closed paren
+
+777
+00:46:23,000 --> 00:46:30,080
+equals open curly brace open curly
+brace 0 comma 31 and then a number of
+
+778
+00:46:30,080 --> 00:46:30,600
+numbers
+
+779
+00:46:30,600 --> 00:46:36,680
+closed curly brace comma open curly
+brace 0 comma 31 29 and then a
+
+780
+00:46:36,680 --> 00:46:37,120
+bunch of
+
+781
+00:46:37,120 --> 00:46:44,880
+numbers closed curly brace closed
+curly brace semicolon day of the year
+
+782
+00:46:44,880 --> 00:46:45,560
+open
+
+783
+00:46:45,560 --> 00:46:50,690
+paren year comma month comma day int
+year comma month comma day semicolon
+
+784
+00:46:50,690 --> 00:46:51,040
+open
+
+785
+00:46:51,040 --> 00:46:59,160
+curly brace int I comma leap semicolon
+leap equals zero year modulo for
+
+786
+00:46:59,160 --> 00:47:07,520
+double equals zero and year modulo
+100 not equal zero or year modulo 400
+
+787
+00:47:07,520 --> 00:47:08,000
+equals
+
+788
+00:47:08,000 --> 00:47:15,090
+equals zero semicolon for open
+paren I equals 1 I less than month I
+
+789
+00:47:15,090 --> 00:47:15,760
+plus plus
+
+790
+00:47:15,760 --> 00:47:21,830
+closed paren day plus equals day
+tab open square bracket leap closed
+
+791
+00:47:21,830 --> 00:47:22,280
+square
+
+792
+00:47:22,280 --> 00:47:27,440
+bracket open square bracket I closed
+square bracket semicolon return
+
+793
+00:47:27,440 --> 00:47:28,040
+open
+
+794
+00:47:28,040 --> 00:47:33,680
+paren day closed paren semicolon
+closed curly brace then the month day
+
+795
+00:47:33,680 --> 00:47:34,520
+function
+
+796
+00:47:34,520 --> 00:47:40,200
+month day open paren year comma
+year day comma p month comma p day
+
+797
+00:47:40,200 --> 00:47:41,440
+closed paren
+
+798
+00:47:41,440 --> 00:47:49,720
+int year comma year day star p month
+comma star p day semicolon open
+
+799
+00:47:49,720 --> 00:47:50,440
+curly
+
+800
+00:47:50,440 --> 00:47:57,720
+brace int I comma leap semicolon
+leap equals year percent for double
+
+801
+00:47:57,720 --> 00:47:58,000
+equals
+
+802
+00:47:58,000 --> 00:48:06,520
+zero and year percent 100 not equals
+zero or year percent 1400 double
+
+803
+00:48:06,520 --> 00:48:12,640
+equals zero for I equals one your
+day greater than date tab open square
+
+804
+00:48:12,640 --> 00:48:13,760
+bracket leap
+
+805
+00:48:13,760 --> 00:48:17,554
+closed square bracket open square
+bracket I closed square bracket
+
+806
+00:48:17,554 --> 00:48:18,080
+semicolon
+
+807
+00:48:18,080 --> 00:48:24,560
+I plus plus close parentheses your
+day minus equal day tab open square
+
+808
+00:48:24,560 --> 00:48:28,320
+parenthesis open square bracket leap
+closed square bracket open square
+
+809
+00:48:28,320 --> 00:48:35,040
+bracket I close square bracket
+semicolon star p month equals I star p
+
+810
+00:48:35,040 --> 00:48:35,960
+day equals
+
+811
+00:48:35,960 --> 00:48:42,570
+year day semicolon closed paren. The
+array date tab has to be external
+
+812
+00:48:42,570 --> 00:48:43,120
+to both day
+
+813
+00:48:43,120 --> 00:48:47,680
+of year and month day so they can
+both use it. Date tab is the first two
+
+814
+00:48:47,680 --> 00:48:52,840
+dimensional array we've dealt with.
+In C by definition a two-dimensional
+
+815
+00:48:52,840 --> 00:48:53,320
+array is
+
+816
+00:48:53,320 --> 00:48:58,120
+really a one-dimensional array each
+of which elements is also an array.
+
+817
+00:48:58,120 --> 00:48:58,840
+Hence
+
+818
+00:48:58,840 --> 00:49:03,500
+subscripts are written as day tab
+open square bracket I closed square
+
+819
+00:49:03,500 --> 00:49:03,880
+bracket
+
+820
+00:49:03,880 --> 00:49:09,760
+open square bracket J closed square
+bracket rather than day tab open
+
+821
+00:49:09,760 --> 00:49:10,000
+square
+
+822
+00:49:10,000 --> 00:49:15,160
+bracket I comma J closed square
+bracket as in most languages. Other
+
+823
+00:49:15,160 --> 00:49:16,200
+than this a
+
+824
+00:49:16,200 --> 00:49:19,620
+two-dimensional array can be treated
+much the same in the same way as
+
+825
+00:49:19,620 --> 00:49:19,960
+other
+
+826
+00:49:19,960 --> 00:49:24,680
+languages. Elements are stored by
+rows that is the rightmost subscript
+
+827
+00:49:24,680 --> 00:49:25,300
+varies
+
+828
+00:49:25,300 --> 00:49:29,631
+fastest as elements are accessed
+in storage order. An array is
+
+829
+00:49:29,631 --> 00:49:30,400
+initialized
+
+830
+00:49:30,400 --> 00:49:30,680
+by
+
+831
+00:49:30,680 --> 00:49:35,760
+list of initializers and braces. Each
+row of a two-dimensional array is
+
+832
+00:49:35,760 --> 00:49:39,960
+initialized by a corresponding sub
+list. We started the array day tab
+
+833
+00:49:39,960 --> 00:49:40,280
+with a
+
+834
+00:49:40,280 --> 00:49:44,920
+column of zero so that month numbers
+can run from the natural 1 to 12
+
+835
+00:49:44,920 --> 00:49:45,320
+instead
+
+836
+00:49:45,320 --> 00:49:49,760
+of 0 to 11. Since space is not a
+premium here this is easier than
+
+837
+00:49:49,760 --> 00:49:50,320
+adjusting
+
+838
+00:49:50,320 --> 00:49:55,110
+indices. If a two-dimensional array
+is to be passed to a function the
+
+839
+00:49:55,110 --> 00:49:59,660
+argument definition declaration in
+the function must include the column
+
+840
+00:49:59,660 --> 00:50:00,560
+dimension the
+
+841
+00:50:00,560 --> 00:50:05,440
+row dimension is irrelevant since
+what is passed in as before it is a
+
+842
+00:50:05,440 --> 00:50:06,000
+pointer.
+
+843
+00:50:06,000 --> 00:50:09,900
+This is in this particular case
+it's a pointer to objects which are
+
+844
+00:50:09,900 --> 00:50:10,560
+arrays of
+
+845
+00:50:10,560 --> 00:50:16,320
+13 ints thus the array day tab if
+it's to be passed to a function f the
+
+846
+00:50:16,320 --> 00:50:22,800
+declaration would be f open paren
+day tab close paren int day tab open
+
+847
+00:50:22,800 --> 00:50:23,040
+square
+
+848
+00:50:23,040 --> 00:50:27,080
+bracket 2 closed square bracket
+open square bracket 13 closed square
+
+849
+00:50:27,080 --> 00:50:27,440
+bracket
+
+850
+00:50:27,440 --> 00:50:33,520
+semicolon open curly brace dot dot
+dot closed curly brace. The argument
+
+851
+00:50:33,520 --> 00:50:38,290
+declaration in F could also be int
+day tab open square bracket closed
+
+852
+00:50:38,290 --> 00:50:38,500
+square
+
+853
+00:50:38,500 --> 00:50:43,800
+bracket open square bracket 13 closed
+square bracket semicolon. Since
+
+854
+00:50:43,800 --> 00:50:43,940
+the
+
+855
+00:50:43,940 --> 00:50:49,360
+number of rows is actually irrelevant
+it could also be seen as int open
+
+856
+00:50:49,360 --> 00:50:56,250
+paren star day tab closed paren open
+bracket 13 closed bracket semicolon
+
+857
+00:50:56,250 --> 00:50:57,280
+which says
+
+858
+00:50:57,280 --> 00:51:01,500
+that the argument is a pointer
+to an array of 13 integers. The
+
+859
+00:51:01,500 --> 00:51:02,480
+parentheses
+
+860
+00:51:02,480 --> 00:51:06,520
+are necessary since the brackets
+have higher precedence than asterisk
+
+861
+00:51:06,520 --> 00:51:07,240
+without
+
+862
+00:51:07,240 --> 00:51:13,910
+parentheses the declaration int
+star day tab sub 13 closed square
+
+863
+00:51:13,910 --> 00:51:14,600
+bracket
+
+864
+00:51:14,600 --> 00:51:20,160
+semicolon is an array of 13 pointers
+to integers as we shall see in the
+
+865
+00:51:20,160 --> 00:51:20,440
+next
+
+866
+00:51:20,440 --> 00:51:26,920
+section. Section 5.8 pointer arrays
+pointers to pointers since pointers
+
+867
+00:51:26,920 --> 00:51:31,230
+are variables themselves you might
+expect that there would be uses for
+
+868
+00:51:31,230 --> 00:51:31,880
+arrays of
+
+869
+00:51:31,880 --> 00:51:36,670
+pointers. This is indeed the case
+let us illustrate by writing a
+
+870
+00:51:36,670 --> 00:51:37,360
+program that
+
+871
+00:51:37,360 --> 00:51:42,400
+will sort a set of text lines into
+alphabetic order than a stripped down
+
+872
+00:51:42,400 --> 00:51:48,040
+version of the Unix utility sort. In
+chapter 3 we presented a shell sort
+
+873
+00:51:48,040 --> 00:51:52,350
+function that would sort an array of
+integers. This same algorithm will
+
+874
+00:51:52,350 --> 00:51:55,490
+work except that now we have to
+deal with lines of text which are of
+
+875
+00:51:55,490 --> 00:51:56,040
+different
+
+876
+00:51:56,040 --> 00:52:00,240
+lengths and which unlike integers
+can't be compared or moved in a single
+
+877
+00:52:00,240 --> 00:52:05,080
+operation. We will need a data
+representation data structure that will
+
+878
+00:52:05,080 --> 00:52:09,690
+cope efficiently and conveniently
+with variable length text lines. This
+
+879
+00:52:09,690 --> 00:52:10,200
+is where
+
+880
+00:52:10,200 --> 00:52:15,720
+an array of pointers enters. If the
+lines to be sorted are stored end
+
+881
+00:52:15,720 --> 00:52:16,200
+to end in
+
+882
+00:52:16,200 --> 00:52:20,310
+one long character array maintained
+by Alec perhaps then each line can
+
+883
+00:52:20,310 --> 00:52:25,010
+be accessed by a pointer to its first
+character. The pointers themselves
+
+884
+00:52:25,010 --> 00:52:25,480
+can be
+
+885
+00:52:25,480 --> 00:52:30,480
+stored in an array. Two lines can be
+compared by passing their pointers
+
+886
+00:52:30,480 --> 00:52:35,880
+to stercump. When two out-of-order
+lines have to be swapped or exchanged
+
+887
+00:52:35,880 --> 00:52:39,530
+the pointers in the pointer array
+are exchanged not the text lines
+
+888
+00:52:39,530 --> 00:52:40,280
+themselves.
+
+889
+00:52:40,280 --> 00:52:45,360
+This eliminates the twin problems of
+complex storage management and high
+
+890
+00:52:45,360 --> 00:52:49,360
+overhead that would go with moving
+the text of the actual lines. The
+
+891
+00:52:49,360 --> 00:52:50,120
+sorting
+
+892
+00:52:50,120 --> 00:52:55,170
+process involves three steps. Read
+all the lines of input, sort them,
+
+893
+00:52:55,170 --> 00:52:55,800
+and then
+
+894
+00:52:55,800 --> 00:53:00,320
+print them in order. As usual it's
+best to divide the program into
+
+895
+00:53:00,320 --> 00:53:00,960
+functions that
+
+896
+00:53:00,960 --> 00:53:04,780
+match this natural division with
+the main routine controlling things.
+
+897
+00:53:04,780 --> 00:53:08,500
+Let us defer the sorting step for a
+moment and concentrate on the data
+
+898
+00:53:08,500 --> 00:53:09,240
+structures and
+
+899
+00:53:09,240 --> 00:53:12,680
+the input and output. The input
+routine has to collect and save the
+
+900
+00:53:12,680 --> 00:53:13,480
+characters in
+
+901
+00:53:13,480 --> 00:53:16,850
+each line and build an array of
+pointers to the lines. It will also
+
+902
+00:53:16,850 --> 00:53:17,560
+have to count
+
+903
+00:53:17,560 --> 00:53:20,850
+the number of input lines since
+that information is also needed for
+
+904
+00:53:20,850 --> 00:53:21,120
+sorting
+
+905
+00:53:21,120 --> 00:53:25,120
+and printing. Since the input
+function can only cope with a finite
+
+906
+00:53:25,120 --> 00:53:25,440
+number of
+
+907
+00:53:25,440 --> 00:53:29,750
+input lines it can return some illegal
+line count like negative one if
+
+908
+00:53:29,750 --> 00:53:30,080
+too
+
+909
+00:53:30,080 --> 00:53:33,900
+much input is presented. The output
+routine only has to print the lines
+
+910
+00:53:33,900 --> 00:53:34,040
+in
+
+911
+00:53:34,040 --> 00:53:39,920
+order and the order in which they
+appear in the array of pointers. This
+
+912
+00:53:39,920 --> 00:53:40,560
+next code
+
+913
+00:53:40,560 --> 00:53:44,800
+segment is actually a combination
+of three successive sample code
+
+914
+00:53:44,800 --> 00:53:45,480
+segments
+
+915
+00:53:45,480 --> 00:53:50,720
+starting on page 106 of the textbook
+and it's pretty complex so you
+
+916
+00:53:50,720 --> 00:53:52,000
+might be best
+
+917
+00:53:52,000 --> 00:53:59,040
+it might be best for you to see
+them on www.cc4e.com/code line 106
+
+918
+00:53:59,040 --> 00:54:01,280
+example one.
+
+919
+00:54:01,280 --> 00:54:09,800
+Okay #include s-t-d-a-o dot h #include
+string dot h #define lines 100
+
+920
+00:54:09,800 --> 00:54:15,000
+the maximum lines of support to be
+sorted. Main open paren closed paren
+
+921
+00:54:15,000 --> 00:54:15,920
+char
+
+922
+00:54:15,920 --> 00:54:21,990
+line p-t-r open square bracket lines
+closed square bracket semicolon
+
+923
+00:54:21,990 --> 00:54:22,800
+int n
+
+924
+00:54:22,800 --> 00:54:28,720
+lines which is the number of lines
+read. If open paren open paren n
+
+925
+00:54:28,720 --> 00:54:28,960
+lines
+
+926
+00:54:28,960 --> 00:54:33,960
+equals read lines open paren line
+p-t-r comma lines closed paren closed
+
+927
+00:54:33,960 --> 00:54:34,200
+paren
+
+928
+00:54:34,200 --> 00:54:39,309
+greater than or equal to zero closed
+paren open curly brace sort open
+
+929
+00:54:39,309 --> 00:54:39,680
+paren
+
+930
+00:54:39,680 --> 00:54:45,280
+line p-t-r comma n lines closed paren
+write lines open paren line p-t-r
+
+931
+00:54:45,280 --> 00:54:45,600
+comma
+
+932
+00:54:45,600 --> 00:54:52,400
+n lines closed paren semicolon closed
+curly brace else printf open paren
+
+933
+00:54:52,400 --> 00:54:59,520
+double quote input too big to sort
+backslash n close double quote close
+
+934
+00:54:59,520 --> 00:55:04,940
+paren semicolon and close curly
+brace to end the main program. This
+
+935
+00:55:04,940 --> 00:55:05,720
+next routine
+
+936
+00:55:05,720 --> 00:55:09,880
+is actually from page 107 of the
+textbook but we combined them into one.
+
+937
+00:55:09,880 --> 00:55:17,360
+#define maxlen 1000 read lines open
+paren line p-t-r comma maxlines
+
+938
+00:55:17,360 --> 00:55:23,320
+closed paren char star line p-t-r
+open square bracket close square
+
+939
+00:55:23,320 --> 00:55:28,840
+bracket semicolon this is an array
+of pointers to characters an array of
+
+940
+00:55:28,840 --> 00:55:29,480
+pointers
+
+941
+00:55:29,480 --> 00:55:33,480
+pointers being you know long like
+four bytes characters being generally
+
+942
+00:55:33,480 --> 00:55:33,680
+one
+
+943
+00:55:33,680 --> 00:55:41,058
+byte int maxline semicolon open
+curly brace int len comma n lines
+
+944
+00:55:41,058 --> 00:55:42,080
+semicolon
+
+945
+00:55:42,080 --> 00:55:48,440
+char star p star alec open paren
+closed paren comma line open square
+
+946
+00:55:48,440 --> 00:55:48,800
+bracket
+
+947
+00:55:48,800 --> 00:55:55,160
+maxline closed square bracket
+semicolon. So just to recall alec is a
+
+948
+00:55:55,160 --> 00:55:55,720
+function we
+
+949
+00:55:55,720 --> 00:56:01,840
+do we did later I mean did earlier
+that allows us to allocate some text
+
+950
+00:56:01,840 --> 00:56:02,720
+of a
+
+951
+00:56:02,720 --> 00:56:07,240
+varying length and then lines of
+maxlen is a place that we're going to
+
+952
+00:56:07,240 --> 00:56:08,240
+read each
+
+953
+00:56:08,240 --> 00:56:14,240
+line into. Beginning the code of
+read lines n lines equals zero while
+
+954
+00:56:14,240 --> 00:56:20,160
+open paren open paren len equals get
+line open paren line comma maxlen
+
+955
+00:56:20,160 --> 00:56:20,600
+closed
+
+956
+00:56:20,600 --> 00:56:26,604
+paren closed paren greater than or
+equal to zero closed paren if open
+
+957
+00:56:26,604 --> 00:56:27,040
+paren
+
+958
+00:56:27,040 --> 00:56:27,200
+n
+
+959
+00:56:27,200 --> 00:56:30,880
+lines greater than or equal to max
+lines closed paren return open paren
+
+960
+00:56:30,880 --> 00:56:31,400
+minus one
+
+961
+00:56:31,400 --> 00:56:38,120
+closed paren semicolon else if open
+paren open paren p equals alec open
+
+962
+00:56:38,120 --> 00:56:38,720
+paren len
+
+963
+00:56:38,720 --> 00:56:44,100
+closed paren closed paren double
+equals null closed paren return minus
+
+964
+00:56:44,100 --> 00:56:45,720
+one. So
+
+965
+00:56:45,720 --> 00:56:50,190
+those two tests basically make sure
+that we don't get too many lines
+
+966
+00:56:50,190 --> 00:56:50,960
+and that we
+
+967
+00:56:50,960 --> 00:56:57,080
+have enough space in our Alec dynamic
+data area that Alec is managing
+
+968
+00:56:57,080 --> 00:56:58,000
+for us.
+
+969
+00:56:58,000 --> 00:57:04,060
+So continuing with the if we're at
+the else opens curly brace line sub
+
+970
+00:57:04,060 --> 00:57:04,480
+len
+
+971
+00:57:04,480 --> 00:57:13,170
+minus one equals quote backslash zero
+quote semicolon stir copy p comma
+
+972
+00:57:13,170 --> 00:57:14,080
+line
+
+973
+00:57:14,080 --> 00:57:21,880
+closed paren semicolon line ptr sub
+n lines plus plus equals p semicolon
+
+974
+00:57:21,880 --> 00:57:22,800
+closed
+
+975
+00:57:22,800 --> 00:57:28,640
+curly brace that finishes the else
+segment return n lines semicolon and
+
+976
+00:57:28,640 --> 00:57:34,640
+closed curly brace to finish the
+read lines function. Now at a high
+
+977
+00:57:34,640 --> 00:57:35,640
+level
+
+978
+00:57:35,640 --> 00:57:42,310
+we're reading a line into an allocated
+automatic variable line and then
+
+979
+00:57:42,310 --> 00:57:43,640
+we are
+
+980
+00:57:43,640 --> 00:57:49,680
+calling Alec to get another place to
+copy that line then we're making a
+
+981
+00:57:49,680 --> 00:57:49,920
+copy
+
+982
+00:57:49,920 --> 00:57:54,120
+of that line and then we are
+remembering the pointer to the beginning
+
+983
+00:57:54,120 --> 00:57:54,320
+of that
+
+984
+00:57:54,320 --> 00:58:05,162
+line in line ptr and that's the
+essence of it. Okay right lines open
+
+985
+00:58:05,162 --> 00:58:05,960
+paren
+
+986
+00:58:05,960 --> 00:58:06,240
+line
+
+987
+00:58:06,240 --> 00:58:12,000
+ptr comma n lines closed paren char
+star line ptr open square bracket
+
+988
+00:58:12,000 --> 00:58:12,240
+closed
+
+989
+00:58:12,240 --> 00:58:18,640
+square bracket semicolon again an
+array of pointer characters int n
+
+990
+00:58:18,640 --> 00:58:19,000
+lines
+
+991
+00:58:19,000 --> 00:58:24,640
+semicolon which is the number of
+character pointers in line ptr open
+
+992
+00:58:24,640 --> 00:58:30,830
+curly brace int i semicolon for paren
+i equals 0 semicolon i less than
+
+993
+00:58:30,830 --> 00:58:31,240
+n lines
+
+994
+00:58:31,240 --> 00:58:37,080
+semicolon i plus plus closed paren
+paren f open paren double quote
+
+995
+00:58:37,080 --> 00:58:37,880
+percent s
+
+996
+00:58:37,880 --> 00:58:43,080
+backslash n double quote comma line
+ptr sub i closed paren semicolon
+
+997
+00:58:43,080 --> 00:58:43,920
+closed
+
+998
+00:58:43,920 --> 00:58:48,180
+curly brace a simple loop that
+goes through the array of character
+
+999
+00:58:48,180 --> 00:58:48,600
+pointers
+
+1000
+00:58:48,600 --> 00:58:54,600
+and then prints each one out using
+printf the main new thing is the
+
+1001
+00:58:54,600 --> 00:59:02,480
+declaration for line ptr char star
+line ptr sub open square bracket
+
+1002
+00:59:02,480 --> 00:59:03,240
+lines closed
+
+1003
+00:59:03,240 --> 00:59:07,640
+square bracket semicolon says
+that line ptr is an array of lines
+
+1004
+00:59:07,640 --> 00:59:08,800
+elements each
+
+1005
+00:59:08,800 --> 00:59:14,560
+element of which is a pointer to
+a char that is line ptr sub i is a
+
+1006
+00:59:14,560 --> 00:59:15,200
+character
+
+1007
+00:59:15,200 --> 00:59:23,760
+pointer and star line ptr sub i
+accesses a character since line ptr
+
+1008
+00:59:23,760 --> 00:59:24,500
+itself is an
+
+1009
+00:59:24,500 --> 00:59:28,320
+array that was passed to right
+lines it can be treated as a pointer
+
+1010
+00:59:28,320 --> 00:59:29,040
+exactly in
+
+1011
+00:59:29,040 --> 00:59:32,000
+the same manner as our earlier examples
+and the function can be written
+
+1012
+00:59:32,000 --> 00:59:32,160
+instead
+
+1013
+00:59:32,160 --> 00:59:39,920
+as right lines open paren line ptr
+comma n lines closed paren char star
+
+1014
+00:59:39,920 --> 00:59:40,840
+line ptr
+
+1015
+00:59:40,840 --> 00:59:45,240
+open square bracket closed square
+bracket semicolon int n line semicolon
+
+1016
+00:59:45,240 --> 00:59:51,360
+open curly brace while open paren
+minus minus n lines greater than or
+
+1017
+00:59:51,360 --> 00:59:51,800
+equal to
+
+1018
+00:59:51,800 --> 00:59:57,840
+zero closed paren printf open paren
+double quote percent s backslash n
+
+1019
+00:59:57,840 --> 01:00:04,720
+double quote comma star line ptr
+plus plus closed paren semicolon that
+
+1020
+01:00:04,720 --> 01:00:05,320
+code by
+
+1021
+01:00:05,320 --> 01:00:13,880
+the way was on page 108 example one
+of the textbook star line ptr points
+
+1022
+01:00:13,880 --> 01:00:19,830
+initially to the first line but each
+increment of line ptr advances it
+
+1023
+01:00:19,830 --> 01:00:20,240
+to the
+
+1024
+01:00:20,240 --> 01:00:26,250
+next line while n lines is counted
+down with input and output under
+
+1025
+01:00:26,250 --> 01:00:27,820
+control we
+
+1026
+01:00:27,820 --> 01:00:31,870
+can proceed to sorting the shell
+sort from chapter 3 needs minor
+
+1027
+01:00:31,870 --> 01:00:33,680
+changes the
+
+1028
+01:00:33,680 --> 01:00:37,670
+declarations have to be modified
+and the comparison operation must be
+
+1029
+01:00:37,670 --> 01:00:38,360
+moved into
+
+1030
+01:00:38,360 --> 01:00:42,510
+a function but the basic algorithm
+is remains the same which gives us
+
+1031
+01:00:42,510 --> 01:00:42,800
+some
+
+1032
+01:00:42,800 --> 01:00:46,750
+confidence that it will still work
+and this is the second example on
+
+1033
+01:00:46,750 --> 01:00:47,600
+page 108
+
+1034
+01:00:47,600 --> 01:00:55,680
+of the textbook and you can see
+this example at www.cc4e.com/code
+
+1035
+01:00:55,680 --> 01:01:02,510
+sort sort open paren v comma n
+closed paren char star v open square
+
+1036
+01:01:02,510 --> 01:01:03,480
+bracket
+
+1037
+01:01:03,480 --> 01:01:09,510
+closed square bracket semicolon
+int n semicolon open curly brace so
+
+1038
+01:01:09,510 --> 01:01:09,960
+we're
+
+1039
+01:01:09,960 --> 01:01:14,880
+getting an array of pointers to the
+beginnings of lines and how many of
+
+1040
+01:01:14,880 --> 01:01:20,040
+those pointers matter and the rest
+of it is shell sort with the stir
+
+1041
+01:01:20,040 --> 01:01:21,040
+comp being
+
+1042
+01:01:21,040 --> 01:01:27,480
+used to do the string comparison so
+it's a three nested for loop with a
+
+1043
+01:01:27,480 --> 01:01:28,480
+simple if
+
+1044
+01:01:28,480 --> 01:01:33,560
+test in it so here we go
+open curly brace for the sort
+
+1045
+01:01:33,560 --> 01:01:39,920
+function int gap comma i comma j
+semicolon char star temp semicolon and
+
+1046
+01:01:39,920 --> 01:01:45,160
+that's a pointer to a character
+for open paren gap equals n over 2
+
+1047
+01:01:45,160 --> 01:01:46,680
+slash I mean
+
+1048
+01:01:46,680 --> 01:01:52,680
+semicolon gap greater than 0
+semicolon gap slash equals 2 closed
+
+1049
+01:01:52,680 --> 01:01:53,240
+parentheses
+
+1050
+01:01:53,240 --> 01:01:59,520
+for i equals gap semicolon i less
+than n semicolon i plus plus closed
+
+1051
+01:01:59,520 --> 01:02:00,840
+parentheses
+
+1052
+01:02:00,840 --> 01:02:06,760
+for open paren j equals i minus gap
+semicolon j greater than or equal
+
+1053
+01:02:06,760 --> 01:02:07,200
+to 0
+
+1054
+01:02:07,200 --> 01:02:14,200
+semicolon j minus equals gap closed
+paren open curly brace so that's
+
+1055
+01:02:14,200 --> 01:02:14,680
+sort of the
+
+1056
+01:02:14,680 --> 01:02:19,120
+shell part of the shell sort and
+now we have to do our comparison if
+
+1057
+01:02:19,120 --> 01:02:20,600
+open paren
+
+1058
+01:02:20,600 --> 01:02:29,080
+stir comp open paren v sub j comma
+v sub j plus gap closed paren less
+
+1059
+01:02:29,080 --> 01:02:29,320
+than or
+
+1060
+01:02:29,320 --> 01:02:35,560
+equal to 0 closed paren break and
+note that that's only breaking the
+
+1061
+01:02:35,560 --> 01:02:36,600
+third
+
+1062
+01:02:36,600 --> 01:02:40,240
+deep for loop which it just goes and
+then runs the next iteration of the
+
+1063
+01:02:40,240 --> 01:02:46,480
+second for loop now we do the swapping
+temp equals v sub j semicolon v
+
+1064
+01:02:46,480 --> 01:02:47,120
+sub j
+
+1065
+01:02:47,120 --> 01:02:53,330
+equals a v sub j plus gap semicolon
+v sub j plus gap equals temp now
+
+1066
+01:02:53,330 --> 01:02:53,600
+that's
+
+1067
+01:02:53,600 --> 01:02:58,190
+just swapping pointer values so the
+the strings that are pointed to by
+
+1068
+01:02:58,190 --> 01:02:58,840
+these two
+
+1069
+01:02:58,840 --> 01:03:03,910
+pointers v sub j and v sub j plus
+gap if they're out of order we're
+
+1070
+01:03:03,910 --> 01:03:04,300
+going to
+
+1071
+01:03:04,300 --> 01:03:09,090
+swap the pointers in the array and
+move them so that if you then go
+
+1072
+01:03:09,090 --> 01:03:09,960
+through like
+
+1073
+01:03:09,960 --> 01:03:14,240
+we did in write lines earlier
+then they come out in order but we
+
+1074
+01:03:14,240 --> 01:03:15,560
+literally read
+
+1075
+01:03:15,560 --> 01:03:21,280
+the data once we copy it once into
+the its final destination using
+
+1076
+01:03:21,280 --> 01:03:21,880
+alloc of
+
+1077
+01:03:21,880 --> 01:03:26,480
+alloc and stir copy but once we sort
+it which is the most complex part
+
+1078
+01:03:26,480 --> 01:03:26,760
+of the
+
+1079
+01:03:26,760 --> 01:03:30,960
+calculation we're only moving the
+pointers back and forth so the sort is
+
+1080
+01:03:30,960 --> 01:03:37,030
+very efficient and requires no extra
+memory than what we had before the
+
+1081
+01:03:37,030 --> 01:03:37,280
+sort
+
+1082
+01:03:37,280 --> 01:03:43,270
+so that's really nice and it sorts
+in place so back to the text since
+
+1083
+01:03:43,270 --> 01:03:48,940
+any individual element of V which
+is an alias to line pointer PTR is a
+
+1084
+01:03:48,940 --> 01:03:49,320
+character
+
+1085
+01:03:49,320 --> 01:03:53,310
+pointer temp could also should also
+be one so one can be copied to the
+
+1086
+01:03:53,310 --> 01:03:54,600
+other we
+
+1087
+01:03:54,600 --> 01:03:57,600
+wrote the program about as
+straightforwardly as possible so as to
+
+1088
+01:03:57,600 --> 01:04:01,340
+get it working quickly it might
+be faster for instance to copy the
+
+1089
+01:04:01,340 --> 01:04:01,800
+incoming
+
+1090
+01:04:01,800 --> 01:04:05,100
+lines directly into an array made
+by read lines rather than copying
+
+1091
+01:04:05,100 --> 01:04:05,840
+them into
+
+1092
+01:04:05,840 --> 01:04:10,280
+line and then to a hidden place
+maintained by alloc but it's wiser to
+
+1093
+01:04:10,280 --> 01:04:14,150
+make the first draft of something
+easy to understand and worry about
+
+1094
+01:04:14,150 --> 01:04:14,960
+efficiency
+
+1095
+01:04:14,960 --> 01:04:20,440
+later the way to make this program
+significantly faster is probably not
+
+1096
+01:04:20,440 --> 01:04:20,680
+by
+
+1097
+01:04:20,680 --> 01:04:24,930
+avoiding an unnecessary copy of the
+input lines just instead replacing
+
+1098
+01:04:24,930 --> 01:04:29,540
+the shell store sort by something
+quicker and better like quick sort is
+
+1099
+01:04:29,540 --> 01:04:30,260
+much more
+
+1100
+01:04:30,260 --> 01:04:34,400
+likely to make a real difference
+that matters in chapter 1 we pointed
+
+1101
+01:04:34,400 --> 01:04:34,960
+out that
+
+1102
+01:04:34,960 --> 01:04:38,360
+because while in for loops test
+the termination condition before
+
+1103
+01:04:38,360 --> 01:04:38,920
+executing
+
+1104
+01:04:38,920 --> 01:04:42,560
+the loop body even once they help to
+ensure that the programs will work
+
+1105
+01:04:42,560 --> 01:04:42,760
+at
+
+1106
+01:04:42,760 --> 01:04:47,740
+their boundaries in particular with
+no input it's illuminating to walk
+
+1107
+01:04:47,740 --> 01:04:48,240
+through
+
+1108
+01:04:48,240 --> 01:04:52,820
+the functions of the sorting program
+checking what happens if there is
+
+1109
+01:04:52,820 --> 01:04:53,020
+no
+
+1110
+01:04:53,020 --> 01:05:01,080
+input text at all section 5.9
+initialization of pointer arrays consider
+
+1111
+01:05:01,080 --> 01:05:05,280
+the problem of writing a function
+month name open paren and close paren
+
+1112
+01:05:05,280 --> 01:05:06,120
+which
+
+1113
+01:05:06,120 --> 01:05:09,410
+returns a pointer to a character
+string containing the name of the nth
+
+1114
+01:05:09,410 --> 01:05:09,520
+month
+
+1115
+01:05:09,520 --> 01:05:14,720
+this is an ideal application for
+an internal static array month name
+
+1116
+01:05:14,720 --> 01:05:18,010
+contains a private array of character
+strings and returns a pointer to
+
+1117
+01:05:18,010 --> 01:05:18,120
+the
+
+1118
+01:05:18,120 --> 01:05:23,220
+proper one when called the topic of
+this section is how that array of
+
+1119
+01:05:23,220 --> 01:05:23,840
+names is
+
+1120
+01:05:23,840 --> 01:05:28,800
+initialized the syntax is quite
+similar to the previous initializations
+
+1121
+01:05:28,800 --> 01:05:29,720
+this is
+
+1122
+01:05:29,720 --> 01:05:36,218
+sample code from page 109 of the
+textbook which you can see at
+
+1123
+01:05:36,218 --> 01:05:38,000
+www.cc4e.com/code
+
+1124
+01:05:38,000 --> 01:05:44,240
+char star month name open paren close
+paren so the return value for this
+
+1125
+01:05:44,240 --> 01:05:51,280
+function is a character pointer int
+n semicolon open curly brace static
+
+1126
+01:05:51,280 --> 01:05:51,800
+char
+
+1127
+01:05:51,800 --> 01:05:56,480
+star name open square bracket close
+square bracket equals open curly
+
+1128
+01:05:56,480 --> 01:05:56,880
+brace
+
+1129
+01:05:56,880 --> 01:06:04,000
+quote illegal month quote comma double
+quote January double quote comma
+
+1130
+01:06:04,000 --> 01:06:09,460
+double quote February double quote
+comma and so forth down to double
+
+1131
+01:06:09,460 --> 01:06:15,560
+quote December double quote close
+curly brace semicolon the body of the
+
+1132
+01:06:15,560 --> 01:06:16,920
+function is
+
+1133
+01:06:16,920 --> 01:06:22,640
+one line return open paren open paren
+n less than one or n greater than
+
+1134
+01:06:22,640 --> 01:06:30,280
+12 closed paren question mark name
+sub zero colon name sub n close paren
+
+1135
+01:06:30,280 --> 01:06:35,520
+semicolon close curly brace the
+declaration of name which is an array
+
+1136
+01:06:35,520 --> 01:06:40,240
+of character pointers is the same as
+line ptr in the sorting example the
+
+1137
+01:06:40,240 --> 01:06:45,960
+initializer is simply a list of
+character strings each assigned to the
+
+1138
+01:06:45,960 --> 01:06:49,940
+corresponding position in the array
+more precisely the characters of
+
+1139
+01:06:49,940 --> 01:06:50,440
+the i-th
+
+1140
+01:06:50,440 --> 01:06:55,360
+string are placed somewhere else
+and a pointer to them is stored in
+
+1141
+01:06:55,360 --> 01:06:56,200
+name sub i
+
+1142
+01:06:56,200 --> 01:07:00,650
+since the name size of the array
+name is not specified the compiler
+
+1143
+01:07:00,650 --> 01:07:01,560
+itself counts
+
+1144
+01:07:01,560 --> 01:07:08,120
+the initializers and fills in the
+correct number section 5.10 pointers
+
+1145
+01:07:08,120 --> 01:07:13,520
+versus multi-dimensional arrays
+newcomers to see are sometimes confused
+
+1146
+01:07:13,520 --> 01:07:16,920
+about the difference between a
+two-dimensional array and an array of
+
+1147
+01:07:16,920 --> 01:07:23,800
+pointers such as name in the example
+above given the declarations int a
+
+1148
+01:07:23,800 --> 01:07:24,640
+open
+
+1149
+01:07:24,640 --> 01:07:28,470
+square bracket 10 closed square
+bracket open square bracket 10 closed
+
+1150
+01:07:28,470 --> 01:07:28,720
+square
+
+1151
+01:07:28,720 --> 01:07:34,120
+bracket semicolon and int star B
+open square bracket 10 closed square
+
+1152
+01:07:34,120 --> 01:07:34,480
+bracket
+
+1153
+01:07:34,480 --> 01:07:41,360
+semicolon the usage of a and B may
+be similar in that a sub five five
+
+1154
+01:07:41,360 --> 01:07:42,120
+and B
+
+1155
+01:07:42,120 --> 01:07:46,930
+sub five five are both legal references
+to a single integer but a is a
+
+1156
+01:07:46,930 --> 01:07:47,360
+true
+
+1157
+01:07:47,360 --> 01:07:52,200
+array all 100 storage cells have
+been allocated and the conventional
+
+1158
+01:07:52,200 --> 01:07:56,750
+rectangular substrate calculation is
+done to find any given element for
+
+1159
+01:07:56,750 --> 01:08:02,470
+B however the declaration only allocates
+10 pointers each must be set to
+
+1160
+01:08:02,470 --> 01:08:03,280
+point to
+
+1161
+01:08:03,280 --> 01:08:07,700
+an array of integers assuming that
+each does point to a 10 element
+
+1162
+01:08:07,700 --> 01:08:09,040
+array then
+
+1163
+01:08:09,040 --> 01:08:13,420
+there will be 100 storage cells
+set aside plus the 10 cells for the
+
+1164
+01:08:13,420 --> 01:08:13,840
+pointers
+
+1165
+01:08:13,840 --> 01:08:19,080
+thus the array of pointers uses
+slightly more space and may require an
+
+1166
+01:08:19,080 --> 01:08:24,040
+explicit initialization step but
+it has two advantages accessing an
+
+1167
+01:08:24,040 --> 01:08:24,560
+element is
+
+1168
+01:08:24,560 --> 01:08:27,880
+done by in direction through a pointer
+rather than by a multiplication
+
+1169
+01:08:27,880 --> 01:08:28,240
+and an
+
+1170
+01:08:28,240 --> 01:08:32,240
+addition and the rows of the array
+may be of different lengths that is
+
+1171
+01:08:32,240 --> 01:08:32,680
+each
+
+1172
+01:08:32,680 --> 01:08:37,960
+element of B need not point to a 10
+element vector some may point to two
+
+1173
+01:08:37,960 --> 01:08:42,190
+elements others may point to 20
+and some to none at all although we
+
+1174
+01:08:42,190 --> 01:08:42,800
+have phrased
+
+1175
+01:08:42,800 --> 01:08:46,260
+this discussion in terms of integers
+by far the most frequent use of
+
+1176
+01:08:46,260 --> 01:08:46,840
+arrays of
+
+1177
+01:08:46,840 --> 01:08:51,270
+pointers is like that shown in month
+name to store character strings of
+
+1178
+01:08:51,270 --> 01:08:59,680
+a diverse lengths section 5.11
+command line arguments in environments
+
+1179
+01:08:59,680 --> 01:09:00,200
+that support
+
+1180
+01:09:00,200 --> 01:09:03,720
+C there is a way to pass command
+line arguments or parameters to a
+
+1181
+01:09:03,720 --> 01:09:04,280
+program
+
+1182
+01:09:04,280 --> 01:09:09,070
+when it begins executing when main
+is called to begin execution it is
+
+1183
+01:09:09,070 --> 01:09:09,480
+called
+
+1184
+01:09:09,480 --> 01:09:14,240
+with two arguments the first
+conventionally called argc is the number
+
+1185
+01:09:14,240 --> 01:09:18,630
+of command line arguments the program
+was invoked with the second argv
+
+1186
+01:09:18,630 --> 01:09:18,960
+is a
+
+1187
+01:09:18,960 --> 01:09:22,770
+pointer to an array of character
+strings that contain the arguments one
+
+1188
+01:09:22,770 --> 01:09:23,040
+per
+
+1189
+01:09:23,040 --> 01:09:28,120
+string manipulating these character
+strings is a common use of multiple
+
+1190
+01:09:28,120 --> 01:09:33,500
+levels of pointers I would note
+that back in 1978 the two largest
+
+1191
+01:09:33,500 --> 01:09:34,080
+bodies of
+
+1192
+01:09:34,080 --> 01:09:38,470
+c-code were likely the AT&T UNIX
+kernel itself and UNIX utilities like
+
+1193
+01:09:38,470 --> 01:09:39,640
+grep ls
+
+1194
+01:09:39,640 --> 01:09:44,120
+or the login shell so writing an
+operating system was fresh on the mind
+
+1195
+01:09:44,120 --> 01:09:48,460
+of the authors while writing this
+book these topics find their way into
+
+1196
+01:09:48,460 --> 01:09:48,760
+the
+
+1197
+01:09:48,760 --> 01:09:53,410
+text of this book in a sense a likely
+second-order goal of the book was
+
+1198
+01:09:53,410 --> 01:09:56,940
+to train programmers that might
+learn C and then might help build and
+
+1199
+01:09:56,940 --> 01:09:58,040
+maintain UNIX
+
+1200
+01:09:58,040 --> 01:10:03,880
+the 1978 edition of this textbook
+fits nicely into a series of AT&T
+
+1201
+01:10:03,880 --> 01:10:04,600
+Bell Labs
+
+1202
+01:10:04,600 --> 01:10:08,670
+Technic reports like the portability
+of C programs in the UNIX system
+
+1203
+01:10:08,670 --> 01:10:09,600
+written by
+
+1204
+01:10:09,600 --> 01:10:13,280
+Stephen C Johnson and Dennis M
+Richie published in the Bell System
+
+1205
+01:10:13,280 --> 01:10:13,760
+Technical
+
+1206
+01:10:13,760 --> 01:10:21,400
+Journal volume 57 number 6 part 2
+July through August 1978 pages 2021
+
+1207
+01:10:21,400 --> 01:10:21,720
+through
+
+1208
+01:10:21,720 --> 01:10:29,000
+2048 you can see this one online
+if you search for it back to the
+
+1209
+01:10:29,000 --> 01:10:31,120
+textbook the
+
+1210
+01:10:31,120 --> 01:10:35,320
+simplest illustration of the neck
+necessary declarations and use is in
+
+1211
+01:10:35,320 --> 01:10:35,400
+the
+
+1212
+01:10:35,400 --> 01:10:39,760
+program echo which simply echoes its
+command line arguments in a single
+
+1213
+01:10:39,760 --> 01:10:40,120
+line
+
+1214
+01:10:40,120 --> 01:10:45,720
+separated by blanks that is if the
+command echo hello comma world is
+
+1215
+01:10:45,720 --> 01:10:46,200
+given
+
+1216
+01:10:46,200 --> 01:10:52,980
+the output is hello comma world by
+convention arg v sub 0 is the name by
+
+1217
+01:10:52,980 --> 01:10:57,060
+which the program was invoked so
+arg c is at least 1 in the above
+
+1218
+01:10:57,060 --> 01:10:58,200
+example arg c
+
+1219
+01:10:58,200 --> 01:11:06,360
+is 3 and arg arg v sub 0 arg v sub
+1 and arg v sub 2 are echo hello
+
+1220
+01:11:06,360 --> 01:11:07,160
+comma and
+
+1221
+01:11:07,160 --> 01:11:12,800
+world respectively the first real
+argument is arg v sub 1 and the last
+
+1222
+01:11:12,800 --> 01:11:20,880
+is arg v sub arg c minus 1 and if
+arg c is 1 there are no command line
+
+1223
+01:11:20,880 --> 01:11:21,560
+arguments
+
+1224
+01:11:21,560 --> 01:11:25,760
+after the program name this is shown
+in the source code to echo and the
+
+1225
+01:11:25,760 --> 01:11:26,320
+source
+
+1226
+01:11:26,320 --> 01:11:30,520
+code is on page 111 of the textbook
+and you can see this source code at
+
+1227
+01:11:30,520 --> 01:11:33,920
+www.cc4e.com/code
+
+1228
+01:11:33,920 --> 01:11:42,970
+#include stdio.h #include string.h
+main open paren arg c comma arg v
+
+1229
+01:11:42,970 --> 01:11:43,600
+closed
+
+1230
+01:11:43,600 --> 01:11:49,240
+paren int arg c semicolon char star
+arg v open square bracket close
+
+1231
+01:11:49,240 --> 01:11:49,480
+square
+
+1232
+01:11:49,480 --> 01:11:56,170
+bracket semicolon open curly brace
+int i semicolon for open paren i
+
+1233
+01:11:56,170 --> 01:11:57,480
+equals 1
+
+1234
+01:11:57,480 --> 01:12:04,760
+semicolon i less than arg c semicolon
+i plus plus close paren printf
+
+1235
+01:12:04,760 --> 01:12:05,800
+open paren
+
+1236
+01:12:05,800 --> 01:12:15,400
+double quote percent s percent c
+double quote comma arg v sub i comma
+
+1237
+01:12:15,400 --> 01:12:16,680
+open paren
+
+1238
+01:12:16,680 --> 01:12:22,020
+i less than arg c minus 1 closed
+paren question mark single quote space
+
+1239
+01:12:22,020 --> 01:12:27,260
+single quote colon single quotes
+backslash and single quote close
+
+1240
+01:12:27,260 --> 01:12:28,360
+parenthesis
+
+1241
+01:12:28,360 --> 01:12:34,420
+semicolon close curly brace to end
+it since arg v is a pointer to an
+
+1242
+01:12:34,420 --> 01:12:35,240
+array of
+
+1243
+01:12:35,240 --> 01:12:38,560
+pointers there are several ways
+to write this program that involve
+
+1244
+01:12:38,560 --> 01:12:39,280
+manipulating
+
+1245
+01:12:39,280 --> 01:12:43,770
+the pointer rather than indexing
+an array let us show two variations
+
+1246
+01:12:43,770 --> 01:12:44,240
+this is
+
+1247
+01:12:44,240 --> 01:12:51,636
+the example number two on page 111
+of the textbook #include stdio.h
+
+1248
+01:12:51,636 --> 01:12:52,520
+#include
+
+1249
+01:12:52,520 --> 01:12:59,169
+string.h main open paren arg c
+comma arg v closed paren int arg c
+
+1250
+01:12:59,169 --> 01:13:00,090
+semicolon
+
+1251
+01:13:00,090 --> 01:13:05,630
+char star arg v open square bracket
+close square bracket semicolon open
+
+1252
+01:13:05,630 --> 01:13:06,160
+curly
+
+1253
+01:13:06,160 --> 01:13:12,360
+brace while open paren minus minus
+arg c greater than zero closed paren
+
+1254
+01:13:12,360 --> 01:13:12,880
+printf
+
+1255
+01:13:12,880 --> 01:13:20,520
+open paren double quote percent s
+percent c double quote comma star plus
+
+1256
+01:13:20,520 --> 01:13:25,900
+plus arg v comma open paren arg c
+greater than one closed paren question
+
+1257
+01:13:25,900 --> 01:13:30,760
+mark single quote space single quote
+colon single quote backslash and
+
+1258
+01:13:30,760 --> 01:13:31,200
+single
+
+1259
+01:13:31,200 --> 01:13:37,680
+quote close paren semicolon close
+curly brace since arg v is a pointer
+
+1260
+01:13:37,680 --> 01:13:38,000
+to the
+
+1261
+01:13:38,000 --> 01:13:42,510
+beginning of an array of argument
+strings incrementing it by one plus
+
+1262
+01:13:42,510 --> 01:13:42,920
+plus
+
+1263
+01:13:42,920 --> 01:13:48,400
+arg v makes it point to the at the
+original array arg v sub 1 instead of
+
+1264
+01:13:48,400 --> 01:13:53,120
+arg v sub 0 each successive
+increment moves it along to the next
+
+1265
+01:13:53,120 --> 01:13:53,760
+argument
+
+1266
+01:13:53,760 --> 01:13:59,490
+star arg v is then the pointer to
+that argument at the same time arg c
+
+1267
+01:13:59,490 --> 01:14:04,420
+is decremented and when it becomes
+zero there are no arguments left to
+
+1268
+01:14:04,420 --> 01:14:05,080
+print
+
+1269
+01:14:05,080 --> 01:14:11,320
+another version the third version
+on page 111 of the textbook pound
+
+1270
+01:14:11,320 --> 01:14:11,840
+include
+
+1271
+01:14:11,840 --> 01:14:19,160
+stdio.h pound include string.h main
+open paren arg c comma arg v closed
+
+1272
+01:14:19,160 --> 01:14:19,480
+paren
+
+1273
+01:14:19,480 --> 01:14:25,440
+int arg c semicolon char star arg
+v open square bracket closed square
+
+1274
+01:14:25,440 --> 01:14:25,800
+bracket
+
+1275
+01:14:25,800 --> 01:14:31,720
+semicolon open curly brace while
+open paren minus minus arg c greater
+
+1276
+01:14:31,720 --> 01:14:37,960
+than 0 closed paren print f open
+paren open paren arg c greater than 1
+
+1277
+01:14:37,960 --> 01:14:38,720
+closed paren
+
+1278
+01:14:38,720 --> 01:14:44,720
+question mark double quote percent
+s blank double quote colon double
+
+1279
+01:14:44,720 --> 01:14:44,960
+quote
+
+1280
+01:14:44,960 --> 01:14:51,070
+percent s backslash n double quote
+comma star plus plus arg v closed
+
+1281
+01:14:51,070 --> 01:14:51,520
+paren
+
+1282
+01:14:51,520 --> 01:14:57,160
+semicolon closed curly brace this
+version so shows that the format
+
+1283
+01:14:57,160 --> 01:14:58,120
+argument of
+
+1284
+01:14:58,120 --> 01:15:02,050
+print f can be an expression just
+like any of the others this usage is
+
+1285
+01:15:02,050 --> 01:15:02,560
+not very
+
+1286
+01:15:02,560 --> 01:15:08,880
+frequent but worth remembering as
+a second example let's make some
+
+1287
+01:15:08,880 --> 01:15:09,520
+example
+
+1288
+01:15:09,520 --> 01:15:13,450
+enhancements to the pattern finding
+program from chapter 4 if you
+
+1289
+01:15:13,450 --> 01:15:14,440
+recall we
+
+1290
+01:15:14,440 --> 01:15:18,480
+wired the search pattern deep into
+the program and this is an obviously
+
+1291
+01:15:18,480 --> 01:15:23,200
+unsatisfactory arrangement for
+flexible code following the lead of the
+
+1292
+01:15:23,200 --> 01:15:23,520
+unix
+
+1293
+01:15:23,520 --> 01:15:28,680
+utility grep which stands for the
+generalized regular expression parser
+
+1294
+01:15:28,680 --> 01:15:29,560
+let
+
+1295
+01:15:29,560 --> 01:15:32,840
+us change the program so that the
+pattern to be matched is specified by
+
+1296
+01:15:32,840 --> 01:15:38,220
+the first argument on the command
+line this is example 1 on page 112 of
+
+1297
+01:15:38,220 --> 01:15:38,560
+the
+
+1298
+01:15:38,560 --> 01:15:47,920
+book which you can see at www.cc4e.com/code
+pound include stdio.h pound
+
+1299
+01:15:47,920 --> 01:15:54,320
+include string.h pondifying max line
+1000 main open paren arg c comma
+
+1300
+01:15:54,320 --> 01:15:54,800
+arg v
+
+1301
+01:15:54,800 --> 01:15:59,400
+closed paren int arg c semicolon
+char star arg v open square bracket
+
+1302
+01:15:59,400 --> 01:15:59,640
+closed
+
+1303
+01:15:59,640 --> 01:16:05,320
+square bracket semicolon open curly
+brace char line open open square
+
+1304
+01:16:05,320 --> 01:16:06,000
+bracket max
+
+1305
+01:16:06,000 --> 01:16:11,840
+line closed square bracket semicolon
+if open paren arg c not equal to
+
+1306
+01:16:11,840 --> 01:16:12,200
+closed
+
+1307
+01:16:12,200 --> 01:16:18,520
+paren printf double quote usage
+colon find pattern backslash n double
+
+1308
+01:16:18,520 --> 01:16:18,800
+quote
+
+1309
+01:16:18,800 --> 01:16:24,870
+closed paren semicolon else while
+open paren get line open paren line
+
+1310
+01:16:24,870 --> 01:16:25,480
+comma max
+
+1311
+01:16:25,480 --> 01:16:30,550
+line closed paren greater than zero
+closed paren if index open paren
+
+1312
+01:16:30,550 --> 01:16:31,160
+line
+
+1313
+01:16:31,160 --> 01:16:36,960
+comma arg v sub 1 closed paren greater
+than or equal to 0 closed paren
+
+1314
+01:16:36,960 --> 01:16:38,240
+printf
+
+1315
+01:16:38,240 --> 01:16:43,620
+open paren double quote percent s
+double quote comma line closed paren
+
+1316
+01:16:43,620 --> 01:16:44,360
+semicolon
+
+1317
+01:16:44,360 --> 01:16:50,080
+closed curly brace the basic model
+can now be elaborated to illustrate
+
+1318
+01:16:50,080 --> 01:16:50,440
+further
+
+1319
+01:16:50,440 --> 01:16:54,560
+pointer constructions suppose we
+want to allow two optional arguments
+
+1320
+01:16:54,560 --> 01:16:56,000
+one says
+
+1321
+01:16:56,000 --> 01:17:00,680
+print all the lines except those that
+match the pattern the second says
+
+1322
+01:17:00,680 --> 01:17:05,690
+precede its print each printed
+line with its line number a common
+
+1323
+01:17:05,690 --> 01:17:07,120
+convention for
+
+1324
+01:17:07,120 --> 01:17:11,040
+C programs is that an argument
+beginning with a minus sign introduces
+
+1325
+01:17:11,040 --> 01:17:11,740
+an optional
+
+1326
+01:17:11,740 --> 01:17:18,040
+flag or parameter if we choose
+minus X for except to signal the
+
+1327
+01:17:18,040 --> 01:17:18,760
+inversion and
+
+1328
+01:17:18,760 --> 01:17:24,000
+minus n number to request line
+numbering then the command find space
+
+1329
+01:17:24,000 --> 01:17:24,880
+minus X
+
+1330
+01:17:24,880 --> 01:17:30,520
+space minus and the with the input
+now is the time for all good men to
+
+1331
+01:17:30,520 --> 01:17:38,600
+come to the aid of their party should
+produce two comma for all good men
+
+1332
+01:17:38,600 --> 01:17:40,600
+optional
+
+1333
+01:17:40,600 --> 01:17:43,520
+arguments should be permitted in any
+order and the rest of the program
+
+1334
+01:17:43,520 --> 01:17:46,420
+should be insensitive to the number
+of arguments which were actually
+
+1335
+01:17:46,420 --> 01:17:47,480
+present in
+
+1336
+01:17:47,480 --> 01:17:51,300
+particular the call to index should
+not reach refer to arg v sub 2
+
+1337
+01:17:51,300 --> 01:17:51,800
+where a
+
+1338
+01:17:51,800 --> 01:17:57,000
+single flag argument and to arg v
+sub 1 when there was no single flag
+
+1339
+01:17:57,000 --> 01:18:01,143
+furthermore it's convenient for
+users if option arguments can be
+
+1340
+01:18:01,143 --> 01:18:01,920
+concatenated
+
+1341
+01:18:01,920 --> 01:18:02,080
+and
+
+1342
+01:18:02,080 --> 01:18:12,120
+as in find space - NX space the here
+is the program and this program is
+
+1343
+01:18:12,120 --> 01:18:13,840
+on page
+
+1344
+01:18:13,840 --> 01:18:18,870
+113 of the textbook and it is complex
+enough that I suggest that you
+
+1345
+01:18:18,870 --> 01:18:19,200
+take a
+
+1346
+01:18:19,200 --> 01:18:30,800
+look at it at www.cc4e.com slash code
+it's it's about 35 lines long the
+
+1347
+01:18:30,800 --> 01:18:34,280
+commentary on the program hopefully
+now you're watching looking at it
+
+1348
+01:18:34,280 --> 01:18:35,080
+arg v is
+
+1349
+01:18:35,080 --> 01:18:38,840
+incremented before each optional
+argument and arg c is decremented if
+
+1350
+01:18:38,840 --> 01:18:43,150
+there are no errors at the end of
+the loop arg c should be 1 and star
+
+1351
+01:18:43,150 --> 01:18:43,720
+arg v
+
+1352
+01:18:43,720 --> 01:18:49,720
+should point to the point to the
+pattern note that star plus plus arg v
+
+1353
+01:18:49,720 --> 01:18:55,400
+is a pointer to an argument string
+open paren star plus plus arg v close
+
+1354
+01:18:55,400 --> 01:18:56,760
+print open
+
+1355
+01:18:56,760 --> 01:19:01,320
+square bracket zero score square
+bracket is its first character the
+
+1356
+01:19:01,320 --> 01:19:01,960
+parentheses
+
+1357
+01:19:01,960 --> 01:19:06,000
+are necessary for without them the
+expression would be star plus plus
+
+1358
+01:19:06,000 --> 01:19:13,680
+open paren arg v sub 0 close print
+which is quite different and wrong an
+
+1359
+01:19:13,680 --> 01:19:14,280
+alternate
+
+1360
+01:19:14,280 --> 01:19:22,800
+valid form would be star star plus
+plus arg v section 5.12 pointers to
+
+1361
+01:19:22,800 --> 01:19:23,200
+functions
+
+1362
+01:19:23,200 --> 01:19:27,400
+and see a function itself is not
+a variable but it is possible to
+
+1363
+01:19:27,400 --> 01:19:28,040
+define a
+
+1364
+01:19:28,040 --> 01:19:31,950
+pointer to a function which can
+be manipulated past the functions
+
+1365
+01:19:31,950 --> 01:19:32,600
+placed in
+
+1366
+01:19:32,600 --> 01:19:36,420
+arrays and so on we will illustrate
+this by modifying the sorting
+
+1367
+01:19:36,420 --> 01:19:37,160
+procedure
+
+1368
+01:19:37,160 --> 01:19:41,440
+written earlier in this chapter so
+that if the optional argument - n is
+
+1369
+01:19:41,440 --> 01:19:42,520
+given it
+
+1370
+01:19:42,520 --> 01:19:47,160
+will sort the input lines numerically
+instead of lexographically a sort
+
+1371
+01:19:47,160 --> 01:19:47,520
+often
+
+1372
+01:19:47,520 --> 01:19:52,150
+consists of three parts a comparison
+which determines the ordering of
+
+1373
+01:19:52,150 --> 01:19:57,120
+any pair of objects an exchange which
+reverses their order and a sorting
+
+1374
+01:19:57,120 --> 01:20:01,160
+algorithm which makes comparisons and
+exchanges until the objects are in
+
+1375
+01:20:01,160 --> 01:20:05,240
+order the sorting algorithm is
+independent of the comparison and
+
+1376
+01:20:05,240 --> 01:20:09,320
+exchange operations so by passing
+different comparison and exchange
+
+1377
+01:20:09,320 --> 01:20:13,610
+functions to it we can arrange to
+sort by different criteria this
+
+1378
+01:20:13,610 --> 01:20:14,280
+approach is
+
+1379
+01:20:14,280 --> 01:20:18,920
+taken in our new sort the lexicographic
+comparison of the two lines is
+
+1380
+01:20:18,920 --> 01:20:19,440
+done by
+
+1381
+01:20:19,440 --> 01:20:24,480
+stir comp and swapping by swap as
+before we'll also need a routine num
+
+1382
+01:20:24,480 --> 01:20:24,960
+comp which
+
+1383
+01:20:24,960 --> 01:20:28,710
+compares two lines on the basis of
+numeric value and returns the same
+
+1384
+01:20:28,710 --> 01:20:32,850
+kind of condition indication as stir
+comp does these three functions are
+
+1385
+01:20:32,850 --> 01:20:33,200
+declared
+
+1386
+01:20:33,200 --> 01:20:38,120
+in main and pointers to them are
+passed to sort sort in turn calls the
+
+1387
+01:20:38,120 --> 01:20:38,520
+functions
+
+1388
+01:20:38,520 --> 01:20:43,120
+via pointers we have skimped on error
+processing for argument so as to
+
+1389
+01:20:43,120 --> 01:20:48,720
+concentrate on the main issues this
+sample code is from page 115 of the
+
+1390
+01:20:48,720 --> 01:20:56,240
+textbook which you can
+view at www.cc4e.com/code
+
+1391
+01:20:56,240 --> 01:21:04,680
+#include stdio.h #include string.h
+#define lines 100 main open
+
+1392
+01:21:04,680 --> 01:21:12,560
+paren argc comma argv close paren int
+argc semicolon char star argv open
+
+1393
+01:21:12,560 --> 01:21:17,480
+square bracket closed square bracket
+semicolon open curly brace char
+
+1394
+01:21:17,480 --> 01:21:18,200
+star
+
+1395
+01:21:18,200 --> 01:21:25,240
+line ptr open open bracket lines
+close square bracket semicolon this is
+
+1396
+01:21:25,240 --> 01:21:28,650
+the pointers to the text lines so
+we're going to be reading in the lines
+
+1397
+01:21:28,650 --> 01:21:29,280
+saving
+
+1398
+01:21:29,280 --> 01:21:31,520
+them and keeping an array of the
+pointer and then we're going to sort
+
+1399
+01:21:31,520 --> 01:21:32,280
+that way
+
+1400
+01:21:32,280 --> 01:21:38,560
+int n lines of semicolon int stir
+comp open paren closed paren common
+
+1401
+01:21:38,560 --> 01:21:39,160
+num comp
+
+1402
+01:21:39,160 --> 01:21:44,935
+open paren closed paren which are
+comparison functions int swap open
+
+1403
+01:21:44,935 --> 01:21:45,360
+paren
+
+1404
+01:21:45,360 --> 01:21:49,800
+closed paren semicolon int numeric
+equals zero and this is going to be
+
+1405
+01:21:49,800 --> 01:21:50,880
+one if it's
+
+1406
+01:21:50,880 --> 01:21:57,120
+a numeric sort first we parse the
+arguments if open paren argc greater
+
+1407
+01:21:57,120 --> 01:22:03,120
+than one ampersand ampersand argv
+sub one sub zero equal equal quote
+
+1408
+01:22:03,120 --> 01:22:03,520
+minus
+
+1409
+01:22:03,520 --> 01:22:09,720
+quote and argv opens bracket one
+closed bracket open bracket one closed
+
+1410
+01:22:09,720 --> 01:22:10,160
+bracket
+
+1411
+01:22:10,160 --> 01:22:18,999
+double equals quote and quote closed
+paren numeric equals one if open
+
+1412
+01:22:18,999 --> 01:22:19,640
+paren
+
+1413
+01:22:19,640 --> 01:22:24,190
+open paren n lines equals read lines
+open paren line ptr comma lines
+
+1414
+01:22:24,190 --> 01:22:24,680
+closed
+
+1415
+01:22:24,680 --> 01:22:28,090
+paren closed paren greater than
+or equal to zero closed paren open
+
+1416
+01:22:28,090 --> 01:22:29,360
+curly brace
+
+1417
+01:22:29,360 --> 01:22:35,840
+if open paren numeric closed paren
+sort open paren line ptr n lines num
+
+1418
+01:22:35,840 --> 01:22:36,160
+comp
+
+1419
+01:22:36,160 --> 01:22:43,120
+comma swap closed paren semicolon
+else sort open paren line ptr comma n
+
+1420
+01:22:43,120 --> 01:22:43,480
+lines
+
+1421
+01:22:43,480 --> 01:22:50,320
+comma stir comp comma swap closed
+paren write lines line ptr comma n
+
+1422
+01:22:50,320 --> 01:22:50,600
+lines
+
+1423
+01:22:50,600 --> 01:22:56,600
+closed paren closed curly brace
+else printf open paren double quote
+
+1424
+01:22:56,600 --> 01:22:57,160
+input
+
+1425
+01:22:57,160 --> 01:23:04,480
+too big to sort backslash n double
+quote closed paren semicolon stir
+
+1426
+01:23:04,480 --> 01:23:05,640
+comp num comp
+
+1427
+01:23:05,640 --> 01:23:10,440
+and swap are addresses of functions
+since they're known to be functions
+
+1428
+01:23:10,440 --> 01:23:14,610
+the ampersand operator is not necessary
+in the same way that it is not
+
+1429
+01:23:14,610 --> 01:23:19,160
+needed before an array name the
+compiler arranges for the address of the
+
+1430
+01:23:19,160 --> 01:23:24,320
+function to be passed the second
+step is to modify our sort function
+
+1431
+01:23:24,320 --> 01:23:25,480
+and this is
+
+1432
+01:23:25,480 --> 01:23:33,160
+the first example on page 116 of the
+textbook sort open paren v comma n
+
+1433
+01:23:33,160 --> 01:23:33,880
+comma
+
+1434
+01:23:33,880 --> 01:23:42,190
+comp comma exch exchange closed
+paren char star v open square bracket
+
+1435
+01:23:42,190 --> 01:23:42,400
+closed
+
+1436
+01:23:42,400 --> 01:23:50,520
+square bracket semicolon that's our
+pointer array of pointers int and
+
+1437
+01:23:50,520 --> 01:23:58,680
+semicolon int open paren star comp
+closed paren open paren closed paren
+
+1438
+01:23:58,680 --> 01:24:03,240
+comma open paren star exchange
+closed paren open paren closed paren
+
+1439
+01:24:03,240 --> 01:24:08,310
+semicolon that declared the type and
+the fact that these are pointers to
+
+1440
+01:24:08,310 --> 01:24:09,600
+functions it's a
+
+1441
+01:24:09,600 --> 01:24:16,140
+little more complex here in the call
+to code open curly brace int gap
+
+1442
+01:24:16,140 --> 01:24:16,840
+comma i
+
+1443
+01:24:16,840 --> 01:24:22,220
+comma j semicolon and now we're going
+to do the three nested for loops
+
+1444
+01:24:22,220 --> 01:24:23,160
+for the
+
+1445
+01:24:23,160 --> 01:24:30,100
+quick sort no shell sort and then
+the only really change is in the code
+
+1446
+01:24:30,100 --> 01:24:34,560
+checking to see if the two items
+pair of items are out of order and
+
+1447
+01:24:34,560 --> 01:24:35,520
+then what we
+
+1448
+01:24:35,520 --> 01:24:41,360
+do so for open paren gap equals n
+over 2 semicolon gap greater than 0
+
+1449
+01:24:41,360 --> 01:24:42,160
+semicolon
+
+1450
+01:24:42,160 --> 01:24:47,966
+graph gap slash equals 2 closed
+paren for open paren i equals gap
+
+1451
+01:24:47,966 --> 01:24:48,770
+semicolon
+
+1452
+01:24:48,770 --> 01:24:55,000
+i less than n semicolon i plus plus
+closed paren for open paren j equals
+
+1453
+01:24:55,000 --> 01:24:55,640
+i minus
+
+1454
+01:24:55,640 --> 01:25:01,120
+gap semicolon j greater than or equal
+to 0 semicolon j minus equals gap
+
+1455
+01:25:01,120 --> 01:25:01,860
+closed
+
+1456
+01:25:01,860 --> 01:25:07,249
+paren open curly brace and now here
+starts the different code if open
+
+1457
+01:25:07,249 --> 01:25:07,640
+paren
+
+1458
+01:25:07,640 --> 01:25:14,400
+open paren star comp closed paren
+open paren v sub j comma v sub j plus
+
+1459
+01:25:14,400 --> 01:25:14,960
+gap
+
+1460
+01:25:14,960 --> 01:25:23,080
+closed paren less than or equal to
+zero closed paren break open paren
+
+1461
+01:25:23,080 --> 01:25:23,960
+star ex
+
+1462
+01:25:23,960 --> 01:25:31,840
+exchange closed paren open paren
+ampersand v sub j comma ampersand v
+
+1463
+01:25:31,840 --> 01:25:32,400
+sub j
+
+1464
+01:25:32,400 --> 01:25:38,280
+plus gap closed paren semicolon closed
+curly brace for the for loop and
+
+1465
+01:25:38,280 --> 01:25:38,480
+then
+
+1466
+01:25:38,480 --> 01:25:43,880
+closed curly brace for the sort
+function and so really all we're doing
+
+1467
+01:25:43,880 --> 01:25:44,120
+is we're
+
+1468
+01:25:44,120 --> 01:25:49,760
+checking the order of the two items
+v sub j and v sub j plus gap and if
+
+1469
+01:25:49,760 --> 01:25:54,280
+they're out of order ie less than
+or equal to 0 I mean greater than or
+
+1470
+01:25:54,280 --> 01:25:54,680
+equal
+
+1471
+01:25:54,680 --> 01:25:58,800
+to greater than 0 then we just exchange
+them with the provided exchange
+
+1472
+01:25:58,800 --> 01:25:59,200
+function
+
+1473
+01:25:59,200 --> 01:26:02,490
+and so the key thing here is it looks
+exactly like the previous time we
+
+1474
+01:26:02,490 --> 01:26:02,640
+wrote
+
+1475
+01:26:02,640 --> 01:26:06,680
+this code except we're calling the
+pointer to the comparison function
+
+1476
+01:26:06,680 --> 01:26:06,800
+and
+
+1477
+01:26:06,800 --> 01:26:13,200
+the pointer to the exchange function
+which is makes this flexible so it
+
+1478
+01:26:13,200 --> 01:26:19,800
+can handle different kinds of data
+back to the textbook the declaration
+
+1479
+01:26:19,800 --> 01:26:20,160
+should be
+
+1480
+01:26:20,160 --> 01:26:26,360
+studied with some care int open paren
+star comp closed paren open paren
+
+1481
+01:26:26,360 --> 01:26:26,600
+closed
+
+1482
+01:26:26,600 --> 01:26:32,520
+paren says that comp is a pointer to
+a function that returns an int the
+
+1483
+01:26:32,520 --> 01:26:33,320
+first
+
+1484
+01:26:33,320 --> 01:26:38,400
+set of parentheses are necessary
+without them int star comp open paren
+
+1485
+01:26:38,400 --> 01:26:38,640
+closed
+
+1486
+01:26:38,640 --> 01:26:42,710
+paren would say that comp is a
+function returning a pointer to an int
+
+1487
+01:26:42,710 --> 01:26:43,160
+which is a
+
+1488
+01:26:43,160 --> 01:26:48,935
+quite different thing the use of
+comp in the line if open paren open
+
+1489
+01:26:48,935 --> 01:26:49,360
+paren
+
+1490
+01:26:49,360 --> 01:26:49,680
+star
+
+1491
+01:26:49,680 --> 01:26:56,200
+comp closed paren open paren v sub j
+comma v sub j plus gap closed paren
+
+1492
+01:26:56,200 --> 01:26:56,800
+less
+
+1493
+01:26:56,800 --> 01:27:02,200
+than or equal to 0 closed paren is
+consistent with a declaration comp
+
+1494
+01:27:02,200 --> 01:27:02,480
+is a
+
+1495
+01:27:02,480 --> 01:27:08,080
+pointer to the function and star
+comp is the function and open paren
+
+1496
+01:27:08,080 --> 01:27:08,760
+star comp
+
+1497
+01:27:08,760 --> 01:27:15,240
+closed paren open paren v sub j comma
+v sub j plus gap closed paren is
+
+1498
+01:27:15,240 --> 01:27:15,900
+the call
+
+1499
+01:27:15,900 --> 01:27:20,280
+to it the parentheses are needed
+so the components are correctly
+
+1500
+01:27:20,280 --> 01:27:21,160
+associated
+
+1501
+01:27:21,160 --> 01:27:24,790
+we've only show we've already
+shown stir comp which compares two
+
+1502
+01:27:24,790 --> 01:27:26,280
+strings here is
+
+1503
+01:27:26,280 --> 01:27:31,520
+num comp which compares two strings
+on a leading numeric value this is
+
+1504
+01:27:31,520 --> 01:27:31,920
+sample
+
+1505
+01:27:31,920 --> 01:27:39,520
+code from page 117 of the textbook
+which you can see at www.cc4e.com
+
+1506
+01:27:39,520 --> 01:27:39,960
+slash
+
+1507
+01:27:39,960 --> 01:27:48,120
+code num comp open paren s1 comma
+s2 closed paren char star s1 comma
+
+1508
+01:27:48,120 --> 01:27:48,760
+star s2
+
+1509
+01:27:48,760 --> 01:27:54,560
+semicolon open curly brace double a
+to f open paren closed paren comma
+
+1510
+01:27:54,560 --> 01:27:55,360
+v1 comma
+
+1511
+01:27:55,360 --> 01:28:03,520
+v2 v1 equals a to f open paren s1
+closed paren semicolon v2 equals a to
+
+1512
+01:28:03,520 --> 01:28:04,380
+f open
+
+1513
+01:28:04,380 --> 01:28:10,732
+paren s2 closed paren semicolon if
+open paren v1 less than v2 closed
+
+1514
+01:28:10,732 --> 01:28:11,200
+paren
+
+1515
+01:28:11,200 --> 01:28:17,360
+return open paren minus 1 else if
+open paren v1 greater than v2 closed
+
+1516
+01:28:17,360 --> 01:28:17,680
+paren
+
+1517
+01:28:17,680 --> 01:28:25,520
+return open paren 1 closed paren
+semicolon else return open paren 0
+
+1518
+01:28:25,520 --> 01:28:31,640
+closed paren semicolon closed curly
+brace the final step is to add the
+
+1519
+01:28:31,640 --> 01:28:32,400
+function swap
+
+1520
+01:28:32,400 --> 01:28:36,960
+which exchanges the two pointers
+this is adapted directly from what we
+
+1521
+01:28:36,960 --> 01:28:37,400
+presented
+
+1522
+01:28:37,400 --> 01:28:43,920
+earlier in the chapter swap open
+paren px comma py closed paren char
+
+1523
+01:28:43,920 --> 01:28:45,120
+star px
+
+1524
+01:28:45,120 --> 01:28:49,890
+open square bracket closed square
+bracket comma star py open square
+
+1525
+01:28:49,890 --> 01:28:50,200
+bracket
+
+1526
+01:28:50,200 --> 01:28:55,920
+closed square bracket semicolon open
+curly brace char star temp semicolon
+
+1527
+01:28:55,920 --> 01:29:02,560
+temp equals star px semicolon star
+px equals star py semicolon star py
+
+1528
+01:29:02,560 --> 01:29:03,360
+equals temp
+
+1529
+01:29:03,360 --> 01:29:09,120
+semicolon closed curly brace there
+are a variety of other options that
+
+1530
+01:29:09,120 --> 01:29:09,400
+can be
+
+1531
+01:29:09,400 --> 01:29:16,440
+added to the sorting program some
+make challenging exercises this work
+
+1532
+01:29:16,440 --> 01:29:17,600
+is based
+
+1533
+01:29:17,600 --> 01:29:22,400
+on the 1978 C programming book written
+by Brian W. Kernigan and Dennis
+
+1534
+01:29:22,400 --> 01:29:22,840
+M. Richie
+
+1535
+01:29:22,840 --> 01:29:28,360
+their book is copyright all rights
+reserved by AT&T but is used in this
+
+1536
+01:29:28,360 --> 01:29:32,230
+work under fair use because of
+the books historical and scholarly
+
+1537
+01:29:32,230 --> 01:29:33,000
+significance
+
+1538
+01:29:33,000 --> 01:29:37,070
+its lack of availability and the
+lack of an accessible version of the
+
+1539
+01:29:37,070 --> 01:29:38,160
+book the
+
+1540
+01:29:38,160 --> 01:29:41,450
+book is augmented in places to
+help understand its right place in
+
+1541
+01:29:41,450 --> 01:29:42,000
+historical
+
+1542
+01:29:42,000 --> 01:29:47,170
+context amidst the major changes
+of the 1970s and 1980s as computer
+
+1543
+01:29:47,170 --> 01:29:47,720
+science
+
+1544
+01:29:47,720 --> 01:29:51,720
+evolved from a hardware first vendor
+centered approach to a software
+
+1545
+01:29:51,720 --> 01:29:52,080
+centered
+
+1546
+01:29:52,080 --> 01:29:55,680
+approach where portable operating
+systems and applications written in C
+
+1547
+01:29:55,680 --> 01:30:00,840
+could run on any hardware this
+is not the ideal book to learn C
+
+1548
+01:30:00,840 --> 01:30:01,320
+programming
+
+1549
+01:30:01,320 --> 01:30:06,320
+because the 1978 edition does not
+reflect the modern C language using an
+
+1550
+01:30:06,320 --> 01:30:10,520
+obsolete book gives us an opportunity
+to take students back in time and
+
+1551
+01:30:10,520 --> 01:30:14,760
+understand how the C language was
+evolving as it laid the groundwork
+
+1552
+01:30:14,760 --> 01:30:19,040
+for a future with
+portable applications

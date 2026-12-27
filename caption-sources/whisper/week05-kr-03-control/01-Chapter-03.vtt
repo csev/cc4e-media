@@ -1,0 +1,2949 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.640
+Welcome to C Programming for Everybody.
+My name is Charles Severance
+
+00:00:04.640 --> 00:00:05.500
+and this is
+
+00:00:05.500 --> 00:00:09.880
+my reading of the 1978 C Programming
+book written by Brian Kernighan and
+
+00:00:09.880 --> 00:00:14.110
+Dennis Ritchie. At times I add my
+own interpretation of the material
+
+00:00:14.110 --> 00:00:21.480
+from a historical perspective. Chapter
+3 Control Flow. The control flow
+
+00:00:21.480 --> 00:00:22.300
+statements of a
+
+00:00:22.300 --> 00:00:26.040
+language specify the order in which
+the computations are done. We have
+
+00:00:26.040 --> 00:00:26.560
+already
+
+00:00:26.560 --> 00:00:31.360
+met the most common control flow
+constructions of C in earlier examples.
+
+00:00:31.360 --> 00:00:35.000
+Here we will complete the set and
+be more precise about the ones
+
+00:00:35.000 --> 00:00:35.680
+discussed
+
+00:00:35.680 --> 00:00:44.510
+above. 3.1 Statements and Blocks. An
+expression such as X equals 0 or I
+
+00:00:44.510 --> 00:00:45.040
+plus
+
+00:00:45.040 --> 00:00:50.880
+plus or printf open paren dot dot
+dot close paren becomes a statement
+
+00:00:50.880 --> 00:00:51.240
+when it
+
+00:00:51.240 --> 00:00:58.056
+is followed by a semicolon as in
+X equals 0 semicolon I plus plus
+
+00:00:58.056 --> 00:00:59.000
+semicolon
+
+00:00:59.000 --> 00:01:05.670
+printf open parentheses something
+close parentheses semicolon. In C the
+
+00:01:05.670 --> 00:01:06.280
+semicolon
+
+00:01:06.280 --> 00:01:12.160
+is a statement terminator rather than
+a separator as it is in algal like
+
+00:01:12.160 --> 00:01:17.860
+languages. The braces the curly
+braces open curly brace and closed
+
+00:01:17.860 --> 00:01:18.480
+curly brace
+
+00:01:18.480 --> 00:01:23.320
+are used to group declarations and
+statements together into a compound
+
+00:01:23.320 --> 00:01:27.780
+statement or block so that they are
+syntactically equivalent to a single
+
+00:01:27.780 --> 00:01:31.540
+statement. The braces that actually
+surround the statements of a
+
+00:01:31.540 --> 00:01:31.960
+function
+
+00:01:31.960 --> 00:01:37.000
+are one obvious example. Braces
+around multiple statements after an if
+
+00:01:37.000 --> 00:01:37.440
+else
+
+00:01:37.440 --> 00:01:43.570
+while or for or another. Variables
+can actually be declared inside any
+
+00:01:43.570 --> 00:01:44.400
+block. We
+
+00:01:44.400 --> 00:01:49.360
+will talk about this in chapter 4.
+There is never a semicolon after the
+
+00:01:49.360 --> 00:01:49.600
+right
+
+00:01:49.600 --> 00:01:56.320
+curly brace that ends a block. Ah
+see how do I love thee let me count
+
+00:01:56.320 --> 00:01:56.880
+the ways.
+
+00:01:56.880 --> 00:02:03.560
+Quote by Dr. Chuck with homage to
+Elizabeth Barrett Browning. The humble
+
+00:02:03.560 --> 00:02:07.960
+semicolon is why spacing and line
+ends do not matter in C and C like
+
+00:02:07.960 --> 00:02:12.440
+languages. It means that we as
+programmers can focus all of our white
+
+00:02:12.440 --> 00:02:18.760
+space and line ends on communicating
+our intent to humans. This freedom
+
+00:02:18.760 --> 00:02:19.640
+is not an
+
+00:02:19.640 --> 00:02:25.300
+excuse to write obtuse code or dense
+code. For example see the obfuscated
+
+00:02:25.300 --> 00:02:30.190
+pearl contest but instead freedom
+to describe what we mean or use
+
+00:02:30.190 --> 00:02:31.040
+spacing to
+
+00:02:31.040 --> 00:02:35.620
+help us understand or maintain our
+code. We can take a quick look at
+
+00:02:35.620 --> 00:02:36.280
+how a few
+
+00:02:36.280 --> 00:02:41.200
+other C like languages that came
+after C treat the semicolon. Java is
+
+00:02:41.200 --> 00:02:42.000
+just like C
+
+00:02:42.000 --> 00:02:46.440
+in that the semicolon terminates
+statements. Python treats the semicolon
+
+00:02:46.440 --> 00:02:51.090
+as a separator like algal allowing
+more than one statement on a single
+
+00:02:51.090 --> 00:02:51.760
+line but
+
+00:02:51.760 --> 00:02:56.140
+since Python treats the end of a
+line as a statement separator you
+
+00:02:56.140 --> 00:02:56.800
+generally
+
+00:02:56.800 --> 00:03:01.690
+never use semicolon in Python. But
+for people like me who automatically
+
+00:03:01.690 --> 00:03:02.080
+add a
+
+00:03:02.080 --> 00:03:06.040
+semicolon when typing code too fast
+at least Python ignores the few
+
+00:03:06.040 --> 00:03:06.840
+semicolons I
+
+00:03:06.840 --> 00:03:12.400
+mistakenly add to my code out of
+habit. JavaScript treats the semicolon
+
+00:03:12.400 --> 00:03:12.600
+as a
+
+00:03:12.600 --> 00:03:16.960
+separator but since JavaScript ignores
+the end of the line it's treated
+
+00:03:16.960 --> 00:03:21.690
+as white space semicolons are required
+when a block of code consists of
+
+00:03:21.690 --> 00:03:22.400
+more than
+
+00:03:22.400 --> 00:03:27.920
+one statement. When I write JavaScript
+I meticulously include semicolons
+
+00:03:27.920 --> 00:03:28.240
+at the
+
+00:03:28.240 --> 00:03:33.160
+end of all statements because any
+good programmer can write C in any
+
+00:03:33.160 --> 00:03:35.680
+language.
+
+00:03:36.880 --> 00:03:41.860
+Back to the text 3.2 if else. The
+if else statement is used to make
+
+00:03:41.860 --> 00:03:43.200
+decisions.
+
+00:03:43.200 --> 00:03:50.020
+Formally the syntax is if parentheses
+expression parentheses statement
+
+00:03:50.020 --> 00:03:50.400
+one
+
+00:03:50.400 --> 00:03:56.160
+else statement two where the else
+part is optional. The expression in
+
+00:03:56.160 --> 00:03:57.280
+parentheses
+
+00:03:57.280 --> 00:04:01.619
+is evaluated. If it evaluates to
+true that is the expression has a
+
+00:04:01.619 --> 00:04:02.080
+nonzero
+
+00:04:02.080 --> 00:04:07.520
+value statement one is done. If it
+is false the expression is zero and
+
+00:04:07.520 --> 00:04:08.520
+there's
+
+00:04:08.520 --> 00:04:13.750
+an else part statement two is
+executed instead. Since an if simply
+
+00:04:13.750 --> 00:04:14.720
+tests the
+
+00:04:14.720 --> 00:04:19.760
+numeric value of the expression
+certain coding shortcuts are possible.
+
+00:04:19.760 --> 00:04:20.240
+The most
+
+00:04:20.240 --> 00:04:26.000
+obvious is writing if open parentheses
+expression instead of if open
+
+00:04:26.000 --> 00:04:26.480
+parentheses
+
+00:04:26.480 --> 00:04:32.360
+expression not equal zero close
+parentheses. Sometimes this is natural
+
+00:04:32.360 --> 00:04:32.480
+and
+
+00:04:32.480 --> 00:04:39.360
+clear other times it's cryptic.
+Because the else part of an if else is
+
+00:04:39.360 --> 00:04:39.920
+optional
+
+00:04:39.920 --> 00:04:45.300
+there is an ambiguity when an else
+is omitted from a nested if sequence.
+
+00:04:45.300 --> 00:04:52.280
+This is resolved the usual way. The
+else is associated with the closest
+
+00:04:52.280 --> 00:05:01.440
+previous else lists if. For example
+if open parentheses n greater than
+
+00:05:01.440 --> 00:05:05.810
+zero close parentheses if open
+parentheses a greater than b close
+
+00:05:05.810 --> 00:05:08.200
+parentheses z equals a
+
+00:05:08.200 --> 00:05:15.520
+semicolon else z equals b. The else
+with the z equals b goes with the
+
+00:05:15.520 --> 00:05:16.360
+inner if as
+
+00:05:16.360 --> 00:05:19.940
+we have shown by the indentation
+in the above example. If that's not
+
+00:05:19.940 --> 00:05:20.520
+what you
+
+00:05:20.520 --> 00:05:26.320
+want braces must be used to force
+the proper association. If n greater
+
+00:05:26.320 --> 00:05:26.920
+than
+
+00:05:26.920 --> 00:05:33.360
+zero open curly brace if a greater
+than b z equals a semicolon close
+
+00:05:33.360 --> 00:05:34.000
+curly brace
+
+00:05:34.000 --> 00:05:41.200
+else z equals b. This ambiguity is
+especially pernicious in situations
+
+00:05:41.200 --> 00:05:46.680
+like if open parentheses n greater
+than zero for open parentheses i
+
+00:05:46.680 --> 00:05:47.480
+equals zero
+
+00:05:47.480 --> 00:05:53.960
+semicolon i less than n semicolon i
+plus plus close parentheses if open
+
+00:05:53.960 --> 00:05:58.320
+parentheses s sub i greater than
+zero close parentheses open curly
+
+00:05:58.320 --> 00:05:59.640
+brace print f
+
+00:05:59.640 --> 00:06:05.880
+string dot dot dot close parentheses
+semicolon return open parentheses
+
+00:06:05.880 --> 00:06:06.400
+i close
+
+00:06:06.400 --> 00:06:11.640
+parentheses semicolon close curly
+brace else and this is where it's
+
+00:06:11.640 --> 00:06:12.880
+wrong print
+
+00:06:12.880 --> 00:06:19.320
+f open parentheses error and is zero
+close parentheses semicolon. The
+
+00:06:19.320 --> 00:06:20.360
+indentation in
+
+00:06:20.360 --> 00:06:24.170
+the above example shows unequivocally
+what you want but the compiler
+
+00:06:24.170 --> 00:06:24.640
+does not
+
+00:06:24.640 --> 00:06:30.020
+get the message and associates the
+else with the inner if. This bug can
+
+00:06:30.020 --> 00:06:30.800
+be very
+
+00:06:30.800 --> 00:06:37.680
+hard to find. By the way notice
+that there is a semicolon after z
+
+00:06:37.680 --> 00:06:38.720
+equals a in
+
+00:06:38.720 --> 00:06:44.201
+if open parentheses a greater than
+b close parentheses z equals a
+
+00:06:44.201 --> 00:06:44.960
+semicolon
+
+00:06:44.960 --> 00:06:51.400
+else z equals b semicolon. That is
+because grammatically a statement
+
+00:06:51.400 --> 00:06:56.980
+follows the if and an expression
+like z equals a is always terminated
+
+00:06:56.980 --> 00:06:57.320
+by a
+
+00:06:57.320 --> 00:07:07.120
+semicolon. Section 3.3 else if.
+The construction if open parentheses
+
+00:07:07.120 --> 00:07:13.190
+expression close parentheses statement
+else blank if open parentheses
+
+00:07:13.190 --> 00:07:14.320
+expression
+
+00:07:14.320 --> 00:07:19.720
+close parentheses statement else if
+open parentheses expression close
+
+00:07:19.720 --> 00:07:20.200
+parentheses
+
+00:07:20.200 --> 00:07:25.440
+statement else statement occurs so
+often that is worth a brief separate
+
+00:07:25.440 --> 00:07:29.840
+discussion. The sequence of ifs is
+the most general way of writing a
+
+00:07:29.840 --> 00:07:30.440
+multi-way
+
+00:07:30.440 --> 00:07:35.460
+decision. The expressions are evaluated
+in order. If any expression is
+
+00:07:35.460 --> 00:07:36.280
+true the
+
+00:07:36.280 --> 00:07:40.090
+statement associated with it is
+executed and this terminates the whole
+
+00:07:40.090 --> 00:07:41.320
+chain. The
+
+00:07:41.320 --> 00:07:46.040
+code for each statement is either
+a single statement or a group of
+
+00:07:46.040 --> 00:07:46.480
+statements
+
+00:07:46.480 --> 00:07:51.540
+in braces. The last else handles the
+none of the above or default case
+
+00:07:51.540 --> 00:07:52.120
+where none
+
+00:07:52.120 --> 00:07:56.430
+of the other conditions was satisfied.
+Sometimes there is no explicit
+
+00:07:56.430 --> 00:07:56.920
+action
+
+00:07:56.920 --> 00:08:01.720
+for the default in that case the
+trailing else statement can be omitted
+
+00:08:01.720 --> 00:08:06.180
+or it may be used for error
+checking to can catch an impossible
+
+00:08:06.180 --> 00:08:07.360
+condition. To
+
+00:08:07.360 --> 00:08:11.300
+illustrate three-way decision here
+is a binary search function that
+
+00:08:11.300 --> 00:08:12.100
+decides if a
+
+00:08:12.100 --> 00:08:17.980
+particular value x occurs in the
+sorted array v. The elements of v must
+
+00:08:17.980 --> 00:08:18.440
+be in
+
+00:08:18.440 --> 00:08:22.830
+increasing order. The function returns
+the position a number between 0
+
+00:08:22.830 --> 00:08:23.240
+and n
+
+00:08:23.240 --> 00:08:30.470
+minus 1 if x occurs in v n minus 1
+if not. This sample code is on page
+
+00:08:30.470 --> 00:08:31.680
+54 it is
+
+00:08:31.680 --> 00:08:37.780
+the first example on page 54 in
+the book. Binary open parentheses x
+
+00:08:37.780 --> 00:08:39.000
+comma v comma
+
+00:08:39.000 --> 00:08:46.160
+n close parentheses int x comma v
+open square bracket closed square
+
+00:08:46.160 --> 00:08:46.600
+bracket
+
+00:08:46.600 --> 00:08:53.810
+comma n semicolon open curly
+brace int low comma high comma mid
+
+00:08:53.810 --> 00:08:54.840
+semicolon
+
+00:08:54.840 --> 00:08:55.840
+low
+
+00:08:55.840 --> 00:09:03.290
+equals 0 semicolon high equals
+n minus 1 semicolon while open
+
+00:09:03.290 --> 00:09:04.040
+parentheses low
+
+00:09:04.040 --> 00:09:09.050
+less than or equal to high closed
+parentheses open curly brace mid
+
+00:09:09.050 --> 00:09:09.920
+equals
+
+00:09:09.920 --> 00:09:16.920
+open parentheses low plus high closed
+parentheses slash 2 semicolon. If
+
+00:09:16.920 --> 00:09:17.760
+open
+
+00:09:17.760 --> 00:09:24.430
+parentheses x less than v sub mid
+closed parentheses high equals mid
+
+00:09:24.430 --> 00:09:24.920
+minus 1
+
+00:09:24.920 --> 00:09:32.840
+semicolon else if open parentheses
+x greater than v sub mid closed
+
+00:09:32.840 --> 00:09:33.360
+parentheses
+
+00:09:33.360 --> 00:09:40.160
+low equals mid plus 1 else return
+open parentheses mid closed
+
+00:09:40.160 --> 00:09:40.640
+parentheses
+
+00:09:40.640 --> 00:09:46.610
+semicolon closed curly brace closing
+the while and then return open
+
+00:09:46.610 --> 00:09:47.000
+parentheses
+
+00:09:47.000 --> 00:09:50.820
+minus 1 closed parentheses semicolon
+closed curly brace to end the
+
+00:09:50.820 --> 00:09:51.400
+function.
+
+00:09:51.400 --> 00:09:56.400
+The fundamental decision in this code
+is whether x is less than greater
+
+00:09:56.400 --> 00:09:57.040
+than or
+
+00:09:57.040 --> 00:10:01.930
+equal to the middle element v sub
+mid at each step. This is a natural
+
+00:10:01.930 --> 00:10:02.840
+for else if.
+
+00:10:02.840 --> 00:10:11.800
+I would note that in the above examples
+the else and the if in C are two
+
+00:10:11.800 --> 00:10:16.200
+language constructs that are just
+being used idiomatically to construct
+
+00:10:16.200 --> 00:10:21.120
+a multi-way branch or else if pattern
+with indentation that captures the
+
+00:10:21.120 --> 00:10:21.960
+idiom. If
+
+00:10:21.960 --> 00:10:26.920
+we are pedantic about the indentation
+above the of the above sequence we
+
+00:10:26.920 --> 00:10:30.600
+would be separating the else and if
+and indenting each succeeding block
+
+00:10:30.600 --> 00:10:31.080
+further
+
+00:10:31.080 --> 00:10:37.800
+as follows with brackets or added
+for clarity. If open parentheses
+
+00:10:37.800 --> 00:10:38.200
+expression
+
+00:10:38.200 --> 00:10:43.760
+closed parentheses open curly brace
+statement closed curly brace else
+
+00:10:43.760 --> 00:10:44.760
+open
+
+00:10:44.760 --> 00:10:49.840
+curly brace if open parentheses
+expression closed parentheses open curly
+
+00:10:49.840 --> 00:10:55.000
+brace statement closed curly brace
+else open curly brace and now we're
+
+00:10:55.000 --> 00:10:59.280
+quite indented at this point. If
+open parentheses expression closed
+
+00:10:59.280 --> 00:11:01.000
+parentheses open curly
+
+00:11:01.000 --> 00:11:05.720
+brace statement closed curly brace
+else open curly brace statement
+
+00:11:05.720 --> 00:11:06.560
+closed curly
+
+00:11:06.560 --> 00:11:12.400
+brace closed curly brace closed
+curly brace. Java and JavaScript keep
+
+00:11:12.400 --> 00:11:12.840
+the else
+
+00:11:12.840 --> 00:11:17.150
+and if as separate language elements
+and document their idiomatic usage
+
+00:11:17.150 --> 00:11:17.160
+and
+
+00:11:17.160 --> 00:11:25.400
+indentation just like C. But in
+Python lf is a single keyword in a new
+
+00:11:25.400 --> 00:11:31.960
+language construct that achieves the
+same idiom as shown below. If open
+
+00:11:31.960 --> 00:11:32.400
+parentheses
+
+00:11:32.400 --> 00:11:37.670
+expression closed parentheses
+colon block lf open parentheses
+
+00:11:37.670 --> 00:11:38.600
+expression closed
+
+00:11:38.600 --> 00:11:45.560
+parentheses colon block lf if lf
+parentheses expression parentheses
+
+00:11:45.560 --> 00:11:53.520
+colon block else colon block. The C,
+Java, JavaScript, and Python idioms
+
+00:11:53.520 --> 00:11:54.280
+thankfully
+
+00:11:54.280 --> 00:12:00.760
+look the same when the idiomatic
+indentation is used. Even Fortran 77
+
+00:12:00.760 --> 00:12:09.380
+supports else the else if construct
+to implement multi-way logic.
+
+00:12:09.380 --> 00:12:12.040
+Section 3.4
+
+00:12:12.040 --> 00:12:17.480
+switch. The switch statement is a
+special multi-way decision-maker that
+
+00:12:17.480 --> 00:12:17.760
+tests
+
+00:12:17.760 --> 00:12:22.200
+whether an expression matches one
+of a number of constant values and
+
+00:12:22.200 --> 00:12:22.800
+branches
+
+00:12:22.800 --> 00:12:27.280
+accordingly. In chapter 1 we wrote
+a program to count the occurrences
+
+00:12:27.280 --> 00:12:27.600
+of each
+
+00:12:27.600 --> 00:12:33.480
+digit white space and all other
+characters using a sequence of if else
+
+00:12:33.480 --> 00:12:39.010
+if else. Here's the same program
+with a switch. This is the first
+
+00:12:39.010 --> 00:12:40.080
+example program
+
+00:12:40.080 --> 00:12:51.640
+on page 55. Pound include less than
+stdio.h main open parentheses closed
+
+00:12:51.640 --> 00:12:58.840
+parentheses open curly brace int c
+comma i comma n white comma n other
+
+00:12:58.840 --> 00:12:59.680
+comma n
+
+00:12:59.680 --> 00:13:05.520
+digit open square bracket 10 closed
+square bracket a 10 element array. n
+
+00:13:05.520 --> 00:13:13.440
+white equals n other equals 0 for i
+equals 0 i less than 10 i plus plus
+
+00:13:13.440 --> 00:13:21.960
+n digit sub i equals 0. While
+parentheses parentheses c equals get char
+
+00:13:21.960 --> 00:13:22.280
+open
+
+00:13:22.280 --> 00:13:26.000
+parentheses closed parentheses closed
+parentheses not equal EOF closed
+
+00:13:26.000 --> 00:13:28.760
+parentheses switch open
+
+00:13:28.760 --> 00:13:34.520
+parentheses c closed parentheses
+open curly brace. Case quote zero
+
+00:13:34.520 --> 00:13:35.320
+quote colon
+
+00:13:35.320 --> 00:13:42.280
+case quote one quote colon case quote
+two quote quote colon case quote
+
+00:13:42.280 --> 00:13:42.720
+three
+
+00:13:42.720 --> 00:13:49.640
+quote colon case quote four quote
+colon case quote five quote colon
+
+00:13:49.640 --> 00:13:50.500
+case quote
+
+00:13:50.500 --> 00:13:57.560
+six quote colon case quote seven
+quote colon case quote eight quote
+
+00:13:57.560 --> 00:13:58.960
+colon case
+
+00:13:58.960 --> 00:14:06.120
+quote nine quote colon end digit
+sub c minus quote zero quote closed
+
+00:14:06.120 --> 00:14:06.880
+bracket
+
+00:14:06.880 --> 00:14:12.800
+plus plus break now that that bit
+of code right there was to take all
+
+00:14:12.800 --> 00:14:13.480
+of zero
+
+00:14:13.480 --> 00:14:18.500
+through nine and guide it to the
+line of code that incremented the
+
+00:14:18.500 --> 00:14:19.280
+particular
+
+00:14:19.280 --> 00:14:24.259
+element of the end digit array
+by one continuing after the break
+
+00:14:24.259 --> 00:14:24.960
+semicolon
+
+00:14:24.960 --> 00:14:31.990
+case quote space quote colon case
+quote backslash and quote colon case
+
+00:14:31.990 --> 00:14:32.840
+quote
+
+00:14:32.840 --> 00:14:39.970
+backslash t quote colon and white
+plus plus semicolon break default
+
+00:14:39.970 --> 00:14:41.040
+colon and
+
+00:14:41.040 --> 00:14:51.040
+other plus plus colon break semicolon
+close curly brace print f open
+
+00:14:51.040 --> 00:14:51.560
+parentheses
+
+00:14:51.560 --> 00:14:57.400
+double quote digits equals double
+quote close parentheses semicolon for
+
+00:14:57.400 --> 00:15:03.960
+open print i equals zero i less than
+10 i semicolon i plus plus close
+
+00:15:03.960 --> 00:15:04.640
+parentheses
+
+00:15:04.640 --> 00:15:11.870
+print f open parentheses percent
+space percent d close double quote
+
+00:15:11.870 --> 00:15:12.520
+comma and
+
+00:15:12.520 --> 00:15:19.730
+digits of i close parentheses semicolon
+print f quote backslash n white
+
+00:15:19.730 --> 00:15:21.160
+space equals
+
+00:15:21.160 --> 00:15:27.570
+percent d comma other equals percent
+d backslash n double quote comma
+
+00:15:27.570 --> 00:15:28.480
+and white
+
+00:15:28.480 --> 00:15:35.760
+comma and other close parentheses
+semicolon close curly brace the
+
+00:15:35.760 --> 00:15:37.200
+switch
+
+00:15:37.200 --> 00:15:40.880
+statement evaluates the integer
+expression in parentheses in this case
+
+00:15:40.880 --> 00:15:46.760
+the character C and compares its
+value simultaneously to all the cases
+
+00:15:46.760 --> 00:15:46.880
+each
+
+00:15:46.880 --> 00:15:51.560
+case must be labeled by an integer
+or character constant or constant
+
+00:15:51.560 --> 00:15:56.800
+expression if a case matches the
+expression value execution starts at
+
+00:15:56.800 --> 00:15:56.960
+that
+
+00:15:56.960 --> 00:16:01.780
+case the case labeled default is
+executed if none of the other cases is
+
+00:16:01.780 --> 00:16:06.940
+satisfied default is optional if
+there isn't if it isn't there and none
+
+00:16:06.940 --> 00:16:07.080
+of the
+
+00:16:07.080 --> 00:16:11.850
+cases matches no action at all takes
+place cases in default can occur
+
+00:16:11.850 --> 00:16:17.700
+in any order cases must all be
+different the break statement causes an
+
+00:16:17.700 --> 00:16:18.720
+immediate exit
+
+00:16:18.720 --> 00:16:24.160
+from the switch because the cases
+serve as labels after the code for
+
+00:16:24.160 --> 00:16:25.160
+one case is
+
+00:16:25.160 --> 00:16:31.770
+done execution falls through to
+the next unless you take explicit
+
+00:16:31.770 --> 00:16:32.340
+action to
+
+00:16:32.340 --> 00:16:37.300
+escape break and return are the
+most common ways to leave a switch a
+
+00:16:37.300 --> 00:16:38.040
+break
+
+00:16:38.040 --> 00:16:43.560
+statement can be used to force an
+immediate exit from a while for and do
+
+00:16:43.560 --> 00:16:49.380
+loops as well as will be discussed
+later in this chapter falling
+
+00:16:49.380 --> 00:16:50.180
+through the
+
+00:16:50.180 --> 00:16:55.120
+cases is a mixed blessing on the
+positive side it allows multiple cases
+
+00:16:55.120 --> 00:16:58.990
+for a single action as with blank
+tab or new line in this example but
+
+00:16:58.990 --> 00:16:59.400
+it also
+
+00:16:59.400 --> 00:17:03.360
+implies that normally each case what
+must end with a break to prevent
+
+00:17:03.360 --> 00:17:07.760
+falling through to the next falling
+through from one case to another is
+
+00:17:07.760 --> 00:17:08.080
+not
+
+00:17:08.080 --> 00:17:12.360
+robust being prone to disintegration
+when the program is modified with
+
+00:17:12.360 --> 00:17:17.110
+the exception of multiple labels for
+a single computation fall throughs
+
+00:17:17.110 --> 00:17:17.560
+should
+
+00:17:17.560 --> 00:17:23.000
+be used sparingly as a matter of
+good form put a break after the last
+
+00:17:23.000 --> 00:17:23.680
+case in
+
+00:17:23.680 --> 00:17:28.080
+this case default although it's
+logically unnecessary some day when
+
+00:17:28.080 --> 00:17:31.610
+another case gets added at the end
+this bit of defensive programming
+
+00:17:31.610 --> 00:17:32.200
+will save
+
+00:17:32.200 --> 00:17:39.500
+you the switch statement what is
+there to say I think that the switch
+
+00:17:39.500 --> 00:17:40.080
+statement
+
+00:17:40.080 --> 00:17:44.160
+was added to see see to compete with
+the earlier Fortran computed go-to
+
+00:17:44.160 --> 00:17:48.520
+statement or just to keep low-level
+assembly language programmers from
+
+00:17:48.520 --> 00:17:52.330
+switching into assembly language to
+implement the concept of a branch
+
+00:17:52.330 --> 00:17:56.380
+table the authors spend most of the
+previous section apologizing for the
+
+00:17:56.380 --> 00:17:56.840
+switch
+
+00:17:56.840 --> 00:18:01.560
+statement so you should perhaps
+take this as a hint and never use it
+
+00:18:01.560 --> 00:18:02.240
+there
+
+00:18:02.240 --> 00:18:06.560
+are very few situations where a
+branch table outperforms a series of
+
+00:18:06.560 --> 00:18:07.200
+this if
+
+00:18:07.200 --> 00:18:12.290
+then else checks and those are
+likely deep in a library or operating
+
+00:18:12.290 --> 00:18:17.470
+system code programmers should only
+use switch if they understand what a
+
+00:18:17.470 --> 00:18:18.280
+branch table
+
+00:18:18.280 --> 00:18:22.760
+is and why a branch table is more
+efficient for the particular bit of a
+
+00:18:22.760 --> 00:18:27.890
+program they're writing otherwise
+just use else if and do the readers
+
+00:18:27.890 --> 00:18:28.440
+of your
+
+00:18:28.440 --> 00:18:38.510
+code a favor 3.5 loops while and
+for we have already countered the
+
+00:18:38.510 --> 00:18:39.440
+while and for
+
+00:18:39.440 --> 00:18:43.480
+loops in while open parentheses
+expression closed parentheses statement
+
+00:18:43.480 --> 00:18:48.370
+the expression is evaluated if it is
+non-zero the statement is executed
+
+00:18:48.370 --> 00:18:48.560
+and
+
+00:18:48.560 --> 00:18:53.070
+the expression is reevaluated this
+cycle continues until the expression
+
+00:18:53.070 --> 00:18:53.680
+becomes a
+
+00:18:53.680 --> 00:18:58.640
+zero at which point execution return
+resumes after the statement the for
+
+00:18:58.640 --> 00:19:04.080
+statement for open parentheses
+expression one semicolon expression two
+
+00:19:04.080 --> 00:19:09.240
+semicolon expression three closed
+parentheses statement is equivalent to
+
+00:19:09.240 --> 00:19:14.320
+expression one semicolon while open
+parentheses expression two closed
+
+00:19:14.320 --> 00:19:19.920
+parentheses open curly brace
+statement expression three semicolon
+
+00:19:19.920 --> 00:19:21.000
+closed curly
+
+00:19:21.000 --> 00:19:26.520
+brace grammatically the three
+components of the four are expressions
+
+00:19:26.520 --> 00:19:30.240
+most commonly expression one and
+expression three are assignments or
+
+00:19:30.240 --> 00:19:30.920
+function calls
+
+00:19:30.920 --> 00:19:35.450
+and expression two is a relational
+expression any of the three parts
+
+00:19:35.450 --> 00:19:35.960
+can be
+
+00:19:35.960 --> 00:19:40.700
+omitted although the semicolons
+must remain expression if expression
+
+00:19:40.700 --> 00:19:41.120
+one or
+
+00:19:41.120 --> 00:19:46.640
+expression three is left out it is
+simply dropped from the expansion if
+
+00:19:46.640 --> 00:19:47.280
+the
+
+00:19:47.280 --> 00:19:51.490
+test expression two is not present
+it is taken as permanently true so
+
+00:19:51.490 --> 00:19:52.400
+the code
+
+00:19:52.400 --> 00:19:57.480
+for open parentheses semicolon
+semicolon closed parentheses open curly
+
+00:19:57.480 --> 00:19:58.320
+brace dot
+
+00:19:58.320 --> 00:20:03.090
+dot dot closed curly brace is an
+infinite loop presumably to be broken
+
+00:20:03.090 --> 00:20:03.520
+by some
+
+00:20:03.520 --> 00:20:09.420
+other means such as a break or a
+return whether to use while or for is
+
+00:20:09.420 --> 00:20:10.200
+largely a
+
+00:20:10.200 --> 00:20:16.270
+matter of taste for example in the
+code while open parentheses open
+
+00:20:16.270 --> 00:20:19.620
+parentheses C equals get char open
+parentheses closed parentheses closed
+
+00:20:19.620 --> 00:20:20.000
+parentheses equal
+
+00:20:20.000 --> 00:20:28.400
+equal quote space quote or C equal
+equal quote backslash end quote or C
+
+00:20:28.400 --> 00:20:29.000
+equal
+
+00:20:29.000 --> 00:20:34.380
+equal quote backslash T quote closed
+parentheses semicolon skipping
+
+00:20:34.380 --> 00:20:39.200
+white characters there is no
+initialization or reinitialization so while
+
+00:20:39.200 --> 00:20:39.900
+seems more
+
+00:20:39.900 --> 00:20:45.580
+natural before is clearly superior
+when there is simple initialization
+
+00:20:45.580 --> 00:20:49.510
+and reinitialization since it keeps
+the loop control statements close
+
+00:20:49.510 --> 00:20:50.280
+together and
+
+00:20:50.280 --> 00:20:55.840
+visible at the top of the loop this
+is the most obvious in for open
+
+00:20:55.840 --> 00:20:56.320
+print i
+
+00:20:56.320 --> 00:21:01.480
+equals zero semicolon i less than
+n semicolon i plus plus close print
+
+00:21:01.480 --> 00:21:07.650
+which is the C idiom for processing
+the first n elements of an array the
+
+00:21:07.650 --> 00:21:08.640
+analog of a
+
+00:21:08.640 --> 00:21:13.920
+Fortran or PL 1 do loop the analogy
+is not perfect however since the
+
+00:21:13.920 --> 00:21:14.440
+limits of
+
+00:21:14.440 --> 00:21:17.680
+a for loop can be altered within the
+loop and the controlling variable I
+
+00:21:17.680 --> 00:21:22.840
+retains its value when the loop
+terminates for any reason because the
+
+00:21:22.840 --> 00:21:26.760
+components of the for are arbitrary
+expressions for loops are not
+
+00:21:26.760 --> 00:21:32.720
+restricted to arithmetic progressions
+nonetheless is bad style to force
+
+00:21:32.720 --> 00:21:37.880
+unrelated computations into a for
+it is best reserved for loop control
+
+00:21:37.880 --> 00:21:45.040
+operations as a larger example here
+is another version of the a to I
+
+00:21:45.040 --> 00:21:45.760
+function
+
+00:21:45.760 --> 00:21:49.860
+for converting a string to its
+numeric equivalent this one is more
+
+00:21:49.860 --> 00:21:51.000
+general it
+
+00:21:51.000 --> 00:21:56.090
+copes with optional leading white
+space and an optional plus or minus
+
+00:21:56.090 --> 00:22:01.190
+sign chapter 4 shows a to F which
+does the same conversion for floating
+
+00:22:01.190 --> 00:22:01.680
+point
+
+00:22:01.680 --> 00:22:06.240
+numbers the basic structure the
+program reflects the form of the input
+
+00:22:06.240 --> 00:22:06.920
+skip
+
+00:22:06.920 --> 00:22:11.630
+white space if any get the sign if
+any get the integer part and convert
+
+00:22:11.630 --> 00:22:12.720
+it each
+
+00:22:12.720 --> 00:22:16.460
+step does its part and leaves a
+clean slate for the next the whole
+
+00:22:16.460 --> 00:22:16.880
+process
+
+00:22:16.880 --> 00:22:21.240
+terminates on the first character
+that would not be part of a number
+
+00:22:21.240 --> 00:22:22.480
+this is
+
+00:22:22.480 --> 00:22:31.680
+the first example on page 58 of the
+textbook a to I open print s close
+
+00:22:31.680 --> 00:22:32.040
+print
+
+00:22:32.040 --> 00:22:37.420
+which is going to convert s to an
+integer char s open square bracket
+
+00:22:37.420 --> 00:22:44.290
+close square bracket semicolon open
+curly brace int I comma n comma sign
+
+00:22:44.290 --> 00:22:45.440
+semicolon
+
+00:22:45.440 --> 00:22:55.440
+for I equals 0 s sub I equal equal
+quote space quote or s sub I equals
+
+00:22:55.440 --> 00:22:56.480
+equals
+
+00:22:56.480 --> 00:23:01.795
+quote backslash and quote or s sub
+I equals equals backslash quote
+
+00:23:01.795 --> 00:23:02.520
+backslash
+
+00:23:02.520 --> 00:23:10.760
+t-quote semicolon I plus plus semicolon
+skip white space this is a for
+
+00:23:10.760 --> 00:23:11.280
+loop with
+
+00:23:11.280 --> 00:23:18.930
+an empty loop body sign equals one
+semicolon if s sub I equal equal
+
+00:23:18.930 --> 00:23:20.440
+plus or
+
+00:23:20.440 --> 00:23:28.680
+s sub I equal equal quote minus quote
+close parentheses sign equals and
+
+00:23:28.680 --> 00:23:29.680
+here
+
+00:23:29.680 --> 00:23:35.280
+we use a trainer and ternary operator
+open parentheses of I plus plus
+
+00:23:35.280 --> 00:23:36.080
+equal
+
+00:23:36.080 --> 00:23:42.800
+equal quote plus quote close parentheses
+question mark one colon minus
+
+00:23:42.800 --> 00:23:50.230
+one semicolon for open parentheses
+n equals 0 semicolon s sub I greater
+
+00:23:50.230 --> 00:23:50.920
+than or
+
+00:23:50.920 --> 00:23:56.220
+equal to quote zero quote and s sub
+I less than or equal to quote nine
+
+00:23:56.220 --> 00:23:56.760
+quote I
+
+00:23:56.760 --> 00:24:06.000
+plus plus close parentheses n
+equals 10 times n plus s sub I minus
+
+00:24:06.000 --> 00:24:06.640
+quote zero
+
+00:24:06.640 --> 00:24:13.360
+quote semicolon return open parentheses
+sign times n close parentheses
+
+00:24:13.360 --> 00:24:14.400
+semicolon
+
+00:24:14.400 --> 00:24:18.960
+close curly brace to end the function
+the advantages of keeping loop
+
+00:24:18.960 --> 00:24:19.360
+control
+
+00:24:19.360 --> 00:24:23.560
+centralized are even more obvious
+when there are several nested loops
+
+00:24:23.560 --> 00:24:24.360
+the
+
+00:24:24.360 --> 00:24:28.400
+following function is a shell sort
+for sorting an array of integers the
+
+00:24:28.400 --> 00:24:28.740
+basic
+
+00:24:28.740 --> 00:24:34.000
+idea of the shell sort is that it in
+early stages far apart elements are
+
+00:24:34.000 --> 00:24:37.740
+compared rather than adjacent ones
+as in simple interchange sorts this
+
+00:24:37.740 --> 00:24:38.440
+tends to
+
+00:24:38.440 --> 00:24:42.190
+eliminate large amounts of disorder
+quickly so later stages have less
+
+00:24:42.190 --> 00:24:42.480
+work
+
+00:24:42.480 --> 00:24:46.340
+to do the interval between the compared
+elements is gradually decreased
+
+00:24:46.340 --> 00:24:46.640
+to one
+
+00:24:46.640 --> 00:24:51.040
+at which point the sort becomes an
+effectively an adjacent interchange
+
+00:24:51.040 --> 00:24:57.710
+method this sample code is the
+second example in page 58 of the
+
+00:24:57.710 --> 00:25:00.120
+textbook shell
+
+00:25:00.120 --> 00:25:05.600
+open parentheses e comma and close
+parentheses int v open square bracket
+
+00:25:05.600 --> 00:25:12.720
+close square bracket comma n semicolon
+open curly brace int gap comma i
+
+00:25:12.720 --> 00:25:13.600
+comma j
+
+00:25:13.600 --> 00:25:21.640
+comma temp for open print gap
+equals n divided by 2 semicolon gap
+
+00:25:21.640 --> 00:25:22.840
+greater than
+
+00:25:22.840 --> 00:25:31.480
+0 semicolon gap slash equals to close
+parentheses for open parentheses i
+
+00:25:31.480 --> 00:25:41.260
+equals gap semicolon i less than n
+i plus close parentheses for and now
+
+00:25:41.260 --> 00:25:45.520
+we're three deep nested in the for
+loops for open parentheses j equals i
+
+00:25:45.520 --> 00:25:46.280
+minus gap
+
+00:25:46.280 --> 00:25:54.950
+semicolon j greater than equal to
+0 and v sub j greater than v sub j
+
+00:25:54.950 --> 00:25:55.680
+plus gap
+
+00:25:55.680 --> 00:26:02.200
+semicolon j minus equals gap close
+parentheses open curly brace temp
+
+00:26:02.200 --> 00:26:02.840
+equals
+
+00:26:02.840 --> 00:26:10.720
+v sub j v sub j equals v sub j
+plus gap semicolon v sub j plus gap
+
+00:26:10.720 --> 00:26:11.480
+equals temp
+
+00:26:11.480 --> 00:26:16.270
+semicolon just a swap of v and v v
+sub j plus gap v sub j and v sub j
+
+00:26:16.270 --> 00:26:17.120
+plus gap
+
+00:26:17.120 --> 00:26:23.440
+close curly brace and that closed
+the innermost for loop and and then
+
+00:26:23.440 --> 00:26:23.760
+the next
+
+00:26:23.760 --> 00:26:29.800
+closed curly brace closes the function
+there are three nested loops the
+
+00:26:29.800 --> 00:26:33.090
+outermost loop controls the gap
+between the compared elements shrinking
+
+00:26:33.090 --> 00:26:33.400
+it from
+
+00:26:33.400 --> 00:26:38.400
+n over 2 by a factor of 2 each pass
+until it becomes 0 the middle loop
+
+00:26:38.400 --> 00:26:42.280
+compares each pair of elements that
+is separated by gap the innermost
+
+00:26:42.280 --> 00:26:46.480
+loop reverses any elements that are
+out of order since gap is eventually
+
+00:26:46.480 --> 00:26:47.200
+reduced to
+
+00:26:47.200 --> 00:26:52.100
+1 all elements are eventually ordered
+correctly note that the generality
+
+00:26:52.100 --> 00:26:56.240
+of the form makes the outer loop
+fit the same form as the others even
+
+00:26:56.240 --> 00:26:57.040
+though it
+
+00:26:57.040 --> 00:27:05.780
+is not an arithmetic progression
+one final C operator is the comma
+
+00:27:05.780 --> 00:27:07.040
+which most
+
+00:27:07.040 --> 00:27:11.600
+often finds use in the for statement
+a pair of expressions separated by
+
+00:27:11.600 --> 00:27:12.120
+a comma
+
+00:27:12.120 --> 00:27:17.140
+is evaluated left to right and the
+type and value of the result are the
+
+00:27:17.140 --> 00:27:18.120
+type and
+
+00:27:18.120 --> 00:27:22.360
+value of the right operand thus in
+a for statement it is possible to
+
+00:27:22.360 --> 00:27:22.600
+place
+
+00:27:22.600 --> 00:27:27.390
+multiple expressions in the various
+parts for example to process two
+
+00:27:27.390 --> 00:27:27.920
+parallel
+
+00:27:27.920 --> 00:27:32.440
+indices this is illustrated in the
+function reverse which reverses the
+
+00:27:32.440 --> 00:27:39.130
+function string in place this code
+is from page 59 of the textbook and
+
+00:27:39.130 --> 00:27:44.740
+it is the first example on page 59
+pound include less than string dot H
+
+00:27:44.740 --> 00:27:45.240
+greater
+
+00:27:45.240 --> 00:27:52.160
+than reverse open paren s close print
+char s open square bracket close
+
+00:27:52.160 --> 00:27:52.440
+square
+
+00:27:52.440 --> 00:28:00.110
+bracket semicolon open curly brace
+int C comma I comma J for open frenzy
+
+00:28:00.110 --> 00:28:03.060
+I equals 0 comma J
+
+00:28:03.060 --> 00:28:12.240
+equals sterling sub s minus 1 semicolon
+I less than J semicolon I plus
+
+00:28:12.240 --> 00:28:13.080
+plus comma
+
+00:28:13.080 --> 00:28:19.170
+J minus minus closed parentheses
+open curly brace C equals s sub I s
+
+00:28:19.170 --> 00:28:19.680
+sub I
+
+00:28:19.680 --> 00:28:25.680
+equals s sub J semicolon s sub J
+equals C semicolon close curly brace
+
+00:28:25.680 --> 00:28:26.680
+close
+
+00:28:26.680 --> 00:28:30.680
+curly brace to end the function the
+commas that separate the function
+
+00:28:30.680 --> 00:28:35.840
+arguments variables declarations etc
+are not comma operators and do not
+
+00:28:35.840 --> 00:28:36.280
+guarantee
+
+00:28:36.280 --> 00:28:44.560
+left to right evaluation section
+3.6 loops do while the while and for
+
+00:28:44.560 --> 00:28:44.800
+loops
+
+00:28:44.800 --> 00:28:48.280
+share the desirable attribute of
+testing the termination condition at
+
+00:28:48.280 --> 00:28:48.600
+the top
+
+00:28:48.600 --> 00:28:52.640
+rather than at the bottom as we
+discussed in chapter 1 the third loop
+
+00:28:52.640 --> 00:28:56.640
+and see the do while tests at the
+bottom after making each pass through
+
+00:28:56.640 --> 00:28:56.880
+the loop
+
+00:28:56.880 --> 00:29:02.880
+body the body is always executed at
+least once the syntax is as follows
+
+00:29:02.880 --> 00:29:04.200
+do
+
+00:29:04.200 --> 00:29:08.920
+statement while open parentheses
+expression closed parentheses semicolon
+
+00:29:08.920 --> 00:29:13.440
+the statement is executed then the
+expression is evaluated if it is true
+
+00:29:13.440 --> 00:29:18.120
+statement is evaluated again and so
+on if the expression becomes false
+
+00:29:18.120 --> 00:29:18.400
+the loop
+
+00:29:18.400 --> 00:29:24.020
+terminates as might be expected do
+while is much less used than while
+
+00:29:24.020 --> 00:29:24.480
+and for
+
+00:29:24.480 --> 00:29:29.760
+accounting perhaps 5% of all loops
+nonetheless it is from time to time
+
+00:29:29.760 --> 00:29:33.760
+valuable as the following as in
+the following function I to a which
+
+00:29:33.760 --> 00:29:38.200
+converts a number to a character
+string the inverse of a to I the job is
+
+00:29:38.200 --> 00:29:41.500
+slightly more complicated than it
+might be thought at first because the
+
+00:29:41.500 --> 00:29:41.800
+easy
+
+00:29:41.800 --> 00:29:46.240
+methods of generating the digits
+generate them in the wrong order you've
+
+00:29:46.240 --> 00:29:51.060
+chosen to generate the string backwards
+and then reverse it this is the
+
+00:29:51.060 --> 00:29:51.760
+first
+
+00:29:51.760 --> 00:29:59.480
+sample code on page 61 page 60 of
+the textbook I to a open parentheses
+
+00:29:59.480 --> 00:30:04.920
+and comma s closed parentheses char
+s open square bracket closed square
+
+00:30:04.920 --> 00:30:05.040
+bracket
+
+00:30:05.040 --> 00:30:13.680
+semicolon int and semicolon open
+curly brace int I comma sign semicolon
+
+00:30:13.680 --> 00:30:15.840
+if
+
+00:30:15.840 --> 00:30:21.800
+open parentheses open parentheses
+sign equals n closed parentheses less
+
+00:30:21.800 --> 00:30:22.040
+than
+
+00:30:22.040 --> 00:30:28.200
+zero closed parentheses n equals
+minus n semicolon that's a bit of a
+
+00:30:28.200 --> 00:30:29.080
+complex if I
+
+00:30:29.080 --> 00:30:33.920
+would say there it has an assignment
+statement that both copies n into
+
+00:30:33.920 --> 00:30:34.480
+sign
+
+00:30:34.480 --> 00:30:39.280
+and then evaluates as to whether or
+not it's less than the n or sign is
+
+00:30:39.280 --> 00:30:42.320
+less than zero because it's a side
+effect assignment statement with a
+
+00:30:42.320 --> 00:30:42.800
+residual
+
+00:30:42.800 --> 00:30:49.760
+value but the net result is sign
+contains and and then it's negated
+
+00:30:49.760 --> 00:30:50.760
+then
+
+00:30:50.760 --> 00:30:57.800
+n is made positive so continuing I
+equals zero semicolon do open curly
+
+00:30:57.800 --> 00:31:08.741
+brace s sub I plus plus equals n
+modulo 10 plus quote zero quote
+
+00:31:08.741 --> 00:31:10.280
+semicolon
+
+00:31:10.280 --> 00:31:11.280
+close
+
+00:31:11.280 --> 00:31:17.220
+curly brace while parentheses
+parentheses n slash equals 10 closed
+
+00:31:17.220 --> 00:31:24.470
+parentheses greater than zero
+closed parentheses semicolon if open
+
+00:31:24.470 --> 00:31:24.920
+parentheses
+
+00:31:24.920 --> 00:31:31.840
+sign less than zero closed parentheses
+s sub I plus plus equals quote
+
+00:31:31.840 --> 00:31:32.960
+dash quote
+
+00:31:32.960 --> 00:31:40.880
+or minus sign semicolon s sub I equals
+quote slash zero quote semicolon
+
+00:31:40.880 --> 00:31:44.880
+in a sense to terminate the string
+and then we call the function reverse
+
+00:31:44.880 --> 00:31:44.920
+reverse
+
+00:31:44.920 --> 00:31:51.730
+open parentheses s closed parentheses
+semicolon close curly brace the
+
+00:31:51.730 --> 00:31:52.120
+do while
+
+00:31:52.120 --> 00:31:56.320
+is necessary or at least convenient
+since at least one character must be
+
+00:31:56.320 --> 00:32:00.940
+installed in the array s regardless
+of the value of n we have also used
+
+00:32:00.940 --> 00:32:01.400
+braces
+
+00:32:01.400 --> 00:32:04.310
+around the single statement that
+makes up the body of the do while even
+
+00:32:04.310 --> 00:32:04.680
+though
+
+00:32:04.680 --> 00:32:08.750
+they are unnecessary so the hasty
+reader will not mistake and mistake
+
+00:32:08.750 --> 00:32:09.200
+the while
+
+00:32:09.200 --> 00:32:14.590
+part for the beginning of a while I
+would note that it's important for
+
+00:32:14.590 --> 00:32:14.960
+any
+
+00:32:14.960 --> 00:32:18.590
+language to provide top tested loops
+and bottom tested loops but don't
+
+00:32:18.590 --> 00:32:19.120
+feel bad
+
+00:32:19.120 --> 00:32:22.940
+if you write code for years and never
+feel like a bottom tested loop is
+
+00:32:22.940 --> 00:32:23.200
+the
+
+00:32:23.200 --> 00:32:26.940
+right way to solve a problem you're
+facing it is usually rare to write a
+
+00:32:26.940 --> 00:32:35.240
+loop that you insist will run once
+regardless of its input data section
+
+00:32:35.240 --> 00:32:42.190
+3.7 break it is sometimes convenient
+to be able to control loop exits
+
+00:32:42.190 --> 00:32:43.040
+other than
+
+00:32:43.040 --> 00:32:47.860
+by testing at the top or the bottom
+the break statement provides an
+
+00:32:47.860 --> 00:32:48.760
+early exit
+
+00:32:48.760 --> 00:32:54.200
+from a for while or do just as it
+does from the switch statement a break
+
+00:32:54.200 --> 00:32:57.960
+statement causes the innermost
+enclosing loop or switch to be exited
+
+00:32:57.960 --> 00:33:03.440
+immediately the following program
+removes trailing blanks and tabs from
+
+00:33:03.440 --> 00:33:07.720
+the end of each line of input using
+a break to exit from a loop when the
+
+00:33:07.720 --> 00:33:12.740
+rightmost character is non blank non
+tab is found this example code is
+
+00:33:12.740 --> 00:33:13.240
+on page
+
+00:33:13.240 --> 00:33:18.300
+61 of the textbook and it is the
+first example on that page pound
+
+00:33:18.300 --> 00:33:19.600
+include less
+
+00:33:19.600 --> 00:33:27.200
+than stdio dot H pound to find max
+line 1000 main open parentheses
+
+00:33:27.200 --> 00:33:27.360
+closed
+
+00:33:27.360 --> 00:33:35.600
+parentheses open curly brace int
+and semicolon char line open bracket
+
+00:33:35.600 --> 00:33:36.400
+max
+
+00:33:36.400 --> 00:33:45.760
+line closed bracket semicolon while
+open paren open paren n equals get
+
+00:33:45.760 --> 00:33:46.520
+line open
+
+00:33:46.520 --> 00:33:50.000
+paren line comma max line closed
+paren closed paren greater than zero
+
+00:33:50.000 --> 00:33:57.800
+closed paren open curly brace while
+open open parentheses minus minus n
+
+00:33:57.800 --> 00:33:58.560
+greater than
+
+00:33:58.560 --> 00:34:03.200
+or equal to zero closed parentheses
+if open parentheses lines of n not
+
+00:34:03.200 --> 00:34:03.600
+equals
+
+00:34:03.600 --> 00:34:10.210
+a quote space quote and lines of n
+not equal quote backslash t quote
+
+00:34:10.210 --> 00:34:11.680
+and lines
+
+00:34:11.680 --> 00:34:19.850
+of n not equal quote backslash n
+quote close parentheses break line sub
+
+00:34:19.850 --> 00:34:20.480
+n plus
+
+00:34:20.480 --> 00:34:26.760
+one equals quote backslash zero
+quote semicolon print f double quote
+
+00:34:26.760 --> 00:34:27.480
+percent s
+
+00:34:27.480 --> 00:34:32.720
+backslash n double quote comma line
+close parentheses semicolon close
+
+00:34:32.720 --> 00:34:33.080
+curly
+
+00:34:33.080 --> 00:34:38.050
+brace to end the while and then
+close curly brace to end the main get
+
+00:34:38.050 --> 00:34:38.760
+line
+
+00:34:38.760 --> 00:34:43.070
+returns the length of the line the
+inner while loop starts at the last
+
+00:34:43.070 --> 00:34:43.520
+character
+
+00:34:43.520 --> 00:34:49.040
+of line recall that minus minus n
+decrements and before using the value
+
+00:34:49.040 --> 00:34:53.110
+and scans backwards looking for the
+first character that is not a blank
+
+00:34:53.110 --> 00:34:58.580
+tab or new line the loop is broken
+when one is found or when then and
+
+00:34:58.580 --> 00:34:59.240
+becomes
+
+00:34:59.240 --> 00:35:03.060
+negative that is when the entire
+line has been scanned you should
+
+00:35:03.060 --> 00:35:03.920
+verify that
+
+00:35:03.920 --> 00:35:07.440
+this is the correct behavior even
+when the line contains only white
+
+00:35:07.440 --> 00:35:07.720
+space
+
+00:35:07.720 --> 00:35:14.210
+characters an alternative to break
+is to put the testing in the loop
+
+00:35:14.210 --> 00:35:16.600
+itself while
+
+00:35:16.600 --> 00:35:20.640
+open parentheses open parentheses
+n equals get line open parentheses
+
+00:35:20.640 --> 00:35:20.860
+line
+
+00:35:20.860 --> 00:35:24.150
+comma max line closed parentheses
+closed parentheses greater than zero
+
+00:35:24.150 --> 00:35:24.560
+closed
+
+00:35:24.560 --> 00:35:31.000
+parentheses open curly brace while
+open paren minus minus n greater
+
+00:35:31.000 --> 00:35:32.000
+than or equal
+
+00:35:32.000 --> 00:35:37.950
+to zero and open paren line sub n
+equal equal quotes base quote quote
+
+00:35:37.950 --> 00:35:39.080
+or line
+
+00:35:39.080 --> 00:35:46.240
+sub n equals quote backslash t quote
+or line sub n equals quote backslash
+
+00:35:46.240 --> 00:35:52.880
+n quote close paren close paren
+semicolon dot dot dot close curly brace
+
+00:35:52.880 --> 00:35:57.250
+this is inferior to the previous
+version because the test is harder to
+
+00:35:57.250 --> 00:35:58.840
+understand test
+
+00:35:58.840 --> 00:36:05.860
+which require a mixture of and or
+not and parentheses should generally
+
+00:36:05.860 --> 00:36:14.920
+be avoided 3.8 continue the continuous
+statement is related to break but
+
+00:36:14.920 --> 00:36:15.160
+less
+
+00:36:15.160 --> 00:36:19.590
+often used it causes the next iteration
+of the enclosing loop for while
+
+00:36:19.590 --> 00:36:19.900
+or do
+
+00:36:19.900 --> 00:36:24.240
+to begin in the while and do this
+means that the test part is executed
+
+00:36:24.240 --> 00:36:29.120
+immediately in the for control
+passes to the reinitialization step
+
+00:36:29.120 --> 00:36:30.240
+control can by
+
+00:36:30.240 --> 00:36:34.810
+the way continue applies only to
+loops not to switch a continue inside
+
+00:36:34.810 --> 00:36:35.180
+a switch
+
+00:36:35.180 --> 00:36:40.340
+statement inside of a loop causes
+the next loop iteration as an example
+
+00:36:40.340 --> 00:36:45.400
+this fragment processes only positive
+elements in the array a negative
+
+00:36:45.400 --> 00:36:45.880
+values
+
+00:36:45.880 --> 00:36:52.648
+are skipped for open print i
+equals zero semicolon i less than n
+
+00:36:52.648 --> 00:36:53.600
+semicolon
+
+00:36:53.600 --> 00:36:59.800
+i plus plus close paren open curly
+brace if open print a sub i less
+
+00:36:59.800 --> 00:37:05.600
+than zero close paren continue this
+line skips the negative elements
+
+00:37:05.600 --> 00:37:09.990
+and then the rest of the body of the
+loop dot dot dot is will run only
+
+00:37:09.990 --> 00:37:10.640
+for the positive
+
+00:37:10.640 --> 00:37:16.680
+elements of the loop and the loop
+finishes with a close curly brace the
+
+00:37:16.680 --> 00:37:19.960
+continuous statement is often used
+when part of the loop that follows is
+
+00:37:19.960 --> 00:37:23.360
+complicated so that reversing a test
+and indenting another level would
+
+00:37:23.360 --> 00:37:23.840
+nest the
+
+00:37:23.840 --> 00:37:30.100
+program too deeply it's time for
+a bit of an aside now that we have
+
+00:37:30.100 --> 00:37:30.720
+seen the
+
+00:37:30.720 --> 00:37:34.800
+break and continue language structures
+in C that also have made it into
+
+00:37:34.800 --> 00:37:35.200
+C like
+
+00:37:35.200 --> 00:37:38.710
+languages and learned about middle
+tested loops it is time to revisit
+
+00:37:38.710 --> 00:37:38.920
+the
+
+00:37:38.920 --> 00:37:42.760
+structured programming debate and the
+need for priming operations when a
+
+00:37:42.760 --> 00:37:46.680
+program must process all data until
+it finishes and still handle the
+
+00:37:46.680 --> 00:37:47.040
+there is
+
+00:37:47.040 --> 00:37:51.780
+no data at all situation in the
+previous chapter the author somewhat
+
+00:37:51.780 --> 00:37:52.240
+skirted the
+
+00:37:52.240 --> 00:37:56.080
+issue by using a top tested while
+loop and a side effect statement with
+
+00:37:56.080 --> 00:38:00.870
+residual value that was compared to
+EOF to decide when to exit the loop
+
+00:38:00.870 --> 00:38:02.480
+int C
+
+00:38:02.480 --> 00:38:07.080
+colon while open parentheses open
+parentheses C equals get char open
+
+00:38:07.080 --> 00:38:10.760
+print close print close parentheses
+not equal EOF close parentheses
+
+00:38:10.760 --> 00:38:11.680
+open curly
+
+00:38:11.680 --> 00:38:17.560
+brace process your data close curly
+brace and just for fun now that we
+
+00:38:17.560 --> 00:38:20.580
+do know about the for loop let's
+rewrite this loop as a for loop to make
+
+00:38:20.580 --> 00:38:21.000
+sure we
+
+00:38:21.000 --> 00:38:29.040
+really understand how for loops work
+int C semicolon for open print C
+
+00:38:29.040 --> 00:38:29.480
+equals
+
+00:38:29.480 --> 00:38:34.880
+get char open print close print
+semicolon C not equal EOF semicolon C
+
+00:38:34.880 --> 00:38:40.280
+equals get char open print close
+print close print curly brace process
+
+00:38:40.280 --> 00:38:40.400
+your
+
+00:38:40.400 --> 00:38:45.400
+data close curly brace for the for
+loop now you will almost never see a
+
+00:38:45.400 --> 00:38:46.040
+read all
+
+00:38:46.040 --> 00:38:50.090
+characters until EOF written this
+way because is because is it is not
+
+00:38:50.090 --> 00:38:50.600
+the way
+
+00:38:50.600 --> 00:38:56.320
+KNR told us KNR told us to reuse a
+while loop for this but the for loop
+
+00:38:56.320 --> 00:39:00.920
+formulation is probably clearer
+to many than the while formulation
+
+00:39:00.920 --> 00:39:01.520
+especially to
+
+00:39:01.520 --> 00:39:04.960
+a reader who is not familiar with
+the assignment side effect idiom
+
+00:39:04.960 --> 00:39:05.800
+commonly
+
+00:39:05.800 --> 00:39:11.280
+used in C in particular the for
+formulation does not require that the
+
+00:39:11.280 --> 00:39:14.690
+assignment statement has a residual
+value of the value that was
+
+00:39:14.690 --> 00:39:16.520
+assigned the first
+
+00:39:16.520 --> 00:39:19.610
+part of the for is a priming read
+the second part of the for is a top
+
+00:39:19.610 --> 00:39:19.920
+text
+
+00:39:19.920 --> 00:39:24.520
+tested exit criteria that works both
+for no data and after all data has
+
+00:39:24.520 --> 00:39:25.080
+been read
+
+00:39:25.080 --> 00:39:28.460
+and processed and the third part
+of the for is done at the bottom of
+
+00:39:28.460 --> 00:39:29.160
+the loop to
+
+00:39:29.160 --> 00:39:33.520
+advance to the next character or
+encounter EOF before going back to the
+
+00:39:33.520 --> 00:39:38.520
+top and doing the loop test the call
+to get char is done twice in the
+
+00:39:38.520 --> 00:39:38.760
+for
+
+00:39:38.760 --> 00:39:42.870
+formulation of the read all available
+data loop and while we don't like
+
+00:39:42.870 --> 00:39:46.560
+to repeat ourselves in code it is it
+if it is a small and obvious bit of
+
+00:39:46.560 --> 00:39:46.760
+code
+
+00:39:46.760 --> 00:39:53.580
+perhaps this code is more clear
+with a bit of repetition so with all
+
+00:39:53.580 --> 00:39:54.480
+this is
+
+00:39:54.480 --> 00:39:58.380
+background you can take this page
+of the document and sit down with a
+
+00:39:58.380 --> 00:39:58.840
+friend at a
+
+00:39:58.840 --> 00:40:03.060
+coffee shop and debate as long as
+you like about which is the better
+
+00:40:03.060 --> 00:40:07.940
+formulation for the read all available
+data but if at that coffee shop
+
+00:40:07.940 --> 00:40:08.480
+you ask
+
+00:40:08.480 --> 00:40:12.000
+dr. Chuck's opinion neither of these
+is ideal because in the real world
+
+00:40:12.000 --> 00:40:12.560
+we build
+
+00:40:12.560 --> 00:40:15.850
+data-oriented loops that usually do
+a lot more than get one character
+
+00:40:15.850 --> 00:40:16.040
+from
+
+00:40:16.040 --> 00:40:21.660
+standard input my formulation of a
+data loop will upset the structured
+
+00:40:21.660 --> 00:40:22.320
+programming
+
+00:40:22.320 --> 00:40:26.560
+purists and probably upset Kernigan
+and Ritchie as well but I write
+
+00:40:26.560 --> 00:40:26.960
+code in the
+
+00:40:26.960 --> 00:40:35.680
+real world so here is my version
+int C semicolon while open paren one
+
+00:40:35.680 --> 00:40:36.200
+closed
+
+00:40:36.200 --> 00:40:42.810
+paren open curly brace C equals get
+char if open paren C double equals
+
+00:40:42.810 --> 00:40:43.240
+EOF
+
+00:40:43.240 --> 00:40:47.740
+closed paren break process your data
+and then close curly brace to end
+
+00:40:47.740 --> 00:40:48.240
+the loop
+
+00:40:48.240 --> 00:40:52.840
+and if I wanted to skip blanks and
+new lines I could use both break and
+
+00:40:52.840 --> 00:40:58.480
+continue further angered angering
+the structured programming purists
+
+00:40:58.480 --> 00:40:59.800
+int C
+
+00:40:59.800 --> 00:41:03.960
+semicolon while open parentheses
+one closed parentheses open curly
+
+00:41:03.960 --> 00:41:04.760
+brace C
+
+00:41:04.760 --> 00:41:10.480
+equals get char open parentheses
+closed parentheses semicolon if open
+
+00:41:10.480 --> 00:41:10.920
+parentheses
+
+00:41:10.920 --> 00:41:17.120
+C equal equal EOF closed parentheses
+break if open parentheses C equal
+
+00:41:17.120 --> 00:41:17.280
+equal
+
+00:41:17.280 --> 00:41:22.660
+quote space quote or C equal equal
+quote backslash end quote closed
+
+00:41:22.660 --> 00:41:23.080
+parentheses
+
+00:41:23.080 --> 00:41:29.000
+continue then process your data
+closed parentheses I use this middle
+
+00:41:29.000 --> 00:41:29.360
+tested
+
+00:41:29.360 --> 00:41:32.960
+approach because usually the data I
+am processing is coming from a more
+
+00:41:32.960 --> 00:41:33.440
+complex
+
+00:41:33.440 --> 00:41:36.240
+source than the keyboard and I don't
+want a function with two to three
+
+00:41:36.240 --> 00:41:41.080
+parameters stuck inside of a sign
+side effect statement in a wild test
+
+00:41:41.080 --> 00:41:42.320
+and also
+
+00:41:42.320 --> 00:41:45.620
+sometimes you want to exit loop not
+just based on the return value from
+
+00:41:45.620 --> 00:41:45.840
+the
+
+00:41:45.840 --> 00:41:50.080
+function but instead based on the
+complex structure that came back from
+
+00:41:50.080 --> 00:41:55.520
+the function itself as these data
+processing loops get more complex the
+
+00:41:55.520 --> 00:41:59.440
+middle tested loop is a tried-and-true
+pattern even Kernigan and Ritchie
+
+00:41:59.440 --> 00:42:05.870
+point out its benefits above and with
+that I have now triggered endless
+
+00:42:05.870 --> 00:42:06.480
+coffee shop
+
+00:42:06.480 --> 00:42:15.880
+conversations about the best way to
+write a data handling loop section
+
+00:42:15.880 --> 00:42:16.560
+3.9
+
+00:42:16.560 --> 00:42:23.560
+go to's and labels C provides the
+infinitely abusable go to statement
+
+00:42:23.560 --> 00:42:29.400
+and labels to branch to formally
+the go to is never necessary and in
+
+00:42:29.400 --> 00:42:30.840
+practice it is
+
+00:42:30.840 --> 00:42:35.050
+almost always easy to write code
+without it we have not used go to in
+
+00:42:35.050 --> 00:42:35.720
+this book
+
+00:42:35.720 --> 00:42:41.000
+nevertheless we will suggest a few
+situations where go to's might find a
+
+00:42:41.000 --> 00:42:45.920
+place the most common use is to abandon
+processing in some deeply nested
+
+00:42:45.920 --> 00:42:50.060
+structure such as breaking out of
+two loops at once the break statement
+
+00:42:50.060 --> 00:42:50.420
+cannot
+
+00:42:50.420 --> 00:42:54.480
+be used directly since it leaves the
+only the most intern loop innermost
+
+00:42:54.480 --> 00:43:00.830
+loop thus for open parentheses closed
+parentheses for open parentheses
+
+00:43:00.830 --> 00:43:01.480
+closed
+
+00:43:01.480 --> 00:43:05.790
+parentheses open curly brace do some
+stuff if open parentheses disaster
+
+00:43:05.790 --> 00:43:05.800
+close
+
+00:43:05.800 --> 00:43:11.680
+parentheses go to error semicolon
+closed curly brace dot dot dot dot
+
+00:43:11.680 --> 00:43:12.080
+dot and then
+
+00:43:12.080 --> 00:43:17.370
+error colon and then clean up the
+mess this organization is handy if
+
+00:43:17.370 --> 00:43:18.200
+the in an
+
+00:43:18.200 --> 00:43:21.490
+error handling code is non-trivial
+and if errors can occur in several
+
+00:43:21.490 --> 00:43:22.200
+places a
+
+00:43:22.200 --> 00:43:26.440
+label has the same form as a variable
+name and is followed by a colon
+
+00:43:26.440 --> 00:43:27.280
+it can
+
+00:43:27.280 --> 00:43:34.640
+be attached to any statement in the
+same function as the go to another
+
+00:43:34.640 --> 00:43:35.320
+example
+
+00:43:35.320 --> 00:43:39.280
+consider the possibility of finding
+the first negative element in a two
+
+00:43:39.280 --> 00:43:43.720
+dimensional array multi-dimensional
+arrays are discussed in chapter 5
+
+00:43:43.720 --> 00:43:44.600
+one
+
+00:43:44.600 --> 00:43:50.670
+possibility is for open parentheses
+i equals 0 semicolon i less than n
+
+00:43:50.670 --> 00:43:51.720
+semicolon
+
+00:43:51.720 --> 00:43:57.880
+i plus plus closed parentheses for
+open parentheses j equals 0 semicolon
+
+00:43:57.880 --> 00:43:58.960
+j less
+
+00:43:58.960 --> 00:44:04.400
+than m semicolon j plus plus closed
+parentheses if open parentheses v
+
+00:44:04.400 --> 00:44:05.280
+sub i
+
+00:44:05.280 --> 00:44:11.200
+sub j less than 0 closed parentheses
+go to found otherwise and then you
+
+00:44:11.200 --> 00:44:11.560
+handle
+
+00:44:11.560 --> 00:44:17.800
+and you keep going and then found
+colon include is where it comes to
+
+00:44:17.800 --> 00:44:18.680
+jumps to
+
+00:44:18.680 --> 00:44:23.470
+code involving a go to can always
+be written without one but though
+
+00:44:23.470 --> 00:44:27.290
+perhaps at the price of somewhat
+repeated tests or an extra variable for
+
+00:44:27.290 --> 00:44:28.400
+example the
+
+00:44:28.400 --> 00:44:35.070
+array search becomes found equals
+0 for open parentheses i equals 0
+
+00:44:35.070 --> 00:44:36.080
+semicolon i
+
+00:44:36.080 --> 00:44:42.240
+less than n ampersand ampersand
+exclamation found semicolon i plus plus
+
+00:44:42.240 --> 00:44:47.896
+for open parentheses j equals 0
+semicolon j less than m ampersand
+
+00:44:47.896 --> 00:44:48.680
+ampersand
+
+00:44:48.680 --> 00:44:55.920
+exclamation found semicolon j plus
+plus found equals v sub i sub j less
+
+00:44:55.920 --> 00:44:56.360
+than 0
+
+00:44:56.360 --> 00:45:03.440
+if found continue else not found
+although we are not dogmatic about the
+
+00:45:03.440 --> 00:45:06.980
+matter it does seem that go to go
+to statements should not should be
+
+00:45:06.980 --> 00:45:07.240
+used
+
+00:45:07.240 --> 00:45:13.630
+sparingly at if at all i would add
+before we leave control flow i need
+
+00:45:13.630 --> 00:45:16.760
+to say that i agree with structure
+programming experts as well as
+
+00:45:16.760 --> 00:45:21.440
+kerning and richie in that the go
+to is universally a bad idea there
+
+00:45:21.440 --> 00:45:22.360
+are a lot
+
+00:45:22.360 --> 00:45:25.700
+of little details that make them
+a real problem things like how the
+
+00:45:25.700 --> 00:45:26.560
+stack works
+
+00:45:26.560 --> 00:45:30.440
+and function calls and how code blocks
+happen and patching the stack up
+
+00:45:30.440 --> 00:45:35.280
+correctly when a go to happens in
+the middle of a deeply nested mess
+
+00:45:35.280 --> 00:45:35.640
+you might
+
+00:45:35.640 --> 00:45:39.190
+be tempted to use a go to when you
+want to exit multiple nested loops
+
+00:45:39.190 --> 00:45:39.440
+in a
+
+00:45:39.440 --> 00:45:43.400
+single statement break and continue
+only exit the innermost loop the
+
+00:45:43.400 --> 00:45:43.880
+authors use
+
+00:45:43.880 --> 00:45:48.280
+this example above but are quite
+lukewarm when describing it as a use of
+
+00:45:48.280 --> 00:45:54.040
+go to usually if your problem is
+that complex putting things in a
+
+00:45:54.040 --> 00:45:54.600
+function
+
+00:45:54.600 --> 00:45:58.850
+and using return or adding a few if
+statements is a better choice the
+
+00:45:58.850 --> 00:45:59.280
+dr.
+
+00:45:59.280 --> 00:46:03.000
+chuck middle tested loop data
+processing solves this because the loop
+
+00:46:03.000 --> 00:46:03.720
+is always
+
+00:46:03.720 --> 00:46:08.760
+the innermost loop also as new
+languages were built the concept of
+
+00:46:08.760 --> 00:46:09.480
+exceptions
+
+00:46:09.480 --> 00:46:14.070
+became part of language design
+and was by a by far more elegant
+
+00:46:14.070 --> 00:46:15.120
+solution to a
+
+00:46:15.120 --> 00:46:19.210
+path of some deeply nested code that
+just needs to get out so most of
+
+00:46:19.210 --> 00:46:19.480
+the
+
+00:46:19.480 --> 00:46:23.560
+time you think that go to might be a
+good idea you should lean towards a
+
+00:46:23.560 --> 00:46:27.920
+throw-catch pattern to make your
+intention clear it is one of the
+
+00:46:27.920 --> 00:46:32.590
+reasons why we prefer languages like
+Java or Python oversee when writing
+
+00:46:32.590 --> 00:46:35.560
+general purpose code
+
+00:46:35.560 --> 00:46:43.640
+this work is based on the 1978 C
+programming book written by Brian W.
+
+00:46:43.640 --> 00:46:47.710
+Kernigan and Dennis M. Ritchie
+their book is copyright all rights
+
+00:46:47.710 --> 00:46:48.360
+reserved by
+
+00:46:48.360 --> 00:46:53.160
+AT&T but is used in this work under
+fair use because of the book's
+
+00:46:53.160 --> 00:46:53.760
+historical
+
+00:46:53.760 --> 00:46:58.280
+and scholarly significance its lack
+of availability and the lack of an
+
+00:46:58.280 --> 00:47:02.020
+accessible version of the book the
+book is augmented in places to help
+
+00:47:02.020 --> 00:47:05.750
+understand its right place in
+historical context amidst the major
+
+00:47:05.750 --> 00:47:06.480
+changes of the
+
+00:47:06.480 --> 00:47:12.400
+1970s and 1980s as computer science
+evolved from a hardware first vendor
+
+00:47:12.400 --> 00:47:15.700
+centered approach to a software
+centered approach where portable
+
+00:47:15.700 --> 00:47:16.480
+operating systems
+
+00:47:16.480 --> 00:47:21.880
+and applications written in C could
+run on any hardware this is not the
+
+00:47:21.880 --> 00:47:22.160
+ideal
+
+00:47:22.160 --> 00:47:26.380
+book to learn C programming because
+the 1978 edition does not reflect
+
+00:47:26.380 --> 00:47:26.960
+the modern
+
+00:47:26.960 --> 00:47:31.030
+C language using an obsolete book
+gives us an opportunity to take
+
+00:47:31.030 --> 00:47:31.720
+students back
+
+00:47:31.720 --> 00:47:36.560
+in time and understand how the C
+language was evolving as it laid the
+
+00:47:36.560 --> 00:47:41.220
+groundwork for a future
+with portable applications

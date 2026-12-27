@@ -1,0 +1,935 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Hello and welcome to chapter
+one of Kernighan and Riitchie.
+
+00:00:04.000 --> 00:00:07.360
+My name is Charles Severance and of
+course I'm your professor for this
+
+00:00:07.360 --> 00:00:08.720
+course that's about history.
+
+00:00:08.720 --> 00:00:14.720
+So welcome to this course.
+It's really part of a learning path.
+
+00:00:14.720 --> 00:00:19.240
+I don't think that C should be your
+first programming language and I
+
+00:00:19.240 --> 00:00:19.600
+don't think it
+
+00:00:19.600 --> 00:00:22.550
+should be your last programming
+language. I have a whole series of
+
+00:00:22.550 --> 00:00:23.600
+courses that are all
+
+00:00:23.600 --> 00:00:27.690
+free and available online both just
+on the web on places like Free Code
+
+00:00:27.690 --> 00:00:29.440
+Camp in Coursera and edX.
+
+00:00:30.240 --> 00:00:34.280
+The place that you're at in my
+learning path that you're at right now
+
+00:00:34.280 --> 00:00:35.760
+is C programming.
+
+00:00:35.760 --> 00:00:40.280
+We're not learning C programming to
+learn C programming. We're learning
+
+00:00:40.280 --> 00:00:41.360
+C programming to
+
+00:00:41.360 --> 00:00:46.100
+take a historical look at how
+computers work and lead into computer
+
+00:00:46.100 --> 00:00:48.000
+architecture. I'm not
+
+00:00:48.000 --> 00:00:51.530
+trying to teach you coding in C,
+but I am going to explain how
+
+00:00:51.530 --> 00:00:53.680
+computers work and things like how
+
+00:00:53.680 --> 00:01:01.120
+Java works using C. It just gives
+me a way to explain Java to you. So
+
+00:01:01.120 --> 00:01:03.360
+the outline of the textbook
+
+00:01:03.360 --> 00:01:09.020
+is a pretty typical computer science
+textbook where it starts off easy
+
+00:01:09.020 --> 00:01:10.800
+and then whoa everything
+
+00:01:10.800 --> 00:01:14.660
+goes pretty crazy. So chapters one
+through four and we're on chapter
+
+00:01:14.660 --> 00:01:17.040
+one right now is mostly syntax
+
+00:01:17.040 --> 00:01:20.590
+and it's just another programming
+language and especially if you know a
+
+00:01:20.590 --> 00:01:21.680
+little bit of Java or a
+
+00:01:21.680 --> 00:01:25.730
+little bit of PHP or a little bit
+of JavaScript some of that syntax is
+
+00:01:25.730 --> 00:01:26.880
+going to be like whoa of
+
+00:01:26.880 --> 00:01:30.140
+course this is familiar and the answer
+is well that's because all those
+
+00:01:30.140 --> 00:01:31.600
+languages came from C.
+
+00:01:31.600 --> 00:01:35.960
+So it kind of feels like just another
+programming language except that
+
+00:01:35.960 --> 00:01:38.560
+arrays are not lists and
+
+00:01:38.560 --> 00:01:43.220
+character arrays are not strings and
+character arrays kind of look like
+
+00:01:43.220 --> 00:01:44.320
+strings but they don't
+
+00:01:44.320 --> 00:01:47.780
+work like strings and you can get
+in all kinds of trouble. But other
+
+00:01:47.780 --> 00:01:49.600
+than that once you sort of
+
+00:01:49.600 --> 00:01:54.050
+stop worrying about how long things
+are pretend it's okay which is
+
+00:01:54.050 --> 00:01:55.920
+dangerous of course when you
+
+00:01:55.920 --> 00:01:59.310
+write code. Chapters one through
+four feel a lot like you're just any
+
+00:01:59.310 --> 00:02:00.640
+other programming language
+
+00:02:00.640 --> 00:02:04.210
+but then chapters five and six are
+the valuable chapters of this book
+
+00:02:04.210 --> 00:02:05.680
+but they also become a lot
+
+00:02:05.680 --> 00:02:09.280
+more difficult. So don't give
+chapters one through four short shrift
+
+00:02:09.280 --> 00:02:10.720
+because five and six are going
+
+00:02:10.720 --> 00:02:15.300
+to just go whoo and then seven and
+eight is just sort of filling in
+
+00:02:15.300 --> 00:02:17.520
+detail and seven and eight are
+
+00:02:17.520 --> 00:02:23.230
+not so critical you know it just
+kind of fills in all the gaps. So
+
+00:02:23.230 --> 00:02:23.750
+that's
+
+00:02:23.750 --> 00:02:24.640
+that's the outline of the
+
+00:02:24.640 --> 00:02:27.900
+book just expect that one through
+four is going to be smooth and then
+
+00:02:27.900 --> 00:02:29.120
+five and six are going to be
+
+00:02:29.120 --> 00:02:33.810
+like now we're really getting somewhere
+okay. So looking at chapter one
+
+00:02:33.810 --> 00:02:35.360
+again chapters sections one
+
+00:02:35.360 --> 00:02:38.180
+through one five looks not that
+different than any other programming
+
+00:02:38.180 --> 00:02:39.440
+language that you've learned.
+
+00:02:40.000 --> 00:02:45.870
+It's chapter one section 1.6 is
+arrays, static allocation, arrays you
+
+00:02:45.870 --> 00:02:47.520
+you have to know how big
+
+00:02:47.520 --> 00:02:51.450
+they are when you declare them and
+you can't resize them until chapter
+
+00:02:51.450 --> 00:02:52.640
+five at which point
+
+00:02:52.640 --> 00:02:56.410
+we all start talking about dynamic
+memory and pointers and resizing.
+
+00:02:56.410 --> 00:02:58.400
+Chapter 1.7 and 1.8
+
+00:02:58.400 --> 00:03:02.510
+functions and parameters and it's all
+call by value in this early phase.
+
+00:03:02.510 --> 00:03:03.920
+Call by reference
+
+00:03:03.920 --> 00:03:07.180
+is in chapter five because we need
+to know about pointers before that
+
+00:03:07.180 --> 00:03:08.560
+we talked about chapter five
+
+00:03:08.560 --> 00:03:11.390
+even though they use a little pointer
+syntax here and there in chapter
+
+00:03:11.390 --> 00:03:14.480
+one. In section 1.9 is
+
+00:03:14.480 --> 00:03:18.560
+character arrays read this one
+closely because there is no string
+
+00:03:18.560 --> 00:03:20.880
+object in C there's no objects
+
+00:03:20.880 --> 00:03:24.650
+at all in C and in section 1.10
+they talk about variable scoping
+
+00:03:24.650 --> 00:03:26.880
+between functions and that feels
+
+00:03:26.880 --> 00:03:30.140
+kind of similar to to other languages
+and part of it is because other
+
+00:03:30.140 --> 00:03:31.760
+languages took their inspiration
+
+00:03:32.320 --> 00:03:36.830
+from C. So if we just take a quick
+look at C character arrays we must
+
+00:03:36.830 --> 00:03:38.800
+understand that the size
+
+00:03:38.800 --> 00:03:43.450
+of the character array is at allocation
+time and there is nothing auto
+
+00:03:43.450 --> 00:03:44.880
+extended and if you write
+
+00:03:44.880 --> 00:03:48.950
+a for loop that goes off the end
+of the loop like I've got where you
+
+00:03:48.950 --> 00:03:50.800
+know I have a character array
+
+00:03:50.800 --> 00:03:54.390
+that's 10 long and I write a loop
+that goes up to a thousand storing
+
+00:03:54.390 --> 00:03:56.080
+data in it eventually the program
+
+00:03:56.080 --> 00:04:00.250
+will blow up and you can see like
+I mean in Python you just make you
+
+00:04:00.250 --> 00:04:02.400
+just add characters whereas in
+
+00:04:02.400 --> 00:04:07.550
+C if you add characters beyond what
+was allocated the system blows up
+
+00:04:07.550 --> 00:04:09.680
+and you probably heard me say
+
+00:04:09.680 --> 00:04:14.580
+more than once that the C language
+is probably responsible for 90% of
+
+00:04:14.580 --> 00:04:16.320
+the security hole significant
+
+00:04:16.320 --> 00:04:19.800
+security holes in all of computing
+and this kind of code where you
+
+00:04:19.800 --> 00:04:21.440
+allocate an array and then you
+
+00:04:21.440 --> 00:04:26.590
+wildly go beyond it ends up making
+it so that people can inject things
+
+00:04:26.590 --> 00:04:28.400
+into operating systems
+
+00:04:28.400 --> 00:04:32.580
+and routers and all kinds of things
+so this is why we don't use C to
+
+00:04:32.580 --> 00:04:34.000
+write programs I mean here
+
+00:04:34.000 --> 00:04:39.040
+we are in the first page the example
+one of chapter one is why we don't
+
+00:04:39.040 --> 00:04:40.480
+write C very often
+
+00:04:40.480 --> 00:04:43.740
+or if we do we have to be really
+careful at reviewing it and making
+
+00:04:43.740 --> 00:04:44.640
+sure that it's right
+
+00:04:44.640 --> 00:04:50.630
+it's really fast but it's also
+dangerous string constants and character
+
+00:04:50.630 --> 00:04:51.600
+constants
+
+00:04:51.600 --> 00:04:57.360
+strings and characters in most
+languages java is a little different but
+
+00:04:57.360 --> 00:04:58.800
+php python and javascript
+
+00:04:58.800 --> 00:05:02.220
+treat single and double quotes roughly
+the same and they create string
+
+00:05:02.220 --> 00:05:03.200
+constants and that's a
+
+00:05:03.200 --> 00:05:08.780
+multi-character thing that has a
+length C doesn't have a multi-character
+
+00:05:08.780 --> 00:05:10.160
+thing has a length it has
+
+00:05:10.160 --> 00:05:14.560
+an array of characters that has a
+zero character at the end of it in C
+
+00:05:14.560 --> 00:05:16.400
+single quotes are a single
+
+00:05:16.400 --> 00:05:23.840
+character and double quotes are a
+character array so a single a double
+
+00:05:23.840 --> 00:05:25.520
+quote with one character in
+
+00:05:25.520 --> 00:05:30.050
+it is actually two bytes because
+it's the character and the string
+
+00:05:30.050 --> 00:05:32.640
+ending whereas in python a string
+
+00:05:32.640 --> 00:05:35.450
+has a length it doesn't really
+have an ending character there's a
+
+00:05:35.450 --> 00:05:36.640
+special character that we use
+
+00:05:36.640 --> 00:05:41.480
+for an ending in C a character is
+a byte which is a short integer
+
+00:05:41.480 --> 00:05:43.760
+usually eight bits and in most
+
+00:05:43.760 --> 00:05:48.480
+computers and so we you got to be
+real careful you you got double quote
+
+00:05:48.480 --> 00:05:50.080
+things and single quote
+
+00:05:50.080 --> 00:05:56.110
+things and single quote things in
+in C are far more like integers and
+
+00:05:56.110 --> 00:05:58.160
+far less like strings
+
+00:05:58.160 --> 00:06:02.750
+and so in in in python you just use
+them interchangeably single quotes
+
+00:06:02.750 --> 00:06:03.920
+and double quotes
+
+00:06:05.520 --> 00:06:12.960
+character sets the char in C is like
+a number it's a tiny number it's
+
+00:06:12.960 --> 00:06:14.320
+eight bits long so you can go
+
+00:06:14.320 --> 00:06:18.830
+from zero to 255 and the character
+representations depend on the
+
+00:06:18.830 --> 00:06:20.800
+character set but quite often
+
+00:06:20.800 --> 00:06:25.850
+they're ascii and so you can just
+go look up an ascii chart and figure
+
+00:06:25.850 --> 00:06:27.520
+out what the numeric
+
+00:06:27.520 --> 00:06:32.960
+representation of the letter a is
+and in python we can actually see the
+
+00:06:32.960 --> 00:06:34.880
+ordinal position of a
+
+00:06:35.440 --> 00:06:38.700
+by using the ord function but
+that's the ord function of a single
+
+00:06:38.700 --> 00:06:40.000
+character string which pulls
+
+00:06:40.000 --> 00:06:43.600
+the ord of the very first character
+and we find that it's 65 and if you
+
+00:06:43.600 --> 00:06:44.960
+look up in the ascii chart
+
+00:06:44.960 --> 00:06:52.400
+it's 65 but in python python 3 python
+3 are multi-byte characters that
+
+00:06:52.400 --> 00:06:54.160
+represent unicode
+
+00:06:54.160 --> 00:06:58.320
+and unicode is much larger than
+eight bits i think unicode is 32 bits
+
+00:06:58.320 --> 00:07:01.280
+utf-8 is a way to represent
+
+00:07:01.280 --> 00:07:06.000
+unicode and unicode is a 32 bit
+character set and so if you say what is
+
+00:07:06.000 --> 00:07:08.480
+the character the integer
+
+00:07:08.480 --> 00:07:14.920
+equivalent of the character smiley
+face you see that it's 128,522 and
+
+00:07:14.920 --> 00:07:18.080
+that's in a space of 32 bit
+
+00:07:18.080 --> 00:07:21.930
+it's a 32 bit integer and that's the
+character point within that 32 bit
+
+00:07:21.930 --> 00:07:23.280
+integer that represents
+
+00:07:23.280 --> 00:07:28.430
+smiley face in C there is no smiley
+face you can't represent well
+
+00:07:28.430 --> 00:07:30.080
+unless you put a bunch of
+
+00:07:30.080 --> 00:07:34.200
+libraries into it but the normal out
+of the box seed can't represent a
+
+00:07:34.200 --> 00:07:35.920
+smiley face it can represent
+
+00:07:35.920 --> 00:07:39.770
+an uppercase a and you can say what
+is the a and you'll notice we're
+
+00:07:39.770 --> 00:07:41.280
+printing it out with a percent
+
+00:07:41.280 --> 00:07:47.720
+c and a percent d and it's the same
+thing if you print a character out
+
+00:07:47.720 --> 00:07:49.760
+as a character it's an a and
+
+00:07:49.760 --> 00:07:53.020
+if you print it out as an integer
+it's an a we don't even need an ord
+
+00:07:53.020 --> 00:07:55.440
+function because character
+
+00:07:55.440 --> 00:08:00.480
+constants are really integer constants
+in the ascii character set okay
+
+00:08:00.480 --> 00:08:04.640
+just understand that
+
+00:08:04.640 --> 00:08:08.520
+every time you see single quote
+a single quote think of it as an
+
+00:08:08.520 --> 00:08:10.560
+integer as a number that happens
+
+00:08:10.560 --> 00:08:15.460
+to be conveniently looked up for you
+by the c compiler and you can take
+
+00:08:15.460 --> 00:08:16.800
+a look at the ascii
+
+00:08:16.800 --> 00:08:20.260
+character set and you can go look
+at uppercase a and you see that its
+
+00:08:20.260 --> 00:08:22.320
+decimal equivalent is 65
+
+00:08:22.320 --> 00:08:27.330
+you also see in this table that it's
+hexadecimal is 41 and its octal is
+
+00:08:27.330 --> 00:08:31.040
+101 and it's binary its
+
+00:08:31.040 --> 00:08:36.502
+actual bits are one bunch of zeros
+and a one now the reason we like
+
+00:08:36.502 --> 00:08:36.910
+octal
+
+00:08:36.910 --> 00:08:38.800
+and and hex as programmers
+
+00:08:38.800 --> 00:08:43.280
+is it's easier to convert directly
+one without having converting from
+
+00:08:43.280 --> 00:08:44.800
+decimal requires like
+
+00:08:44.800 --> 00:08:49.490
+divisions and modulo and stuff like
+that but converting from octal or
+
+00:08:49.490 --> 00:08:51.280
+hex to binary is direct
+
+00:08:51.280 --> 00:08:56.650
+on a on a digit by digit basis so
+i can convert an octal digit to a
+
+00:08:56.650 --> 00:08:59.200
+binary set of binary digits
+
+00:08:59.200 --> 00:09:03.420
+just by looking at each digit in
+succession so when we're printing out
+
+00:09:03.420 --> 00:09:04.560
+and we want to be able
+
+00:09:04.560 --> 00:09:08.850
+to understand what the raw bit pattern
+is of some data we tend to print
+
+00:09:08.850 --> 00:09:10.480
+it out in hex or an octal
+
+00:09:10.480 --> 00:09:16.390
+so that we can quickly figure out
+what bits are set inside that value
+
+00:09:16.390 --> 00:09:18.320
+strings in c are not strings
+
+00:09:18.320 --> 00:09:23.730
+they're arrays of characters and
+there is no length so you can ask
+
+00:09:23.730 --> 00:09:25.520
+python what the length of
+
+00:09:25.520 --> 00:09:29.570
+a string is and the string knows
+its length but in c that you can ask
+
+00:09:29.570 --> 00:09:31.120
+that the length of a string
+
+00:09:31.120 --> 00:09:34.520
+is but it turns into a for loop
+that scans until it finds the end of
+
+00:09:34.520 --> 00:09:35.920
+the string and the end of the
+
+00:09:35.920 --> 00:09:41.520
+string is a special character which
+is quote backslash zero quote which
+
+00:09:41.520 --> 00:09:42.800
+is zero i mean it's
+
+00:09:42.800 --> 00:09:46.060
+literally the integer zero so you
+have characters that are non-zero and
+
+00:09:46.060 --> 00:09:47.680
+then you have a zero character
+
+00:09:47.680 --> 00:09:51.540
+and the length is how many characters
+are in this array up to the end
+
+00:09:51.540 --> 00:09:53.600
+now that is different than
+
+00:09:53.600 --> 00:09:58.500
+the allocation so you can have in
+this case i have a an example of a
+
+00:09:58.500 --> 00:10:00.160
+six character array
+
+00:10:00.160 --> 00:10:05.310
+and i put six things in it it's
+all full i could have terminated it
+
+00:10:05.310 --> 00:10:07.760
+like you notice i say x of three
+
+00:10:07.760 --> 00:10:13.460
+equals zero it's no the it's still
+got six characters in the array but
+
+00:10:13.460 --> 00:10:14.720
+now the end of the
+
+00:10:14.720 --> 00:10:19.360
+string in that array or the end of
+the character sequence in that array
+
+00:10:19.360 --> 00:10:20.880
+has a zero at position
+
+00:10:20.880 --> 00:10:24.150
+sub three and of course arrays start
+at zero so you see the first three
+
+00:10:24.150 --> 00:10:25.360
+characters and the third
+
+00:10:25.360 --> 00:10:29.510
+one is an end and that that stops
+it to print out and so you gotta you
+
+00:10:29.510 --> 00:10:31.280
+gotta a allocate for the end
+
+00:10:31.280 --> 00:10:35.580
+of the character string and you you
+b you've got to have it there if it
+
+00:10:35.580 --> 00:10:37.680
+just because it goes up to
+
+00:10:37.680 --> 00:10:41.740
+six if you don't have the end of
+the string it's going to go off and
+
+00:10:41.740 --> 00:10:43.840
+and and randomly go through
+
+00:10:43.840 --> 00:10:50.771
+memory until it blows up probably
+right and so strings must be
+
+00:10:50.771 --> 00:10:51.890
+terminated
+
+00:10:51.890 --> 00:10:53.760
+if you append something
+
+00:10:53.760 --> 00:10:57.310
+to a string first you have to have
+enough space in that string if you
+
+00:10:57.310 --> 00:10:58.640
+append something to a
+
+00:10:58.640 --> 00:11:01.470
+character array you have to have
+enough space and then if you overwrite
+
+00:11:01.470 --> 00:11:02.320
+the end of the string
+
+00:11:02.320 --> 00:11:06.250
+you got to add another little mark
+to say now the end of the string has
+
+00:11:06.250 --> 00:11:08.080
+been moved so terminating
+
+00:11:08.080 --> 00:11:11.100
+a string is a thing that you always
+got to think about both when you're
+
+00:11:11.100 --> 00:11:12.960
+scanning through a string
+
+00:11:12.960 --> 00:11:18.000
+and when you're creating a new string
+like i said the c string length
+
+00:11:18.000 --> 00:11:19.760
+is only computable by a loop
+
+00:11:19.760 --> 00:11:23.640
+that scans for a zero character so
+there's a strlen function in string
+
+00:11:23.640 --> 00:11:24.960
+dot h that computes the
+
+00:11:24.960 --> 00:11:31.020
+string but it's very very different
+than the len function in python len
+
+00:11:31.020 --> 00:11:33.440
+function in python x is an
+
+00:11:33.440 --> 00:11:38.620
+object and length is an attribute
+of that object whereas in c there is
+
+00:11:38.620 --> 00:11:40.560
+an array and it has a length
+
+00:11:40.560 --> 00:11:44.240
+and it has a zero position but to
+ask how long is it you've got to
+
+00:11:44.240 --> 00:11:46.080
+actually loop through all the
+
+00:11:46.080 --> 00:11:51.310
+characters looking for the zero marker
+so you kind of can find a length
+
+00:11:51.310 --> 00:11:53.040
+of a character a length of a
+
+00:11:53.040 --> 00:11:58.080
+string the length of a quote unquote
+string in c but you go write a for
+
+00:11:58.080 --> 00:11:59.280
+loop to do it you don't
+
+00:11:59.280 --> 00:12:02.462
+have to write a for loop because
+python just knows the length later
+
+00:12:02.462 --> 00:12:02.700
+we'll
+
+00:12:02.700 --> 00:12:03.760
+bring all these things
+
+00:12:03.760 --> 00:12:12.590
+together much later so one of your
+assignments exercise 117 is reversing
+
+00:12:12.590 --> 00:12:14.000
+a string in c
+
+00:12:14.000 --> 00:12:21.030
+without requiring any information
+an extra string you can't you have a
+
+00:12:21.030 --> 00:12:22.000
+string it's got a certain
+
+00:12:22.000 --> 00:12:25.850
+amount of space and you've got
+to just flip you got to swap the
+
+00:12:25.850 --> 00:12:27.840
+characters you're going to probably
+
+00:12:27.840 --> 00:12:32.990
+have to draw a picture to do that
+it is exercise 117 and i'm going to
+
+00:12:32.990 --> 00:12:34.720
+tell you do not cheat there
+
+00:12:34.720 --> 00:12:38.470
+are probably a million solutions
+out there on the internet chat gpt
+
+00:12:38.470 --> 00:12:41.280
+will tell you how to do it don't
+
+00:12:41.280 --> 00:12:48.720
+be tempted as you do this you will
+get there i show you a blurred out
+
+00:12:48.720 --> 00:12:51.120
+version of it it's not
+
+00:12:51.120 --> 00:12:56.520
+all that much code so don't shortcut
+this don't just the solution
+
+00:12:56.520 --> 00:12:58.800
+getting the solution to this
+
+00:12:58.800 --> 00:13:03.130
+assignment without actually doing
+it is the meanest thing you'll ever
+
+00:13:03.130 --> 00:13:04.080
+do to yourself
+
+00:13:04.080 --> 00:13:09.040
+you have to do the reversal in place
+it's a classic interview question
+
+00:13:09.040 --> 00:13:14.480
+at the interview you don't get to go
+to chat gpt you got to think about
+
+00:13:14.480 --> 00:13:16.640
+even length strings
+
+00:13:16.640 --> 00:13:20.780
+odd length strings empty strings
+and single character strings you're
+
+00:13:20.780 --> 00:13:21.680
+going to have to draw
+
+00:13:21.680 --> 00:13:28.570
+some pictures take your time enjoy
+this assignment seriously it's not
+
+00:13:28.570 --> 00:13:30.240
+that big and when you get it
+
+00:13:30.240 --> 00:13:33.960
+done you can be very very proud of
+yourself that you really thought
+
+00:13:33.960 --> 00:13:35.920
+through the low level storage
+
+00:13:35.920 --> 00:13:40.260
+of what an array of characters with
+an ending marker is working with
+
+00:13:40.260 --> 00:13:41.760
+and so that's why it's
+
+00:13:41.760 --> 00:13:46.810
+such a good interview question so
+there we go that's kind of my call
+
+00:13:46.810 --> 00:13:48.960
+outs from chapter one
+
+00:13:48.960 --> 00:13:52.960
+give you a sense of overall sense
+of the book see character arrays
+
+00:13:52.960 --> 00:13:56.900
+and encouraging you to actually do
+your homework even though there's a
+
+00:13:56.900 --> 00:13:58.080
+million ways to get it done
+
+00:13:58.080 --> 00:14:12.720
+for you cheers

@@ -1,0 +1,912 @@
+1
+00:00:00,000 --> 00:00:04,670
+So the next class that we're going
+to build in C is an emulation of
+
+2
+00:00:04,670 --> 00:00:05,440
+what you would do if
+
+3
+00:00:05,440 --> 00:00:09,330
+you were building the Python list
+class in C. So let's just start by
+
+4
+00:00:09,330 --> 00:00:10,880
+taking a look at sort of a
+
+5
+00:00:10,880 --> 00:00:17,760
+Python and C version of this thing.
+In Python, we create a new list,
+
+6
+00:00:17,760 --> 00:00:19,200
+then we append a whole string,
+
+7
+00:00:19,200 --> 00:00:24,320
+then we print it, then we have
+another string, then we print it, we
+
+8
+00:00:24,320 --> 00:00:25,200
+have another string,
+
+9
+00:00:25,200 --> 00:00:28,960
+we print that, we ask how long is
+the list, we do an index, which is a
+
+10
+00:00:28,960 --> 00:00:30,480
+positional lookup saying
+
+11
+00:00:30,480 --> 00:00:35,250
+where is the string Brian, then we
+say if Bob's in the list, where's it,
+
+12
+00:00:35,250 --> 00:00:37,440
+or we say we can't find Bob.
+
+13
+00:00:37,440 --> 00:00:40,720
+So we have to do an if-then-else and
+use in because otherwise we'd have
+
+14
+00:00:40,720 --> 00:00:41,840
+to use a try-catch
+
+15
+00:00:41,840 --> 00:00:46,618
+because if you do an index with a
+string that's not there in Python,
+
+16
+00:00:46,618 --> 00:00:46,900
+it's
+
+17
+00:00:46,900 --> 00:00:47,760
+going to blow up. So
+
+18
+00:00:47,760 --> 00:00:50,710
+we can either do an if-then-else or
+we can do a try-catch. It's sort of
+
+19
+00:00:50,710 --> 00:00:51,840
+six in one, half a dozen
+
+20
+00:00:51,840 --> 00:00:56,620
+in the other. But in C, we're going
+to effectively call PyList new to
+
+21
+00:00:56,620 --> 00:00:58,400
+create a new list. We're going
+
+22
+00:00:58,400 --> 00:01:01,470
+to call PyList append and again
+remember all the time we're calling
+
+23
+00:01:01,470 --> 00:01:02,800
+these things that are like
+
+24
+00:01:02,800 --> 00:01:05,630
+methods. We're always putting the
+instance as the first parameter. In
+
+25
+00:01:05,630 --> 00:01:07,760
+this case, LST is the instance.
+
+26
+00:01:07,760 --> 00:01:10,480
+So we're going to append hello world,
+we're going to print it, we're
+
+27
+00:01:10,480 --> 00:01:11,920
+going to append append catch
+
+28
+00:01:11,920 --> 00:01:14,690
+phrase, we're going to print it,
+we're going to append Brian, we're
+
+29
+00:01:14,690 --> 00:01:15,920
+going to print it, then we're
+
+30
+00:01:15,920 --> 00:01:18,550
+going to look at the list, length of
+the list, then we're going to look
+
+31
+00:01:18,550 --> 00:01:19,520
+up Brian, and we're going to
+
+32
+00:01:19,520 --> 00:01:23,510
+look up Bob. And in this case, I
+made it so that the index just gives
+
+33
+00:01:23,510 --> 00:01:25,120
+us back negative one to say
+
+34
+00:01:25,120 --> 00:01:28,050
+I didn't find Bob so that I didn't
+have to try-catch because it's like
+
+35
+00:01:28,050 --> 00:01:29,600
+a little bit more C-like. And
+
+36
+00:01:29,600 --> 00:01:34,680
+then we do a PyList underscore del
+to clear up the memory. We are about
+
+37
+00:01:34,680 --> 00:01:36,320
+to switch from being the
+
+38
+00:01:36,320 --> 00:01:40,990
+consumer of the list object to the
+builder of the list object. And our
+
+39
+00:01:40,990 --> 00:01:42,560
+job as the builder of list
+
+40
+00:01:42,560 --> 00:01:46,510
+object is to dynamically allocate
+all the data that we need to make
+
+41
+00:01:46,510 --> 00:01:48,880
+this thing work. And so we
+
+42
+00:01:48,880 --> 00:01:52,350
+don't get to see the details of
+that. All we know is these functions
+
+43
+00:01:52,350 --> 00:01:53,280
+that we can call and this
+
+44
+00:01:53,280 --> 00:01:57,300
+structure that we can use. And if we
+call the functions right, somebody
+
+45
+00:01:57,300 --> 00:01:58,480
+else is going to deal
+
+46
+00:01:58,480 --> 00:02:02,120
+with all of the dynamic memory that
+makes this work. And you've done
+
+47
+00:02:02,120 --> 00:02:03,520
+linked lists in previous
+
+48
+00:02:03,520 --> 00:02:08,080
+assignments. So linked lists should
+not be completely foreign to you,
+
+49
+00:02:08,080 --> 00:02:08,960
+but now we're taking
+
+50
+00:02:08,960 --> 00:02:12,680
+an object-oriented approach to
+implementing a linked list and hiding
+
+51
+00:02:12,680 --> 00:02:14,640
+the implementation detail
+
+52
+00:02:14,640 --> 00:02:18,150
+within the object, which is an
+important part of the object-oriented
+
+53
+00:02:18,150 --> 00:02:19,200
+programming. So here's like
+
+54
+00:02:19,200 --> 00:02:23,390
+some basic stuff. And some of this
+should start looking pretty familiar.
+
+55
+00:02:23,390 --> 00:02:24,640
+We got a lNode, which is
+
+56
+00:02:24,640 --> 00:02:29,760
+short for listNode. We got a pointer
+to a character string. And then we
+
+57
+00:02:29,760 --> 00:02:31,920
+have a pointer to the next one.
+
+58
+00:02:31,920 --> 00:02:35,820
+So we call that one next by convention.
+Next is not a keyword. Next is
+
+59
+00:02:35,820 --> 00:02:38,000
+just a really common convention
+
+60
+00:02:38,000 --> 00:02:41,780
+when we're making linked lists. And
+then we, and that's just the node.
+
+61
+00:02:41,780 --> 00:02:43,120
+So linked list is a list of
+
+62
+00:02:43,120 --> 00:02:45,820
+nodes, but then there's kind of the
+list itself. And that's what the
+
+63
+00:02:45,820 --> 00:02:47,680
+struct PyList is. And it's
+
+64
+00:02:47,680 --> 00:02:52,050
+got a pointer to the head and a
+pointer to the tail and just a counter.
+
+65
+00:02:52,050 --> 00:02:53,440
+And so if we create the
+
+66
+00:02:53,440 --> 00:03:00,770
+new list, PyList new, we are going
+to allocate the PyList object, which
+
+67
+00:03:00,770 --> 00:03:02,960
+is a pointer, which is 8,
+
+68
+00:03:02,960 --> 00:03:07,260
+2 pointer 16 and 4 should be 20 bytes.
+And then we're going to, that's
+
+69
+00:03:07,260 --> 00:03:09,040
+what star p is going to be.
+
+70
+00:03:09,040 --> 00:03:11,470
+Then we're going to set the head
+to null and the tail to null to
+
+71
+00:03:11,470 --> 00:03:12,720
+indicate that we have an empty
+
+72
+00:03:12,720 --> 00:03:15,890
+list. We're just, we're not creating
+a list with things in it and set
+
+73
+00:03:15,890 --> 00:03:16,800
+the count to zero and we're
+
+74
+00:03:16,800 --> 00:03:20,710
+done. So it's, it's pretty
+straightforward. In some ways it is, this
+
+75
+00:03:20,710 --> 00:03:22,320
+list is easier in some ways
+
+76
+00:03:22,320 --> 00:03:27,760
+than the Python string was. Now
+the destructor is a little trickier
+
+77
+00:03:27,760 --> 00:03:29,520
+because we actually have to go
+
+78
+00:03:29,520 --> 00:03:34,330
+through the list and we have to free
+up all of the text areas, not just
+
+79
+00:03:34,330 --> 00:03:37,360
+the, not just the, the
+
+80
+00:03:37,360 --> 00:03:40,510
+struct LNodes, but we've also got
+the char star text that we've got to
+
+81
+00:03:40,510 --> 00:03:41,760
+get rid of. So what we'll
+
+82
+00:03:41,760 --> 00:03:45,270
+see here is we're going to, in the
+PyList del, we're going to carefully
+
+83
+00:03:45,270 --> 00:03:45,920
+start at the head
+
+84
+00:03:45,920 --> 00:03:52,010
+and then loop through and remember
+that free curr has got to be the
+
+85
+00:03:52,010 --> 00:03:54,240
+last thing we do with curr.
+
+86
+00:03:54,240 --> 00:03:59,760
+Once we say free curr for the, that's
+the LNodes, we got to do the free
+
+87
+00:03:59,760 --> 00:04:01,280
+curr. We're not supposed to
+
+88
+00:04:01,280 --> 00:04:05,480
+touch curr ever again. So you'll see
+I say free curr text, which is the
+
+89
+00:04:05,480 --> 00:04:07,200
+string that's pointed to
+
+90
+00:04:07,920 --> 00:04:12,590
+in the current node. Then I look
+up next and I, I'm looking up next
+
+91
+00:04:12,590 --> 00:04:14,080
+before I call free curr
+
+92
+00:04:14,080 --> 00:04:17,590
+because I'm not supposed to use curr
+afterwards. So I say next equals
+
+93
+00:04:17,590 --> 00:04:18,800
+curr next, give me the next
+
+94
+00:04:18,800 --> 00:04:23,220
+pointer before I wipe out curr.
+I wipe out curr and then I say curr
+
+95
+00:04:23,220 --> 00:04:25,200
+equals next. And so I just,
+
+96
+00:04:25,200 --> 00:04:29,460
+I created that next variable inside
+that function just to kind of get
+
+97
+00:04:29,460 --> 00:04:31,360
+past the free curr so I didn't
+
+98
+00:04:31,360 --> 00:04:35,170
+have to say curr equals curr next
+after I called free curr. And then
+
+99
+00:04:35,170 --> 00:04:36,880
+loop goes through and it slowly
+
+100
+00:04:36,880 --> 00:04:40,780
+but surely cleans up all of the
+LNodes. It might be zero, there might
+
+101
+00:04:40,780 --> 00:04:42,000
+be no LNodes and head will
+
+102
+00:04:42,000 --> 00:04:45,510
+be null at that point and while won't
+even run. But you got to free the
+
+103
+00:04:45,510 --> 00:04:47,040
+text, then you got to
+
+104
+00:04:47,040 --> 00:04:51,530
+know where the next pointer is, then
+you free the current one and then
+
+105
+00:04:51,530 --> 00:04:52,320
+you advance to the
+
+106
+00:04:52,320 --> 00:04:55,830
+next pointer and jump up to the
+while loop and then do the rest. And
+
+107
+00:04:55,830 --> 00:04:57,200
+then and only then afterwards
+
+108
+00:04:57,200 --> 00:05:01,130
+do you free the self, which is
+the actual pylist object. These
+
+109
+00:05:01,130 --> 00:05:03,120
+structures tend to
+point to structures
+
+110
+00:05:03,120 --> 00:05:05,410
+that tend to point to structures
+and you got to, when you're deling
+
+111
+00:05:05,410 --> 00:05:06,560
+them, when you're freeing them,
+
+112
+00:05:06,880 --> 00:05:10,780
+you got to free them from the outside.
+Think of it as a tree, you've
+
+113
+00:05:10,780 --> 00:05:12,400
+got the leaves and the branches
+
+114
+00:05:12,400 --> 00:05:16,720
+and then the trunk and then the
+roots. You got to free them from the
+
+115
+00:05:16,720 --> 00:05:18,800
+leaves inwards and so just
+
+116
+00:05:18,800 --> 00:05:22,560
+be real careful about this. That's
+part of the reason that I give you
+
+117
+00:05:22,560 --> 00:05:23,680
+so much sample code where
+
+118
+00:05:23,680 --> 00:05:27,720
+I do the del for you because I just
+don't want it to mess up. If we
+
+119
+00:05:27,720 --> 00:05:29,840
+take a look at the step of freeing
+
+120
+00:05:29,840 --> 00:05:33,500
+the dynamic memory, you're going to
+see that it's going to, if we have
+
+121
+00:05:33,500 --> 00:05:35,200
+a head and we have a tail here,
+
+122
+00:05:36,400 --> 00:05:40,190
+the first thing it's going to do
+is it's going to the L node that is
+
+123
+00:05:40,190 --> 00:05:42,320
+the head and then it's going
+
+124
+00:05:42,320 --> 00:05:45,840
+to, the first thing that's actually
+going to be freed is the text and
+
+125
+00:05:45,840 --> 00:05:47,200
+then it's going to free the
+
+126
+00:05:47,200 --> 00:05:51,034
+L node, then it's going to advance
+to the next L node, which has is,
+
+127
+00:05:51,034 --> 00:05:51,260
+it's
+
+128
+00:05:51,260 --> 00:05:52,720
+going to free the is,
+
+129
+00:05:52,720 --> 00:05:56,920
+then it's going to free the fourth
+thing, which is the second L node
+
+130
+00:05:56,920 --> 00:05:58,400
+and then it's going to advance
+
+131
+00:05:58,400 --> 00:06:02,300
+to the third L node and then it's
+going to free the fun, which is the
+
+132
+00:06:02,300 --> 00:06:03,680
+fifth thing freed and then
+
+133
+00:06:03,680 --> 00:06:07,600
+it's going to free the last L node
+and it'll notice that next is is is
+
+134
+00:06:07,600 --> 00:06:09,120
+null and so we're done when
+
+135
+00:06:09,120 --> 00:06:14,850
+there's a three node list and then
+the last thing we do is we free the
+
+136
+00:06:14,850 --> 00:06:16,800
+the pi list itself. So that
+
+137
+00:06:16,800 --> 00:06:20,580
+the order in which we free these
+things is really really important and
+
+138
+00:06:20,580 --> 00:06:22,160
+you think of it as the leaves
+
+139
+00:06:22,160 --> 00:06:26,610
+outwards, right? The C is fun, those
+are three strings that have been
+
+140
+00:06:26,610 --> 00:06:27,360
+allocated.
+
+141
+00:06:28,880 --> 00:06:32,920
+Those have to be freed first before
+we free the L node that happens to
+
+142
+00:06:32,920 --> 00:06:33,840
+point to them.
+
+143
+00:06:33,840 --> 00:06:38,380
+So every little bit of order matters.
+The one thing I want you to do in
+
+144
+00:06:38,380 --> 00:06:39,280
+this one is I want
+
+145
+00:06:39,280 --> 00:06:42,120
+you to make the list output instead
+of it being dumped by, you'll
+
+146
+00:06:42,120 --> 00:06:43,680
+notice I called this one print
+
+147
+00:06:43,680 --> 00:06:48,720
+not dump and I want it to look exactly
+like Python's list output, which
+
+148
+00:06:48,720 --> 00:06:49,760
+means it's got an
+
+149
+00:06:49,760 --> 00:06:53,270
+open square brace, it's got the strings
+in double quotes, single quotes,
+
+150
+00:06:53,270 --> 00:06:54,960
+comma space in between them,
+
+151
+00:06:54,960 --> 00:07:00,810
+etc. And don't try to use string
+concatenation to do this because you're
+
+152
+00:07:00,810 --> 00:07:02,160
+in C, you're not in Python,
+
+153
+00:07:02,160 --> 00:07:05,150
+you don't even know how long these
+strings are going to be. What you
+
+154
+00:07:05,150 --> 00:07:06,320
+need to do is you need to
+
+155
+00:07:06,320 --> 00:07:11,920
+cleverly write a loop that uses
+printf. So think of this as you can
+
+156
+00:07:11,920 --> 00:07:14,400
+only use printf, don't use a
+
+157
+00:07:14,400 --> 00:07:21,110
+string because you don't have strings,
+just use printf. And remember
+
+158
+00:07:21,110 --> 00:07:23,360
+that printf doesn't add a
+
+159
+00:07:23,360 --> 00:07:27,000
+new line unless you actually put
+the new line in. So it's pretty easy
+
+160
+00:07:27,000 --> 00:07:28,480
+to do printf open bracket,
+
+161
+00:07:28,480 --> 00:07:33,300
+then printf single quote, printf the
+string, printf single quote, printf
+
+162
+00:07:33,300 --> 00:07:35,760
+comma, etc. etc. So you've
+
+163
+00:07:35,760 --> 00:07:40,220
+got to, it's about 10 lines of
+code and you know enjoy yourself. I
+
+164
+00:07:40,220 --> 00:07:42,000
+think you'll do a pretty good
+
+165
+00:07:42,000 --> 00:07:45,590
+job of this and you'll be impressed
+when you're all done and then you
+
+166
+00:07:45,590 --> 00:07:47,040
+think oh I'm walking down
+
+167
+00:07:47,040 --> 00:07:50,630
+the path of Guido van Rossum because
+Guido van Rossum had to write
+
+168
+00:07:50,630 --> 00:07:52,240
+exactly these lines of code
+
+169
+00:07:53,600 --> 00:07:57,260
+now he actually was probably using
+a string class which I just told you
+
+170
+00:07:57,260 --> 00:07:59,360
+not to use because he didn't
+
+171
+00:07:59,360 --> 00:08:03,430
+want to, he didn't want to call printf
+directly so he wanted to make it
+
+172
+00:08:03,430 --> 00:08:04,800
+so you can convert to a
+
+173
+00:08:04,800 --> 00:08:10,440
+string but whatever. You're walking
+the path that Guido van Rossum
+
+174
+00:08:10,440 --> 00:08:13,200
+walked while he was building the
+
+175
+00:08:13,200 --> 00:08:15,970
+list object. That's what I want you
+to do. Here's some more methods,
+
+176
+00:08:15,970 --> 00:08:17,440
+some are easier, some are hard.
+
+177
+00:08:19,200 --> 00:08:22,710
+Len is really easy. Index is not
+too bad. It's a for loop. Once you
+
+178
+00:08:22,710 --> 00:08:23,760
+loop through you look for a
+
+179
+00:08:23,760 --> 00:08:26,680
+value and then you just return
+negative one if you don't find it. You
+
+180
+00:08:26,680 --> 00:08:27,920
+just return the position.
+
+181
+00:08:27,920 --> 00:08:31,040
+You got to kind of add to go zero,
+one, two, three, four, five, six,
+
+182
+00:08:31,040 --> 00:08:32,480
+seven and return the seven if you
+
+183
+00:08:32,480 --> 00:08:37,150
+find it. Append is a bit tricky
+but hey that was chapter six. You
+
+184
+00:08:37,150 --> 00:08:39,120
+should know how to do that. You've
+
+185
+00:08:39,120 --> 00:08:42,680
+actually by this point in chapter
+six you would have written one of
+
+186
+00:08:42,680 --> 00:08:44,240
+these things so go consult
+
+187
+00:08:44,240 --> 00:08:48,140
+your own code at that point. And so
+here is the ultimate test case of
+
+188
+00:08:48,140 --> 00:08:50,640
+our list class. You, we're
+
+189
+00:08:50,640 --> 00:08:54,150
+just going to mimic that Python
+code. We're going to append a hello
+
+190
+00:08:54,150 --> 00:08:55,920
+world string, append a catchphrase
+
+191
+00:08:55,920 --> 00:08:58,790
+string, append a Brian string, print
+them all the time. We're going to
+
+192
+00:08:58,790 --> 00:08:59,760
+print the length and we're
+
+193
+00:08:59,760 --> 00:09:02,950
+going to do an index lookup for
+Brian and Bob and then we're going to
+
+194
+00:09:02,950 --> 00:09:04,480
+delete it. We always delete it
+
+195
+00:09:04,480 --> 00:09:08,490
+because we're not in Python so we're
+carefully deleting it and other
+
+196
+00:09:08,490 --> 00:09:10,080
+than the negative one for
+
+197
+00:09:10,080 --> 00:09:15,270
+Bob being 404 in the Python because
+that was kind of a joke. It is
+
+198
+00:09:15,270 --> 00:09:18,160
+identical, right? We're really
+
+199
+00:09:18,160 --> 00:09:24,650
+starting to build what looks like a
+Python list. So up next it's pretty
+
+200
+00:09:24,650 --> 00:09:27,440
+much you guessed it. We did
+
+201
+00:09:27,440 --> 00:09:31,990
+a string. We did a list. Yep,
+it's a dictionary. We're going to
+
+202
+00:09:31,990 --> 00:09:34,800
+actually build a dictionary in our
+
+203
+00:09:34,800 --> 00:09:46,720
+next bit.

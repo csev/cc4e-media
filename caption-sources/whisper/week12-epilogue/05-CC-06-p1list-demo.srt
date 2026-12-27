@@ -1,0 +1,1071 @@
+1
+00:00:00,000 --> 00:00:04,490
+Welcome to another code walkthrough
+for C Programming for Everybody. In
+
+2
+00:00:04,490 --> 00:00:11,063
+this code walkthrough, we are going
+to compare how Guido implemented
+
+3
+00:00:11,063 --> 00:00:11,450
+LIST
+
+4
+00:00:11,450 --> 00:00:15,500
+in the earliest versions of Python
+versus how I implemented LIST while
+
+5
+00:00:15,500 --> 00:00:19,280
+teaching Chapter 6 of
+Kernighan and Riitchie.
+
+6
+00:00:19,280 --> 00:00:26,950
+If you watched the video of my
+interview with Guido Van Rossum, this
+
+7
+00:00:26,950 --> 00:00:34,738
+was my greatest revelation. What?
+The big revelation is that Python's
+
+8
+00:00:34,738 --> 00:00:35,190
+LIST
+
+9
+00:00:35,190 --> 00:00:41,280
+object in Python 0.01
+was an array of pointers.
+
+10
+00:00:41,280 --> 00:00:46,250
+And if we look at the Kernighan
+and Riitchie LIST item, this was a
+
+11
+00:00:46,250 --> 00:00:51,710
+linked list. I did a linked list.
+And so the actual kr_list struct has
+
+12
+00:00:51,710 --> 00:00:56,240
+a pointer to the head and the tail
+of its linked list and a count.
+
+13
+00:00:56,240 --> 00:00:59,530
+And again, this is a classic linked
+list. And to some degree, while I
+
+14
+00:00:59,530 --> 00:01:03,010
+was teaching this in Kernighan and
+Riitchie Chapter 6, I was really
+
+15
+00:01:03,010 --> 00:01:07,370
+teaching you linked lists and using
+the Python list abstraction to
+
+16
+00:01:07,370 --> 00:01:08,240
+teach it.
+
+17
+00:01:08,240 --> 00:01:12,730
+And so we have two data structures.
+We have this node, which just has a
+
+18
+00:01:12,730 --> 00:01:16,980
+pointer to a text saved and a pointer
+to the next one. So this is like
+
+19
+00:01:16,980 --> 00:01:21,020
+classic linked list. I'm not going
+to I'm not going to go through that
+
+20
+00:01:21,020 --> 00:01:21,680
+again.
+
+21
+00:01:21,680 --> 00:01:27,620
+So you just go back and watch the
+Chapter 6 stuff. And I talk about
+
+22
+00:01:27,620 --> 00:01:33,870
+linked lists all the time. But that's
+not how Python does it, did it or
+
+23
+00:01:33,870 --> 00:01:39,920
+does it. And it's not clear to me
+exactly why, but he I think he was
+
+24
+00:01:39,920 --> 00:01:43,680
+just trying to build the
+simplest possible data structure.
+
+25
+00:01:43,680 --> 00:01:47,140
+And we'll look at some code and
+you'll see that there is a certain
+
+26
+00:01:47,140 --> 00:01:51,350
+simplicity, like already in the just
+the struct definition. We see the
+
+27
+00:01:51,350 --> 00:01:55,320
+struct p1 list. There's only one
+of them. If it's a linked list, you
+
+28
+00:01:55,320 --> 00:02:00,480
+have sort of a struct for the node
+and a struct for the list itself.
+
+29
+00:02:00,480 --> 00:02:06,230
+So the constructor p1 list new,
+well, we're just going to malloc the
+
+30
+00:02:06,230 --> 00:02:11,990
+object and then we're going to say,
+OK, let's allocate let's allocate
+
+31
+00:02:11,990 --> 00:02:15,480
+to an array of
+pointers to characters.
+
+32
+00:02:15,480 --> 00:02:21,770
+And so so if we look at the struct
+p1 list and we see char star star
+
+33
+00:02:21,770 --> 00:02:26,720
+items, that is syntax
+for a array of pointers.
+
+34
+00:02:26,720 --> 00:02:30,510
+OK, and so you think of each pointer
+is either 32 bits in the old days
+
+35
+00:02:30,510 --> 00:02:34,280
+or 64 bits in the modern days.
+So that's an array.
+
+36
+00:02:34,280 --> 00:02:39,330
+And so so what I'm doing in this
+p items equals malloc open print p
+
+37
+00:02:39,330 --> 00:02:45,200
+alloc times size of char star. That
+means I'm allocating two elements
+
+38
+00:02:45,200 --> 00:02:51,300
+that are pointers, which means,
+again, two times 64 bits in the modern
+
+39
+00:02:51,300 --> 00:02:57,040
+world and noting that I have two
+in there and length, which is the
+
+40
+00:02:57,040 --> 00:02:59,520
+Python view of the
+number of items is zero.
+
+41
+00:02:59,520 --> 00:03:03,810
+So we've got we've got space for
+two and we have zero. And that's an
+
+42
+00:03:03,810 --> 00:03:08,200
+array that we know Alec tells us how
+long the array is and length tells
+
+43
+00:03:08,200 --> 00:03:10,760
+us how much of the array we've used.
+
+44
+00:03:10,760 --> 00:03:15,810
+And just to go back, I'll try not to
+compare and contrast too much, but
+
+45
+00:03:15,810 --> 00:03:19,600
+just think about the
+complexity of linked lists.
+
+46
+00:03:19,600 --> 00:03:23,200
+The way I did them in Kernigan
+and Richey, my Kernigan and Richey
+
+47
+00:03:23,200 --> 00:03:27,260
+chapter six, you have this thing
+called head, you have this thing
+
+48
+00:03:27,260 --> 00:03:31,060
+called tail, which is null and count
+is zero. And again, for those of
+
+49
+00:03:31,060 --> 00:03:33,440
+us who know linked list,
+this is obvious.
+
+50
+00:03:33,440 --> 00:03:38,500
+It's what you do. But an array is
+simpler than a linked list. And so,
+
+51
+00:03:38,500 --> 00:03:41,480
+you know, there we go.
+
+52
+00:03:41,480 --> 00:03:46,330
+OK, OK, OK, OK. So that's what
+we're what we've got when we're done
+
+53
+00:03:46,330 --> 00:03:50,530
+with our constructor. We've got
+an array of two pointers, two
+
+54
+00:03:50,530 --> 00:03:51,720
+characters.
+
+55
+00:03:51,720 --> 00:03:55,970
+Allocated to and length one. So
+let's go take a look at let's take a
+
+56
+00:03:55,970 --> 00:04:02,080
+look at the main code right now.
+And so the key to this main code.
+
+57
+00:04:02,080 --> 00:04:06,930
+Is that in a sense, here's the
+Kernigan Richey main code, because this
+
+58
+00:04:06,930 --> 00:04:11,680
+is like an interface and an abstraction,
+the main code should be pretty
+
+59
+00:04:11,680 --> 00:04:15,160
+much the same and the main
+code pretty much is the same.
+
+60
+00:04:15,160 --> 00:04:18,150
+Meaning that we create a linked
+list, we append some stuff to it, we
+
+61
+00:04:18,150 --> 00:04:21,510
+print the list, we check the length,
+we look something up and then we
+
+62
+00:04:21,510 --> 00:04:22,120
+delete it.
+
+63
+00:04:22,120 --> 00:04:27,240
+And we do both things because
+below the abstraction, below the
+
+64
+00:04:27,240 --> 00:04:33,220
+interface, both of these implementations,
+both the KR list and the P1
+
+65
+00:04:33,220 --> 00:04:38,280
+list are supposed to provide to us
+the caller the same abstraction.
+
+66
+00:04:38,280 --> 00:04:42,180
+We can append, we can print, we can
+check the length, we can check the
+
+67
+00:04:42,180 --> 00:04:45,080
+index and we can delete it.
+And it does not matter what the
+
+68
+00:04:45,080 --> 00:04:46,040
+implementation is.
+
+69
+00:04:46,040 --> 00:04:50,580
+And that's so that's more the
+builders of the Python runtime get to
+
+70
+00:04:50,580 --> 00:04:55,520
+decide how to do this because we've
+got a contract with them, again an
+
+71
+00:04:55,520 --> 00:04:56,520
+interface.
+
+72
+00:04:56,520 --> 00:04:59,690
+So let's just take a look at the
+code. We're going to add hello world
+
+73
+00:04:59,690 --> 00:05:00,800
+to our list and print it.
+
+74
+00:05:00,800 --> 00:05:03,720
+Then we're going to add catchphrase
+and print it. Then we're going to
+
+75
+00:05:03,720 --> 00:05:05,200
+add Brian and print it.
+
+76
+00:05:05,200 --> 00:05:09,140
+And then we're going to say, how big
+is it? And then we're going to ask,
+
+77
+00:05:09,140 --> 00:05:11,480
+where is Brian in there
+and where is Bob in there?
+
+78
+00:05:11,480 --> 00:05:14,630
+And then we're going to delete it.
+And if you look at the run, you see,
+
+79
+00:05:14,630 --> 00:05:17,860
+you know, the list starts out as
+hello world and the list is hello
+
+80
+00:05:17,860 --> 00:05:19,160
+world catchphrase.
+
+81
+00:05:19,160 --> 00:05:23,510
+And we'll see what this extending
+because we started with two slots in
+
+82
+00:05:23,510 --> 00:05:24,440
+our array.
+
+83
+00:05:24,440 --> 00:05:27,630
+And for the first two, you didn't
+have to get bigger. But then we're
+
+84
+00:05:27,630 --> 00:05:30,320
+like, oh, wow,
+we're running out of space.
+
+85
+00:05:30,320 --> 00:05:34,270
+We got to like extend this array.
+We'll show that code in a bit. But
+
+86
+00:05:34,270 --> 00:05:36,720
+then we end up with
+three things in the list.
+
+87
+00:05:36,720 --> 00:05:40,880
+Again, that's not our job as the
+caller. Three things in the list. And
+
+88
+00:05:40,880 --> 00:05:44,960
+Brian is in position two,
+which zero, one, two.
+
+89
+00:05:44,960 --> 00:05:48,250
+Hello world is zero. Catchphrase
+is one and Brian is two. And Bob is
+
+90
+00:05:48,250 --> 00:05:51,240
+not there. So we get
+back a negative one.
+
+91
+00:05:51,240 --> 00:05:57,960
+Pretty stuff. OK, so let's take a
+look at the append code because this
+
+92
+00:05:57,960 --> 00:06:00,560
+is where the fun happens.
+
+93
+00:06:00,560 --> 00:06:06,760
+So here's the append code. So let's
+take a look at the. Let's go back
+
+94
+00:06:06,760 --> 00:06:11,400
+how I taught you append,
+you know, a month or so ago.
+
+95
+00:06:11,400 --> 00:06:16,640
+And so so again, you got this. The
+lecture has pictures of all this.
+
+96
+00:06:16,640 --> 00:06:23,040
+Right. So if you're appending, if
+it's empty, your self head is new.
+
+97
+00:06:23,040 --> 00:06:27,430
+If the self tail is not equal, no,
+then self tail next equals new and
+
+98
+00:06:27,430 --> 00:06:29,640
+then self tail new equals new.
+
+99
+00:06:29,640 --> 00:06:33,580
+So that's just like you got to
+draw the picture and add the little
+
+100
+00:06:33,580 --> 00:06:35,040
+arrows and away you go.
+
+101
+00:06:35,040 --> 00:06:41,260
+And then you can save the string
+itself. But now we look at the P1 list
+
+102
+00:06:41,260 --> 00:06:46,720
+and we we have to extend
+it if necessary. Right.
+
+103
+00:06:46,720 --> 00:06:52,280
+So if self length i.e. is greater
+than self Alex, so we allocated two
+
+104
+00:06:52,280 --> 00:06:55,160
+in the first in the
+in the constructor.
+
+105
+00:06:55,160 --> 00:07:00,130
+And then if the length is two, we
+don't have enough space because our
+
+106
+00:07:00,130 --> 00:07:02,280
+next one would be sub two.
+
+107
+00:07:02,280 --> 00:07:06,190
+And that you can't you can have
+sub zero and sub one in a two long
+
+108
+00:07:06,190 --> 00:07:06,880
+array.
+
+109
+00:07:06,880 --> 00:07:11,640
+And so all we're going to do then
+is we're going to have chunking and
+
+110
+00:07:11,640 --> 00:07:14,640
+Guido mentioned
+chunking in the video.
+
+111
+00:07:14,640 --> 00:07:19,680
+We're going to chunk it to add 10.
+And so we're going to basically
+
+112
+00:07:19,680 --> 00:07:21,640
+extend from two to 10.
+
+113
+00:07:21,640 --> 00:07:25,840
+So we're going to add 10. We're
+going to increase the Alex size and
+
+114
+00:07:25,840 --> 00:07:27,800
+then we're going to call Realloc.
+
+115
+00:07:27,800 --> 00:07:33,890
+And Realloc is going to take the
+array of items and say however big
+
+116
+00:07:33,890 --> 00:07:37,000
+that was, free it,
+move it, whatever.
+
+117
+00:07:37,000 --> 00:07:41,080
+Extend it depending on what
+Realloc is, how Realloc is working.
+
+118
+00:07:41,080 --> 00:07:46,540
+And we're going to say, OK, we want
+to have 12 of these things now, 12
+
+119
+00:07:46,540 --> 00:07:48,840
+and that becomes our new items.
+
+120
+00:07:48,840 --> 00:07:54,880
+Now, Realloc will also so there's
+two things in it and we extended 12.
+
+121
+00:07:54,880 --> 00:07:57,200
+Realloc will copy the two things.
+
+122
+00:07:57,200 --> 00:08:00,990
+So we don't have to do any copying
+because Realloc copies the first two
+
+123
+00:08:00,990 --> 00:08:04,000
+things because it knows
+that items is too long.
+
+124
+00:08:04,000 --> 00:08:08,160
+And so it copies the first two
+things and then gives us 10 more.
+
+125
+00:08:08,160 --> 00:08:10,320
+So there's no copy code here.
+
+126
+00:08:10,320 --> 00:08:13,260
+And so I think Guido really
+liked the Realloc and a lot of C
+
+127
+00:08:13,260 --> 00:08:15,280
+programmers don't like Realloc.
+
+128
+00:08:15,280 --> 00:08:20,170
+And he did. He's like, look, Realloc
+says it's going to do this and I
+
+129
+00:08:20,170 --> 00:08:21,560
+want to do this.
+
+130
+00:08:21,560 --> 00:08:24,240
+So Realloc, do your job.
+
+131
+00:08:24,240 --> 00:08:30,200
+And so I think back to my own time
+as a software developer, I just felt
+
+132
+00:08:30,200 --> 00:08:33,480
+because again, we were taught
+linkless, linkless, linkless.
+
+133
+00:08:33,480 --> 00:08:36,360
+I just didn't think about
+Realloc as a useful thing.
+
+134
+00:08:36,360 --> 00:08:40,360
+And Guido clearly felt
+like Realloc is the answer.
+
+135
+00:08:40,360 --> 00:08:44,360
+And it lets him have this
+simple array mentality.
+
+136
+00:08:44,360 --> 00:08:47,250
+So you just realloc it and say,
+look, here's an array that's two, I
+
+137
+00:08:47,250 --> 00:08:48,320
+want it to be 12.
+
+138
+00:08:48,320 --> 00:08:49,880
+Help me and we're done.
+
+139
+00:08:49,880 --> 00:08:55,360
+And so that's a really simple code,
+I think very easy to understand.
+
+140
+00:08:55,360 --> 00:09:00,820
+And then we make a save string and
+then we just add at the end of the
+
+141
+00:09:00,820 --> 00:09:05,520
+array self length, which in this
+case is sub two, is that string.
+
+142
+00:09:05,520 --> 00:09:07,720
+And then we add one to the length.
+
+143
+00:09:07,720 --> 00:09:09,640
+So this code is really simple.
+
+144
+00:09:09,640 --> 00:09:13,540
+And if you were doing debug print,
+you don't really need any addresses
+
+145
+00:09:13,540 --> 00:09:18,080
+because if you recall when I'm
+printing in all my linked list stuff so
+
+146
+00:09:18,080 --> 00:09:21,720
+that you can debug it and redraw
+all your lines and figure everything
+
+147
+00:09:21,720 --> 00:09:23,720
+out. I'm printing
+addresses out all the time.
+
+148
+00:09:23,720 --> 00:09:25,360
+But no, this is just a position.
+
+149
+00:09:25,360 --> 00:09:28,840
+So this is the zero, the one
+and now the two in this case.
+
+150
+00:09:28,840 --> 00:09:32,640
+And so that's where you see when
+it says extending from two to 12.
+
+151
+00:09:32,640 --> 00:09:37,740
+That's as a side effect of adding
+the third item to a list that was
+
+152
+00:09:37,740 --> 00:09:38,730
+pre-allocated
+
+153
+00:09:38,730 --> 00:09:40,240
+with two slots.
+
+154
+00:09:40,240 --> 00:09:44,280
+OK, and that's it.
+
+155
+00:09:44,280 --> 00:09:49,920
+But let's take a look at
+the print code, right?
+
+156
+00:09:49,920 --> 00:09:56,480
+Let's look at the print
+code for both of them.
+
+157
+00:09:56,480 --> 00:09:58,600
+This is KR list print.
+
+158
+00:09:58,600 --> 00:10:04,320
+Let's take a look at the print
+code in Guido Van Rossum's version.
+
+159
+00:10:04,320 --> 00:10:10,640
+OK, so the key to this is the for
+loop in P one underscore P one list
+
+160
+00:10:10,640 --> 00:10:12,920
+underscore print.
+
+161
+00:10:12,920 --> 00:10:19,520
+The for loop is for I equals zero,
+semicolon I less than self length.
+
+162
+00:10:19,520 --> 00:10:22,200
+Let's take that blank out.
+
+163
+00:10:22,200 --> 00:10:24,880
+I less than self length,
+I plus plus.
+
+164
+00:10:24,880 --> 00:10:29,920
+That is like really basic.
+
+165
+00:10:29,920 --> 00:10:35,740
+Chapter four, chapter five stuff in
+Kernigan and Ritchie, so it's just
+
+166
+00:10:35,740 --> 00:10:39,320
+an array. So you write a simple,
+incremented for loop.
+
+167
+00:10:39,320 --> 00:10:42,400
+It's fast, cash efficient.
+
+168
+00:10:42,400 --> 00:10:45,000
+It's it's beautifully simple, right?
+
+169
+00:10:45,000 --> 00:10:48,160
+So in this print, this is obvious.
+
+170
+00:10:48,160 --> 00:10:52,240
+Now, when I showed
+you the same thing in.
+
+171
+00:10:52,240 --> 00:10:57,700
+Kernigan and Ritchie, Chapter six,
+I was I just for in KR list
+
+172
+00:10:57,700 --> 00:10:58,720
+underscore print.
+
+173
+00:10:58,720 --> 00:11:04,330
+It says for Kerr equals self arrowhead
+Kerr not equal null Kerr equals
+
+174
+00:11:04,330 --> 00:11:06,880
+Kerr next. And I
+apologize for this line.
+
+175
+00:11:06,880 --> 00:11:12,040
+I'm like, you will eventually
+write this because it's an idiom.
+
+176
+00:11:12,040 --> 00:11:16,440
+You will write this quite naturally
+and it'll make a lot of sense to
+
+177
+00:11:16,440 --> 00:11:23,400
+you. Right, but in Python one,
+we didn't do that.
+
+178
+00:11:23,400 --> 00:11:29,680
+It was an array and the only place
+that we have to worry about its
+
+179
+00:11:29,680 --> 00:11:31,640
+dynamic nature.
+
+180
+00:11:31,640 --> 00:11:35,890
+The only place we have to worry
+about its dynamic nature is in the
+
+181
+00:11:35,890 --> 00:11:37,200
+append right where
+
+182
+00:11:37,200 --> 00:11:38,880
+we reallocate it.
+
+183
+00:11:38,880 --> 00:11:45,340
+So everything we're doing
+here is a simple for loop.
+
+184
+00:11:45,340 --> 00:11:49,000
+So like even the Dell command here,
+the Dell basically says, let's free
+
+185
+00:11:49,000 --> 00:11:50,900
+all those little items.
+
+186
+00:11:50,900 --> 00:11:55,040
+Let's free those character strings
+with a for loop for I equals zero, I
+
+187
+00:11:55,040 --> 00:11:55,960
+less than self
+
+188
+00:11:55,960 --> 00:12:02,300
+length, I plus plus again, a beginning
+C programmer can understand this
+
+189
+00:12:02,300 --> 00:12:03,080
+code.
+
+190
+00:12:03,080 --> 00:12:08,010
+And if we look at the C code in KR
+list underscore Dell, we just see a
+
+191
+00:12:08,010 --> 00:12:09,120
+while loop.
+
+192
+00:12:09,120 --> 00:12:13,360
+And remember, you had to you had
+to do these in a certain order.
+
+193
+00:12:13,360 --> 00:12:15,920
+And so the whole free and I
+talked about all this stuff.
+
+194
+00:12:15,920 --> 00:12:19,160
+The fact that you got to
+do it in a certain order.
+
+195
+00:12:19,160 --> 00:12:24,480
+Well, this is pretty simple, right?
+
+196
+00:12:24,480 --> 00:12:27,760
+So it frees each of the items.
+
+197
+00:12:27,760 --> 00:12:31,320
+It's four equals zero
+and P one less Dell.
+
+198
+00:12:31,320 --> 00:12:36,080
+You free each of the characters,
+strings that we point to, then we free
+
+199
+00:12:36,080 --> 00:12:37,240
+the array that's
+
+200
+00:12:37,240 --> 00:12:40,560
+got those pointers, which are now
+valid because we got rid of them.
+
+201
+00:12:40,560 --> 00:12:42,560
+And then you free the object itself.
+
+202
+00:12:42,560 --> 00:12:50,400
+And so to some degree, one can
+appreciate the simplicity of what Guido
+
+203
+00:12:50,400 --> 00:12:51,960
+did in this by
+
+204
+00:12:51,960 --> 00:12:54,400
+going with arrays.
+
+205
+00:12:54,400 --> 00:13:00,680
+And again, the key thing that like
+misled me or that Guido just took a
+
+206
+00:13:00,680 --> 00:13:02,800
+different approach,
+
+207
+00:13:02,800 --> 00:13:06,120
+it really came down to reality.
+
+208
+00:13:06,120 --> 00:13:12,340
+And so he believed in I was trained
+to not think about realloc is plan
+
+209
+00:13:12,340 --> 00:13:16,260
+a. And so I thought linked lists were
+plan a because then you don't have
+
+210
+00:13:16,260 --> 00:13:17,960
+to do so many reallocs.
+
+211
+00:13:17,960 --> 00:13:21,940
+And he's like, I want an array and
+realloc says it's going to do this
+
+212
+00:13:21,940 --> 00:13:23,640
+for me. And away we go.
+
+213
+00:13:23,640 --> 00:13:29,370
+So I encourage you to take a look
+at P one list and KR list and put
+
+214
+00:13:29,370 --> 00:13:31,320
+them in two windows
+
+215
+00:13:31,320 --> 00:13:36,120
+next to each other and sort
+of compare and contrast.
+
+216
+00:13:36,120 --> 00:13:39,910
+And what I really want you to do as
+you're comparing and contrasting is
+
+217
+00:13:39,910 --> 00:13:40,600
+I want you to
+
+218
+00:13:40,600 --> 00:13:44,650
+think about the complexity of writing,
+debugging, and then later the
+
+219
+00:13:44,650 --> 00:13:46,440
+complexity of understanding
+
+220
+00:13:46,440 --> 00:13:52,330
+and how much knowledge a programmer
+has to understand to be able to
+
+221
+00:13:52,330 --> 00:13:54,120
+make sense of these
+
+222
+00:13:54,120 --> 00:13:56,280
+two bits of code.
+
+223
+00:13:56,280 --> 00:14:00,690
+And again, for those of us computer
+scientists for whom linked lists
+
+224
+00:14:00,690 --> 00:14:02,120
+are very natural, we
+
+225
+00:14:02,120 --> 00:14:03,160
+just write this stuff.
+
+226
+00:14:03,160 --> 00:14:06,830
+I can write it pretty fast, but that
+doesn't mean that it's the easiest
+
+227
+00:14:06,830 --> 00:14:09,520
+to learn. So away we go.
+
+228
+00:14:09,520 --> 00:14:12,560
+And so I hope you found this
+comparison interesting. Cheers.

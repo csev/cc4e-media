@@ -1,0 +1,1667 @@
+1
+00:00:00,000 --> 00:00:04,630
+Welcome to C Programming for Everybody.
+My name is Charles Severance,
+
+2
+00:00:04,630 --> 00:00:05,680
+and this is my
+
+3
+00:00:05,680 --> 00:00:09,700
+reading of the 1978 C Programming
+book written by Brian Kernighan and
+
+4
+00:00:09,700 --> 00:00:11,200
+Dennis Ritchie. At
+
+5
+00:00:11,200 --> 00:00:16,140
+times I add my own interpretation
+of the material from a historical
+
+6
+00:00:16,140 --> 00:00:17,480
+perspective.
+
+7
+00:00:17,480 --> 00:00:22,440
+Chapter 0. Introduction. C is a
+general purpose programming language.
+
+8
+00:00:22,440 --> 00:00:23,160
+It has been closely
+
+9
+00:00:23,160 --> 00:00:27,030
+associated with the UNIX system since
+it was developed on that system,
+
+10
+00:00:27,030 --> 00:00:28,120
+and since UNIX and
+
+11
+00:00:28,120 --> 00:00:32,160
+its software are written in C. The
+language, however, is not tied to
+
+12
+00:00:32,160 --> 00:00:33,040
+any one operating
+
+13
+00:00:33,040 --> 00:00:37,010
+system or machine, and although it
+has been called a system programming
+
+14
+00:00:37,010 --> 00:00:38,080
+language because
+
+15
+00:00:38,080 --> 00:00:42,010
+it is useful for writing operating
+systems, it has been used equally
+
+16
+00:00:42,010 --> 00:00:43,840
+well to write major,
+
+17
+00:00:43,840 --> 00:00:48,660
+numerical, text processing, and
+database programs. C is a relatively
+
+18
+00:00:48,660 --> 00:00:50,220
+low-level language. This
+
+19
+00:00:50,220 --> 00:00:54,100
+characterization is not pejorative.
+It simply means that C deals with
+
+20
+00:00:54,100 --> 00:00:55,480
+the same sort of objects
+
+21
+00:00:55,480 --> 00:01:00,900
+that most computers do, namely
+characters, numbers, and addresses.
+
+22
+00:01:00,900 --> 00:01:02,520
+These may be combined
+
+23
+00:01:02,520 --> 00:01:06,200
+and moved about with the usual
+arithmetic and logical operators
+
+24
+00:01:06,200 --> 00:01:07,600
+implemented by actual
+
+25
+00:01:07,600 --> 00:01:12,390
+machines. C provides no operations
+to deal directly with composite
+
+26
+00:01:12,390 --> 00:01:14,120
+objects such as character
+
+27
+00:01:14,120 --> 00:01:18,680
+strings, sets, lists, or arrays,
+considered as a whole. There is no
+
+28
+00:01:18,680 --> 00:01:20,280
+analog, for example,
+
+29
+00:01:20,280 --> 00:01:25,840
+of the PL1 operations, which manipulate
+an entire array or string. The
+
+30
+00:01:25,840 --> 00:01:26,280
+language does
+
+31
+00:01:26,280 --> 00:01:30,090
+not define any storage allocation
+facility other than static definition
+
+32
+00:01:30,090 --> 00:01:30,840
+and the stack
+
+33
+00:01:30,840 --> 00:01:35,100
+discipline provided by the local
+variables of functions. There is no
+
+34
+00:01:35,100 --> 00:01:36,100
+heap or garbage
+
+35
+00:01:36,100 --> 00:01:41,720
+collection like that provided by
+ALGOL 68. Finally, C itself provides
+
+36
+00:01:41,720 --> 00:01:43,000
+no input-output
+
+37
+00:01:43,000 --> 00:01:47,920
+facilities. There are no read or
+write statements, and no wired-in-file
+
+38
+00:01:47,920 --> 00:01:49,680
+access methods. All of
+
+39
+00:01:49,680 --> 00:01:54,700
+these higher level mechanisms must
+be provided by explicitly called
+
+40
+00:01:54,700 --> 00:01:56,780
+functions. I would note
+
+41
+00:01:56,780 --> 00:02:00,780
+that the lack of a heap or garbage
+collection feature in C is both one
+
+42
+00:02:00,780 --> 00:02:02,240
+of the great strengths
+
+43
+00:02:02,240 --> 00:02:05,530
+of the language and at the same
+time is likely the reason that the
+
+44
+00:02:05,530 --> 00:02:06,880
+average programmer will
+
+45
+00:02:06,880 --> 00:02:12,270
+never develop or maintain a major C
+application during their career. C
+
+46
+00:02:12,270 --> 00:02:13,960
+provides a simple feature
+
+47
+00:02:13,960 --> 00:02:17,680
+using malloc and free functions
+that allow a programmer to request a
+
+48
+00:02:17,680 --> 00:02:18,720
+certain amount of
+
+49
+00:02:18,720 --> 00:02:22,740
+memory be allocated dynamically,
+use the memory, and then return the
+
+50
+00:02:22,740 --> 00:02:24,120
+memory to the C runtime
+
+51
+00:02:24,120 --> 00:02:29,920
+library for reuse. For example, to
+convert a JPEG image to a PNG image,
+
+52
+00:02:29,920 --> 00:02:30,840
+our application
+
+53
+00:02:30,840 --> 00:02:35,190
+will read the JPEG data into memory,
+then convert the image into a PNG
+
+54
+00:02:35,190 --> 00:02:36,400
+image in memory,
+
+55
+00:02:36,400 --> 00:02:40,210
+and then write the PNG data out to
+a file. We don't know how large the
+
+56
+00:02:40,210 --> 00:02:41,120
+images will be
+
+57
+00:02:41,120 --> 00:02:45,600
+in advance, so we request whatever
+size we need from C and then give it
+
+58
+00:02:45,600 --> 00:02:47,440
+back when we're
+
+59
+00:02:47,440 --> 00:02:52,050
+ready. The term heap refers to the
+memory that C manages on our behalf
+
+60
+00:02:52,050 --> 00:02:52,760
+when we need
+
+61
+00:02:52,760 --> 00:02:56,990
+to borrow a bit of memory and give
+it back later. There are a couple of
+
+62
+00:02:56,990 --> 00:02:57,640
+issues with a
+
+63
+00:02:57,640 --> 00:03:02,730
+simple heap implementation. First,
+if we forget to call free when we
+
+64
+00:03:02,730 --> 00:03:04,260
+are done with the memory,
+
+65
+00:03:04,260 --> 00:03:08,330
+we have created a memory leak and
+our program will eventually run out
+
+66
+00:03:08,330 --> 00:03:09,800
+of memory and abort.
+
+67
+00:03:09,800 --> 00:03:14,160
+C places the onus of giving back
+any dynamically allocated memory on
+
+68
+00:03:14,160 --> 00:03:15,920
+the programmer. Modern
+
+69
+00:03:15,920 --> 00:03:20,700
+languages like Java, JavaScript, and
+Python keep track of when we stop
+
+70
+00:03:20,700 --> 00:03:22,400
+using dynamic memory,
+
+71
+00:03:22,400 --> 00:03:27,720
+using a dynamic memory layer that
+can automatically reclaim the memory.
+
+72
+00:03:27,720 --> 00:03:28,840
+The more difficult problem
+
+73
+00:03:28,840 --> 00:03:32,940
+is after a series of calls to malloc
+and free, the heap space becomes
+
+74
+00:03:32,940 --> 00:03:34,280
+fragmented and some
+
+75
+00:03:34,280 --> 00:03:39,070
+cleanup is needed. This cleanup is
+called garbage collection. Efficient
+
+76
+00:03:39,070 --> 00:03:40,260
+memory allocation
+
+77
+00:03:40,260 --> 00:03:44,620
+and garbage collection has been
+the subject of decades of computer
+
+78
+00:03:44,620 --> 00:03:46,600
+science research. The
+
+79
+00:03:46,600 --> 00:03:50,140
+Java language has built a number
+of increasingly effective garbage
+
+80
+00:03:50,140 --> 00:03:51,720
+collection approaches over
+
+81
+00:03:51,720 --> 00:03:56,190
+the years. Kernighan and Ritchie, in one simple paragraph, define most
+
+82
+00:03:56,190 --> 00:03:57,520
+of the problem as out
+
+83
+00:03:57,520 --> 00:04:01,170
+of scope for the C language, which
+makes it a bit challenging for us to
+
+84
+00:04:01,170 --> 00:04:01,960
+make good use
+
+85
+00:04:01,960 --> 00:04:06,750
+of dynamic memory allocation in C,
+but when we do it properly, it
+
+86
+00:04:06,750 --> 00:04:08,440
+performs very well.
+
+87
+00:04:08,440 --> 00:04:13,630
+If you are currently using a language
+like Java, Python, or PHP, every
+
+88
+00:04:13,630 --> 00:04:14,840
+time you create
+
+89
+00:04:14,840 --> 00:04:18,270
+a new string through concatenation
+without thinking about memory
+
+90
+00:04:18,270 --> 00:04:19,560
+allocation, remember
+
+91
+00:04:19,560 --> 00:04:24,160
+to appreciate the decades of work
+by computer scientists that made it
+
+92
+00:04:24,160 --> 00:04:25,480
+easy for you. Kernighan
+
+93
+00:04:25,480 --> 00:04:29,550
+and Ritchie knew that garbage collection
+was difficult, so they left it
+
+94
+00:04:29,550 --> 00:04:30,760
+out of the C language
+
+95
+00:04:30,760 --> 00:04:36,860
+and put it into a runtime library.
+Back to Chapter 0. Similarly, C
+
+96
+00:04:36,860 --> 00:04:38,840
+offers only straightforward
+
+97
+00:04:38,840 --> 00:04:43,870
+single thread control flow constructions,
+tests, loops, grouping, and
+
+98
+00:04:43,870 --> 00:04:44,960
+subprograms, but
+
+99
+00:04:44,960 --> 00:04:49,529
+not multiprogramming, parallel
+operations, synchronization, or
+
+100
+00:04:49,529 --> 00:04:50,340
+coroutines.
+
+101
+00:04:50,340 --> 00:04:51,040
+Though the
+
+102
+00:04:51,040 --> 00:04:55,480
+absence of some of these features
+may seem like a grave deficiency. You
+
+103
+00:04:55,480 --> 00:04:55,960
+mean I have to
+
+104
+00:04:55,960 --> 00:04:59,990
+call a function to compare two
+character strings? Keeping the language
+
+105
+00:04:59,990 --> 00:05:01,360
+down to modest dimensions
+
+106
+00:05:01,360 --> 00:05:05,520
+has brought real benefits. Since
+C is relatively small, it can be
+
+107
+00:05:05,520 --> 00:05:06,900
+described in a small space
+
+108
+00:05:06,900 --> 00:05:11,958
+and learned quickly. A compiler
+for C can be simple and compact.
+
+109
+00:05:11,958 --> 00:05:12,670
+Compilers
+
+110
+00:05:12,670 --> 00:05:13,080
+are also
+
+111
+00:05:13,080 --> 00:05:16,890
+easily written using current
+technology. One can expect to prepare a
+
+112
+00:05:16,890 --> 00:05:17,920
+compiler for a new
+
+113
+00:05:17,920 --> 00:05:22,110
+machine in a couple of months, and
+to find that 80% of the code of a
+
+114
+00:05:22,110 --> 00:05:23,160
+new compiler is
+
+115
+00:05:23,160 --> 00:05:27,860
+common with existing ones. This
+provides a high degree of language
+
+116
+00:05:27,860 --> 00:05:28,860
+mobility. Because
+
+117
+00:05:28,860 --> 00:05:32,510
+the data types and control structures
+provided by C are supported
+
+118
+00:05:32,510 --> 00:05:34,040
+directly by most existing
+
+119
+00:05:34,040 --> 00:05:38,540
+computers, the runtime library
+required to implement self-contained
+
+120
+00:05:38,540 --> 00:05:39,880
+programs is tiny.
+
+121
+00:05:39,880 --> 00:05:44,670
+On the PDP-11, for example, it
+contains only the routines to do 32-bit
+
+122
+00:05:44,670 --> 00:05:45,920
+multiplication and
+
+123
+00:05:45,920 --> 00:05:50,910
+division and to perform subroutine
+entry and exit sequences. Of course,
+
+124
+00:05:50,910 --> 00:05:52,160
+each implementation
+
+125
+00:05:52,160 --> 00:05:56,160
+provides a comprehensive, compatible
+library of functions to carry out
+
+126
+00:05:56,160 --> 00:05:57,520
+input/output, string
+
+127
+00:05:57,520 --> 00:06:01,560
+handling, and storage allocation
+operations. But since they are only
+
+128
+00:06:01,560 --> 00:06:02,760
+called explicitly,
+
+129
+00:06:02,760 --> 00:06:07,300
+they can be avoided if required, and
+they can also be written portably
+
+130
+00:06:07,300 --> 00:06:08,320
+in C itself.
+
+131
+00:06:08,320 --> 00:06:12,040
+Again, because the language
+reflects the capabilities of current
+
+132
+00:06:12,040 --> 00:06:14,000
+computers, C programs tend to be
+
+133
+00:06:14,000 --> 00:06:18,560
+efficient enough that there is no
+compulsion to write assembly language
+
+134
+00:06:18,560 --> 00:06:19,680
+instead. The most
+
+135
+00:06:19,680 --> 00:06:23,600
+obvious example of this is the Unix
+operating system itself, which is
+
+136
+00:06:23,600 --> 00:06:25,100
+written almost entirely
+
+137
+00:06:25,100 --> 00:06:31,410
+in C. Of 13,000 lines of system code,
+only about 800 lines at the very
+
+138
+00:06:31,410 --> 00:06:32,720
+lowest level are
+
+139
+00:06:32,720 --> 00:06:37,160
+in assembler. In addition, essentially
+all of the Unix application
+
+140
+00:06:37,160 --> 00:06:38,040
+software is written
+
+141
+00:06:38,040 --> 00:06:43,100
+in C. The vast majority of Unix users,
+including one of the authors of
+
+142
+00:06:43,100 --> 00:06:44,800
+this book, do not even
+
+143
+00:06:44,800 --> 00:06:50,320
+know the PDP-11 assembly language.
+I would note that in this preface,
+
+144
+00:06:50,320 --> 00:06:51,400
+the authors are
+
+145
+00:06:51,400 --> 00:06:55,260
+carefully explaining the fact
+that many of the well-established
+
+146
+00:06:55,260 --> 00:06:56,800
+programming languages
+
+147
+00:06:56,800 --> 00:07:03,090
+of the 1960s and 1970s, like Fortran,
+COBOL, Pascal, Algol, and PL/1,
+
+148
+00:07:03,090 --> 00:07:04,440
+were solving many
+
+149
+00:07:04,440 --> 00:07:08,650
+of the use cases that were needed by
+us programmers by adding syntax to
+
+150
+00:07:08,650 --> 00:07:10,280
+the languages. The creators
+
+151
+00:07:10,280 --> 00:07:13,820
+of C and Unix were advocating for
+a more minimal set of programming
+
+152
+00:07:13,820 --> 00:07:15,240
+language constructs and
+
+153
+00:07:15,240 --> 00:07:19,660
+more reliance on calling function in
+provided runtime libraries to meet
+
+154
+00:07:19,660 --> 00:07:21,920
+programmer use cases.
+
+155
+00:07:21,920 --> 00:07:25,030
+It may have seemed a strange approach
+for experienced programmers in
+
+156
+00:07:25,030 --> 00:07:26,240
+the 1980s, but
+
+157
+00:07:26,240 --> 00:07:30,670
+over time it has allowed C to
+expand to meet a very wide range of
+
+158
+00:07:30,670 --> 00:07:32,700
+programmer needs without
+
+159
+00:07:32,700 --> 00:07:37,440
+requiring major revisions to
+the core language or compiler.
+
+160
+00:07:37,440 --> 00:07:42,000
+Back to Chapter 0. Although C
+matches the capabilities of many
+
+161
+00:07:42,000 --> 00:07:43,280
+computers, it is independent
+
+162
+00:07:43,280 --> 00:07:47,460
+of any particular machine architecture,
+and so with a little care, it
+
+163
+00:07:47,460 --> 00:07:48,400
+is easy to write
+
+164
+00:07:48,400 --> 00:07:52,600
+portable programs, that is, programs
+which can be run without change on
+
+165
+00:07:52,600 --> 00:07:53,400
+a variety of
+
+166
+00:07:53,400 --> 00:07:57,740
+hardware. It is now routine in our
+environment that software developed
+
+167
+00:07:57,740 --> 00:07:58,920
+on Unix is transported
+
+168
+00:07:58,920 --> 00:08:03,840
+to local Honeywell, IBM, and Interdata
+systems. In fact, the C compilers
+
+169
+00:08:03,840 --> 00:08:05,200
+and runtime support
+
+170
+00:08:05,200 --> 00:08:09,820
+on these four machines are much more
+compatible than the supposedly ANSI
+
+171
+00:08:09,820 --> 00:08:11,120
+standard versions
+
+172
+00:08:11,120 --> 00:08:16,330
+of Fortran. The Unix operating system
+itself now runs on both the PDP-11
+
+173
+00:08:16,330 --> 00:08:17,480
+and the Interdata
+
+174
+00:08:17,480 --> 00:08:22,440
+832. Outside of programs which
+are necessarily somewhat machine
+
+175
+00:08:22,440 --> 00:08:24,520
+dependent, like the compiler,
+
+176
+00:08:24,520 --> 00:08:28,540
+assembler and debugger, software
+written in C is identical on both
+
+177
+00:08:28,540 --> 00:08:29,480
+machines. Within the
+
+178
+00:08:29,480 --> 00:08:33,300
+operating system itself, the
+7,000 lines of code outside of the
+
+179
+00:08:33,300 --> 00:08:34,800
+assembly language support
+
+180
+00:08:34,800 --> 00:08:40,700
+and the I/O device handlers
+is about 95% identical.
+
+181
+00:08:40,700 --> 00:08:44,830
+As a note, before Unix and C, if you
+were running the vendor operating
+
+182
+00:08:44,830 --> 00:08:46,040
+system and writing
+
+183
+00:08:46,040 --> 00:08:50,660
+in the best language for systems like
+the PDP-11 and Interdata 732, the
+
+184
+00:08:50,660 --> 00:08:51,700
+user experience
+
+185
+00:08:51,700 --> 00:08:55,970
+was completely different. Today we
+take for granted that we expect to
+
+186
+00:08:55,970 --> 00:08:56,960
+be able to download
+
+187
+00:08:56,960 --> 00:09:02,350
+the same application for Windows,
+Mac OS, or a Linux system. Even in
+
+188
+00:09:02,350 --> 00:09:03,880
+the 1970s, those
+
+189
+00:09:03,880 --> 00:09:08,090
+that were using Unix and C could
+write code once and move it between
+
+190
+00:09:08,090 --> 00:09:09,720
+two hardware platforms
+
+191
+00:09:09,720 --> 00:09:15,040
+and expect that it would work
+with no or relatively few changes.
+
+192
+00:09:15,040 --> 00:09:19,430
+Back to Chapter 0. For programmers
+familiar with other languages, it
+
+193
+00:09:19,430 --> 00:09:20,420
+may prove helpful
+
+194
+00:09:20,420 --> 00:09:25,270
+to mention a few historical, technical,
+and philosophical aspects of C
+
+195
+00:09:25,270 --> 00:09:26,480
+for contrast and
+
+196
+00:09:26,480 --> 00:09:30,260
+comparison. Many of the most
+important ideas of C stem from the
+
+197
+00:09:30,260 --> 00:09:31,540
+considerably older but
+
+198
+00:09:31,540 --> 00:09:36,870
+still quite vital language BCPL,
+developed by Martin Richards. The
+
+199
+00:09:36,870 --> 00:09:38,420
+influence of BCPL
+
+200
+00:09:38,420 --> 00:09:43,110
+on C proceeded indirectly through
+the language B, which was written by
+
+201
+00:09:43,110 --> 00:09:45,180
+Ken Thompson in 1970
+
+202
+00:09:45,180 --> 00:09:49,720
+for the first Unix system on the
+PDP-7. Although it shares several
+
+203
+00:09:49,720 --> 00:09:50,800
+characteristic features
+
+204
+00:09:50,800 --> 00:09:56,970
+with BCPL, C is in no sense a dialect
+of it. BCPL and B are typeless
+
+205
+00:09:56,970 --> 00:09:58,600
+language. The only
+
+206
+00:09:58,600 --> 00:10:02,960
+data type is the machine word, and
+access to other kinds of objects is
+
+207
+00:10:02,960 --> 00:10:04,160
+by special operators
+
+208
+00:10:04,160 --> 00:10:09,400
+or function calls. In C, the
+fundamental data objects are characters,
+
+209
+00:10:09,400 --> 00:10:10,200
+integers of several
+
+210
+00:10:10,200 --> 00:10:14,320
+sizes and floating point numbers.
+In addition, there is a hierarchy of
+
+211
+00:10:14,320 --> 00:10:15,440
+derived data types
+
+212
+00:10:15,440 --> 00:10:20,850
+created with pointers, arrays,
+structures, unions, and functions. C
+
+213
+00:10:20,850 --> 00:10:22,040
+provides the fundamental
+
+214
+00:10:22,040 --> 00:10:26,100
+control constructions required for
+well-structured programs, statement
+
+215
+00:10:26,100 --> 00:10:27,680
+grouping, decision making
+
+216
+00:10:27,680 --> 00:10:32,160
+with if, looping with termination
+test at the top using for and while,
+
+217
+00:10:32,160 --> 00:10:33,260
+or at the bottom
+
+218
+00:10:33,260 --> 00:10:37,830
+using do, and selecting one of a set
+of possible cases, switch. All of
+
+219
+00:10:37,830 --> 00:10:39,220
+these were provided
+
+220
+00:10:39,220 --> 00:10:44,010
+in BCPL as well, though with somewhat
+different syntax. That language
+
+221
+00:10:44,010 --> 00:10:45,440
+anticipated the vogue
+
+222
+00:10:45,440 --> 00:10:50,420
+for structured programming by several
+years. C provides pointers and
+
+223
+00:10:50,420 --> 00:10:51,280
+the ability to do
+
+224
+00:10:51,280 --> 00:10:54,830
+address arithmetic. The arguments
+to functions are passed by copying
+
+225
+00:10:54,830 --> 00:10:56,240
+the value of an argument,
+
+226
+00:10:56,240 --> 00:10:59,750
+and it is impossible for the called
+function to change the actual
+
+227
+00:10:59,750 --> 00:11:01,280
+argument in the caller.
+
+228
+00:11:01,280 --> 00:11:04,870
+When it is desired to achieve call
+by reference, a pointer may be
+
+229
+00:11:04,870 --> 00:11:06,560
+passed explicitly, and the
+
+230
+00:11:06,560 --> 00:11:10,130
+function may change the object to
+which the pointer points. Array names
+
+231
+00:11:10,130 --> 00:11:10,840
+are passed as
+
+232
+00:11:10,840 --> 00:11:15,360
+the location of the array origin,
+so array arguments are effectively
+
+233
+00:11:15,360 --> 00:11:17,000
+called by reference.
+
+234
+00:11:17,000 --> 00:11:20,680
+Any function can be called recursively,
+and its local variables are
+
+235
+00:11:20,680 --> 00:11:22,200
+typically automatic,
+
+236
+00:11:22,200 --> 00:11:26,310
+or created anew with each invocation.
+Function definitions may not be
+
+237
+00:11:26,310 --> 00:11:27,800
+nested, but variables
+
+238
+00:11:27,800 --> 00:11:32,600
+may be declared in a block-structured
+fashion. The functions of a C
+
+239
+00:11:32,600 --> 00:11:34,120
+program may be compiled
+
+240
+00:11:34,120 --> 00:11:38,190
+separately. Variables may be
+internal to a function, external, but
+
+241
+00:11:38,190 --> 00:11:39,280
+known only within
+
+242
+00:11:39,280 --> 00:11:44,160
+a single source file, or completely
+global. Internal variables may be
+
+243
+00:11:44,160 --> 00:11:45,840
+automatic or static.
+
+244
+00:11:45,840 --> 00:11:49,490
+Automatic variables may be placed in
+registers for increased efficiency,
+
+245
+00:11:49,490 --> 00:11:50,360
+but the register
+
+246
+00:11:50,360 --> 00:11:55,390
+declaration is only a hint to the
+compiler and does not refer to
+
+247
+00:11:55,390 --> 00:11:58,080
+specific machine registers.
+
+248
+00:11:58,080 --> 00:12:02,250
+C is not a strongly typed language
+in the sense of Pascal or Algol 68.
+
+249
+00:12:02,250 --> 00:12:03,340
+It is relatively
+
+250
+00:12:03,340 --> 00:12:07,110
+permissive about data conversion,
+although it will not automatically
+
+251
+00:12:07,110 --> 00:12:08,180
+convert data types
+
+252
+00:12:08,180 --> 00:12:12,970
+with the wild abandon of PL1.
+Existing compilers provide no runtime
+
+253
+00:12:12,970 --> 00:12:14,760
+checking of array subscripts
+
+254
+00:12:14,760 --> 00:12:19,890
+or argument types, etc. For those
+situations where strong type checking
+
+255
+00:12:19,890 --> 00:12:21,040
+is desirable, a
+
+256
+00:12:21,040 --> 00:12:24,850
+separate version of the compiler is
+used. This program is called Lint,
+
+257
+00:12:24,850 --> 00:12:26,000
+apparently because
+
+258
+00:12:26,000 --> 00:12:30,440
+it picks up bits of fluff from one's
+program. Lint does not generate
+
+259
+00:12:30,440 --> 00:12:32,320
+code, but instead applies
+
+260
+00:12:32,320 --> 00:12:37,040
+a very strict check, as to many
+aspects of a program as can be verified
+
+261
+00:12:37,040 --> 00:12:38,120
+at compile and
+
+262
+00:12:38,120 --> 00:12:43,500
+load time. It detects type mismatches,
+inconsistent argument use,
+
+263
+00:12:43,500 --> 00:12:46,380
+unused or apparently uninitialized
+
+264
+00:12:46,380 --> 00:12:51,030
+variables, potential portability
+difficulties, and the like. Programs
+
+265
+00:12:51,030 --> 00:12:52,360
+which pass unscathed
+
+266
+00:12:52,360 --> 00:12:56,640
+through Lint enjoy, with few exceptions,
+freedom from type errors about
+
+267
+00:12:56,640 --> 00:12:58,160
+as complete as do,
+
+268
+00:12:58,160 --> 00:13:03,940
+for example, Algol 68 programs. We
+will mention other Lint capabilities
+
+269
+00:13:03,940 --> 00:13:05,920
+as the occasion arises.
+
+270
+00:13:05,920 --> 00:13:09,210
+I would note that separately checking
+for things that might be wrong
+
+271
+00:13:09,210 --> 00:13:10,800
+into the Lint program
+
+272
+00:13:10,800 --> 00:13:16,450
+keeps the C compiler simple and easy
+to port to a new computer. The Lint
+
+273
+00:13:16,450 --> 00:13:17,600
+program was naturally
+
+274
+00:13:17,600 --> 00:13:21,940
+a very portable text processing
+application. While there is some
+
+275
+00:13:21,940 --> 00:13:23,480
+overlap between a Lint
+
+276
+00:13:23,480 --> 00:13:27,870
+program and a compiler, over time
+there is quite distinct research and
+
+277
+00:13:27,870 --> 00:13:28,960
+expertise in how
+
+278
+00:13:28,960 --> 00:13:34,010
+to Lint versus how to compile. Modern
+Lint programs look at programs in
+
+279
+00:13:34,010 --> 00:13:35,200
+far more detail
+
+280
+00:13:35,200 --> 00:13:41,010
+than most compilers. Separating the
+concerns of Lint and the C compiler
+
+281
+00:13:41,010 --> 00:13:42,520
+also allowed Lint
+
+282
+00:13:42,520 --> 00:13:47,320
+programs to use more memory and take
+more time to execute than compilers.
+
+283
+00:13:47,320 --> 00:13:47,440
+Since the
+
+284
+00:13:47,440 --> 00:13:51,280
+typical developer might use the
+compiler many times per day and run Lint
+
+285
+00:13:51,280 --> 00:13:52,200
+less often, it
+
+286
+00:13:52,200 --> 00:13:56,670
+was nice for the compiler to run
+quickly and make light use of computer
+
+287
+00:13:56,670 --> 00:13:57,960
+resources. We call
+
+288
+00:13:57,960 --> 00:14:01,960
+this idea of building two smaller
+complementary programs that each
+
+289
+00:14:01,960 --> 00:14:04,000
+specialize in one task,
+
+290
+00:14:04,000 --> 00:14:07,810
+separation of concerns, and it is
+an important principle in computer
+
+291
+00:14:07,810 --> 00:14:09,080
+science. By keeping
+
+292
+00:14:09,080 --> 00:14:14,040
+each component simple and focused,
+we can more easily build, test, and
+
+293
+00:14:14,040 --> 00:14:15,880
+verify each component.
+
+294
+00:14:15,880 --> 00:14:20,000
+Unix and C showed the benefits
+of taking many small components'
+
+295
+00:14:20,000 --> 00:14:21,840
+approach to solve an overall
+
+296
+00:14:21,840 --> 00:14:24,440
+set of problems.
+
+297
+00:14:24,440 --> 00:14:28,936
+Back to Chapter 0. Finally, C,
+like any other language, has its
+
+298
+00:14:28,936 --> 00:14:29,650
+blemishes.
+
+299
+00:14:29,650 --> 00:14:31,000
+Some of the operators
+
+300
+00:14:31,000 --> 00:14:35,030
+have the wrong precedence. Some of
+the syntax could be better. There
+
+301
+00:14:35,030 --> 00:14:36,320
+are several versions
+
+302
+00:14:36,320 --> 00:14:40,630
+of the language extent differing
+in minor ways. Nonetheless, C has
+
+303
+00:14:40,630 --> 00:14:42,280
+proven to be an extremely
+
+304
+00:14:42,280 --> 00:14:47,070
+effective and expressive language
+for a wide variety of programming
+
+305
+00:14:47,070 --> 00:14:48,160
+applications.
+
+306
+00:14:48,160 --> 00:14:52,100
+The rest of this book is organized
+as follows. Chapter 1 is a tutorial
+
+307
+00:14:52,100 --> 00:14:53,160
+introduction to the
+
+308
+00:14:53,160 --> 00:14:57,380
+central part of C. The purpose is
+to get the reader started as quickly
+
+309
+00:14:57,380 --> 00:14:58,520
+as possible, since
+
+310
+00:14:58,520 --> 00:15:02,300
+we believe strongly that the only
+way to learn a new language is to
+
+311
+00:15:02,300 --> 00:15:03,760
+write programs in it.
+
+312
+00:15:03,760 --> 00:15:07,300
+This tutorial does assume a working
+knowledge of the basic elements of
+
+313
+00:15:07,300 --> 00:15:08,280
+programming. There
+
+314
+00:15:08,280 --> 00:15:13,790
+is no explanation of computers, of
+compilation, nor the meaning of an
+
+315
+00:15:13,790 --> 00:15:16,120
+expression like n=n+1.
+
+316
+00:15:16,120 --> 00:15:19,410
+Although we have tried where
+possible to show useful programming
+
+317
+00:15:19,410 --> 00:15:20,640
+techniques, the book is
+
+318
+00:15:20,640 --> 00:15:24,340
+not intended to be a reference work
+on data structures and algorithms.
+
+319
+00:15:24,340 --> 00:15:29,720
+When forced to make a choice, we
+have concentrated on the language.
+
+320
+00:15:29,720 --> 00:15:33,180
+Chapters 2 through 6 discuss the
+various aspects of C in more detail
+
+321
+00:15:33,180 --> 00:15:34,520
+and rather more formally
+
+322
+00:15:34,520 --> 00:15:38,740
+than does Chapter 1, although the
+emphasis is still on working examples
+
+323
+00:15:38,740 --> 00:15:39,880
+of complete useful
+
+324
+00:15:39,880 --> 00:15:44,610
+programs rather than isolated
+fragments. Chapter 2 deals with basic
+
+325
+00:15:44,610 --> 00:15:46,080
+data types, operators,
+
+326
+00:15:46,080 --> 00:15:52,080
+and expressions, and Chapter 3 treats
+control flow, if/else, while, for,
+
+327
+00:15:52,080 --> 00:15:53,200
+etc. Chapter 4
+
+328
+00:15:53,200 --> 00:15:58,260
+covers functions and program structure,
+external variables, scope rules,
+
+329
+00:15:58,260 --> 00:15:59,280
+and so on. Chapter
+
+330
+00:15:59,280 --> 00:16:03,480
+5 discusses pointers and address
+arithmetic, and Chapter 6 contains the
+
+331
+00:16:03,480 --> 00:16:04,800
+details of structures
+
+332
+00:16:04,800 --> 00:16:06,560
+and unions.
+
+333
+00:16:06,560 --> 00:16:10,340
+Chapter 7 describes the standard C
+I/O library, which provides a common
+
+334
+00:16:10,340 --> 00:16:11,800
+interface to the operating
+
+335
+00:16:11,800 --> 00:16:16,070
+system. This I/O library is supported
+on all machines that support C,
+
+336
+00:16:16,070 --> 00:16:17,160
+so programs which
+
+337
+00:16:17,160 --> 00:16:22,560
+use it for input, output, and other
+system functions can be moved from
+
+338
+00:16:22,560 --> 00:16:23,600
+one system to
+
+339
+00:16:23,600 --> 00:16:26,400
+another without change.
+
+340
+00:16:26,400 --> 00:16:30,960
+Chapter 8 describes the interface
+between C programs and the Unix
+
+341
+00:16:30,960 --> 00:16:32,360
+operating system,
+
+342
+00:16:32,360 --> 00:16:36,320
+concentrating on input/output,
+the file system, and portability.
+
+343
+00:16:36,320 --> 00:16:37,200
+Although some of this chapter
+
+344
+00:16:37,200 --> 00:16:40,840
+is Unix specific, programmers who
+are not using Unix systems should
+
+345
+00:16:40,840 --> 00:16:41,880
+still find useful
+
+346
+00:16:41,880 --> 00:16:45,170
+material here, including some
+insight on how one version of the
+
+347
+00:16:45,170 --> 00:16:47,000
+standard library is implemented
+
+348
+00:16:47,000 --> 00:16:50,720
+and suggestions on
+achieving portable code.
+
+349
+00:16:50,720 --> 00:16:54,160
+Appendix A contains the C reference
+manual. This is the official
+
+350
+00:16:54,160 --> 00:16:55,520
+statement of the syntax
+
+351
+00:16:55,520 --> 00:17:00,295
+and semantics of C, and, except
+for one OWN's compiler, the final
+
+352
+00:17:00,295 --> 00:17:00,810
+arbiter
+
+353
+00:17:00,810 --> 00:17:02,240
+of any ambiguities
+
+354
+00:17:02,240 --> 00:17:06,270
+and omissions from earlier chapters.
+Since C is an evolving language
+
+355
+00:17:06,270 --> 00:17:07,040
+that exists on a
+
+356
+00:17:07,040 --> 00:17:10,480
+variety of systems, some of the
+material in this book may not
+
+357
+00:17:10,480 --> 00:17:12,080
+correspond to the current
+
+358
+00:17:12,080 --> 00:17:16,430
+state of developments for a particular
+system. We have tried to steer
+
+359
+00:17:16,430 --> 00:17:17,920
+clear of such problems
+
+360
+00:17:17,920 --> 00:17:21,730
+and warn of potential difficulties.
+When in doubt, however, we have
+
+361
+00:17:21,730 --> 00:17:22,980
+chosen generally to
+
+362
+00:17:22,980 --> 00:17:27,560
+describe the PDP-11 Unix system
+since that is the environment of the
+
+363
+00:17:27,560 --> 00:17:29,560
+majority of C programmers.
+
+364
+00:17:29,560 --> 00:17:35,270
+Appendix A also describes implementation
+differences on the major C
+
+365
+00:17:35,270 --> 00:17:37,960
+systems.
+
+366
+00:17:37,960 --> 00:17:42,040
+This recording of Chapter 0 of the
+1978 C Programming book written by
+
+367
+00:17:42,040 --> 00:17:42,900
+Brian Kernighan
+
+368
+00:17:42,900 --> 00:17:47,380
+and Dennis Ritchie is part of my C
+Programming for Everybody course,
+
+369
+00:17:47,380 --> 00:17:48,760
+where I teach C from
+
+370
+00:17:48,760 --> 00:17:52,120
+a historical perspective. My name
+is Charles Severance, and I'm the
+
+371
+00:17:52,120 --> 00:17:53,440
+teacher of the course.

@@ -1,0 +1,911 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.080
+Hello, and welcome to our continuing
+series of lectures on improving
+
+00:00:04.080 --> 00:00:05.660
+our implementation
+
+00:00:05.660 --> 00:00:08.040
+of a Python object.
+
+00:00:08.040 --> 00:00:12.151
+So what we've been doing is we
+have been building a series of
+
+00:00:12.151 --> 00:00:13.230
+implementations,
+
+00:00:13.230 --> 00:00:14.420
+of approximate
+
+00:00:14.420 --> 00:00:18.750
+implementations of some of the things
+that we find in Python, like the
+
+00:00:18.750 --> 00:00:20.260
+Python dictionary.
+
+00:00:20.260 --> 00:00:23.850
+And so the last thing we worked on
+was this Python dictionary class,
+
+00:00:23.850 --> 00:00:24.860
+and the previous
+
+00:00:24.860 --> 00:00:28.300
+implementation was just
+a linked list with a key.
+
+00:00:28.300 --> 00:00:30.750
+Now we're going to eventually have
+to build all kinds of different
+
+00:00:30.750 --> 00:00:31.740
+implementations, and
+
+00:00:31.740 --> 00:00:34.480
+so the part of what we're doing is
+we're working toward abstraction,
+
+00:00:34.480 --> 00:00:36.140
+where we're separating
+
+00:00:36.140 --> 00:00:40.220
+what the object is that we're
+interacting with from how we build it
+
+00:00:40.220 --> 00:00:40.980
+underneath.
+
+00:00:40.980 --> 00:00:44.380
+And so we're going to do things
+like move our methods into the
+
+00:00:44.380 --> 00:00:45.800
+structure, instead of
+
+00:00:45.800 --> 00:00:52.660
+just using prefix-style naming
+conventions, and just reduce the need to
+
+00:00:52.660 --> 00:00:54.180
+look inside the
+
+00:00:54.180 --> 00:00:58.992
+class, or inside the structure
+that is holding our class, for code
+
+00:00:58.992 --> 00:00:59.430
+that's
+
+00:00:59.430 --> 00:01:01.340
+in our calling code.
+
+00:01:01.340 --> 00:01:08.180
+So we don't want to have to look at
+the class values inside the class.
+
+00:01:08.180 --> 00:01:12.290
+So this is just continuing along
+understanding object-oriented
+
+00:01:12.290 --> 00:01:13.300
+principles.
+
+00:01:13.300 --> 00:01:16.830
+The three principles of object
+orientations are encapsulation,
+
+00:01:16.830 --> 00:01:18.420
+abstraction, inheritance,
+
+00:01:18.420 --> 00:01:19.980
+and polymorphism.
+
+00:01:19.980 --> 00:01:24.247
+And so for now, we're bundling
+more things together, that's
+
+00:01:24.247 --> 00:01:25.260
+encapsulation.
+
+00:01:25.260 --> 00:01:29.590
+And we're working on abstraction,
+and that is thinking about separately
+
+00:01:29.590 --> 00:01:30.540
+how we are going
+
+00:01:30.540 --> 00:01:35.420
+to use this object from how
+we're going to build the object.
+
+00:01:35.420 --> 00:01:42.690
+We're going to reveal less and less
+of our implementation details to
+
+00:01:42.690 --> 00:01:44.340
+the caller.
+
+00:01:44.340 --> 00:01:49.370
+And so for a while, we just said,
+well, we'll just take the class and
+
+00:01:49.370 --> 00:01:50.860
+add an underscore
+
+00:01:50.860 --> 00:01:53.120
+and name it, et cetera, et cetera.
+
+00:01:53.120 --> 00:01:57.106
+And it seems absolutely simple enough,
+and in some ways, you see that
+
+00:01:57.106 --> 00:01:57.280
+C++
+
+00:01:57.280 --> 00:02:04.900
+does exactly that when it's
+compiling C++ to C code.
+
+00:02:04.900 --> 00:02:07.350
+But it seems like it's simple enough,
+and it seems like you would keep
+
+00:02:07.350 --> 00:02:10.240
+it straight, but it turns out
+to be a bad idea in practice.
+
+00:02:10.240 --> 00:02:15.080
+So Python strings, which I can write
+Python code and not have to look
+
+00:02:15.080 --> 00:02:16.680
+up documentation,
+
+00:02:16.680 --> 00:02:20.180
+are real objects that follow
+the principle of encapsulation.
+
+00:02:20.180 --> 00:02:24.510
+Everything that you touch is inside
+of the object, like uppercase,
+
+00:02:24.510 --> 00:02:25.820
+because searching
+
+00:02:25.820 --> 00:02:26.980
+for something.
+
+00:02:26.980 --> 00:02:33.500
+PHP strings are kind of more archaic,
+and that PHP is more of a C-like
+
+00:02:33.500 --> 00:02:34.880
+way of thinking
+
+00:02:34.880 --> 00:02:35.880
+about things.
+
+00:02:35.880 --> 00:02:39.670
+And there are type, and then there's
+a bunch of libraries that know how
+
+00:02:39.670 --> 00:02:40.800
+to use this type.
+
+00:02:40.800 --> 00:02:44.240
+And so I'm going to show
+you some ickiness in PHP.
+
+00:02:44.240 --> 00:02:48.280
+But I do love PHP,
+so I'm not just criticizing PHP.
+
+00:02:48.280 --> 00:02:50.300
+PHP has a lot going for it.
+
+00:02:50.300 --> 00:02:54.580
+But in the language and the library,
+there are some annoyances.
+
+00:02:54.580 --> 00:02:58.380
+So let's take a look at a little bit
+of Python and some equivalent PHP.
+
+00:02:58.380 --> 00:03:02.180
+And so you sort of see this notion
+that naming convention seems
+
+00:03:02.180 --> 00:03:04.060
+tempting, but it's not necessarily
+
+00:03:04.060 --> 00:03:05.300
+a great idea.
+
+00:03:05.300 --> 00:03:07.900
+So in Python,
+we say x equals a string.
+
+00:03:07.900 --> 00:03:12.390
+We call x.find and have the first
+parameter, the thing we're looking
+
+00:03:12.390 --> 00:03:16.940
+for. And then we have y
+equals x.replace old new.
+
+00:03:16.940 --> 00:03:21.010
+And so the first parameter is the
+old string, and the second parameter
+
+00:03:21.010 --> 00:03:22.100
+is the new string.
+
+00:03:22.100 --> 00:03:23.540
+And then we say how
+long this thing is.
+
+00:03:23.540 --> 00:03:26.020
+And so everything's very consistent.
+
+00:03:26.020 --> 00:03:30.100
+But if we look at PHP, it's almost
+identical, except it's calling
+
+00:03:30.100 --> 00:03:31.560
+libraries, right?
+
+00:03:31.560 --> 00:03:33.860
+So $x equals a string
+with old in it.
+
+00:03:33.860 --> 00:03:36.620
+And then we're going
+to use stir pose.
+
+00:03:36.620 --> 00:03:39.940
+That is the position in a string,
+and the first parameter is what they
+
+00:03:39.940 --> 00:03:41.220
+call the haystack.
+
+00:03:41.220 --> 00:03:44.540
+And then the second parameter is
+width, which we call the needle.
+
+00:03:44.540 --> 00:03:48.810
+But then we look at the replacement,
+which is equivalent of x.replace
+
+00:03:48.810 --> 00:03:51.100
+in Python. And it's
+not stir replace.
+
+00:03:51.100 --> 00:03:53.140
+It's stir_replace.
+
+00:03:53.140 --> 00:03:56.980
+So do we use underscores or
+do we not use underscores?
+
+00:03:56.980 --> 00:04:01.420
+And then the thing that just drives
+me crazy is what would you expect?
+
+00:04:01.420 --> 00:04:05.780
+The first, second, and third
+parameter of PHP stir replace.
+
+00:04:05.780 --> 00:04:12.310
+Well, if I was writing it, it
+would be the source string, the old
+
+00:04:12.310 --> 00:04:14.140
+search string, and
+
+00:04:14.140 --> 00:04:17.540
+the new thing to replace it with.
+
+00:04:17.540 --> 00:04:19.260
+But that's not what it is.
+
+00:04:19.260 --> 00:04:23.370
+The stir replace says old string,
+new string, and then the string we're
+
+00:04:23.370 --> 00:04:24.700
+doing the searching
+
+00:04:24.700 --> 00:04:25.700
+in.
+
+00:04:25.700 --> 00:04:29.780
+And you can go look this up,
+but PHP talks about how there were
+
+00:04:29.780 --> 00:04:31.500
+generations of things,
+
+00:04:31.500 --> 00:04:34.820
+like stir pose, I think,
+is one of the earlier ones.
+
+00:04:34.820 --> 00:04:38.620
+Stirlen, basically,
+that's one of the older ones.
+
+00:04:38.620 --> 00:04:41.790
+And so it's consistent with stir
+pose but not consistent with stir
+
+00:04:41.790 --> 00:04:46.060
+replace. And so the naming
+conventions is just less than ideal.
+
+00:04:46.060 --> 00:04:50.140
+And you can just see from a programmer
+understanding, it's just really
+
+00:04:50.140 --> 00:04:51.380
+simple that if we look at
+
+00:04:51.380 --> 00:04:55.550
+the Python says y equals x dot
+replace old new, I can remember that
+
+00:04:55.550 --> 00:04:56.780
+calling sequence
+
+00:04:56.780 --> 00:05:02.620
+and I can never remember the
+stir underscore replace in PHP.
+
+00:05:02.620 --> 00:05:05.750
+So the thing we're going to do here
+is we're going to put the methods
+
+00:05:05.750 --> 00:05:06.900
+in the structure.
+
+00:05:06.900 --> 00:05:10.740
+And so we see some of our
+C code before and after.
+
+00:05:10.740 --> 00:05:13.860
+And so we create a PyDict.
+
+00:05:13.860 --> 00:05:17.920
+And then you'll notice that just
+like what PHP did, I called those
+
+00:05:17.920 --> 00:05:18.290
+PyDict
+
+00:05:18.290 --> 00:05:23.320
+underscore put PyDict underscore
+len and PyDict underscore get.
+
+00:05:23.320 --> 00:05:27.530
+I was consistent because I always
+used underscores and PyDict is the
+
+00:05:27.530 --> 00:05:29.420
+name of the structure, PyDict
+
+00:05:29.420 --> 00:05:30.420
+underscore del.
+
+00:05:30.420 --> 00:05:32.580
+And so I was pretty
+consistent with that.
+
+00:05:32.580 --> 00:05:36.200
+But now what we're going to do in
+the name of encapsulation is we are
+
+00:05:36.200 --> 00:05:37.220
+going to take all
+
+00:05:37.220 --> 00:05:40.650
+those methods, make them be part of
+the structure, we're going to find
+
+00:05:40.650 --> 00:05:42.100
+that they're just pointers
+
+00:05:42.100 --> 00:05:43.100
+to the methods.
+
+00:05:43.100 --> 00:05:46.040
+But we are going to have global
+methods, we're just not going to access
+
+00:05:46.040 --> 00:05:48.340
+them through their global names.
+
+00:05:48.340 --> 00:05:53.500
+So we're going to create a new
+PyDict saying PyDict underscore new.
+
+00:05:53.500 --> 00:05:57.580
+But then we're going to call, to put
+something in, we're going to call
+
+00:05:57.580 --> 00:05:58.580
+DCT arrow put.
+
+00:05:58.580 --> 00:06:01.980
+And remember, we have to make
+this first parameter like the self
+
+00:06:01.980 --> 00:06:03.940
+parameter DCT, that's just always
+
+00:06:03.940 --> 00:06:06.920
+going to be that first parameter
+because we're sort of doing it Python
+
+00:06:06.920 --> 00:06:07.420
+style.
+
+00:06:07.420 --> 00:06:11.500
+And then you kind of know that Z
+is the key and catchphrase is the
+
+00:06:11.500 --> 00:06:12.180
+value.
+
+00:06:12.180 --> 00:06:17.240
+And so that's the calling sequence,
+and again, that DCT comma is just
+
+00:06:17.240 --> 00:06:18.660
+because we're not an
+
+00:06:18.660 --> 00:06:21.420
+object oriented language
+and so we put self in there.
+
+00:06:21.420 --> 00:06:25.500
+Again, homage back to exactly the
+way that Python did it and why they
+
+00:06:25.500 --> 00:06:26.380
+did it the way
+
+00:06:26.380 --> 00:06:29.980
+they did it because they were creating
+an object oriented framework on
+
+00:06:29.980 --> 00:06:33.860
+top of a non-object oriented
+environment, just like we are.
+
+00:06:33.860 --> 00:06:37.940
+And then you look at DCT arrow len,
+and of course putting DCT in as the
+
+00:06:37.940 --> 00:06:39.060
+first parameter
+
+00:06:39.060 --> 00:06:41.460
+is redundant but necessary.
+
+00:06:41.460 --> 00:06:45.650
+Then we can do a DCT get and we,
+in effect, other than the first
+
+00:06:45.650 --> 00:06:47.320
+parameter which is DCT,
+
+00:06:47.320 --> 00:06:50.870
+we are putting the key in and away
+it goes and then we could call the
+
+00:06:50.870 --> 00:06:51.740
+del method.
+
+00:06:51.740 --> 00:06:56.930
+But now you'll notice that every
+single method that is associated with
+
+00:06:56.930 --> 00:06:58.340
+a PyDict is in the
+
+00:06:58.340 --> 00:06:59.340
+PyDict structure.
+
+00:06:59.340 --> 00:07:03.460
+So let's talk about how we're
+going to do that and why.
+
+00:07:03.460 --> 00:07:09.190
+And so this all kind of falls under
+leaky abstractions, meaning that
+
+00:07:09.190 --> 00:07:10.100
+when we're in the
+
+00:07:10.100 --> 00:07:13.520
+main calling code and we sneak in
+and peek at the data attributes
+
+00:07:13.520 --> 00:07:14.780
+inside the class, we
+
+00:07:14.780 --> 00:07:16.220
+call this leaking.
+
+00:07:16.220 --> 00:07:20.300
+And later we'll talk about iterators
+and why we-- iterators seem
+
+00:07:20.300 --> 00:07:21.900
+inconvenient and clunky,
+
+00:07:21.900 --> 00:07:26.030
+but what their whole job really is
+is to hide implementation details to
+
+00:07:26.030 --> 00:07:28.460
+make it cleaner abstraction.
+
+00:07:28.460 --> 00:07:31.860
+When the calling code depends on the
+internal implementation names and
+
+00:07:31.860 --> 00:07:32.940
+approaches, that's
+
+00:07:32.940 --> 00:07:35.260
+what it is to be leaky.
+
+00:07:35.260 --> 00:07:38.540
+So we need to define a contract
+between the class and its calling code
+
+00:07:38.540 --> 00:07:40.420
+from above that we won't change.
+
+00:07:40.420 --> 00:07:44.420
+And we're going to call
+this contract on interface.
+
+00:07:44.420 --> 00:07:46.900
+Another kind of word
+for that is abstraction.
+
+00:07:46.900 --> 00:07:52.630
+And so if we look at all the code
+in our earlier implementation, the
+
+00:07:52.630 --> 00:07:56.100
+whole thing is leaky, right?
+
+00:07:56.100 --> 00:07:59.750
+Especially if you look at that for
+loop where it says for struct denode
+
+00:07:59.750 --> 00:08:00.940
+cur=dct arrow ahead
+
+00:08:00.940 --> 00:08:07.060
+cur not equal null, cur=cur next,
+print cur key and cur value.
+
+00:08:07.060 --> 00:08:11.300
+And so what happens is that should
+trigger a little like ee, ee, ee
+
+00:08:11.300 --> 00:08:12.780
+that says don't look
+
+00:08:12.780 --> 00:08:14.060
+inside these things.
+
+00:08:14.060 --> 00:08:18.140
+And this is-- later we'll talk about
+iterators, how far we go and how
+
+00:08:18.140 --> 00:08:19.340
+we actually-- what we
+
+00:08:19.340 --> 00:08:22.740
+look at-- this code that we're
+looking at right here, I think it's
+
+00:08:22.740 --> 00:08:23.900
+pretty, but it kind
+
+00:08:23.900 --> 00:08:27.980
+of violates the abstraction boundary
+because we're looking too deeply
+
+00:08:27.980 --> 00:08:30.580
+into what the fact that
+this is even a linked list.
+
+00:08:30.580 --> 00:08:31.820
+We don't know there's a linked list.
+
+00:08:31.820 --> 00:08:33.080
+It may not be a linked list.
+
+00:08:33.080 --> 00:08:35.500
+It may be some other
+kind of a structure.
+
+00:08:35.500 --> 00:08:37.180
+It may be a tree or whatever.
+
+00:08:37.180 --> 00:08:40.750
+And we will later get to the point
+where we will make these things
+
+00:08:40.750 --> 00:08:42.540
+different implementations,
+
+00:08:42.540 --> 00:08:44.900
+not just a linked list.
+
+00:08:44.900 --> 00:08:49.680
+And so that's this idea that you
+should be like, oh no, there's this
+
+00:08:49.680 --> 00:08:51.020
+little wall, but
+
+00:08:51.020 --> 00:08:52.860
+now I'm looking inside.
+
+00:08:52.860 --> 00:08:54.870
+And then when you're looking inside,
+that's when you kind of are
+
+00:08:54.870 --> 00:08:55.900
+violating the abstraction
+
+00:08:55.900 --> 00:08:58.740
+boundary or we call it
+a leaky abstraction.
+
+00:08:58.740 --> 00:09:03.460
+What this leads to is the notion of
+not all object attributes are the
+
+00:09:03.460 --> 00:09:04.100
+same.
+
+00:09:04.100 --> 00:09:07.340
+And so when we're going to build an
+object, we are going to decide what
+
+00:09:07.340 --> 00:09:08.100
+parts of these
+
+00:09:08.100 --> 00:09:12.060
+things are the contract and
+what parts are leave us alone.
+
+00:09:12.060 --> 00:09:14.020
+We're going to hide this stuff.
+
+00:09:14.020 --> 00:09:18.100
+And so the concepts in object-oriented
+programming are that things that
+
+00:09:18.100 --> 00:09:19.480
+the calling code is allowed
+
+00:09:19.480 --> 00:09:23.860
+to see, whether they be data
+or methods, are called public.
+
+00:09:23.860 --> 00:09:28.380
+Things that are like reserved
+for class use only are private.
+
+00:09:28.380 --> 00:09:31.000
+And then when we start talking about
+inheritance, which we won't talk
+
+00:09:31.000 --> 00:09:34.380
+about too much, there is this
+middle class called protected.
+
+00:09:34.380 --> 00:09:39.260
+And that is stuff that classes and
+derived classes can look at, but not
+
+00:09:39.260 --> 00:09:40.780
+the calling code.
+
+00:09:40.780 --> 00:09:45.420
+So protected is sort of more like
+private from the point of view of the
+
+00:09:45.420 --> 00:09:46.580
+calling code.
+
+00:09:46.580 --> 00:09:49.400
+So if you look at the abstraction
+boundary that we have here, we see
+
+00:09:49.400 --> 00:09:50.380
+that the place where
+
+00:09:50.380 --> 00:09:56.240
+the abstraction boundary is sort
+of failing is that head and tail.
+
+00:09:56.240 --> 00:10:02.260
+We want to make an abstraction
+boundary and say that, look, the notion
+
+00:10:02.260 --> 00:10:03.860
+of head and tail,
+
+00:10:03.860 --> 00:10:08.180
+that's going to be all ours and
+that's going to be all inside.
+
+00:10:08.180 --> 00:10:11.770
+And that's inside the abstraction
+boundary and you're not supposed to
+
+00:10:11.770 --> 00:10:12.660
+mess with it.
+
+00:10:12.660 --> 00:10:16.740
+So if we look at how we do this
+in Java, there is a keyword called
+
+00:10:16.740 --> 00:10:17.380
+private.
+
+00:10:17.380 --> 00:10:20.640
+And so Java, we're making a point
+class and we're making it two double
+
+00:10:20.640 --> 00:10:21.580
+values that we're
+
+00:10:21.580 --> 00:10:26.280
+saying x and y are private, which
+means you can't access it outside of
+
+00:10:26.280 --> 00:10:27.340
+this class.
+
+00:10:27.340 --> 00:10:30.040
+The constructor is public
+and the dump is public.
+
+00:10:30.040 --> 00:10:34.120
+And so you see that that just
+means that you can't access x and y
+
+00:10:34.120 --> 00:10:35.740
+outside of the class,
+
+00:10:35.740 --> 00:10:38.580
+but you can access dump
+and the constructor.
+
+00:10:38.580 --> 00:10:41.260
+In C++, you see a
+private and a public.
+
+00:10:41.260 --> 00:10:44.050
+And so private says this double x
+and y are things that can only be
+
+00:10:44.050 --> 00:10:45.100
+used inside the class
+
+00:10:45.100 --> 00:10:49.330
+and public is the constructor can
+be used outside the class and the
+
+00:10:49.330 --> 00:10:50.420
+dump can be used
+
+00:10:50.420 --> 00:10:51.420
+outside the class.
+
+00:10:51.420 --> 00:10:53.580
+And this is just syntax
+that they put in.
+
+00:10:53.580 --> 00:10:58.490
+Now, interestingly, access control
+in Python is a little sort of wonkier
+
+00:10:58.490 --> 00:11:00.060
+because Python
+
+00:11:00.060 --> 00:11:03.100
+doesn't really put things
+like public and private.
+
+00:11:03.100 --> 00:11:06.370
+So what Python is doing, and you've
+seen these across all the Python
+
+00:11:06.370 --> 00:11:07.300
+you've done, where you
+
+00:11:07.300 --> 00:11:11.490
+see these double underscores, dundas,
+as it were, like the constructor,
+
+00:11:11.490 --> 00:11:12.380
+you're not supposed
+
+00:11:12.380 --> 00:11:16.380
+to call the underscore underscore
+init underscore underscore.
+
+00:11:16.380 --> 00:11:19.980
+That's just when you create an
+object, that's what happens.
+
+00:11:19.980 --> 00:11:23.180
+And so the init is
+an internal method.
+
+00:11:23.180 --> 00:11:24.900
+It's a private method.
+
+00:11:24.900 --> 00:11:27.570
+Underscore underscore x and underscore
+underscore y are totally valid
+
+00:11:27.570 --> 00:11:28.620
+variable names, except
+
+00:11:28.620 --> 00:11:32.280
+we're marking to the outside world,
+hey, you're not supposed to access
+
+00:11:32.280 --> 00:11:32.820
+these.
+
+00:11:32.820 --> 00:11:35.890
+And then def dump, the fact that
+we didn't put double underscore in
+
+00:11:35.890 --> 00:11:38.060
+front of it means that it's public.
+
+00:11:38.060 --> 00:11:42.400
+And so double underscore is the
+signal inside of Python to do access
+
+00:11:42.400 --> 00:11:46.660
+control. And we look at some of the
+stuff that C++ really does, this was
+
+00:11:46.660 --> 00:11:47.940
+borrowed in many ways
+
+00:11:47.940 --> 00:11:50.900
+from how C++ does things internally.
+
+00:11:50.900 --> 00:11:54.980
+So up next, we're going to talk about
+this map and the abstraction and
+
+00:11:54.980 --> 00:11:56.020
+the kinds of things
+
+00:11:56.020 --> 00:12:14.810
+that we do under the covers of
+the implementation details of the
+
+00:12:14.810 --> 00:12:19.860
+abstraction.

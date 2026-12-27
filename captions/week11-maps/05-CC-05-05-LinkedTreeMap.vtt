@@ -1,386 +1,891 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.720
- So this is an entire lecture on the put method of our tree map and the essence of this is we're
+00:00:00.000 --> 00:00:05.880
+so this is an entire lecture on the
+put method of our tree map and the
 
-00:00:06.720 --> 00:00:12.000
- going to be simultaneously updating two data structures at the same time. I guess that's the
+00:00:05.880 --> 00:00:06.720
+essence of this is we're
 
-00:00:12.000 --> 00:00:20.080
- definition of simultaneously. So just before we start, this is not easy. I think it's pretty
+00:00:06.720 --> 00:00:10.730
+going to be simultaneously updating
+two data structures at the same
 
-00:00:20.080 --> 00:00:25.280
- much impossible to do exactly what I'm asking you to do, just use a bunch of Google searches or
+00:00:10.730 --> 00:00:12.000
+time i guess that's the
 
-00:00:25.280 --> 00:00:32.000
- asking your AI bot. Maybe, maybe you can. You need to really understand what you're doing and this is
+00:00:12.000 --> 00:00:18.360
+definition of simultaneously so just
+before we start this is not easy i
 
-00:00:32.000 --> 00:00:38.800
- where a picture is so valuable. Once you understand it, the code should look very clean and very simple
+00:00:18.360 --> 00:00:20.080
+think it's pretty
 
-00:00:38.800 --> 00:00:50.320
- to you. My put code as I was writing it was like broken and like I tried to fix it and then it was
+00:00:20.080 --> 00:00:23.290
+much impossible to do exactly what
+i'm asking you to do just use a
 
-00:00:50.320 --> 00:00:58.880
- broken again and I threw it away and I wrote it again and I drew a new picture and I wrote it and
+00:00:23.290 --> 00:00:25.280
+bunch of google searches or
 
-00:00:58.880 --> 00:01:07.520
- it was broken and I threw it away again and then like poof it was perfect. So as you're writing data
+00:00:25.280 --> 00:00:30.860
+asking your ai bot maybe maybe you
+can you need to really understand
 
-00:01:07.520 --> 00:01:14.640
- structure code, the notion of like it's broken, just accept that it's broken. It's going to be broken.
+00:00:30.860 --> 00:00:32.000
+what you're doing and this is
 
-00:01:15.600 --> 00:01:22.000
- You're going to throw it away. That's the point because you know that this algorithm is eventually
+00:00:32.000 --> 00:00:36.660
+where a picture is so valuable once
+you understand it the code should
 
-00:01:22.000 --> 00:01:26.160
- going to work. The algorithm is not the problem. It's your implementation that's the problem.
+00:00:36.660 --> 00:00:38.720
+look very clean and very simple
 
-00:01:26.160 --> 00:01:32.800
- Okay, so we take a quick look at the performance of foot and I've mentioned this. The binary search
+00:00:38.720 --> 00:00:47.770
+to you my put code as i was writing
+it was like broken and like i tried
 
-00:01:32.800 --> 00:01:40.320
- is log n while a sorted list search is order n, meaning that if you have a search list of 500,000
+00:00:47.770 --> 00:00:50.240
+to fix it and then it was
 
-00:01:40.320 --> 00:01:47.280
- or a million, it takes on average 500,000 lookups to find it. Whereas a million entry tree search,
+00:00:50.240 --> 00:00:55.810
+broken again and i threw it away and
+i wrote it again and i drew a new
 
-00:01:47.280 --> 00:01:51.680
- you take the log two of a million and you get about 20. So the key thing is we're going to
+00:00:55.810 --> 00:00:58.640
+picture and i wrote it
 
-00:01:51.680 --> 00:01:57.600
- use the tree anytime we're searching and we're going to only use the list when we're iterating,
+00:00:58.640 --> 00:01:04.220
+and it was broken and i threw it
+away again and then like poof it was
 
-00:01:57.600 --> 00:02:04.080
- but we're going to while we're doing put, we've got to maintain both the tree and the list. Okay,
+00:01:04.220 --> 00:01:07.200
+perfect so as you're writing
 
-00:02:06.160 --> 00:02:12.400
- so we are going to have to be real careful to keep in our mind and this is where I drew all
+00:01:07.200 --> 00:01:12.050
+data structure code the notion of
+like it's broken just accept that it's
 
-00:02:12.400 --> 00:02:18.480
- those pictures. We've got to be able to insert into an empty list, which is easy because root is null
+00:01:12.050 --> 00:01:14.160
+broken it's going to be
 
-00:02:18.480 --> 00:02:24.240
- and you just put the thing in. Then you got to find a right gap, a gap to the right is something,
+00:01:14.160 --> 00:01:19.730
+broken you're going to throw it away
+that's the point because you know
 
-00:02:24.240 --> 00:02:29.040
- and then find a left gap and then insert at the beginning after you go down a bunch of
+00:01:19.730 --> 00:01:21.120
+that this algorithm
 
-00:02:29.040 --> 00:02:34.000
- lefts and go down a bunch of rights and then replacing is the easy part. As we've seen input,
+00:01:21.120 --> 00:01:24.400
+is eventually going to work the
+algorithm is not the problem it's your
 
-00:02:34.000 --> 00:02:42.000
- you just say if it's equal, change the value. Okay, so let's just take a look at our data
+00:01:24.400 --> 00:01:25.680
+implementation that's the
 
-00:02:42.000 --> 00:02:48.000
- structures and then we talked about these before. We have simultaneously in the entry, we have a left
+00:01:25.680 --> 00:01:30.190
+problem okay so if we take a quick
+look at the performance of put and
 
-00:02:48.000 --> 00:02:53.360
- and a right and we have a next because we are simultaneously maintaining a sorted linked list
+00:01:30.190 --> 00:01:31.760
+i've mentioned this the
 
-00:02:53.360 --> 00:03:02.880
- and a sorted tree. The tree map has a head and it has a root and that's pretty much it. So in our
+00:01:31.760 --> 00:01:36.450
+binary search is log n while a
+sorted list search is order n meaning
 
-00:03:02.880 --> 00:03:08.320
- constructor, we set the head to null, we set the root to null. We're empty, we don't have anything
+00:01:36.450 --> 00:01:39.200
+that if you have a search list
 
-00:03:08.320 --> 00:03:16.560
- in the tree, we don't have anything in the linked list. So the empty list is easy, right? And so
+00:01:39.200 --> 00:01:44.780
+of 500,000 or a million it takes on
+average 500,000 lookups to find it
 
-00:03:16.560 --> 00:03:23.840
- we have to scan to see if it's in the list, right? And you know if, you know,
+00:01:44.780 --> 00:01:46.560
+whereas a million entry tree
 
-00:03:23.840 --> 00:03:30.000
- first we can just say hey if self head is null and be the same as saying if self root is null,
+00:01:46.560 --> 00:01:50.550
+search you take the log two of a
+million and you get about 20 so the
 
-00:03:30.000 --> 00:03:38.000
- well we just point head and root to the new item. Okay, because we're inserting h equals 22.
+00:01:50.550 --> 00:01:51.680
+key thing is we're going to
 
-00:03:38.000 --> 00:03:43.200
- I'm going to insert these in order so the list, so I don't run out of space on my powerpoint slides.
+00:01:51.680 --> 00:01:55.960
+use the tree anytime we're searching
+and we're going to only use the
 
-00:03:43.200 --> 00:03:50.320
- And so when we're done with this, root is going to point to h equals 22, the left is going to point
+00:01:55.960 --> 00:01:57.680
+list when we're iterating
 
-00:03:50.320 --> 00:03:57.120
- to null, the right is going to point to null, the next is going to point to null, and head is going
+00:01:57.680 --> 00:02:01.960
+but we're going to while we're doing
+put we've got to maintain both the
 
-00:03:57.120 --> 00:04:05.440
- to point to the item. So we have a valid linked list and we have a valid tree at the same time.
+00:02:01.960 --> 00:02:04.160
+tree and the list okay
 
-00:04:05.440 --> 00:04:13.280
- Okay, so again this is not the whole put code, this is just the first part where we, there's
+00:02:06.240 --> 00:02:11.740
+so we are going to have to be real
+careful to keep in our mind and this
 
-00:04:13.280 --> 00:04:16.800
- some dot dot dots in there where you're putting all the data and putting the key in and setting
+00:02:11.740 --> 00:02:12.320
+is where I drew
 
-00:04:16.800 --> 00:04:22.640
- next to null and left to null, etc. So that's in there. But the first one is pretty easy from
+00:02:12.320 --> 00:02:16.720
+all those pictures we've got to be
+able to insert into an empty list
 
-00:04:22.640 --> 00:04:30.320
- the head and the root. Okay, so we we keep doing that for a while. Let's just take our, we put
+00:02:16.720 --> 00:02:18.240
+which is easy because root is
 
-00:04:30.320 --> 00:04:35.520
- some things in there and we've got our our linked list going correctly. You can just verify that,
+00:02:18.240 --> 00:02:22.230
+null and you just put the thing in
+then you got to find a right gap a
 
-00:04:35.520 --> 00:04:40.400
- you run through, they're all in order. You can take your your lefts and your rights and all the
+00:02:22.230 --> 00:02:23.440
+gap to the to the right is
 
-00:04:40.400 --> 00:04:44.640
- things that are less than h are to the left of h and all the things that are at the right of h are
+00:02:23.440 --> 00:02:27.530
+something and then find a left gap
+and then insert at the beginning
 
-00:04:44.640 --> 00:04:52.320
- greater than h. Away we go. So we're going to write some code and what we're really going to
+00:02:27.530 --> 00:02:29.120
+after you go down a bunch of
 
-00:04:52.320 --> 00:04:58.640
- look for, and this is the tricky part, is to find the item or the gap where the item belongs.
+00:02:29.120 --> 00:02:33.050
+lefts and go down a bunch of rights
+and then replacing is the easy part
 
-00:04:58.640 --> 00:05:04.320
- Now the problem is is we're going to have to link these things back up. When we were just doing a
+00:02:33.050 --> 00:02:34.080
+as we've seen input
 
-00:05:04.320 --> 00:05:10.320
- tree it was easier because you would either find the item or find the place to link it.
+00:02:34.080 --> 00:02:39.660
+you just that they you say if it's
+equal change the value okay so let's
 
-00:05:10.320 --> 00:05:18.800
- Okay, so trees are easier, easy to maintain. The linked list is harder to maintain because you've
+00:02:39.660 --> 00:02:41.760
+just take a look at our
 
-00:05:18.800 --> 00:05:29.520
- got to keep track of the item that is the largest item less and the smallest item greater and that's
+00:02:41.760 --> 00:02:45.750
+data structures and then we
+talked about these before we have
 
-00:05:29.520 --> 00:05:35.440
- what I call the gap. So this left and this right are to, as we're walking down the list, we're
+00:02:45.750 --> 00:02:47.600
+simultaneously in the entry we
 
-00:05:35.440 --> 00:05:42.880
- going to keep track of the greatest, the smallest greater item and the the largest less item. Okay,
+00:02:47.600 --> 00:02:50.030
+have a left and a right and
+we have a next because we are
 
-00:05:42.880 --> 00:05:49.520
- and that's what this left, so we got cur, we got left, and we've got right. And you can think of
+00:02:50.030 --> 00:02:51.520
+simultaneously maintaining
 
-00:05:49.520 --> 00:05:57.040
- left and right as like breadcrumbs. Like we're going to throw breadcrumbs when we turn,
+00:02:51.520 --> 00:02:59.160
+a sorted linked list and a sorted
+tree the tree map has a head and it
 
-00:05:57.040 --> 00:06:01.040
- we're going to turn to the left, we're going to remember the right. When we turn to the right,
+00:02:59.160 --> 00:03:01.120
+has a root and that's pretty
 
-00:06:01.040 --> 00:06:07.680
- we're going to remember the left and you'll see it in action. So here we go. Here we go. So we got
+00:03:01.120 --> 00:03:05.470
+much it so in our in our constructor
+we set the head to null we set the
 
-00:06:07.680 --> 00:06:15.760
- this tree g equals 29. We're going to insert it. So then what we do is we compare it to h equals 42
+00:03:05.470 --> 00:03:07.040
+root to null we're empty
 
-00:06:15.760 --> 00:06:24.880
- and then we say oh that's a turn to the left. So now we know at least at this point the greatest
+00:03:07.040 --> 00:03:11.510
+we don't have anything in the tree
+we don't have anything in the link
 
-00:06:24.880 --> 00:06:31.680
- value, the smallest greatest value is h and so we point right at h as we are moving down the tree.
+00:03:11.510 --> 00:03:13.920
+list so the empty list is
 
-00:06:31.680 --> 00:06:37.360
- And you see that. You do the stir comp, you see what it says. If comp is less than zero,
+00:03:13.920 --> 00:03:21.010
+easy right and so we have to scan
+to see if it's in the list right and
 
-00:06:37.360 --> 00:06:41.040
- we're going to turn left and then right is going to point at cur where we were.
+00:03:21.010 --> 00:03:24.880
+you know if you know first
 
-00:06:41.040 --> 00:06:46.960
- And now the next time when we're going to turn right, which is what we're going to do next,
+00:03:24.880 --> 00:03:28.940
+we can just say hey if self head is
+null and be the same as saying if
 
-00:06:46.960 --> 00:06:53.360
- it's going to remember where left is. So we're now comparing g to d and g is greater than d.
+00:03:28.940 --> 00:03:30.560
+self root is null well we
 
-00:06:53.360 --> 00:07:00.560
- So now we're going to turn right but now we're going to update left. So d at this point in our
+00:03:30.560 --> 00:03:36.810
+just point head and root to the new
+item, okay, because we're inserting
 
-00:07:00.560 --> 00:07:09.040
- search, d is the largest number less than or the largest key less than g and h is the smallest key
+00:03:36.810 --> 00:03:38.000
+h equals 22.
 
-00:07:09.040 --> 00:07:14.720
- greater than g. So you see how left and right are like breadcrumbs as we're sort of kachinkoing our
+00:03:38.000 --> 00:03:41.800
+I'm going to insert these in order
+so the list, so I don't run out of
 
-00:07:14.720 --> 00:07:23.600
- way down this tree. So then we compare g to f and g is greater than f and so we're going to take a
+00:03:41.800 --> 00:03:43.200
+space on my PowerPoint slides.
 
-00:07:23.600 --> 00:07:30.640
- right turn and whenever we take a right turn we update left. So now we have actually found the
+00:03:43.200 --> 00:03:49.360
+And so when we're done with this,
+root is going to point to h equals 22,
 
-00:07:30.640 --> 00:07:38.160
- place that g belongs. And if you look left and right are perfect for the linked list because now
+00:03:49.360 --> 00:03:50.320
+the left is going to point
 
-00:07:38.160 --> 00:07:47.840
- we know that that left next is going to point to g and g next is going to point to h. So left next
+00:03:50.320 --> 00:03:54.310
+to null, the right is going to
+point to null, the next is going to
 
-00:07:48.720 --> 00:07:56.800
- won't point at h anymore, it's going to point at g and g new next is going to point at h.
+00:03:54.310 --> 00:03:57.120
+point to null, and head is going
 
-00:07:56.800 --> 00:08:03.040
- Okay so when we do this because we've got left and we've got right we just link them in and then we
+00:03:57.120 --> 00:04:03.000
+to point to the item. So we have
+a valid linked list and we have a
 
-00:08:03.040 --> 00:08:09.120
- insert it into the tree and away we go. And so now you look what we have done is we have now
+00:04:03.000 --> 00:04:05.440
+valid tree at the same time,
 
-00:08:09.120 --> 00:08:13.360
- left and right were just temporary variables that we had during this tree map put code.
+00:04:05.440 --> 00:04:11.440
+okay? So again, this is not the whole
+put code, this is just the first
 
-00:08:16.160 --> 00:08:21.840
- But if you look at this and look at carefully we have a correctly formed linked list that's sorted
+00:04:11.440 --> 00:04:13.280
+part where we, there's
 
-00:08:21.840 --> 00:08:28.720
- in order and we have a correctly formed tree and we use the tree to get to f fast and we use left
+00:04:13.280 --> 00:04:15.690
+some dot dot dots in there where
+you're putting all the data and
 
-00:08:28.720 --> 00:08:34.480
- and right so that once we got to the right place which was to the right of f we could just hook it
+00:04:15.690 --> 00:04:16.800
+putting the key in and setting
 
-00:08:34.480 --> 00:08:40.480
- into that linked list with no additional cost. Okay see how pretty it is. So now let's take a
+00:04:16.800 --> 00:04:21.270
+next to null and left to null, etc.
+So that's in there. But the first
 
-00:08:40.480 --> 00:08:48.560
- look at some other of these things. So let's take a look at inserting j. Well j is going to go right
+00:04:21.270 --> 00:04:22.640
+one is pretty easy from
 
-00:08:48.560 --> 00:08:53.520
- when it sees h because it's greater than it's going to go left when it sees k because it's less than
+00:04:22.640 --> 00:04:28.210
+the head and the root, okay? So we
+keep doing that for a while. Let's
 
-00:08:53.520 --> 00:09:00.480
- I mean i I'm inserting i not j. It's going to go left when it sees k and it's going to go left when
+00:04:28.210 --> 00:04:30.320
+just take our, we put
 
-00:09:00.480 --> 00:09:07.360
- it sees j and when it's done you've got left is h and right the right value and the the I shouldn't
+00:04:30.320 --> 00:04:34.310
+some things in there and we've got
+our our linked list going correctly.
 
-00:09:07.360 --> 00:09:14.800
- even name these left I should call them the smallest wait a sec the largest value less than
+00:04:34.310 --> 00:04:35.520
+You can just verify that,
 
-00:09:14.800 --> 00:09:19.600
- and the smallest value greater than that would probably be a more mnemonic name is largest value
+00:04:35.520 --> 00:04:39.510
+you run through, they're all in order.
+You can take your your lefts and
 
-00:09:19.600 --> 00:09:24.560
- less than and smallest value greater than instead of left and right. I'm thinking of it as the thing
+00:04:39.510 --> 00:04:40.400
+your rights and all the
 
-00:09:24.560 --> 00:09:28.880
- it's like a bracket you got a gap and what's your immediate left and what's your immediate right.
+00:04:40.400 --> 00:04:43.150
+things that are less than h are to
+the left of h and all the things
 
-00:09:28.880 --> 00:09:36.160
- And so now we know exactly where this belongs and we know how to update both the linked list and
+00:04:43.150 --> 00:04:44.560
+that are at the right of h are
 
-00:09:36.160 --> 00:09:42.960
- the tree so update the linked list using left and right and then update the tree using cur
+00:04:44.560 --> 00:04:51.010
+greater than h. Away we go. So we're
+going to write some code and what
 
-00:09:42.960 --> 00:09:49.760
- right. And so away we go and we've got ourselves in that gap and so we can insert to the left we
+00:04:51.010 --> 00:04:52.320
+we're really going to
 
-00:09:49.760 --> 00:09:56.080
- can insert to the right. Now remember remember remember that if we were if if our key was j we'd
+00:04:52.320 --> 00:04:56.790
+look for, and this is the tricky
+part, is to find the item or the gap
 
-00:09:56.080 --> 00:10:01.200
- have found it and then all we'd have done is updated the value. So remember I and my brain
+00:04:56.790 --> 00:04:58.640
+where the item belongs.
 
-00:10:01.200 --> 00:10:07.040
- does this a lot when I'm looking at this code I'm like but will I find it and will I find the right
+00:04:58.640 --> 00:05:02.800
+Now the problem is is we're going to
+have to link these things back up.
 
-00:10:07.040 --> 00:10:12.400
- one what if it's already there well already there's the easy part okay so there we go.
+00:05:02.800 --> 00:05:04.320
+When we were just doing a
 
-00:10:12.400 --> 00:10:18.400
- So let's take a look at inserting a equals 17 and how this works remember the use cases
+00:05:04.320 --> 00:05:08.980
+tree, it was easier because you would
+either find the item or find the
 
-00:10:18.400 --> 00:10:23.760
- got to do the beginning the end left gap right gap empty list and then pretty much we'll have it.
+00:05:08.980 --> 00:05:10.320
+place to link it,
 
-00:10:23.760 --> 00:10:31.520
- So a equals 17 that's going to end up all the way down so we are going to compare it and we're going
+00:05:10.320 --> 00:05:17.090
+okay? So trees are easier, easy to
+maintain. The linked list is harder
 
-00:10:31.520 --> 00:10:36.720
- to we're going to turn left to the left to the left I think there's a song and a dance about that
+00:05:17.090 --> 00:05:18.800
+to maintain because you've
 
-00:10:36.720 --> 00:10:43.920
- and so we remain remember right which is the smallest number greater than and it's not going
+00:05:18.800 --> 00:05:26.200
+got to keep track of the item that
+is the largest item less and the
 
-00:10:43.920 --> 00:10:48.000
- to be right is not going to stay h equals 42 because we're going to compare a and d
+00:05:26.200 --> 00:05:29.520
+smallest item greater, and that's
 
-00:10:48.880 --> 00:10:54.240
- and then we're going to go left again and now right is going to follow us and then we're going
+00:05:29.520 --> 00:05:33.750
+what I call the gap. So this left
+and this right are to, as we're
 
-00:10:54.240 --> 00:10:59.840
- to compare a and b and we're going to go left again and right is going to follow us now the
+00:05:33.750 --> 00:05:35.440
+walking down the list, we're
 
-00:10:59.840 --> 00:11:06.640
- interesting thing is left is now null we have found the place we're going to insert to the left of b
+00:05:35.440 --> 00:05:41.010
+going to keep track of the greatest,
+the smallest greater item and the
 
-00:11:06.640 --> 00:11:13.840
- but we're also going to insert through the head because we know that left is null which
+00:05:41.010 --> 00:05:42.880
+the largest less item, okay?
 
-00:11:13.840 --> 00:11:18.720
- means that we just found the lowest thing in the current something lower than anything in the link
+00:05:42.880 --> 00:05:47.430
+And that's what this left, so we
+got cur, we got left, and we've got
 
-00:11:18.720 --> 00:11:28.400
- list so then we just hook the hook a in before b right after head and then we hook it in to the
+00:05:47.430 --> 00:05:49.520
+right. And you can think of
 
-00:11:28.400 --> 00:11:34.800
- the left of the b going with a larger than anything else that's in there we're going to end up with
+00:05:49.520 --> 00:05:55.111
+left and right as like breadcrumbs.
+Like we're going to throw
 
-00:11:34.800 --> 00:11:41.760
- this at the end of the link list we're going to compare x to h and going to go right and remember
+00:05:55.111 --> 00:05:57.040
+breadcrumbs when we turn,
 
-00:11:41.760 --> 00:11:48.800
- left the largest value less than for now we're going to look at k we're going to go left again
+00:05:57.040 --> 00:06:00.250
+we're going to turn to the left,
+we're going to remember the right.
 
-00:11:48.800 --> 00:11:52.800
- and left is going to be updated to be k the largest value less than then we're going to compare
+00:06:00.250 --> 00:06:00.960
+When we turn to the right,
 
-00:11:52.800 --> 00:12:00.160
- x to m and x is still greater than m so we're going to go right again and left is going to be
+00:06:00.960 --> 00:06:04.240
+we're going to remember the left
+and you'll see it in action. So here
 
-00:12:00.160 --> 00:12:07.120
- m equals 67 and you'll note that the thing we detect here is right equals zero which means
+00:06:04.240 --> 00:06:06.320
+we go. Here we go.
 
-00:12:08.320 --> 00:12:17.200
- we have no value greater than x in this list so we just say x next the x current the current
+00:06:06.960 --> 00:06:12.530
+So we got this tree, g equals 29.
+We're going to insert it. So then
 
-00:12:17.200 --> 00:12:24.560
- thing and next is null and the curr next is you know points to the x entry and then we
+00:06:12.530 --> 00:06:14.560
+what we do is we compare it to
 
-00:12:24.560 --> 00:12:31.200
- hook it in on the right side of the m equals 67 and then we are done so if we're going to do
+00:06:14.560 --> 00:06:21.380
+h equals 42. And then we say, oh,
+that's a turn to the left. So now we
 
-00:12:31.200 --> 00:12:37.360
- a replacement remember i told you this was the easy one so and again in my mind when i was writing
+00:06:21.380 --> 00:06:24.000
+know, at least at this point,
 
-00:12:37.360 --> 00:12:43.920
- this code i'm like but what if it's already there calm down that's the easy one okay so we're
+00:06:24.000 --> 00:06:29.570
+the greatest value, the smallest
+greatest value is h. And so we point
 
-00:12:43.920 --> 00:12:49.600
- comparing f to h well it's to the left we're going to keep track of right but we're not going to use
+00:06:29.570 --> 00:06:30.960
+right at h as we are moving
 
-00:12:49.600 --> 00:12:54.080
- them because we're going to find it and then we have a match and then we just see it you go like
+00:06:30.960 --> 00:06:35.490
+down the tree. And you see that,
+you do the strcmp, you see what it
 
-00:12:54.080 --> 00:13:00.800
- oh fine f is 16 we're done life is simple if they're equal we found it you know we don't have to keep
+00:06:35.490 --> 00:06:37.120
+says, if comp is less than
 
-00:13:00.800 --> 00:13:07.280
- looking we found it we just change it and again think of how fast now how fast this works when it's
+00:06:37.120 --> 00:06:40.220
+zero, we're going to turn left and
+then right is going to point at cur
 
-00:13:07.280 --> 00:13:12.960
- the keys already there it's like nothing to allocate no links to make you just change the value
+00:06:40.220 --> 00:06:44.080
+where we were. And now the
 
-00:13:12.960 --> 00:13:15.360
- and you're done
+00:06:44.080 --> 00:06:46.510
+next time when we're going to turn
+right, which is what we're going to
 
-00:13:15.360 --> 00:13:25.520
- so it's important to test all of these cases and i just went through every single one of the cases
+00:06:46.510 --> 00:06:47.520
+do next, it's going to
 
-00:13:26.720 --> 00:13:33.600
- and showed you what they're supposed to look like i will tell you that you will make mistakes
+00:06:47.520 --> 00:06:53.580
+remember where left is. So we're now
+comparing g to d and g is greater
 
-00:13:33.600 --> 00:13:39.600
- i will tell you that asking google for help as long as you read what they say will inform you
+00:06:53.580 --> 00:06:55.360
+than d. So now we're going
 
-00:13:39.600 --> 00:13:46.560
- but i doubt that google is going to just give you the whole code of something that is as intricate
+00:06:55.360 --> 00:07:00.080
+to turn right, but now we're going
+to update left. So d at this point
 
-00:13:46.560 --> 00:13:53.360
- as this i would say a simultaneous sorted linked list and a tree at the same time maybe it can do
+00:07:00.080 --> 00:07:03.360
+in our search, d is the largest
 
-00:13:53.360 --> 00:14:00.640
- that because that's what you're really doing so up next we are going to go back to the beginning
+00:07:03.360 --> 00:07:08.050
+number less than or the largest key
+less than g and h is the smallest
 
-00:14:00.640 --> 00:14:04.720
- and go back to python for everybody to wrap things up
+00:07:08.050 --> 00:07:10.640
+key greater than g. So you see
 
+00:07:10.640 --> 00:07:14.930
+how left and right are like breadcrumbs
+as we're sort of kachinko-ing
+
+00:07:14.930 --> 00:07:16.560
+our way down this tree.
+
+00:07:16.560 --> 00:07:22.440
+So then we compare g to f and g is
+greater than f. And so we're going
+
+00:07:22.440 --> 00:07:24.560
+to take a right turn.
+
+00:07:24.560 --> 00:07:29.110
+And whenever we take a right turn,
+we update left. So now we have
+
+00:07:29.110 --> 00:07:30.960
+actually found the place
+
+00:07:30.960 --> 00:07:35.910
+that g belongs. And if you look,
+left and right are perfect for the
+
+00:07:35.910 --> 00:07:38.320
+linked list. Because now we
+
+00:07:38.320 --> 00:07:44.200
+know that left next is going to point
+to g and g next is going to point
+
+00:07:44.200 --> 00:07:48.960
+to h. So left next won't
+
+00:07:48.960 --> 00:07:54.870
+point at h anymore, it's going to
+point at g. And g new next is going
+
+00:07:54.870 --> 00:07:58.000
+to point at h. So when we
+
+00:07:58.000 --> 00:08:01.990
+do this, because we've got left and
+we've got right, we just link them
+
+00:08:01.990 --> 00:08:03.360
+in. And then we insert
+
+00:08:03.360 --> 00:08:08.280
+it into the tree and away we go. And
+so now you look, what we have done
+
+00:08:08.280 --> 00:08:09.120
+is we have now,
+
+00:08:09.120 --> 00:08:12.330
+left and right were just temporary
+variables that we had during this
+
+00:08:12.330 --> 00:08:13.360
+tree map put code.
+
+00:08:16.160 --> 00:08:20.150
+But if you look at this and look
+at carefully, we have a correctly
+
+00:08:20.150 --> 00:08:21.440
+formed linked list that's
+
+00:08:21.440 --> 00:08:25.910
+sorted in order and we have a
+correctly formed tree. And we use the
+
+00:08:25.910 --> 00:08:27.920
+tree to get to f fast,
+
+00:08:27.920 --> 00:08:31.910
+and we use left and right so that
+once we got to the right place, which
+
+00:08:31.910 --> 00:08:33.120
+was to the right of f,
+
+00:08:33.120 --> 00:08:36.640
+we could just hook it into that
+linked list with no additional cost.
+
+00:08:36.640 --> 00:08:41.110
+Okay, see how pretty it is. So now
+let's take a look at some other of
+
+00:08:41.110 --> 00:08:41.840
+these things.
+
+00:08:42.480 --> 00:08:48.640
+So let's take a look at inserting j.
+Well, j is going to go right when
+
+00:08:48.640 --> 00:08:49.760
+it sees h because
+
+00:08:49.760 --> 00:08:52.850
+it's greater than, it's going to
+go left when it sees k because it's
+
+00:08:52.850 --> 00:08:55.040
+less than, I mean i,
+
+00:08:55.040 --> 00:08:59.230
+I'm inserting i not j. It's going
+to go left when it sees k and it's
+
+00:08:59.230 --> 00:09:00.880
+going to go left when it sees
+
+00:09:00.880 --> 00:09:05.160
+j. And when it's done, you've got
+left is h and right, the right value
+
+00:09:05.160 --> 00:09:07.440
+and the, I shouldn't even
+
+00:09:07.440 --> 00:09:13.020
+name these left, I should call
+them the smallest, wait a sec, the
+
+00:09:13.020 --> 00:09:15.200
+largest value less than and the
+
+00:09:15.200 --> 00:09:18.490
+smallest value greater than. That
+would probably be a more mnemonic
+
+00:09:18.490 --> 00:09:20.400
+name is largest value less than
+
+00:09:20.400 --> 00:09:23.870
+and smallest value greater than
+instead of left and right. I'm thinking
+
+00:09:23.870 --> 00:09:24.560
+of it as the thing,
+
+00:09:24.560 --> 00:09:27.550
+it's like a bracket, you got a gap
+and what's your immediate left and
+
+00:09:27.550 --> 00:09:28.880
+what's your immediate right.
+
+00:09:28.880 --> 00:09:34.370
+And so now we know exactly where this
+belongs and we know how to update
+
+00:09:34.370 --> 00:09:35.680
+both the linked list
+
+00:09:35.680 --> 00:09:40.150
+and the tree. So, boink, update the
+linked list using left and right
+
+00:09:40.150 --> 00:09:41.200
+and then update the tree
+
+00:09:41.200 --> 00:09:47.360
+using curr, right. And so away we
+go and we've got ourselves in that
+
+00:09:47.360 --> 00:09:49.360
+gap and so we can insert to the
+
+00:09:49.360 --> 00:09:53.350
+left, we can insert to the right.
+Now remember, remember, remember that
+
+00:09:53.350 --> 00:09:55.360
+if we were, if our key
+
+00:09:55.360 --> 00:09:58.820
+was j we'd have found it and then
+all we had done is updated the value.
+
+00:09:58.820 --> 00:10:01.200
+So remember, and my brain
+
+00:10:01.200 --> 00:10:05.190
+does this a lot when I'm looking
+at this code. I'm like, but will I
+
+00:10:05.190 --> 00:10:06.720
+find it and will I find the
+
+00:10:06.720 --> 00:10:10.030
+right one? What if it's already
+there? Well already there's the easy
+
+00:10:10.030 --> 00:10:12.400
+part. Okay, so there we go.
+
+00:10:12.400 --> 00:10:17.090
+So let's take a look at inserting
+a equals 17 and how this works.
+
+00:10:17.090 --> 00:10:18.400
+Remember the use cases,
+
+00:10:18.400 --> 00:10:22.320
+got to do the beginning, the end,
+left gap, right gap, empty list and
+
+00:10:22.320 --> 00:10:23.760
+then pretty much we'll have it.
+
+00:10:23.760 --> 00:10:29.380
+So a equals 17, that's going to
+end up all the way down. So we are
+
+00:10:29.380 --> 00:10:31.360
+going to compare it and we're
+
+00:10:31.360 --> 00:10:35.260
+going to, we're going to turn left,
+to the left, to the left. I think
+
+00:10:35.260 --> 00:10:36.160
+there's a song and a dance
+
+00:10:36.160 --> 00:10:41.740
+about that. And so we remain,
+remember right which is the smallest
+
+00:10:41.740 --> 00:10:43.760
+number greater than and it's not
+
+00:10:43.760 --> 00:10:46.510
+going to be right, it's not going
+to stay h equals 42 because we're
+
+00:10:46.510 --> 00:10:49.280
+going to compare a and d and then
+
+00:10:49.280 --> 00:10:53.270
+we're going to go left again and
+now right is going to follow us and
+
+00:10:53.270 --> 00:10:55.280
+then we're going to compare a and
+
+00:10:55.280 --> 00:10:59.270
+b and we're going to go left again
+and right is going to follow us. Now
+
+00:10:59.270 --> 00:11:00.880
+the interesting thing is
+
+00:11:00.880 --> 00:11:06.360
+left is now null. We have found the
+place. We're going to insert to the
+
+00:11:06.360 --> 00:11:08.640
+left of b but we're also
+
+00:11:08.640 --> 00:11:13.110
+going to insert through the head
+because we know that left is null
+
+00:11:13.110 --> 00:11:15.200
+which means that we just found
+
+00:11:15.200 --> 00:11:18.410
+the lowest thing in the current,
+something lower than anything in the
+
+00:11:18.410 --> 00:11:21.040
+linked list. So then we just
+
+00:11:21.040 --> 00:11:29.190
+hook a in before b right after head
+and then we hook it in to the left
+
+00:11:29.190 --> 00:11:32.560
+of the b going with a larger
+
+00:11:32.560 --> 00:11:35.310
+than anything else that's in there.
+We're going to end up with this at
+
+00:11:35.310 --> 00:11:36.320
+the end of the linked list.
+
+00:11:37.520 --> 00:11:43.100
+We're going to compare x to h and
+going to go right and remember left
+
+00:11:43.100 --> 00:11:45.680
+the largest value less than
+
+00:11:45.680 --> 00:11:48.970
+for now. We're going to look at k
+we're going to go left again and left
+
+00:11:48.970 --> 00:11:50.080
+is going to be updated
+
+00:11:50.080 --> 00:11:54.070
+to be k the largest value less than
+then we're going to compare x to m
+
+00:11:54.070 --> 00:11:55.280
+and x is still greater
+
+00:11:55.280 --> 00:11:59.770
+than m so we're going to go right
+again and left is going to be m
+
+00:11:59.770 --> 00:12:02.720
+equals 67 and you'll note that
+
+00:12:02.720 --> 00:12:09.060
+the thing we detect here is right
+equals zero which means we have no
+
+00:12:09.060 --> 00:12:11.680
+value greater than x
+
+00:12:11.680 --> 00:12:17.260
+in this list so we just say x next
+the x current the current thing and
+
+00:12:17.260 --> 00:12:18.320
+next is null
+
+00:12:18.320 --> 00:12:24.880
+and the cur next is you know points
+to the x entry and then we hook it
+
+00:12:24.880 --> 00:12:26.560
+in on the right side
+
+00:12:26.560 --> 00:12:31.060
+of the m equals 67 and then we are
+done. So if we're going to do a
+
+00:12:31.060 --> 00:12:32.960
+replacement remember I told
+
+00:12:32.960 --> 00:12:36.950
+you this was the easy one so and
+again in my mind when I was writing
+
+00:12:36.950 --> 00:12:38.080
+this code I'm like
+
+00:12:38.080 --> 00:12:43.277
+but what if it's already there calm
+down that's the easy one okay so
+
+00:12:43.277 --> 00:12:45.120
+we're comparing f to h
+
+00:12:45.120 --> 00:12:49.110
+well it's to the left we're going
+to keep track of right but we're not
+
+00:12:49.110 --> 00:12:49.920
+going to use them because
+
+00:12:49.920 --> 00:12:53.590
+we're going to find it and then we
+have a match and then we just see it
+
+00:12:53.590 --> 00:12:54.800
+you go like oh fine
+
+00:12:55.520 --> 00:13:00.160
+f is 16 we're done life is simple if
+they're equal we found it you know
+
+00:13:00.160 --> 00:13:00.560
+we don't have to
+
+00:13:00.560 --> 00:13:05.250
+keep looking we found it we just
+change it and again think of how fast
+
+00:13:05.250 --> 00:13:06.880
+now how fast this works
+
+00:13:06.880 --> 00:13:10.870
+when it's the key's already there
+it's like nothing to allocate no
+
+00:13:10.870 --> 00:13:12.000
+links to make you just
+
+00:13:12.000 --> 00:13:21.650
+change the value and you're done.
+So it's important to test all of
+
+00:13:21.650 --> 00:13:24.080
+these cases and I just went through
+
+00:13:24.080 --> 00:13:29.740
+every single one of the cases and
+showed you what they're supposed to
+
+00:13:29.740 --> 00:13:32.480
+look like I will tell you that
+
+00:13:32.480 --> 00:13:36.950
+you will make mistakes I will tell
+you that asking Google for help as
+
+00:13:36.950 --> 00:13:38.800
+long as you read what they say
+
+00:13:38.800 --> 00:13:43.230
+will inform you but I doubt that
+Google's going to just give you the
+
+00:13:43.230 --> 00:13:45.360
+whole code of something that is
+
+00:13:45.360 --> 00:13:50.930
+as intricate as this I would say a
+simultaneous sorted linked list and
+
+00:13:50.930 --> 00:13:52.560
+a tree at the same time
+
+00:13:52.560 --> 00:13:56.730
+maybe it can do that because that's
+what you're really doing. So up
+
+00:13:56.730 --> 00:13:59.520
+next we are going to go back
+
+00:13:59.520 --> 00:14:08.960
+to the beginning and go back to Python
+for everybody to wrap things up.

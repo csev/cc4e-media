@@ -1,269 +1,628 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.400
- So it's time to stop deep diving into Object Tornado Theory and get to writing some code.
+00:00:00.000 --> 00:00:03.360
+So it's time to stop deep diving into
+Object Oriented Theory and get to
 
-00:00:04.400 --> 00:00:08.240
- So we're going to start with something simple. We're going to do encapsulation. The second
+00:00:03.360 --> 00:00:04.400
+writing some code.
 
-00:00:08.240 --> 00:00:11.280
- thing we're going to do is iteration, but for now we're just going to do encapsulation
+00:00:04.400 --> 00:00:07.222
+So we're going to start with
+something simple. We're going to do
 
-00:00:11.280 --> 00:00:17.280
- and then in the next section we'll do iteration. And really, most of this code you've already done,
+00:00:07.222 --> 00:00:08.240
+encapsulation. The second
 
-00:00:17.280 --> 00:00:21.920
- we're just kind of refactoring it and moving things around and taking these, you know,
+00:00:08.240 --> 00:00:10.560
+thing we're going to do is iteration,
+but for now we're just going to
 
-00:00:21.920 --> 00:00:29.920
- functions that we named by convention and we allowed the calling code to use and moving them
+00:00:10.560 --> 00:00:11.280
+do encapsulation
 
-00:00:29.920 --> 00:00:38.880
- into the class using some pointers. So a real accomplishment here is the map arrow put,
+00:00:11.280 --> 00:00:15.810
+and then in the next section we'll
+do iteration. And really, most of
 
-00:00:38.880 --> 00:00:45.680
- the map arrow get, and the map arrow del. These things are now named and accessed in such a way
+00:00:15.810 --> 00:00:17.280
+this code you've already done,
 
-00:00:45.680 --> 00:00:52.080
- that they are attributes. The functions we're calling are attributes in the class itself.
+00:00:17.280 --> 00:00:21.030
+we're just kind of refactoring it
+and moving things around and taking
 
-00:00:52.080 --> 00:00:57.040
- And so other than that, it's not that different. And so it's not that big of a deal. The other
+00:00:21.030 --> 00:00:21.920
+these, you know,
 
-00:00:57.040 --> 00:01:01.440
- thing we're going to do is be a little more explicit about what things in these classes
+00:00:21.920 --> 00:00:27.720
+functions that we named by convention
+and we allowed the calling code
 
-00:01:01.440 --> 00:01:07.200
- are public and what things in this class that we're building are private. So we'll start with a map
+00:00:27.720 --> 00:00:29.920
+to use and moving them
 
-00:01:07.200 --> 00:01:13.440
- entry. This is the structure that makes up the nodes of the linked lists. The key is a character
+00:00:29.920 --> 00:00:36.720
+into the class using some pointers.
+So our real accomplishment here is
 
-00:01:13.440 --> 00:01:19.200
- string and the actual value is an integer that we're just going to make it simple. We've got to
+00:00:36.720 --> 00:00:38.880
+the map_arrow_put,
 
-00:01:19.200 --> 00:01:25.360
- dynamically allocate the key like we've been doing. And then we have a prev and a next. The key there
+00:00:38.880 --> 00:00:43.900
+the map_arrow_get, and the map_arrow_del.
+These things are now named
 
-00:01:25.360 --> 00:01:29.920
- is the prev and the next are double underscore, so that means they're private. But we are going
+00:00:43.900 --> 00:00:45.680
+and accessed in such a way
 
-00:01:29.920 --> 00:01:36.320
- to decide that key and value are public. And we just indicate that, much like Python would do,
+00:00:45.680 --> 00:00:50.850
+that they are attributes. The functions
+we're calling are attributes in
 
-00:01:36.320 --> 00:01:41.360
- by not putting double underscores in front of it and remembering in our mind that they're allowed
+00:00:50.850 --> 00:00:52.080
+the class itself.
 
-00:01:41.360 --> 00:01:48.960
- to be used in calling code. The map structure, most of it looks pretty simple. We have a head,
+00:00:52.080 --> 00:00:56.070
+And so other than that, it's not
+that different. And so it's not that
 
-00:01:48.960 --> 00:01:54.960
- we have a tail, and we have a count. You've been maintaining those for some time now. Those are
+00:00:56.070 --> 00:00:57.040
+big of a deal. The other
 
-00:01:54.960 --> 00:01:59.040
- private attributes, so we've renamed them in such a way that they have double underscores in front
+00:00:57.040 --> 00:01:00.390
+thing we're going to do is be a
+little more explicit about what things
 
-00:01:59.040 --> 00:02:05.600
- of them. And then we have a series of public methods. We have five of them. The key thing is
+00:01:00.390 --> 00:01:01.440
+in these classes
 
-00:02:05.600 --> 00:02:12.880
- these are pointers to functions. And that's what void star put, that's parentheses star put. That
+00:01:01.440 --> 00:01:04.760
+are public and what things in
+this class that we're building are
 
-00:02:12.880 --> 00:02:20.400
- means that we're allocating a variable in the structure named put, and it is a function pointer
+00:01:04.760 --> 00:01:05.440
+private.
 
-00:02:20.400 --> 00:02:26.240
- that will return a void. It's a pointer to a function that returns a void. So not only are we
+00:01:05.440 --> 00:01:10.130
+So we'll start with a map entry.
+This is the structure that makes up
 
-00:02:26.240 --> 00:02:31.520
- defining the attribute that we're going to use to access the function, we're also defining the
+00:01:10.130 --> 00:01:11.040
+the nodes of the link
 
-00:02:31.520 --> 00:02:37.680
- calling sequence. It returns a void, and it takes three parameters, a struct map pointer itself,
+00:01:11.040 --> 00:01:15.690
+lists. The key is a character string
+and the actual value is an integer
 
-00:02:37.680 --> 00:02:44.160
- char star key, and int value. So when it's all said and done, this is not putting the code in here,
+00:01:15.690 --> 00:01:16.960
+that we're just going
 
-00:02:44.160 --> 00:02:50.880
- as it might say in JavaScript, for example. What it is is a single 64-bit number, which is a pointer
+00:01:16.960 --> 00:01:20.890
+to make it simple. We've got to
+dynamically allocate the key like we've
 
-00:02:50.880 --> 00:02:57.920
- to the beginning of a function. Now the function method signature has to match. So we're defining
+00:01:20.890 --> 00:01:21.520
+been doing.
 
-00:02:57.920 --> 00:03:04.400
- the method signature, but in terms of allocating, we're really allocating one pointer for put,
+00:01:22.400 --> 00:01:26.090
+And then we have a prev and a next.
+The key there is the prev and the
 
-00:03:04.400 --> 00:03:08.880
- one pointer for get, one pointer for size, one pointer for dump, and one pointer for del.
+00:01:26.090 --> 00:01:27.840
+next are double underscore,
 
-00:03:09.520 --> 00:03:16.000
- And again, you look at get. Well, get takes as its first parameter a pointer to the map,
+00:01:27.840 --> 00:01:31.750
+so that means they're private. But
+we are going to decide that key and
 
-00:03:16.000 --> 00:03:21.120
- which is self, a key that we're going to use to do the lookup, and then a default value to return.
+00:01:31.750 --> 00:01:33.440
+value are public. And we
 
-00:03:21.120 --> 00:03:26.560
- And then get returns an int. And so that's pretty straightforward. It took me a little while to get
+00:01:33.440 --> 00:01:37.310
+just indicate that much like Python
+would do by not putting double
 
-00:03:26.560 --> 00:03:32.080
- the pattern right about, because the parentheses here are really, really important, because we're
+00:01:37.310 --> 00:01:38.960
+underscores in front of it and
 
-00:03:32.080 --> 00:03:40.000
- both defining the attribute name, and the rules of its use, and the method signature of the function
+00:01:38.960 --> 00:01:43.120
+remembering in our mind that they're
+allowed to be used in calling code.
 
-00:03:40.000 --> 00:03:46.160
- that we're eventually going to point to. Okay? But that's pretty much it, right? We're just going to
+00:01:43.120 --> 00:01:45.440
+The map structure,
 
-00:03:46.160 --> 00:03:51.680
- put these things in. And so the constructor is pretty straightforward. It's not that different
+00:01:45.440 --> 00:01:50.200
+most of it looks pretty simple. We
+have a head, we have a tail, and we
 
-00:03:51.680 --> 00:03:57.920
- than the constructor that you did. We got to build these functions, double_map_put, double_map_get,
+00:01:50.200 --> 00:01:51.360
+have a count. You've been
 
-00:03:57.920 --> 00:04:02.960
- map_size. They're outside of this. They're above us in the source code somewhere. And we're just
+00:01:51.360 --> 00:01:55.840
+maintaining those for some time now.
+Those are private attributes, so
 
-00:04:02.960 --> 00:04:10.720
- saying p arrow put, which is an attribute put, public attribute put, is equal to ampersand the
+00:01:55.840 --> 00:01:57.280
+we've renamed them in such
 
-00:04:10.720 --> 00:04:19.120
- address of the double_map_put function. Super simple. Ampersand is address of. Address of that
+00:01:57.280 --> 00:02:00.440
+a way that they have double underscores
+in front of them. And then we
 
-00:04:19.120 --> 00:04:24.560
- function. Get is address of that function. Size is address of that function. Dump is address of the
+00:02:00.440 --> 00:02:02.800
+have a series of public methods.
 
-00:04:24.560 --> 00:04:31.600
- function. And we're done. And this is kind of showing you that this is, let's see, head is a
+00:02:02.800 --> 00:02:08.090
+We have five of them. The key thing
+is these are pointers to functions.
 
-00:04:31.600 --> 00:04:39.280
- 64-bit pointer, tail is a 64-bit pointer, count is probably a 64-bit integer or a 32-bit integer,
+00:02:08.090 --> 00:02:09.120
+And that's what
 
-00:04:39.280 --> 00:04:45.840
- put, get, size, dump, and del are all 64-bit. So the size of the map itself, the map structure
+00:02:09.120 --> 00:02:14.112
+void star put, that's parentheses
+star put. That means that we're
 
-00:04:46.400 --> 00:04:55.920
- is about 10 words or less. And that, again, has to do with efficiency. But you probably have most of
+00:02:14.112 --> 00:02:15.840
+allocating a variable in the
 
-00:04:55.920 --> 00:05:02.800
- the code you need for map_put, map_get, map_size, map_dump, and map_del. So map_dump is pretty
+00:02:15.840 --> 00:02:21.190
+structure named put, and it is a
+function pointer that will return a
 
-00:05:02.800 --> 00:05:10.560
- simple. If we look at this, the self is the pointer to the map. So it has a head and a next.
+00:02:21.190 --> 00:02:23.680
+void. It's a pointer to a
 
-00:05:10.560 --> 00:05:14.000
- And we're going to just go through it until curr is equal to null. We got a MapEntry,
+00:02:23.680 --> 00:02:27.610
+function that returns a void. So not
+only are we defining the attribute
 
-00:05:14.000 --> 00:05:19.040
- which is the type. Now we don't double underscore the curr, because that's really just an automatic
+00:02:27.610 --> 00:02:29.040
+that we're going to use to
 
-00:05:19.040 --> 00:05:23.520
- variable inside this function. That has nothing to do with the outside world. And you'll notice
+00:02:29.040 --> 00:02:33.060
+access the function, we're also
+defining the calling sequence. It
 
-00:05:23.520 --> 00:05:28.560
- that we're just access double underscore head. We're accessing double underscore next, because
+00:02:33.060 --> 00:02:34.320
+returns a void, and it
 
-00:05:28.560 --> 00:05:35.520
- we're in the class. And so those are private, but they're totally legit to access them when we're
+00:02:34.320 --> 00:02:39.310
+takes three parameters, a struct
+map pointer to self, char star key,
 
-00:05:35.520 --> 00:05:42.480
- building a dump tool inside the class. So private things are accessed in the methods in the class.
+00:02:39.310 --> 00:02:41.520
+and int value. So when it's
 
-00:05:42.480 --> 00:05:47.200
- That's normal, right? We don't have to hide those. I'll tell you, when I'm building something like
+00:02:41.520 --> 00:02:44.710
+all said and done, this is not
+putting the code in here, as it might
 
-00:05:47.200 --> 00:05:52.000
- this, the first thing I want to get to work is some kind of a dumper, because how-- I mean,
+00:02:44.710 --> 00:02:46.400
+say in JavaScript, for example.
 
-00:05:52.000 --> 00:05:58.240
- when I write this code before I hand parts of it over to you, I have map_dump, map_dump, map_dump,
+00:02:46.400 --> 00:02:50.580
+What is is is a single 64-bit
+number, which is a pointer to the
 
-00:05:58.240 --> 00:06:01.520
- map_dump. Every line, I put a map dump. And eventually, when stuff starts working,
+00:02:50.580 --> 00:02:52.960
+beginning of a function. Now the
 
-00:06:01.520 --> 00:06:07.520
- I start taking the map dumps out. So just debug, debug, debug, debug, always. So that's why I'm
+00:02:52.960 --> 00:02:57.870
+function method signature has to
+match, so we're defining the method
 
-00:06:07.520 --> 00:06:12.560
- just like, I couldn't write this code if I didn't have a map dump. And so I'm going to make you guys
+00:02:57.870 --> 00:02:59.760
+signature. But in terms of
 
-00:06:12.560 --> 00:06:18.320
- do it as well. So the destructor, like most destructors, the key thing is to draw the picture
+00:02:59.760 --> 00:03:04.850
+allocating, we're really allocating
+one pointer for put, one pointer
 
-00:06:18.320 --> 00:06:24.000
- and figure out what parts were dynamically allocated, and then call free, or which parts
+00:03:04.850 --> 00:03:06.880
+for get, one pointer for size,
 
-00:06:24.000 --> 00:06:28.880
- came from malloc, and then make sure you free them. And so we're just going to loop through.
+00:03:06.880 --> 00:03:11.020
+one pointer for dump, and one pointer
+for del. And again, you look at
 
-00:06:28.880 --> 00:06:34.640
- And again, we're in the class, so we're happily using double underscore attributes. We're going
+00:03:11.020 --> 00:03:12.880
+get. Well, get takes as its
 
-00:06:34.640 --> 00:06:39.520
- to loop through. And the order of this is always important, but by now, it should make sense. We're
+00:03:12.880 --> 00:03:17.430
+first parameter a pointer to the
+map, which is self, a key that we're
 
-00:06:39.520 --> 00:06:44.000
- going to free the key, because remember, that's a string pointer that we malloced. We do not need
+00:03:17.430 --> 00:03:19.120
+going to use to do the lookup,
 
-00:06:44.000 --> 00:06:49.200
- to free the value. That's just actually part of the MapEntry struct. And we're going to get rid
+00:03:19.120 --> 00:03:22.990
+and then a default value to return.
+And then get returns an int. And so
 
-00:06:49.200 --> 00:06:55.040
- of that in a second. We're going to advance to the next one first. And then we're going to free the
+00:03:22.990 --> 00:03:25.200
+that's pretty straightforward.
 
-00:06:55.040 --> 00:06:58.960
- current MapEntry. And then we'll say current next, and we're going to loop up. And so eventually,
+00:03:25.200 --> 00:03:29.180
+It took me a little while to get
+the pattern right about, because the
 
-00:06:58.960 --> 00:07:05.760
- we're just going to go through the linked list and free the key, and then free the entry itself. And
+00:03:29.180 --> 00:03:30.320
+parentheses here are
 
-00:07:05.760 --> 00:07:12.640
- we've given back all of our data. And then we're all done with that. We actually free the 10 words
+00:03:30.320 --> 00:03:35.210
+really, really important, because
+we're both defining the attribute
 
-00:07:12.640 --> 00:07:20.000
- or so that is the map structure. Again, this should start to look familiar to you. So get
+00:03:35.210 --> 00:03:36.880
+name and the rules of its
 
-00:07:20.000 --> 00:07:27.120
- is pretty simple, as long as you have some code that is map find. Map find is going to do all
+00:03:36.880 --> 00:03:40.430
+use and the method signature of
+the function that we're eventually
 
-00:07:27.120 --> 00:07:34.080
- the hard work, but map find can look at underscore head and all that stuff. And next and look at all
+00:03:40.430 --> 00:03:42.560
+going to point to. OK?
 
-00:07:34.080 --> 00:07:40.000
- that, write some for loops. It should be not too hard. And again, underscore, underscore map find
+00:03:42.560 --> 00:03:47.040
+But that's pretty much it, right?
+We're just going to put these things
 
-00:07:40.000 --> 00:07:46.400
- is private, but we're in the class. And so just have fun talking to the private stuff.
+00:03:47.040 --> 00:03:49.120
+in. And so the constructor is
 
-00:07:46.400 --> 00:07:53.040
- Map put is something you're going to have to write. But if you think about it, if you get map find,
+00:03:49.120 --> 00:03:52.300
+pretty straightforward. It's not
+that different than the constructor
 
-00:07:53.040 --> 00:08:00.560
- and it returns you, and you've done this before, you've used a find like method to find the thing
+00:03:52.300 --> 00:03:53.040
+that you did.
 
-00:08:00.560 --> 00:08:06.080
- in the linked list. And you update it. If you found it, it's really simple. You just change the
+00:03:53.040 --> 00:03:58.019
+We got to build these functions,
+double_map_put, double_map_get,
 
-00:08:06.080 --> 00:08:11.120
- value and return. And if not, you add it to the end of the list. You construct a new MapEntry,
+00:03:58.019 --> 00:03:59.680
+map_size. They're outside of this.
 
-00:08:11.120 --> 00:08:16.080
- and you add it to the end of the list. And so again, I just hope by now, you can knock these
+00:03:59.680 --> 00:04:04.210
+They're above us in the source code
+somewhere. And we're just saying p
 
-00:08:16.080 --> 00:08:22.320
- things out. And so that's basically it. I mean, if you really think this was a very simple
+00:04:04.210 --> 00:04:05.520
+arrow put, which is an
 
-00:08:23.200 --> 00:08:29.280
- section where all we're doing is changing from globally named functions, we're enforcing the
+00:04:05.520 --> 00:04:11.150
+attribute put, public attribute put,
+is equal to ampersand the address
 
-00:08:29.280 --> 00:08:35.440
- rules of private, double underscore, and then we're taking those pointers, we've declared pointers
+00:04:11.150 --> 00:04:13.440
+of the double_map_put function.
 
-00:08:35.440 --> 00:08:41.760
- to functions in our map, and then our constructor sets them up. And the rest is really just
+00:04:13.440 --> 00:04:20.320
+Super simple. Ampersand is address
+of, address of that function. Get is
 
-00:08:41.760 --> 00:08:44.560
- refactoring code that you pretty much already have.
+00:04:20.320 --> 00:04:21.760
+address of that function.
 
-00:08:53.040 --> 00:09:06.560
- [MUSIC]
+00:04:21.760 --> 00:04:25.320
+Size is address of that function.
+Dump is address of the function. And
 
+00:04:25.320 --> 00:04:27.600
+we're done. And this is kind
+
+00:04:27.600 --> 00:04:32.940
+of showing you that the, this is,
+let's see, head is a 64-bit pointer,
+
+00:04:32.940 --> 00:04:35.200
+tail is a 64-bit pointer,
+
+00:04:35.200 --> 00:04:40.240
+count is probably a 64-bit integer
+or a 32-bit integer, put, get, size,
+
+00:04:40.240 --> 00:04:41.280
+dump, and del are all
+
+00:04:41.280 --> 00:04:47.350
+64-bit. So the size of the map itself,
+the map structure, is about, you
+
+00:04:47.350 --> 00:04:50.320
+know, 10 words or less.
+
+00:04:50.320 --> 00:04:54.940
+And that, again, has to do with
+efficiency, right? But you probably
+
+00:04:54.940 --> 00:04:56.720
+have most of the code you need
+
+00:04:56.720 --> 00:05:02.220
+for map_put, map_get, map_size,
+map_dump, and map_del. So map_dump is
+
+00:05:02.220 --> 00:05:03.840
+pretty simple. You know,
+
+00:05:03.840 --> 00:05:08.170
+if we look at this, the, you know,
+it's a, the self is the pointer to
+
+00:05:08.170 --> 00:05:09.840
+the map. So it has a head
+
+00:05:09.840 --> 00:05:12.520
+and a next. And we're going to just
+go through it until cur is equal to
+
+00:05:12.520 --> 00:05:14.000
+null. We got a map entry,
+
+00:05:14.000 --> 00:05:17.900
+which is the type. Now we don't
+double_ the cur because that's really
+
+00:05:17.900 --> 00:05:19.040
+just an automatic
+
+00:05:19.040 --> 00:05:21.600
+variable inside this function. That
+has nothing to do with the outside
+
+00:05:21.600 --> 00:05:22.000
+world.
+
+00:05:22.960 --> 00:05:27.200
+And you'll notice that we're just
+access double_head. We're accessing
+
+00:05:27.200 --> 00:05:28.160
+double_next
+
+00:05:28.160 --> 00:05:32.400
+because we're in the class, right?
+And so that, those are private, but
+
+00:05:32.400 --> 00:05:34.160
+they're totally legit to
+
+00:05:34.160 --> 00:05:38.700
+access them when we're building
+a dump tool inside the class. So
+
+00:05:38.700 --> 00:05:40.880
+private things are accessed in the
+
+00:05:40.880 --> 00:05:44.790
+methods in the class. That's normal,
+right? We don't have to hide those.
+
+00:05:44.790 --> 00:05:46.080
+I'll tell you,
+
+00:05:46.080 --> 00:05:48.460
+when I'm building something like this,
+the first thing I want to get to
+
+00:05:48.460 --> 00:05:49.520
+work is some kind of a
+
+00:05:49.520 --> 00:05:54.110
+dumper because how, I mean, when I
+write this code, before I hand parts
+
+00:05:54.110 --> 00:05:55.360
+of it over to you,
+
+00:05:55.360 --> 00:05:59.500
+I have like map dump, map dump, map
+dump, map dump, every line, I put a
+
+00:05:59.500 --> 00:06:00.000
+map dump.
+
+00:06:00.000 --> 00:06:02.990
+And eventually when stuff starts
+working, start taking the map dumps
+
+00:06:02.990 --> 00:06:05.120
+out. So just debug, debug,
+
+00:06:05.120 --> 00:06:08.620
+debug, debug always. So that's,
+that's why I'm just like, I couldn't
+
+00:06:08.620 --> 00:06:10.400
+write this code if I didn't have
+
+00:06:10.400 --> 00:06:14.250
+a map dump. And so I'm going to
+make you guys do it as well. So the
+
+00:06:14.250 --> 00:06:16.240
+destructor, like most destructors,
+
+00:06:16.240 --> 00:06:20.780
+the key thing is to draw the picture
+and figure out what parts were
+
+00:06:20.780 --> 00:06:22.320
+dynamically allocated and
+
+00:06:22.320 --> 00:06:25.820
+then call free or which parts came
+from malloc and then make sure you
+
+00:06:25.820 --> 00:06:27.840
+free them. And so we're
+
+00:06:27.840 --> 00:06:30.940
+just going to loop through. And
+again, we're in the class, so we're
+
+00:06:30.940 --> 00:06:32.800
+happily using double underscore
+
+00:06:32.800 --> 00:06:36.710
+attributes. We're going to loop
+through, we're going to, and the order
+
+00:06:36.710 --> 00:06:38.080
+of this is always important,
+
+00:06:38.080 --> 00:06:40.520
+but by now it should make sense.
+We're going to free the key because
+
+00:06:40.520 --> 00:06:41.680
+remember that's a string
+
+00:06:41.680 --> 00:06:45.550
+pointer that we malloc. We do not
+need to free the value. That's just
+
+00:06:45.550 --> 00:06:47.760
+actually part of the map entry
+
+00:06:47.760 --> 00:06:50.350
+struct. And when we're going to
+get rid of that in a second, we're
+
+00:06:50.350 --> 00:06:51.920
+going to, we're going to advance
+
+00:06:51.920 --> 00:06:55.610
+to the next one first. And then
+we're going to free the current map
+
+00:06:55.610 --> 00:06:57.280
+entry and then we'll say current
+
+00:06:57.280 --> 00:06:59.570
+next. And we're going to loop up.
+And so eventually we're just going to
+
+00:06:59.570 --> 00:07:00.480
+go through the linked list
+
+00:07:00.480 --> 00:07:06.280
+and free the key and then free the
+entry itself. And we've given back
+
+00:07:06.280 --> 00:07:08.080
+all of our data and then we're
+
+00:07:08.080 --> 00:07:14.090
+all done with that. We actually free
+the 10 words or so that is the map
+
+00:07:14.090 --> 00:07:16.240
+structure. Again, this
+
+00:07:16.240 --> 00:07:21.450
+should start to look familiar to
+you. So get is pretty simple as long
+
+00:07:21.450 --> 00:07:22.800
+as you have some code
+
+00:07:22.800 --> 00:07:27.050
+that like is map fine. You know,
+map fine is going to do all the hard
+
+00:07:27.050 --> 00:07:29.040
+work, but it, but map fine can
+
+00:07:29.040 --> 00:07:33.520
+look at underscore head and, and,
+and all that stuff. And next and look
+
+00:07:33.520 --> 00:07:34.560
+at all that, write some
+
+00:07:34.560 --> 00:07:39.390
+for loops. It should be not too hard.
+And again, underscore, underscore
+
+00:07:39.390 --> 00:07:41.840
+map find is private, but
+
+00:07:41.840 --> 00:07:46.380
+we're in the class. And so just have
+fun talking to the private stuff.
+
+00:07:46.380 --> 00:07:49.600
+Map put is something you're
+
+00:07:49.600 --> 00:07:53.100
+going to have to write. But if you
+think about it, if you get map, find,
+
+00:07:53.100 --> 00:07:54.640
+and it returns you that it
+
+00:07:54.640 --> 00:07:59.300
+will root and you've done this before,
+you've used a find like method
+
+00:07:59.300 --> 00:08:01.040
+to find the thing in the link
+
+00:08:01.040 --> 00:08:05.320
+list and you update it. If you found
+it, it's really simple. You just
+
+00:08:05.320 --> 00:08:07.200
+change the value and return.
+
+00:08:07.200 --> 00:08:10.700
+And if not, you add it to the end
+of the list, you construct a new map
+
+00:08:10.700 --> 00:08:11.920
+entry and you add it to the
+
+00:08:11.920 --> 00:08:16.170
+end of the list. And so again, I
+just hope by now you can knock these
+
+00:08:16.170 --> 00:08:18.560
+things out. And so that's
+
+00:08:18.560 --> 00:08:23.090
+basically it. I mean, if you really
+think this is, was a very simple
+
+00:08:23.090 --> 00:08:24.960
+section where all we're doing
+
+00:08:24.960 --> 00:08:30.300
+is changing from globally named
+functions, we're enforcing the rules of
+
+00:08:30.300 --> 00:08:32.560
+private double underscore,
+
+00:08:32.560 --> 00:08:35.860
+and then we're taking those
+pointers. We've declared pointers to
+
+00:08:35.860 --> 00:08:37.280
+functions in our map,
+
+00:08:37.280 --> 00:08:41.718
+and then our constructor sets them
+up and the rest is really just
+
+00:08:41.718 --> 00:08:46.560
+refactoring code that you
+pretty much already have.
+
+00:08:54.960 --> 00:09:06.560
+[MUSIC]

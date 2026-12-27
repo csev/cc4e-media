@@ -17,7 +17,7 @@ entries:
     title: Welcome to C Programming for Everybody
     title_ai: 'CC 01 01 C Programming for Everybody: The Foundation of Modern Computing (2:44)'
     tags: programming, history, Kernighan, Ritchie, classic, Unix, portability, compiler, computer architecture, cc4e, cc4e-lecture
-    tags_ai: C programming, UNIX operating system, Kernighan Ritchie, programming language, software development, computer architecture, programming history, C compiler, networking protocols, web technologies, cc4e, cc4e-lecture
+    tags_ai: C programming, UNIX systems, programming languages, software development, computer history, programming foundation, C language, computing history, software architecture, cc4e, cc4e-lecture
     size: 136421731
     sha256: 7e0761343680521685dfe71b5f0fd8cd185ce04ffa35837dd0059a622f567983
     md5: 283b239b79540382135e264d344c7d69
@@ -25,12 +25,16 @@ entries:
     duration_text: '02:44'
     container_creation: '2024-05-07T13:28:08Z'
     caption_media_size: 136421731
-    caption_at: 2026-12-19
-    caption_by: whisper
-    ai_caption_sha256: 344f057a74d872a49649b97bd6a8cbc318f5051008a0174b8e8dfc02bee4e637
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 0a3fa59a37328afa2d90958708fc4815ad5477f0d8b08d49b7c64c60f5341c6b
+    whisper_caption_sha256: 23da98907a15f5a82829a06b9d221517c3c446aa9cefba599f66e6c690ec8047
+    ollama_caption_sha256: 0a3fa59a37328afa2d90958708fc4815ad5477f0d8b08d49b7c64c60f5341c6b
+    ollama_whisper_sha256: 23da98907a15f5a82829a06b9d221517c3c446aa9cefba599f66e6c690ec8047
+    ai_caption_sha256: b76587659a10e896fe598f8a13c0f3cb9b0ec50df9caf64580bda08e38b4486c
     kaltura_id: null
     description_ai: |
-      This course explores the origins and significance of the C programming language, tracing its impact on the development of modern software and computing. Drawing from the classic 1978 book by Kernighan and Ritchie, the course highlights how C was instrumental in shaping operating systems, networking protocols, and early web technologies. It emphasizes C as a foundational language that connects past and present programming paradigms.
+      This course explores the history and significance of the C programming language, focusing on its role in shaping modern software and computing. It examines how C was used to develop critical systems like UNIX, the Internet, and early web technologies, while also serving as a foundational language for many modern programming languages.
     description: |
       This course examines the classic C programming language as presented in the 1978 book by Brian W. Kernighan and Dennis M. Ritchie. C was used to develop operating systems such as Unix, Minix, and Linux, and it underpins modern programming languages including Perl, Python, Java, JavaScript, and Ruby. Early internet infrastructure, including TCP/IP networking and the first web browsers and servers, was also implemented in C.
 
@@ -43,7 +47,7 @@ entries:
     title: A History of C, UNIX, and Computation before and after 1978
     title_ai: 'CC 01 02 C Programming for Everybody: A Historical Perspective (32:31)'
     tags: C programming, Unix, C history, C standardization, C89, C90, Rust, cc4e, cc4e-lecture
-    tags_ai: C programming, historical context, Unix, Kernighan, Ritchie, programming language, system programming, software development, programming history, computer science, cc4e, cc4e-lecture
+    tags_ai: C programming, historical context, Unix, Kernighan, Ritchie, programming language evolution, C89, C90, Rust, programming languages, software development, cc4e, cc4e-lecture
     size: 1733762151
     sha256: 9a3988520df6aadde7637efe15a4d6f89ea20c42b9697b383e30e8d9de37296c
     md5: ee6dbacbbcf61f6d2c2f566feb6a10a1
@@ -51,12 +55,17 @@ entries:
     duration_text: '32:31'
     container_creation: '2024-05-07T13:24:26Z'
     caption_media_size: 1733762151
-    caption_at: 2026-12-19
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 38221db788fb8de6d1d5eafc4f09c09ef96a2b1fe1e5238b8f88f1be0a2f5b36
+    caption_source_sha256: 7d55b3d1ef513ab3f37f59e5e3562fac605b5c608925bab516faa12ede921bbe
+    whisper_caption_sha256: 7d55b3d1ef513ab3f37f59e5e3562fac605b5c608925bab516faa12ede921bbe
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 7d55b3d1ef513ab3f37f59e5e3562fac605b5c608925bab516faa12ede921bbe
+    ai_caption_sha256: d07b27e87fcaa3a12553cf635d7a6907638491f495e402f966d72bcc0abf5f92
     kaltura_id: null
     description_ai: |
-      This lecture provides a historical context for the C programming language, exploring its origins, development, and impact on computing history. It discusses the evolution of C alongside Unix, its role in system programming, and its influence on modern programming languages.
+      This video provides a historical overview of the C programming language, its development, and its impact on computing history. It explores the origins of C, its relationship with Unix, and its evolution over time, as well as its role in shaping modern programming languages and systems.
     description: |
       The lecture provides historical context for the C programming language, tracing its origins to the early 1970s. The pivotal 1978 publication of "The C Programming Language" by Kernighan and Ritchie summarized over a decade of research into creating portable programming languages and operating systems, with C designed for low-level system programming.
 
@@ -67,9 +76,9 @@ entries:
     logical_key: week01_history_03_2023_04_Kernighan_C
     youtube_id: v8uLDu7LAEc
     title: Brian Kernighan - Building C at Bell Labs
-    title_ai: 'CC 01 03 The Origins of C Programming at Bell Labs (8:29)'
+    title_ai: 'CC 01 03 The Evolution of C Programming at Bell Labs (8:29)'
     tags: Bell Labs, PL1, BCPL, portability, compiler design, cc4e, cc4e-lecture
-    tags_ai: Bell Labs, C programming, programming languages, UNIX, Kernighan, Ritchie, BCPL, B language, portability, compiler development, cc4e, cc4e-lecture
+    tags_ai: Bell Labs, C programming, programming languages, UNIX, AT&T, BCPL, PL/I, compiler development, software engineering, programming environment, language design, cc4e, cc4e-lecture
     size: 451028549
     sha256: 47f3889194a7fd30de717e75f18aa0c98452f59d6d346da8b045024eb29b4c28
     md5: c4c79495cc5f9afad8cdc1d54d7ab70e
@@ -77,12 +86,16 @@ entries:
     duration_text: '08:29'
     container_creation: '2024-05-07T13:28:41Z'
     caption_media_size: 451028549
-    caption_at: 2026-12-19
-    caption_by: whisper
-    ai_caption_sha256: e1b31d843f03920c52e58326c647ec234f9a9d03fa2206dc61ce10e9e9a401ed
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 466a782b591d2bad73fb74eeadd3e98f8ecadafdb105e45ea92b18b5ad1b5944
+    whisper_caption_sha256: 466a782b591d2bad73fb74eeadd3e98f8ecadafdb105e45ea92b18b5ad1b5944
+    ollama_caption_sha256: 466a782b591d2bad73fb74eeadd3e98f8ecadafdb105e45ea92b18b5ad1b5944
+    ollama_whisper_sha256: 466a782b591d2bad73fb74eeadd3e98f8ecadafdb105e45ea92b18b5ad1b5944
+    ai_caption_sha256: cdc22559ba813d5f90b76bd0f91a560e145b9c485e64bd6e3da50bbbd941e6b3
     kaltura_id: null
     description_ai: |
-      This video explores the historical context and development of the C programming language at Bell Labs, focusing on the environment, key figures, and the evolution of programming languages leading to the creation of C.
+      This video explores the historical context and development of the C programming language at Bell Labs, focusing on the environment, motivations, and key milestones that led to the creation and standardization of C. It highlights the collaborative culture, technical challenges, and innovations that shaped modern programming practices.
     description: |
       Bell Labs, a research institution with approximately 1200 PhD-level researchers in Murray Hill, New Jersey, fostered a problem-rich environment where stable funding came from AT&T's long-distance telephone service. The development of programming languages at Bell Labs began with PL1, a high-level language that proved inadequate, leading to the adoption of BCPL by Martin Richards from Cambridge University. BCPL was then simplified into the B language, which was interpreted and typeless but more expressive than PL1.
 
@@ -93,9 +106,9 @@ entries:
     logical_key: week01_history_04_Chapter_00
     youtube_id: XSEGkAOxKZ4
     title: Chapter 0 - Introduction (Video)
-    title_ai: 'CC 01 04 C Programming Language Fundamentals (18:03)'
+    title_ai: 'CC 01 04 C Programming for Everybody: Chapter 0 Introduction (18:03)'
     tags: low-level language, dynamic memory allocation, heap, memory fragmentation, portability, pointers, call by reference, Lint, Unix, cc4e, cc4e-lecture
-    tags_ai: C programming, UNIX system, memory allocation, data types, control structures, BCPL, B language, dynamic memory, garbage collection, portability, compilers, runtime libraries, cc4e, cc4e-lecture
+    tags_ai: C programming, UNIX, memory allocation, dynamic memory, garbage collection, language design, system programming, Kernighan, Ritchie, programming language, compiler, portability, cc4e, cc4e-lecture
     size: 1100840832
     sha256: 9df2f95c1935976e93ed8b63ec45f22c81c4e186f898dead4c3e364b897a6915
     md5: 87f0d205b4eb671729ab0f7ba7acc653
@@ -103,12 +116,16 @@ entries:
     duration_text: '18:03'
     container_creation: '2024-05-07T13:29:47Z'
     caption_media_size: 1100840832
-    caption_at: 2026-12-19
-    caption_by: whisper
-    ai_caption_sha256: 7a31b6249c5929d81033edc90bee4ddcbcc1b9d8feb9e791cb51885ede5bc5c7
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 3dbd17a53b6740171ca3442f0d82a63e1ec1d36e467b9f366246ecf1e92c5755
+    whisper_caption_sha256: 9c3909db9c4ee202f82f1a3619c4dcd89bb8171c3e87c6622c99f8fd058e7127
+    ollama_caption_sha256: 3dbd17a53b6740171ca3442f0d82a63e1ec1d36e467b9f366246ecf1e92c5755
+    ollama_whisper_sha256: 9c3909db9c4ee202f82f1a3619c4dcd89bb8171c3e87c6622c99f8fd058e7127
+    ai_caption_sha256: d321210c264ddc6846a99ed51f310a6c8acb630f0436de6b5805d36e7fe1bfe8
     kaltura_id: null
     description_ai: |
-      This video explores the origins and core concepts of the C programming language, focusing on its design principles, historical context, and its role in system programming and UNIX. The content covers memory management, data types, control structures, and the influence of earlier languages like BCPL and B on the development of C.
+      This video introduces the C programming language, its history, and its role in system programming and UNIX. It explains C's low-level nature, memory management, and how it has influenced modern programming practices.
     description: |
       The lecture covers Chapter 0 of the 1978 C Programming book by Kernighan and Ritchie. It explains that C is a low-level language dealing with fundamental computer objects such as characters, integers, and addresses. The language provides no built-in heap or garbage collection, requiring manual memory management via malloc and free functions. This design choice, while a strength, can lead to memory leaks and fragmentation if the programmer forgets to free allocated memory.
 
@@ -129,8 +146,13 @@ entries:
     duration_text: '41:21'
     container_creation: '2024-06-06T12:51:38Z'
     caption_media_size: 1491517404
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
+    caption_source_sha256: 785c6ad1dbe9ac59b74a0e465215786b5a0b360b3aae44ace2a76e8ac6da10c9
+    whisper_caption_sha256: 785c6ad1dbe9ac59b74a0e465215786b5a0b360b3aae44ace2a76e8ac6da10c9
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 785c6ad1dbe9ac59b74a0e465215786b5a0b360b3aae44ace2a76e8ac6da10c9
     ai_caption_sha256: e1275865ca52e7fef6fc13f6805cfaa11c6e8e994bf2a38c31774a7312bd7368
     kaltura_id: null
     description_ai: |
@@ -145,9 +167,9 @@ entries:
     logical_key: week03_kr_01_intro_01_Chapter_01
     youtube_id: rPwBgsSnxCw
     title: 'A Reading of Chapter 1: A Tutorial Introduction'
-    title_ai: 'CC 03 01 C Programming for Everybody: Core Concepts and Syntax (1:39:09)'
+    title_ai: 'CC 03 01 C Programming for Everybody: Chapter 1 Overview (1:39:09)'
     tags: programming, 1978, kernighan, ritchie, hello world, variables, arithmetic, control flow, functions, input output, symbolic constants, arrays, strings, cc4e, cc4e-lecture
-    tags_ai: C programming, core concepts, syntax, variables, control flow, printf, data types, historical context, programming language, standard library, C fundamentals, cc4e, cc4e-lecture
+    tags_ai: C programming, printf, variables, control flow, syntax, compilation, printf function, variable declaration, basic programming concepts, C language fundamentals, cc4e, cc4e-lecture
     size: 1096848633
     sha256: 168ea50d4df68a8b5df7f8953741bded14123230d930c753722512f2c7172bd6
     md5: 0de81977364ff9caa760c53cb4deed9f
@@ -155,12 +177,17 @@ entries:
     duration_text: '01:39:09'
     container_creation: '2024-05-07T14:12:28Z'
     caption_media_size: 1096848633
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 616cd14e5ebdfda56ea60228519118fd3b176e195a308c1d0da2760e2d68abb6
+    caption_source_sha256: b70efc1f71cc137eab9315226db5e3c4d690107bc276dc9891a35150bc0c8502
+    whisper_caption_sha256: b70efc1f71cc137eab9315226db5e3c4d690107bc276dc9891a35150bc0c8502
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: b70efc1f71cc137eab9315226db5e3c4d690107bc276dc9891a35150bc0c8502
+    ai_caption_sha256: 94212b31102da5a66764ad0e08a97e9c8c518d2758d9bac524f6345a74aa10ed
     kaltura_id: null
     description_ai: |
-      This video introduces the fundamentals of C programming, focusing on core syntax, basic data types, control flow, and simple programs. It covers the structure of a C program, variable declaration, arithmetic operations, and the use of standard library functions like printf. The video also discusses the historical context of C programming and its evolution from the 1970s, including its role in system programming and the design philosophy behind its simplicity.
+      This video provides an introduction to the C programming language, focusing on basic syntax, variables, control flow, and fundamental concepts like printf, variables, and simple programs. It covers the structure of C programs, the use of printf for output, and the basics of variable declaration and manipulation.
     description: |
       Charles Severance's lecture provides an overview of Chapter 1 from the 1978 C Programming book by Kernighan and Ritchie. The chapter introduces fundamental C concepts including the hello world program, variable and constant declarations, arithmetic operations, control flow structures (while and for loops), function definitions, input/output using printf and getchar, symbolic constants via #define, and character arrays with null termination.
 
@@ -171,9 +198,9 @@ entries:
     logical_key: week03_kr_01_intro_02_KR_01
     youtube_id: tlroPQSX5Ss
     title: 'Lecture: Historical Context For Chapter 1: A Tutorial Introduction'
-    title_ai: 'CC 03 02 Understanding C Programming Basics and Safety (14:11)'
+    title_ai: 'CC 03 02 C Programming Fundamentals and Safety (14:11)'
     tags: C programming, character arrays, string termination, null terminator, Kernighan and Ritchie, cc4e, cc4e-lecture
-    tags_ai: arrays, character arrays, string handling, memory management, C programming, syntax, data types, pointers, security holes, programming language basics, cc4e, cc4e-lecture
+    tags_ai: arrays, functions, strings, memory management, buffer overflow, character handling, data types, string termination, C programming, syntax, programming language, pointers, security holes, compiler, character arrays, string constants, cc4e, cc4e-lecture
     size: 372384303
     sha256: fde9f5329fedb4cffcac840acb56e62c04fba6434224bdf59e9d07da9ddf70f5
     md5: b08546166799181f77e164920f58f095
@@ -181,12 +208,16 @@ entries:
     duration_text: '14:11'
     container_creation: '2024-05-07T14:10:44Z'
     caption_media_size: 372384303
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: cbf459dd8ad5ed4860faf160d508eb4cb8f7cf223f80c21f5d3c6bdd9901a87f
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 99c9239776e2df48f1dc2aed153e67f6559e6947424d005d6b7d8d908bf02900
+    whisper_caption_sha256: 675e62a029c38792eecadf1ec111e74dd95bff4dae450b6a01012264bdcaf4b4
+    ollama_caption_sha256: 99c9239776e2df48f1dc2aed153e67f6559e6947424d005d6b7d8d908bf02900
+    ollama_whisper_sha256: 675e62a029c38792eecadf1ec111e74dd95bff4dae450b6a01012264bdcaf4b4
+    ai_caption_sha256: f1193a6136ed07958511bf9900ff5dbb737591c8ed5d25dd1c9900c8b47f24bc
     kaltura_id: null
     description_ai: |
-      This video introduces the fundamentals of C programming, focusing on syntax, data types, and the unique aspects of C compared to other languages. It highlights the importance of array management, string handling, and the differences between C and higher-level languages like Python. The video also emphasizes the dangers of improper memory management in C and encourages careful programming practices.
+      This video introduces the basics of C programming, focusing on core concepts like arrays, functions, and strings. It highlights the differences between C and other programming languages, emphasizing the importance of proper memory management and the dangers of buffer overflows. The discussion also covers character handling, data types, and the unique aspects of C's string manipulation.
     description: |
       This lecture covers the first chapter of Kernighan and Ritchie's C programming textbook, explaining that C uses character arrays (not string objects) for text data. Each string in C requires a null terminator (the character zero) to mark its end, and the chapter introduces static array allocation and call-by-value function parameters.
 
@@ -197,9 +228,9 @@ entries:
     logical_key: week04_kr_02_types_01_Chapter_02
     youtube_id: q0Ql0jhTPDU
     title: 'A Reading of Chapter 2: Types, Operators, and Expressions'
-    title_ai: 'CC 04 01 C Programming for Everybody: Chapter 2 (1:03:26)'
+    title_ai: 'CC 04 01 C Programming for Everybody: Chapter 2 - Types, Operators, and Expressions (1:03:26)'
     tags: variable names, data types, char, int, float, double, operators, expressions, constants, type conversions, bitwise operators, arithmetic operators, relational operators, logical operators, assignment operators, ternary operator, precedence, associativity, cc4e, cc4e-lecture
-    tags_ai: C programming, variables, constants, data types, operators, expressions, type conversions, arithmetic operators, relational operators, logical operators, assignment operators, conditional expressions, cc4e, cc4e-lecture
+    tags_ai: C programming, variables, data types, operators, expressions, constants, programming language, Kernighan, Ritchie, C programming book, programming concepts, variable names, data types in C, programming fundamentals, cc4e, cc4e-lecture
     size: 2096703402
     sha256: f882b216ef953f68829f9898ba1ebe5d8ebd2331fe3e763526f12eb13e01a319
     md5: 374335f784a6c41dd0a553e5f8ef8fb6
@@ -207,12 +238,17 @@ entries:
     duration_text: '01:03:26'
     container_creation: '2024-05-07T14:24:37Z'
     caption_media_size: 2096703402
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: bdbddfc88c7aa0a67821974d842789116cbfada7d8cf6a6ec3bbb213faba6cbf
+    caption_source_sha256: 501875724c37872c7e5c263147c09e0d7331243dc609fe17f3f9f3bfefb7f371
+    whisper_caption_sha256: 501875724c37872c7e5c263147c09e0d7331243dc609fe17f3f9f3bfefb7f371
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 501875724c37872c7e5c263147c09e0d7331243dc609fe17f3f9f3bfefb7f371
+    ai_caption_sha256: 86731d432c37f622e1557cbb8497ba428fd3c2a12328f208b2c494b0247e4b89
     kaltura_id: null
     description_ai: |
-      This video covers the fundamentals of C programming as presented in the 1978 book by Kernighan and Ritchie. It discusses variables, constants, data types, operators, and expressions, including variable naming rules, data type sizes, and type conversions. The video also explores arithmetic, relational, and logical operators, as well as assignment and conditional expressions.
+      This video explores the fundamental concepts of C programming, including variable names, data types, constants, operators, and expressions. It provides an in-depth look at how variables are declared, the different data types available in C, and the various operators used in programming. The discussion also covers the importance of proper variable naming conventions, the differences between various data types, and the role of expressions in manipulating data within a program.
     description: |
       This lecture covers Chapter 2 of the 1978 C Programming book by Kernighan and Ritchie, detailing variable naming rules, data types (char, int, float, double), and their machine-dependent sizes. It explains arithmetic operators, relational and logical operators, type conversions, and the use of constants and string literals.
 
@@ -233,8 +269,12 @@ entries:
     duration_text: '21:08'
     container_creation: '2024-05-07T14:36:49Z'
     caption_media_size: 511752318
-    caption_at: 2026-12-20
-    caption_by: whisper
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: b75b6385cff7ddade38d28ec4740ca2850fa9d2e1e17037547739f4406844839
+    whisper_caption_sha256: b75b6385cff7ddade38d28ec4740ca2850fa9d2e1e17037547739f4406844839
+    ollama_caption_sha256: b75b6385cff7ddade38d28ec4740ca2850fa9d2e1e17037547739f4406844839
+    ollama_whisper_sha256: b75b6385cff7ddade38d28ec4740ca2850fa9d2e1e17037547739f4406844839
     ai_caption_sha256: 626b87315ae70ead244cd0ae768cffbcaf9d10d6969a9b0baef5b6b483214fb1
     kaltura_id: null
     description_ai: |
@@ -259,8 +299,13 @@ entries:
     duration_text: '47:56'
     container_creation: '2024-05-07T14:56:11Z'
     caption_media_size: 1413813730
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
+    caption_source_sha256: 757091f101cd89e6c3d78c9a8c3288037d968bcaa8d06ae2c66ecaf328647644
+    whisper_caption_sha256: 757091f101cd89e6c3d78c9a8c3288037d968bcaa8d06ae2c66ecaf328647644
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 757091f101cd89e6c3d78c9a8c3288037d968bcaa8d06ae2c66ecaf328647644
     ai_caption_sha256: 6017ddd4a7a5f30c4c2a27847bc9fd272a2e23ce2b680cadaaea0d7568a5cc3d
     kaltura_id: null
     description_ai: |
@@ -275,9 +320,9 @@ entries:
     logical_key: week05_kr_03_control_02_KR_03
     youtube_id: -mIMYytS020
     title: 'Lecture: Historical Context For Chapter 3 - Control Flow'
-    title_ai: 'CC 05 02 C Programming: Semicolon, Switch, and Code Brevity (11:56)'
+    title_ai: 'CC 05 02 C Programming Semicolons, Switch Statements, and Else If (11:56)'
     tags: semicolon, else if, switch, comma operator, Python, Java, PHP, shell scripting, cc4e, cc4e-lecture
-    tags_ai: semicolon, switch statement, else if, comma operator, code brevity, C programming, Python differences, historical context, compiler optimization, cc4e, cc4e-lecture
+    tags_ai: semicolon, switch statement, else if, comma operator, C programming, Python, C language, Kernighan, Ritchie, UNIX, cc4e, cc4e-lecture
     size: 308304714
     sha256: 673c7eb9681dd896c423ac4e95f7c9b9cd1b6cca0edab7e3a48af2ed4de5e253
     md5: 72a521e4ca4e67822f89fdb4f2caca77
@@ -285,12 +330,16 @@ entries:
     duration_text: '11:56'
     container_creation: '2024-05-07T14:54:35Z'
     caption_media_size: 308304714
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 86e69d2f1fcb91100c849a4a7225a3b2888380ff9a79bfce11b680467b93328d
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 55611ae628fb5249d8249ba713cc7bda7342fa8038d454b37ac3e82ee4ea7e29
+    whisper_caption_sha256: 9400b7f4161c08ab4eab842dc1c0f57a0a82b99264f5a0e0645186e56da1d5c0
+    ollama_caption_sha256: 55611ae628fb5249d8249ba713cc7bda7342fa8038d454b37ac3e82ee4ea7e29
+    ollama_whisper_sha256: 9400b7f4161c08ab4eab842dc1c0f57a0a82b99264f5a0e0645186e56da1d5c0
+    ai_caption_sha256: efc31404a55c9bd25a3266412489e4da7194e65c981c0ebaa40a8ada9fcb2f4b
     kaltura_id: null
     description_ai: |
-      This video explores key aspects of C programming, including the use of semicolons as statement terminators, the switch statement's historical context, differences between C and Python in handling else if, and the comma operator. It also discusses the importance of code brevity and the evolution of programming practices in C.
+      This video explores key C programming concepts including the use of semicolons as statement terminators, the switch statement in C, and the difference between C's 'else if' and Python's 'elif'. It also discusses the comma operator and the historical context of switch statements in C.
     description: |
       This lecture covers the semicolon's function as a statement terminator in C, its use as a separator in Python and shell scripting, the distinction between C's else if (two keywords) and Python's elif (a single keyword), the historical context for the C switch statement (designed to replace jump tables in assembly), and the comma operator for combining expressions in for loops.
 
@@ -303,7 +352,7 @@ entries:
     title: A Reading of Chapter 4 - Functions and Program Structure
     title_ai: 'CC 06 01 C Programming for Everybody: Functions and Program Structure (1:31:37)'
     tags: functions, scope, variables, external variables, static variables, register variables, recursion, initialization, c preprocessor, cc4e, cc4e-lecture
-    tags_ai: functions, program structure, C programming, function declarations, return values, function parameters, function return types, function arguments, function definitions, function calls, cc4e, cc4e-lecture
+    tags_ai: functions, program structure, C programming, function parameters, return values, external variables, variable arguments, C preprocessor, function definitions, code reuse, cc4e, cc4e-lecture
     size: 2987882031
     sha256: 17c06a85aaa0abcf0cebfe6dda5c9b90a5f54635adbaa0820c6d5cc5bdec0824
     md5: e8fc36bc545f1f01abf613c392b9caa1
@@ -311,12 +360,17 @@ entries:
     duration_text: '01:31:37'
     container_creation: '2024-05-07T15:09:08Z'
     caption_media_size: 2987882031
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: a9947a4c829b56e34b4ec83ef7e73cf72b1b8eefd5842f93f4463a6d3761d0b9
+    caption_source_sha256: f5f7636cebca150e2fa7536c2b59011ac1bb9f817287f8d290f8ac32b91d7ba0
+    whisper_caption_sha256: f5f7636cebca150e2fa7536c2b59011ac1bb9f817287f8d290f8ac32b91d7ba0
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: f5f7636cebca150e2fa7536c2b59011ac1bb9f817287f8d290f8ac32b91d7ba0
+    ai_caption_sha256: b94e87e52d101eb50d52157a52de8df2893337de134ea0f201d2fd468389c62a
     kaltura_id: null
     description_ai: |
-      This video explores the concept of functions in C programming, explaining how they break down complex tasks into smaller, manageable parts. It covers function design, examples like searching for patterns in text, and the role of functions in organizing code. The discussion also includes function declarations, return values, and how functions can be used to communicate between different parts of a program.
+      This video explores the concept of functions in C programming, explaining how they break down tasks into smaller parts and enable code reuse. It covers function definitions, parameters, return values, and how functions interact with each other. The video also discusses variable arguments, external variables, and the role of the C preprocessor in program development.
     description: |
       This lecture covers Chapter 4 of the 1978 C Programming book by Kernighan and Ritchie, detailing the structure of functions, scope rules, and variable storage classes. It explains how functions are defined, the differences between external and automatic variables, static variables, and register variables.
 
@@ -327,9 +381,9 @@ entries:
     logical_key: week06_kr_04_functions_02_KR_04
     youtube_id: r3v5igV_CnU
     title: 'Lecture: Historical Context For Chapter 4 - Functions and Program Structure'
-    title_ai: 'CC 06 02 Understanding Functions and Program Structure in C (30:19)'
+    title_ai: 'CC 06 02 Understanding Functions and Stack in C Programming (30:19)'
     tags: stack frame, call by value, call by reference, recursion, c preprocessor, register variables, stack overflow, cc4e, cc4e-lecture
-    tags_ai: stack, pass-by-value, pass-by-reference, recursion, stack frame, function call, C preprocessor, portability, call stack, recursion example, function implementation, cc4e, cc4e-lecture
+    tags_ai: stack, recursion, function, call stack, pass-by-value, pass-by-reference, preprocessor, portability, C programming, function calls, stack frame, recursion example, call by value, call by reference, cc4e, cc4e-lecture
     size: 908472713
     sha256: 31d98a96cbe4c93996b015c0e8b9ba58ebebc1d9955fc7c97038b013e3fb9ddb
     md5: 75e9371027690be0437d274170d7940d
@@ -337,12 +391,17 @@ entries:
     duration_text: '30:19'
     container_creation: '2024-05-07T15:05:33Z'
     caption_media_size: 908472713
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 98911ce09fa24b2910c5a1386e3b08a3031183ed79410a69cbfd2eb1b044be7a
+    caption_source_sha256: 42c6382f628b216278abd1ccfd220f233b04c4083f4443ab6941671017411246
+    whisper_caption_sha256: 42c6382f628b216278abd1ccfd220f233b04c4083f4443ab6941671017411246
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 42c6382f628b216278abd1ccfd220f233b04c4083f4443ab6941671017411246
+    ai_caption_sha256: 720ab11e42acd58669d36cd3bfb6d0bb217e0b17ce2e3adc90ea80338d62e31c
     kaltura_id: null
     description_ai: |
-      This video explores the concepts of functions, stack, pass-by-value, pass-by-reference, recursion, and the C preprocessor. It explains how functions are implemented, how they affect program structure, and how they interact with the stack. The video also covers the differences between pass-by-value and pass-by-reference, the role of stack frames, and how recursion works with the call stack. Additionally, it discusses the C preprocessor and its role in making C code portable across different operating systems.
+      This video explores the concepts of functions, stack, pass-by-value, pass-by-reference, recursion, and preprocessors in C programming. It explains how functions are implemented using stack frames, how recursion works with call stacks, and how the C preprocessor handles portability across different systems.
     description: |
       This chapter explains the implementation of functions in C, focusing on stack frames and the call stack. It details how stack frames store parameters and automatic variables during function execution and differentiates between call by value and call by reference mechanisms.
 
@@ -353,9 +412,9 @@ entries:
     logical_key: week07_kr_05_pointers_01_KR_05
     youtube_id: 2RKRXVL-oks
     title: 'Lecture: Historical Context For Chapter 5 - Pointers and Arrays'
-    title_ai: 'CC 07 01 Pointers and Buffer Overflow in C Programming (21:34)'
+    title_ai: 'CC 07 01 Pointers and Buffer Overflow in C (21:34)'
     tags: pointers, pointer arithmetic, call by reference, buffer overflow, c programming, kernighan and ritchie, cc4e, cc4e-lecture
-    tags_ai: pointers, pointer arithmetic, call by reference, buffer overflow, C programming, memory addresses, pointer dereference, pointer types, security risks, C language, cc4e, cc4e-lecture
+    tags_ai: pointers, pointer arithmetic, call by reference, buffer overflow, C programming, pointer dereference, address, integer, memory, security, C language, pointer type, memory allocation, cc4e, cc4e-lecture
     size: 722603313
     sha256: cc8f13f29d999191472450cf95fa5d5d500a69cf1590ce609f2839c29baa93d4
     md5: f9c7bad7224ba8c57065f4f212ab35cd
@@ -363,12 +422,17 @@ entries:
     duration_text: '21:34'
     container_creation: '2024-05-07T15:44:21Z'
     caption_media_size: 722603313
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 6c0a334a9e2d6585b57dc9dcb0ed11020e3222530043b64a9b0ed263d3e425e1
+    caption_source_sha256: 5a7b9fa7311961b21c3b35ce37fd262828a3125f47495cb86539ee0b7652aa76
+    whisper_caption_sha256: 5a7b9fa7311961b21c3b35ce37fd262828a3125f47495cb86539ee0b7652aa76
+    ollama_status: failed
+    ollama_failed_reason: Ollama truncated the caption cleanup
+    ollama_failed_whisper_sha256: 5a7b9fa7311961b21c3b35ce37fd262828a3125f47495cb86539ee0b7652aa76
+    ai_caption_sha256: d3a50d823a691ae49b9fca43067dd2bfb1e263bf5d53ec4d46c65eade8943e04
     kaltura_id: null
     description_ai: |
-      This video explores the fundamentals of pointers in C, including pointer arithmetic, call by reference, and the concept of buffer overflow. It discusses how pointers enable low-level operations in C, and highlights the security risks associated with buffer overflow. The lecture also covers the historical context of pointers and their importance in C programming.
+      This lecture explores the fundamentals of pointers in C, including pointer arithmetic, call by reference, and the concept of buffer overflow. It also covers the historical context of pointers, their role in C programming, and the security implications of buffer overflow.
     description: |
       Chapter 5 of Kernighan and Ritchie's C programming book focuses on functions and program structure, with a detailed explanation of pointers. The lecture covers pointer arithmetic, dereferencing using the * operator, and addressing using the & operator. It also examines the historical evolution of pointers, including the introduction of the void pointer in modern C.
 
@@ -381,7 +445,7 @@ entries:
     title: A Reading of Chapter 5 - Pointers and Arrays
     title_ai: 'CC 07 02 C Programming for Everybody: Pointers and Arrays (1:30:34)'
     tags: pointers, arrays, pointer arithmetic, function pointers, multidimensional arrays, command line arguments, arrays of pointers, cc4e, cc4e-lecture
-    tags_ai: pointers, arrays, memory manipulation, pointer arithmetic, array indexing, C programming, pointer declarations, pointer operations, array pointers, pointer arithmetic examples, cc4e, cc4e-lecture
+    tags_ai: pointers arrays C programming Kernighan Ritchie C Programming for Everybody C language pointers arrays functions arrays pointers arrays pointers and arrays, cc4e, cc4e-lecture
     size: 2304339754
     sha256: 791816e9089c64f3c86f1af97c6fbd9c7a7eb95300cec98c6a5a94ac4219d97f
     md5: dbb72d3b6dad5bbf697cad3e1d1981e5
@@ -389,12 +453,17 @@ entries:
     duration_text: '01:30:34'
     container_creation: '2024-05-07T15:26:45Z'
     caption_media_size: 2304339754
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 62e42ab57c8f0045739e8353d354d53b491a0ba772ba1aa274f5717c9243e665
+    caption_source_sha256: 437b90fe00d783353cb6b3d7b2cc2f6b5e2c7e11cd0a822328c5962c1f1b854f
+    whisper_caption_sha256: 437b90fe00d783353cb6b3d7b2cc2f6b5e2c7e11cd0a822328c5962c1f1b854f
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 437b90fe00d783353cb6b3d7b2cc2f6b5e2c7e11cd0a822328c5962c1f1b854f
+    ai_caption_sha256: 0ea40b13f1b46b92080dd5753102ee82ff6f938759c5f2a3e56b0e2161a828b0
     kaltura_id: null
     description_ai: |
-      This video explores the fundamental concepts of pointers and arrays in C programming, focusing on their roles in memory manipulation and efficient data handling. The lesson covers pointer arithmetic, array indexing, and their relationship, emphasizing the importance of disciplined use to avoid errors and achieve clarity in code.
+      This video covers the fundamentals of pointers and arrays in C programming, including how pointers work, their relationship with arrays, and their use in functions and data structures. The content is based on the 1978 C Programming book by Brian Kernighan and Dennis Ritchie, with additional commentary from Dr. Chuck Severance.
     description: |
       This lecture covers Chapter 5 of the 1978 C Programming book by Kernighan and Ritchie. It explains the concepts of pointers, including their definition as variables storing addresses, pointer arithmetic, and the relationship between pointers and arrays. The chapter also covers the use of pointers in function arguments, multidimensional arrays, and command line arguments.
 
@@ -405,9 +474,9 @@ entries:
     logical_key: week08_kr_06_structures_01_KR_06_Frost
     youtube_id: dSgt1uEqe9s
     title: 'Lecture: Looking at Chapter 6 of K&R C Using a Poem'
-    title_ai: 'CC 08 01 Understanding Structures in C Programming (5:23)'
+    title_ai: 'CC 08 01 Understanding C Structures and Data Structures (5:23)'
     tags: structures, data structures, computer science, cc4e, cc4e-lecture
-    tags_ai: structures, c programming, data types, new type, core c language, data structures, computer science, programming concepts, language features, complex concepts, cc4e, cc4e-lecture
+    tags_ai: structures, c programming, data structures, core c language, computer science concepts, cc4e, cc4e-lecture
     size: 282883436
     sha256: 097c654140f7d7e6c55d987abe9310ece65cd1714065943a66f5d1d36931b468
     md5: a568d560fe21e2493e04b7d89f43ee61
@@ -415,12 +484,16 @@ entries:
     duration_text: '05:23'
     container_creation: '2024-05-07T15:47:01Z'
     caption_media_size: 282883436
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 28e0f7b8417b2d05817a0fbdca7952935834c17cefbae959476d81cdb230704b
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 55225f347afac93f9ba82d52a4cc60ea077ef08834ff09d6ebe01021e02b8fae
+    whisper_caption_sha256: 55225f347afac93f9ba82d52a4cc60ea077ef08834ff09d6ebe01021e02b8fae
+    ollama_caption_sha256: 55225f347afac93f9ba82d52a4cc60ea077ef08834ff09d6ebe01021e02b8fae
+    ollama_whisper_sha256: 55225f347afac93f9ba82d52a4cc60ea077ef08834ff09d6ebe01021e02b8fae
+    ai_caption_sha256: 4f216bb069c7b7896586e2bf49ea6a1b474a4a351635f2ab82236aca3bdb2bd5
     kaltura_id: null
     description_ai: |
-      This video introduces the concept of structures in C programming, explaining how they group related data types into a new type. It highlights the transition from basic language features to more complex data structures, emphasizing the importance of mastering these concepts for deeper computer science understanding.
+      This chapter explores the concept of structures in C, introducing them as a way to group different data types into a single entity. It also sets the stage for more advanced topics, including data structures, which are fundamental in computer science. The chapter emphasizes the importance of mastering these concepts to progress in the field.
     description: |
       This lecture covers Chapter 6 of a computer science course, which introduces C structures as a mechanism for grouping multiple data types into a single new type. Sections 6.1 through 6.4 focus on the core C language, while section 6.5 transitions to data structures—the practical applications of structures in computer science.
 
@@ -431,9 +504,9 @@ entries:
     logical_key: week08_kr_06_structures_02_KR_06_Structures
     youtube_id: 1MtzsZmcVFE
     title: 'Lecture: Chapter 6 of K&R C  - Structures (1978 Edition)'
-    title_ai: 'CC 08 02 C Programming Structures and Pointers (26:17)'
+    title_ai: 'CC 08 02 C Structures and Pointers (26:17)'
     tags: structures, pointers, linked lists, dynamic memory, malloc, sizeof, unions, cc4e, cc4e-lecture
-    tags_ai: structures, pointers, malloc, linked lists, unions, dynamic memory, data manipulation, memory allocation, C programming, structures and pointers, cc4e, cc4e-lecture
+    tags_ai: structures, pointers, dynamic memory, linked lists, malloc, size of, struct, union, memory allocation, pointers to structures, reference passing, cc4e, cc4e-lecture
     size: 627568197
     sha256: 6fb784d595018e4448fd8a989c6ac172373121e207635cbfd8e88f300828c601
     md5: 34505bf25de65a1c69a28bf759bc2af8
@@ -441,12 +514,17 @@ entries:
     duration_text: '26:17'
     container_creation: '2024-05-07T15:47:52Z'
     caption_media_size: 627568197
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 2fd24046921b3112713045549fda1280b0e7a31a972ac9e7e09d1e0ec12d19ff
+    caption_source_sha256: 9c750b90087c8bbfda74af2d5ccf9fae2e27ae3c985b35bc89b3e22d8ad911c9
+    whisper_caption_sha256: 9c750b90087c8bbfda74af2d5ccf9fae2e27ae3c985b35bc89b3e22d8ad911c9
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 9c750b90087c8bbfda74af2d5ccf9fae2e27ae3c985b35bc89b3e22d8ad911c9
+    ai_caption_sha256: de368bbf5495563c0992fbfa219903f57611b5ce5a36494de2913257e583e021
     kaltura_id: null
     description_ai: |
-      This video covers the concepts of structures and pointers in C programming, including their definitions, usage, and implications for memory allocation and data manipulation. It also explores dynamic memory allocation with malloc, linked lists, and unions.
+      This video covers the fundamentals of C structures, including their definition, usage, and differences between value passing and reference passing. It also explores pointers to structures, dynamic memory allocation, and linked lists, providing a comprehensive overview of these essential C programming concepts.
     description: |
       The lecture covers C structures as user-defined types that group variables of different types. Structures are accessed using the dot operator. Pointers to structures enable the use of the arrow operator (-›) for accessing members. The lecture also explains dynamic memory allocation with malloc and sizeof, and demonstrates the implementation of both singly and doubly linked lists.
 
@@ -459,7 +537,7 @@ entries:
     title: A Reading of Chapter 6 - Structures
     title_ai: 'CC 08 03 C Programming for Everybody: Structures and Data Management (1:26:37)'
     tags: structures, pointers, linked lists, binary trees, hash tables, bit fields, unions, type definitions, cc4e, cc4e-lecture
-    tags_ai: structures, data organization, pointer operations, nested structures, self-referential structures, data layout, C programming, structure members, memory allocation, pointer arithmetic, data types, cc4e, cc4e-lecture
+    tags_ai: structures, data management, pointers, arrays, self-referential, C programming, data organization, binary search, linked lists, hash tables, memory allocation, unions, type definitions, cc4e, cc4e-lecture
     size: 2454234157
     sha256: 0904b77f73260bdd734fb83d6427af9c7043f426d8ef9143b2e16e0b03034685
     md5: cbd5feaa51ae445040920a7702d483c3
@@ -467,12 +545,17 @@ entries:
     duration_text: '01:26:37'
     container_creation: '2024-05-07T15:50:50Z'
     caption_media_size: 2454234157
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 1575fadfa879cb6971eb58b3b174952721fac1fc3a61b38edf4548a92e0d0505
+    caption_source_sha256: aa0c0debd68147985629883b0042612ce70ea02bd4dc0625f38eab452a063239
+    whisper_caption_sha256: aa0c0debd68147985629883b0042612ce70ea02bd4dc0625f38eab452a063239
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: aa0c0debd68147985629883b0042612ce70ea02bd4dc0625f38eab452a063239
+    ai_caption_sha256: 62ba3ea0a48dc77ba1331e2eeceb0b1ea03be40a9ca4875388ad5c6c9e9ddcfa
     kaltura_id: null
     description_ai: |
-      This video explores the concept of structures in C programming, focusing on how they organize data for efficient manipulation. It covers structure declarations, member access, nested structures, and their use in programs like keyword counting. The lesson also discusses pointers to structures, self-referential structures, and how C handles data layout at a low level.
+      This video explores the concept of structures in C programming, focusing on how they are used to organize complex data. It explains the differences between C structures and higher-level data structures in languages like Python and JavaScript. The video also covers structures in the context of data management, including arrays of structures, pointers to structures, and self-referential structures. It provides examples of how structures are used in real-world applications such as payroll records and keyword counting programs.
     description: |
       This lecture covers Chapter 6 of the 1978 C Programming book by Kernighan and Ritchie. The chapter introduces C structures as collections of variables grouped under a single name, detailing their declaration, initialization, and member access using the dot operator. It also explains nested structures, arrays of structures, and self-referential structures for linked lists.
 
@@ -483,9 +566,9 @@ entries:
     logical_key: week09_oo_01_CC_03_01_Objects
     youtube_id: GXkwKNEiYEI
     title: Object Oriented Programming - A Historical Perspective
-    title_ai: 'CC 09 01 Object Orientation in Programming Languages (11:11)'
+    title_ai: 'CC 09 01 Object-Oriented Patterns: A Historical Perspective (11:11)'
     tags: object oriented patterns, historical perspective, c implementation, python, c++, java, javascript, php, scheme, lisp, simula 67, algol 60, fortran, cc4e, cc4e-lecture
-    tags_ai: object orientation, programming languages, historical context, C programming, Python, JavaScript, Java, Simula, Lisp, object oriented concepts, cc4e, cc4e-lecture
+    tags_ai: object orientation, programming languages, Python, C++, Java, JavaScript, classes, methods, attributes, historical perspective, programming syntax, cc4e, cc4e-lecture
     size: 370997919
     sha256: 46d390b68397306d954b9b55160c7f8a67637803eb0951a64ceeb8acc46b024a
     md5: a8cfd74ba1ae7cf8c6b6c437ad6c9d82
@@ -493,12 +576,16 @@ entries:
     duration_text: '11:11'
     container_creation: '2024-05-07T16:06:39Z'
     caption_media_size: 370997919
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 1a79236c590acc501090d9c7c477b8336f2e85eb633f39e2e15551171ce83086
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 0e882023171cecea497cf28ae3ecd147ff18187eb7b22e3e96444802fc51be71
+    whisper_caption_sha256: 57455546b07372e91de8ca56ef4143d35d4f3b76c941b0e6644b59f420900ae3
+    ollama_caption_sha256: 0e882023171cecea497cf28ae3ecd147ff18187eb7b22e3e96444802fc51be71
+    ollama_whisper_sha256: 57455546b07372e91de8ca56ef4143d35d4f3b76c941b0e6644b59f420900ae3
+    ai_caption_sha256: cac9e5a1a159950b90c72dcacb7954c766acf750326ff1433aad2c5d4dbf5b85
     kaltura_id: null
     description_ai: |
-      This video explores the historical development of object-oriented programming concepts across various languages, including C, Python, Java, and JavaScript. It discusses the evolution of object-oriented principles, the influence of languages like Lisp and Simula, and how different languages have adopted and adapted object-oriented features over time.
+      This video explores the historical development of object-oriented programming, comparing syntaxes across languages like Python, C++, Java, and JavaScript. It reviews core concepts such as classes, objects, attributes, and methods, and discusses how C influenced modern object-oriented languages.
     description: |
       This lecture reviews fundamental object-oriented programming concepts including classes, instances, attributes, and methods, emphasizing that object orientation is a conceptual model rather than a syntax. It demonstrates how C serves as the foundational language for implementing object-oriented features in modern languages such as Python.
 
@@ -509,9 +596,9 @@ entries:
     logical_key: week09_oo_02_2023_04_Kernighan_Plus
     youtube_id: CtAysS8AlsE
     title: Brian Kernighan - C and C++ at Bell Labs
-    title_ai: 'CC 09 02 C and C++ Evolution: From Simula to Modern Programming (5:59)'
+    title_ai: 'CC 09 02 Dr. Chuck''s C Programming Course (5:59)'
     tags: C++, object-oriented programming, Bell Labs, pragmatic engineering, language compatibility, Simula, cc4e, cc4e-lecture
-    tags_ai: C programming, C++, Simula, object-oriented programming, Bjarne Stroustrup, compiler design, language evolution, programming languages, software engineering, Bell Labs, code compatibility, cc4e, cc4e-lecture
+    tags_ai: C programming, CC4E, Dr. Chuck, Kernighan, Ritchie, UNIX, programming course, C language, course context, programming fundamentals, cc4e-lecture
     size: 317877121
     sha256: ec03c0d046dbbaf7a54f523f634072b1fac8d534685ebe92671501ab2e7b84e2
     md5: 503f0a6b38384ee7661ab45ab843a951
@@ -519,12 +606,17 @@ entries:
     duration_text: '05:59'
     container_creation: '2024-05-07T16:16:32Z'
     caption_media_size: 317877121
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 1dea4db5d2fe650871b7cc482aba303f1781c3e9b91939607977028028fe3b9a
+    caption_source_sha256: b36af55dee078bba5d7541bddc4b792550c27ab6298beec0d6170436afa822db
+    whisper_caption_sha256: b36af55dee078bba5d7541bddc4b792550c27ab6298beec0d6170436afa822db
+    ollama_status: failed
+    ollama_failed_reason: model did not return valid SRT
+    ollama_failed_whisper_sha256: b36af55dee078bba5d7541bddc4b792550c27ab6298beec0d6170436afa822db
+    ai_caption_sha256: 20b74c2a452afdcc471d84b5dda44ecdfde29799c3ecdf0e09c4a3a16e76c05d
     kaltura_id: null
     description_ai: |
-      This video explores the development of C and C++ languages, focusing on how C++ was influenced by Simula and how it built upon C. It discusses the pragmatic decisions made by Bjarne Stroustrup, including the integration of object-oriented features into C, and the compatibility between C and C++ over time. The video also touches on the challenges of translating C++ to C and the impact of these decisions on modern programming practices.
+      This video introduces the C Programming for Everybody course, focusing on the teachings of Dr. Chuck Severance and the CC4E curriculum. It highlights the course's foundation in C programming and its connection to the works of Kernighan and Ritchie.
     description: |
       Bjarne Stroustrup joined Bell Labs in 1979 after completing his PhD at Cambridge. He aimed to develop a simulation language by incorporating object-oriented concepts from Simula, one of the first object-oriented languages, onto the C programming language, which was the standard at Bell Labs.
 
@@ -535,9 +627,9 @@ entries:
     logical_key: week09_oo_03_2011_11_10_Bjarne
     youtube_id: 9fJ5rZhw4Fc
     title: 'C++ Bjarne Stroustrup: Inventing C++'
-    title_ai: 'CC 09 03 C++ for Infrastructure: Safety, Reliability, and Design (15:23)'
+    title_ai: 'CC 09 03 C++ for Infrastructure Software (15:23)'
     tags: critical infrastructure, C++11, constexpr, uniform initialization, embedded systems, high-performance computing, cc4e, cc4e-lecture
-    tags_ai: C++, infrastructure, reliability, type safety, compile-time constants, uniform initialization, systems programming, embedded systems, software safety, code reliability, cc4e, cc4e-lecture
+    tags_ai: C++ infrastructure reliability type safety constexpr uniform initialization, cc4e, cc4e-lecture
     size: 864190979
     sha256: c1961544a38da6898e628c168c34c263b00911ef6677c60cd0b99fa3d293cdea
     md5: 1333bcb91da88122a418392ee1751652
@@ -545,12 +637,16 @@ entries:
     duration_text: '15:23'
     container_creation: '2024-05-07T16:14:36Z'
     caption_media_size: 864190979
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 4357029ce37127a17e49456591bb881e028ceda40dfd8fddbb42d9e9bb230d89
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: c6794bc3647ea17fcdf4b875daacc1a529a773ffc8a43ce84254ccb115a5e836
+    whisper_caption_sha256: c6794bc3647ea17fcdf4b875daacc1a529a773ffc8a43ce84254ccb115a5e836
+    ollama_caption_sha256: c6794bc3647ea17fcdf4b875daacc1a529a773ffc8a43ce84254ccb115a5e836
+    ollama_whisper_sha256: c6794bc3647ea17fcdf4b875daacc1a529a773ffc8a43ce84254ccb115a5e836
+    ai_caption_sha256: 4a98a6bdabd76b305fc8b5dfe22bdb55db99630511cea62b14890999f8c217b8
     kaltura_id: null
     description_ai: |
-      This video explores the core use cases of C++ in building reliable infrastructure software, focusing on safety-critical systems like operating systems, embedded systems, and space probes. It discusses the importance of strong typing, compile-time constants, and uniform initialization in ensuring correctness and maintainability in critical applications.
+      This video explores the role of C++ in infrastructure software, focusing on reliability, type safety, and the need for specialized programming practices. It discusses the importance of dependable systems in critical applications and how C++ features like constexpr and uniform initialization support this. The transcript also covers the evolution of C++ and its relevance in modern systems programming.
     description: |
       The lecture identifies C++ as particularly useful for critical infrastructure systems where failure can cause significant harm to individuals or society. The speaker emphasizes the need for reliable software through strongly typed interfaces, compact data structures, and algorithmic correctness to prevent catastrophic outcomes. Examples include space missions and telecommunications systems, where a single error such as unit mismatch in a Mars probe can lead to massive financial and operational damage.
 
@@ -561,9 +657,9 @@ entries:
     logical_key: week09_oo_04_CC_03_02_Variants
     youtube_id: 4_gXh8ezVYA
     title: Comparing Object Oriented Programming Approaches Across Languages
-    title_ai: 'CC 09 04 Object Oriented Language Evolution in C Programming (12:39)'
+    title_ai: 'CC 09 04 Evolution of Object-Oriented Programming Languages (12:39)'
     tags: object oriented programming, language evolution, c++, java, javascript, php, csharp, constructor, instance variables, this, self, new operator, cc4e, cc4e-lecture
-    tags_ai: object orientation, constructor, instance variables, method syntax, programming languages, C++, Java, JavaScript, PHP, cc4e, cc4e-lecture
+    tags_ai: object_orientation, programming_languages, c_language, cplusplus, java, javascript, php, csharp, syntax_conventions, programming_history, cc4e, cc4e-lecture
     size: 268632563
     sha256: 3b1a26f1b70d50e23142d7b4e60ff767ea112c356d7a24558fec6316c4386bb3
     md5: ef4521fe21811b37d7d065c3f0adbeec
@@ -571,12 +667,16 @@ entries:
     duration_text: '12:39'
     container_creation: '2024-05-07T16:07:55Z'
     caption_media_size: 268632563
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: c1968be50fabd5bf1a64491a38b0ae73a2e4f9d0057e3238130194aa5a7d0f70
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 38564b68a65a5f11138063f5ddcaec668125b9255dc9ade8a1cad71a1bb5bb60
+    whisper_caption_sha256: 38564b68a65a5f11138063f5ddcaec668125b9255dc9ade8a1cad71a1bb5bb60
+    ollama_caption_sha256: 38564b68a65a5f11138063f5ddcaec668125b9255dc9ade8a1cad71a1bb5bb60
+    ollama_whisper_sha256: 38564b68a65a5f11138063f5ddcaec668125b9255dc9ade8a1cad71a1bb5bb60
+    ai_caption_sha256: f407b69110f54136cac6c193b22ae03bb426c7e5c4650f30a49e858c6aab61bd
     kaltura_id: null
     description_ai: |
-      This video explores the historical development of object-oriented programming concepts across various languages, starting from early implementations inspired by C and C++. It covers key features like constructors, instance variables, and method syntax in languages such as Python, C++, Java, JavaScript, PHP, and C#, highlighting how they evolved and influenced each other.
+      This video explores the historical development of object-oriented programming concepts across various languages, tracing their inspirations from C, C++, Java, JavaScript, PHP, and C#. It highlights key syntax differences, conventions, and how each language evolved its object-oriented features.
     description: |
       The lecture traces the historical evolution of object-oriented programming syntax across major languages, including C++ (1980), Java (1995), JavaScript (1995), PHP (2000), and C# (2001). C++ implemented OOP via preprocessor transformations with instance variables as global within the class, while Java introduced the this keyword for explicit instance variable access. JavaScript uses first-class functions and anonymous methods without a class keyword, and PHP evolved from a procedural language to OOP with syntax conventions such as $ for variables and the arrow operator.
 
@@ -589,7 +689,7 @@ entries:
     title: Implementing Python-like Object Oriented Patterns in C
     title_ai: 'CC 09 05 Object-Oriented Programming in C (9:03)'
     tags: structures, function pointers, memory allocation, constructor, destructor, object-oriented programming, Python, C++, cc4e, cc4e-lecture
-    tags_ai: structures, pointers, function pointers, object orientation, C programming, Python syntax, struct, method, constructor, destructor, cc4e, cc4e-lecture
+    tags_ai: structures, pointers, function pointers, object orientation, C programming, Python syntax, method calls, memory allocation, structure variables, pointer arithmetic, cc4e, cc4e-lecture
     size: 219648987
     sha256: c1b3b9a125e357c1134f0a0d12202a54bb244d046448fb211f6078038a78a6fc
     md5: 018ac2b4869a33cc743708572a9c70d2
@@ -597,12 +697,16 @@ entries:
     duration_text: '09:03'
     container_creation: '2024-05-07T16:10:57Z'
     caption_media_size: 219648987
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: e441ddccf4f47c942d77129fad6b76050b207cd1d4cd8185b861f8f0aa34b937
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 59505b51a5dc97711c5c2d7df0710a6b279b430d26e53b8ed7e297858bb084a0
+    whisper_caption_sha256: dcf98f586fa3a1504b5b1a75e94c49bfacc831fe1cdb92bcde0e97ef9be567c0
+    ollama_caption_sha256: 59505b51a5dc97711c5c2d7df0710a6b279b430d26e53b8ed7e297858bb084a0
+    ollama_whisper_sha256: dcf98f586fa3a1504b5b1a75e94c49bfacc831fe1cdb92bcde0e97ef9be567c0
+    ai_caption_sha256: b1fd099b25e271dcf1f4c33b3fb5f2dfa1b787b26b6db45e9f64fa2542eebbbf
     kaltura_id: null
     description_ai: |
-      This video explains how to implement object-oriented concepts in C using structures, pointers, and function pointers, drawing parallels to Python's object model and the design decisions behind its syntax.
+      This video explains how to simulate object-oriented programming in C using structures, pointers, and function pointers. It demonstrates how to create a Point object in C, including methods like dump, del, and origin, and how these concepts relate to Python's object-oriented design.
     description: |
       This lecture details building a point object in C without native object-oriented support. It uses a structure with two double values (x and y) and three function pointers for methods (dump, del, origin). The structure is fixed at 40 bytes (8 bytes per double and 8 bytes per function pointer).
 
@@ -613,9 +717,9 @@ entries:
     logical_key: week09_oo_06_CC_03_04_String
     youtube_id: dMfpD94g6Ho
     title: Implementing the Python String (str) Class in C
-    title_ai: 'CC 09 06 C Programming for Everybody: Emulating Python String Class in C (15:48)'
+    title_ai: 'CC 09 06 Creating a String Class in C (15:48)'
     tags: Python string, object-oriented, memory allocation, realloc, encapsulation, string buffer, cc4e, cc4e-lecture
-    tags_ai: memory allocation, dynamic memory, string operations, structure, pointer, C programming, object orientation, data management, string manipulation, memory management, dynamic allocation, cc4e, cc4e-lecture
+    tags_ai: string class, memory management, structure definition, pointer manipulation, dynamic allocation, C programming, Python syntax, encapsulation, data structures, pointer management, cc4e, cc4e-lecture
     size: 517266848
     sha256: a8847dac656a10d35f8e90143710e00c12b6a35e8ef524bf21cdf3d87a092bc5
     md5: 491dda8321deecfc680dcbb9393ebd23
@@ -623,12 +727,16 @@ entries:
     duration_text: '15:48'
     container_creation: '2024-05-07T16:09:08Z'
     caption_media_size: 517266848
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: f3517a02cf3df6d561038fb4b250a060fe74cb9815a3486ec2e3ad9830d33492
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 82419f66196c527eeeb3a7e6fc6c65372810f0487c62200e4de08447357884dc
+    whisper_caption_sha256: 75e95983ce8a7cdb5f7b14a30a47e9e66a479aafb15a931a49d9e71308edd052
+    ollama_caption_sha256: 82419f66196c527eeeb3a7e6fc6c65372810f0487c62200e4de08447357884dc
+    ollama_whisper_sha256: 75e95983ce8a7cdb5f7b14a30a47e9e66a479aafb15a931a49d9e71308edd052
+    ai_caption_sha256: 1472f9fcf06f3958c2cecbed5b5c91dc48a8e80d060a5b785911fb0aa1dda1d1
     kaltura_id: null
     description_ai: |
-      This video explores how to emulate Python's string class in C by creating a PyStr structure that manages dynamic memory allocation and string operations. It covers the creation of a string object, appending characters and strings, and handling memory management through constructors and destructors.
+      This video explains how to create a string class in C, mimicking Python's string functionality. It covers memory management, structure definitions, and methods for appending and assigning strings, highlighting the differences between Python and C in handling dynamic strings.
     description: |
       This lecture explains how to create a C string class that replicates Python's string functionality. The class uses a structure with fields for string length, allocated buffer size, and the character data array. The implementation handles memory allocation and deallocation internally to avoid manual memory management.
 
@@ -639,9 +747,9 @@ entries:
     logical_key: week09_oo_07_CC_03_05_List
     youtube_id: SX6A66WcFbg
     title: Implementing the Python List (list) Class in C
-    title_ai: 'CC 09 07 C Programming: Building a List Class Emulation (9:47)'
+    title_ai: 'CC 09 07 C Programming for Everybody: Building a List in C (9:47)'
     tags: Python, list, linked list, memory management, dynamic allocation, destructor, PyList, node, pointer, printf, cc4e, cc4e-lecture
-    tags_ai: linked list, memory management, object oriented programming, dynamic memory, list structure, python emulation, c programming, linked list node, list operations, string handling, data structures, cc4e, cc4e-lecture
+    tags_ai: C programming, linked list, memory management, object-oriented programming, Python list emulation, PyList_new, PyList_append, PyList_del, dynamic memory, struct PyList, cc4e, cc4e-lecture
     size: 274107881
     sha256: 955f6e6c1db0cdfdd679fed648b74eb68eeda2cf69c496644a7e9e192f6259fa
     md5: d34601c162e3bb5aabaf352b65041083
@@ -649,12 +757,16 @@ entries:
     duration_text: '09:47'
     container_creation: '2024-05-07T16:11:50Z'
     caption_media_size: 274107881
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 128bb799aaf368aa9ce83632d33788afc59df88062c09e6a9ffd6a99839e61ea
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 9d22db9b65dd9e1be0e9186dea78d95dfed5caaac9d84ca20795af32ce77c8b0
+    whisper_caption_sha256: 912f30752df2a7dcdec4d9a6603fd730d669982e7cb4443e7b1aca3e22f6ccaf
+    ollama_caption_sha256: 9d22db9b65dd9e1be0e9186dea78d95dfed5caaac9d84ca20795af32ce77c8b0
+    ollama_whisper_sha256: 912f30752df2a7dcdec4d9a6603fd730d669982e7cb4443e7b1aca3e22f6ccaf
+    ai_caption_sha256: ca24cbc3a259d3bd47cab7fdb05544415a8652c7e7a02aaae819a6a2a1530e99
     kaltura_id: null
     description_ai: |
-      This video demonstrates how to emulate Python's list class in C, covering memory management, linked list implementation, and object-oriented programming concepts. It includes details on creating, manipulating, and destroying a list structure, as well as printing list contents in a Python-like format.
+      This video explores how to emulate Python's list functionality in C, covering list creation, appending elements, indexing, and memory management. It emphasizes object-oriented programming concepts and the importance of proper memory deallocation in C.
     description: |
       This lecture details the implementation of a Python list class in C using a linked list structure. The PyList object contains head and tail pointers and a count field. The implementation appends strings, prints the list, checks the length, and performs index lookups, returning negative one for missing elements.
 
@@ -667,7 +779,7 @@ entries:
     title: Implementing the Python Dictionary (dict) Class in C
     title_ai: 'CC 09 08 C Programming for Dictionary Implementation (10:18)'
     tags: python, dictionary, linked list, key value pair, malloc, free, data structures, cc4e, cc4e-lecture
-    tags_ai: dictionary, key value pair, linked list, memory allocation, dynamic allocation, get method, put method, C programming, dictionary implementation, hash map, data structure, cc4e, cc4e-lecture
+    tags_ai: linked list, memory allocation, key value pair, dynamic memory, dictionary implementation, C programming, pointer, structure, data structure, hash map, object orientation, cc4e, cc4e-lecture
     size: 316413056
     sha256: df8e27357892ae024804eef655e1aac9653f52ea098b31a64fe27dcf289bbd9d
     md5: e2d933a3b09b1187400a886dfa648fdc
@@ -675,12 +787,16 @@ entries:
     duration_text: '10:18'
     container_creation: '2024-05-07T16:12:52Z'
     caption_media_size: 316413056
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 1d4c872ee3a48168048a66ffaf87ced6e38fc86caa0942e161735d687e1156c3
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 7cbfd6c5faf6baca64425e7ce2f9dbc0ffe29a26f4bd95c4188ae1a1574c3070
+    whisper_caption_sha256: 2334f535465e4d078aed3145e9cc4760513992b3c09b8c08325feae1f15cd31a
+    ollama_caption_sha256: 7cbfd6c5faf6baca64425e7ce2f9dbc0ffe29a26f4bd95c4188ae1a1574c3070
+    ollama_whisper_sha256: 2334f535465e4d078aed3145e9cc4760513992b3c09b8c08325feae1f15cd31a
+    ai_caption_sha256: 8b092660f5f4a89f5d50c9e14949938fbc87b325c9f484a5154182c2d7723851
     kaltura_id: null
     description_ai: |
-      This video demonstrates the implementation of a dictionary in C, focusing on creating, modifying, and accessing key-value pairs. It compares C's approach to dictionary operations with Python's, highlighting memory management, linked list structures, and basic dictionary functionalities like get and put.
+      This video explains the process of implementing a dictionary in C, focusing on creating a linked list structure for key-value pairs, memory allocation, and basic operations like insertion, retrieval, and deletion. It draws parallels between Python and C implementations, highlighting the use of dynamic memory and object-oriented concepts.
     description: |
       This lecture details the implementation of a Python dictionary class in C using a linked list structure. The dictionary object includes head and tail pointers and a count field. Keys and values are dynamically allocated character arrays via malloc and then copied into the node.
 
@@ -691,9 +807,9 @@ entries:
     logical_key: week10_abstraction_01_CC_04_01_Boundary
     youtube_id: kMVmO0BpoMw
     title: Implementing Encapsulation and Interfaces in C
-    title_ai: 'CC 10 01 Object-Oriented Principles in C Programming (12:22)'
+    title_ai: 'CC 10 01 Encapsulation and Abstraction in C Programming (12:22)'
     tags: abstraction, encapsulation, leaky abstractions, python, interface, access control, cc4e, cc4e-lecture
-    tags_ai: encapsulation, abstraction, naming conventions, Python, PHP, object-oriented principles, C programming, C++, cc4e, cc4e-lecture
+    tags_ai: encapsulation, abstraction, object-oriented programming, method naming, leaky abstractions, Python, PHP, C programming, cc4e, cc4e-lecture
     size: 376232412
     sha256: ba2f206c61eb9d81f66c117cb0ce24f494bb3241cd6aaed5f488e0970e09761f
     md5: ccc0b90daa0be26b6c6cd1978cf3063a
@@ -701,12 +817,16 @@ entries:
     duration_text: '12:22'
     container_creation: '2024-05-07T16:19:56Z'
     caption_media_size: 376232412
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 710ecf3939082da0670f7391f8793fd38deab8e11798b16c7b7d15fb03232b93
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 385d30a28b6d8f3bb0b675118b847deeff8e81a4ab5a0fe2fb27569454cbd21f
+    whisper_caption_sha256: 385d30a28b6d8f3bb0b675118b847deeff8e81a4ab5a0fe2fb27569454cbd21f
+    ollama_caption_sha256: 385d30a28b6d8f3bb0b675118b847deeff8e81a4ab5a0fe2fb27569454cbd21f
+    ollama_whisper_sha256: 385d30a28b6d8f3bb0b675118b847deeff8e81a4ab5a0fe2fb27569454cbd21f
+    ai_caption_sha256: 6035b5e6a7eb3710c8547fa744de6ace251f8f55094dd52e20477643939a50a1
     kaltura_id: null
     description_ai: |
-      This video explores the principles of object-oriented programming, focusing on encapsulation, abstraction, and the importance of clear naming conventions. It compares Python and PHP examples to illustrate how naming conventions can affect code readability and maintainability, and discusses how to structure code in C to better encapsulate functionality and reduce reliance on internal implementation details.
+      This video explores the principles of encapsulation and abstraction in C programming, focusing on how to hide implementation details and provide a clean interface for object-oriented design. It compares Python and PHP naming conventions to illustrate the importance of consistent method naming and the impact of leaky abstractions.
     description: |
       This lecture focuses on improving Python object implementations by moving methods into the structure to reduce leaks in abstraction. This approach ensures that calling code does not need to inspect internal implementation details, such as the underlying linked list structure.
 
@@ -719,7 +839,7 @@ entries:
     title: Exploring the Map Abstraction across Languages
     title_ai: 'CC 10 02 Abstraction in Different Programming Languages (14:52)'
     tags: 'key-value collections, map, iterator pattern, Python dictionary, PHP arrays, C++ std::map, Java Map interface, abstraction, key-value store, cc4e, cc4e-lecture'
-    tags_ai: abstraction, map, dictionary, iterator, programming languages, key value pair, data structure, c++, python, java, php, iteration, retrieval, data storage, cc4e, cc4e-lecture
+    tags_ai: abstraction, maps, dictionaries, iterator, programming languages, Python, PHP, C++, Java, data structures, key value pairs, abstraction pattern, software development, cc4e, cc4e-lecture
     size: 514666320
     sha256: 0991ef7ed72caea95a2a4a47cedc4bc37fbbc21efd682a7e9b759a0d3537d098
     md5: 9dde916204574863a778c556289dfbff
@@ -727,12 +847,16 @@ entries:
     duration_text: '14:52'
     container_creation: '2024-05-07T16:22:09Z'
     caption_media_size: 514666320
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 94a91cefaaeecac345f4cba513cc45fe050b6b9a190019e7677bb3447b61e72c
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 76faa04a89fea10229bb6136674518e7982e35a3360bc43c48bb506510e61369
+    whisper_caption_sha256: 76faa04a89fea10229bb6136674518e7982e35a3360bc43c48bb506510e61369
+    ollama_caption_sha256: 76faa04a89fea10229bb6136674518e7982e35a3360bc43c48bb506510e61369
+    ollama_whisper_sha256: 76faa04a89fea10229bb6136674518e7982e35a3360bc43c48bb506510e61369
+    ai_caption_sha256: 47f8fe856f179f243c17d6e7add83f3f7c399acc5bd897a4accdfb00f2681939
     kaltura_id: null
     description_ai: |
-      This video explores the concept of abstraction through the lens of data structures like maps/dictionaries across various programming languages including Python, PHP, C++, and Java. It demonstrates how different languages handle key-value pair storage, iteration, and retrieval, highlighting the commonalities and differences in their implementations.
+      This video explores the concept of abstraction through the lens of maps/dictionaries in various programming languages, including Python, PHP, C++, Java, and C. It highlights how different languages implement similar abstractions and the iterator pattern for looping through data structures.
     description: |
       This lecture compares how different programming languages implement key-value collections through the map abstraction. Each language provides a distinct name for this concept: Python uses dictionaries, PHP uses arrays, C++ uses std::map, and Java uses the Map interface. The lecture examines the iterator pattern as a common abstraction for efficiently traversing these collections without creating full memory copies.
 
@@ -745,7 +869,7 @@ entries:
     title: A Quick Look at Unique Aspects of the C++ Object Oriented Pattern
     title_ai: 'CC 10 03 C++ and Its Influence on Modern Programming Languages (21:33)'
     tags: operator overloading, c++, python, java, syntax transformation, references, garbage collection, cc4e, cc4e-lecture
-    tags_ai: operator overloading, reference handling, syntax transformation, object-oriented programming, C++, Python, Java, garbage collection, class design, method calls, language syntax, cc4e, cc4e-lecture
+    tags_ai: operator overloading, reference handling, object-oriented programming, C++, Python, Java, syntax transformation, class design, programming languages, language design, cc4e, cc4e-lecture
     size: 882614639
     sha256: b462f96e332b1a76b63d9b5c42675a6eadc721f121f0b4ce4c14918d182baaf8
     md5: 4e72a080adc040eb4d7d93c1fdbc1d39
@@ -753,12 +877,17 @@ entries:
     duration_text: '21:33'
     container_creation: '2024-05-07T16:24:35Z'
     caption_media_size: 882614639
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: ebfadadda9824a84e11d2c774785fca14e88129b3af9c9e2587a864a9e10a32d
+    caption_source_sha256: 140633d0e4c92138b10df40bcbdb23e63ba12325e2fff07eca78c071ec568e1f
+    whisper_caption_sha256: 140633d0e4c92138b10df40bcbdb23e63ba12325e2fff07eca78c071ec568e1f
+    ollama_status: failed
+    ollama_failed_reason: model returned the wrong number of captions
+    ollama_failed_whisper_sha256: 140633d0e4c92138b10df40bcbdb23e63ba12325e2fff07eca78c071ec568e1f
+    ai_caption_sha256: dcdb6b4d1526d5a8c7e05c91cced8e8aeecf8b2a41d0bfe55a493e41e886102d
     kaltura_id: null
     description_ai: |
-      This video explores how C++ shaped the development of object-oriented programming and influenced languages like Python and Java. It discusses concepts such as operator overloading, reference handling, and syntax transformations that different languages use to achieve similar functionality.
+      This video explores the role of C++ in the evolution of object-oriented programming and its impact on languages like Python, Java, and C#. It discusses concepts such as operator overloading, reference handling, and the design decisions that shaped these languages.
     description: |
       C++ was released in 1980 and became a pivotal language in unifying object-oriented and procedural programming paradigms. The lecture explains how C++'s operator overloading mechanisms, such as the [] operator for maps, influenced the design of later languages including Python and Java.
 
@@ -769,9 +898,9 @@ entries:
     logical_key: week10_abstraction_04_CC_04_04_Encapsulation
     youtube_id: _HfYsyTi-tA
     title: Implementing Encapsulation in C-Based Objects
-    title_ai: 'CC 10 04 C Programming - Encapsulation and Function Pointers (9:07)'
+    title_ai: 'CC 10 04 C Programming for Everybody: Encapsulation and Class Structure (9:07)'
     tags: encapsulation, function_pointers, map, linked_list, memory_management, cc4e, cc4e-lecture
-    tags_ai: encapsulation, function pointers, map structure, private attributes, public attributes, linked list, constructor, destructor, map put, map get, map size, cc4e, cc4e-lecture
+    tags_ai: encapsulation, function pointers, map structure, private attributes, public methods, class structure, memory management, linked lists, dynamic allocation, destructor, C programming, cc4e, cc4e-lecture
     size: 292554768
     sha256: d46bf32980c2f73575ddb1184f95c3cc417fe6bbe6e05b3deafb11af5b30982a
     md5: 4461a9aaa11b2f8832513dadd23b1d42
@@ -779,12 +908,16 @@ entries:
     duration_text: '09:07'
     container_creation: '2024-05-07T16:27:21Z'
     caption_media_size: 292554768
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: fb93907879b89299c3259a53eb5a42e8f3b57195d4bedb01065f1fc568292bb1
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: dce4780db28967a3f7ffae0cd864ad3738b2155fe00ae054040736a7d5b6abde
+    whisper_caption_sha256: a492665ea8b13f1009a1fd6e2fe7ae1f509edb8994ee7ae10d40573ce64cb709
+    ollama_caption_sha256: dce4780db28967a3f7ffae0cd864ad3738b2155fe00ae054040736a7d5b6abde
+    ollama_whisper_sha256: a492665ea8b13f1009a1fd6e2fe7ae1f509edb8994ee7ae10d40573ce64cb709
+    ai_caption_sha256: c9db59dfb4bfabe506c2dc2bba8e0d1e61741878fcbf0f7f862b16298bbcff71
     kaltura_id: null
     description_ai: |
-      This video covers the concepts of encapsulation and function pointers in C programming. It explains how to structure a map with private and public attributes, define function pointers for operations like put, get, and del, and demonstrates the use of these in a class-based structure. The video also includes examples of constructors, destructors, and methods for managing a linked list in a map structure.
+      This video introduces the concept of encapsulation in C programming, focusing on structuring code into classes with public and private attributes. It explains how to define and use function pointers within a map structure, including methods like put, get, size, dump, and del. The video also covers the implementation of a destructor to properly free dynamically allocated memory.
     description: |
       This lecture demonstrates refactoring C code into a class with encapsulation. The map structure uses a linked list of MapEntry nodes, each containing a public key (char*) and value (int). Private members are indicated by double underscores (e.g., __head, __tail).
 
@@ -795,9 +928,9 @@ entries:
     logical_key: week10_abstraction_05_CC_04_05_Iterators
     youtube_id: Wfln7WdYkN4
     title: Building an Iterator Abstraction in C
-    title_ai: 'CC 10 05 Iterators in C for Abstract Data Structures (13:00)'
+    title_ai: 'CC 10 05 Understanding Iterators in C for Map Abstraction (13:00)'
     tags: iterators, abstraction, linked list, hash map, tree map, iterator pattern, next method, encapsulation, cc4e, cc4e-lecture
-    tags_ai: iterator, abstraction, encapsulation, data structure, linked list, hash map, tree map, abstraction boundary, map interface, iteration pattern, cc4e, cc4e-lecture
+    tags_ai: iterator, abstraction, encapsulation, map, linked list, hash map, tree, loop, data structure, C programming, iterator pattern, separation of concerns, cc4e, cc4e-lecture
     size: 528584899
     sha256: 59db18ec6bca1bff2f7c3cfeb009d1e44078c102c00a559d5fbe2582f2905622
     md5: 30b9447b1a0d13c914403a9ad07eddea
@@ -805,12 +938,16 @@ entries:
     duration_text: '13:00'
     container_creation: '2024-05-07T16:28:31Z'
     caption_media_size: 528584899
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: d5b6fdc9c442315593d8c769f4ac0053e59765a7067c87ebab68eb0caea5f634
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 5195c8ee156a11c230b2aead7bccf4d5252ede182f07db3caeb8367c70c7746a
+    whisper_caption_sha256: 5195c8ee156a11c230b2aead7bccf4d5252ede182f07db3caeb8367c70c7746a
+    ollama_caption_sha256: 5195c8ee156a11c230b2aead7bccf4d5252ede182f07db3caeb8367c70c7746a
+    ollama_whisper_sha256: 5195c8ee156a11c230b2aead7bccf4d5252ede182f07db3caeb8367c70c7746a
+    ai_caption_sha256: f45d6b9b7b63aca54a2502a210c9480cf5cc08784e8cecf2531a1fa5bd630fcb
     kaltura_id: null
     description_ai: |
-      This video explains the concept of iterators in C programming, focusing on how they abstract loop operations for different data structures like linked lists, hash maps, and trees. It highlights the importance of encapsulation and abstraction in creating reusable code that works with various underlying implementations.
+      This video explains the concept of iterators in C programming, focusing on how they abstract loop operations for different data structures like linked lists, hash maps, and trees. The discussion emphasizes separation of concerns, encapsulation, and the use of iterators to provide a uniform interface for iterating over map entries.
     description: |
       The lecture explains how iterators provide a consistent interface for iterating over diverse data structures including linked lists, hash maps, and tree maps without requiring changes to iteration code. This abstraction allows the same loop implementation to work across different underlying structures while hiding implementation details like head pointers or internal traversal mechanics.
 
@@ -821,9 +958,9 @@ entries:
     logical_key: week11_maps_01_CC_05_01_Intro
     youtube_id: ZlFzDecW9TM
     title: 'Introduction: Building a HashMap and LinkedTreeMap in C'
-    title_ai: 'CC 11 01 Tree and Hash Maps in C Programming (6:33)'
+    title_ai: 'CC 11 01 Implementing Hash and Tree Maps in C (6:33)'
     tags: HashMap, TreeMap, Data structures, Hash table, cc4e, cc4e-lecture
-    tags_ai: hash map, tree map, data structure, linked list, iterator, programming, C language, hash function, debugging, algorithm, tree structure, cc4e, cc4e-lecture
+    tags_ai: hash map, tree map, data structure, linked list, iterator, C programming, hash function, binary tree, debugging, algorithm, cc4e, cc4e-lecture
     size: 272106857
     sha256: e77b64f6fa59763f8bdceffdce5e97428e1746a5663a83e35e1fcf2852c4e7a4
     md5: 54e77d8de375d36ac1b7a248be33b22f
@@ -831,12 +968,16 @@ entries:
     duration_text: '06:33'
     container_creation: '2024-05-07T16:30:13Z'
     caption_media_size: 272106857
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 28523af7fade43d47585c6af4508239bfeee3c34ca218e4333077f03c57c4628
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 5553eb413c0fe2fac2fbe67162369a570a2e007e9b81dcaa800f5b68ce3770a1
+    whisper_caption_sha256: 5553eb413c0fe2fac2fbe67162369a570a2e007e9b81dcaa800f5b68ce3770a1
+    ollama_caption_sha256: 5553eb413c0fe2fac2fbe67162369a570a2e007e9b81dcaa800f5b68ce3770a1
+    ollama_whisper_sha256: 5553eb413c0fe2fac2fbe67162369a570a2e007e9b81dcaa800f5b68ce3770a1
+    ai_caption_sha256: 837fdd7551906d048664dd9569edb42bb83e1188c654a9e058954fb8591d03b7
     kaltura_id: null
     description_ai: |
-      This lecture covers the implementation of tree maps and hash maps in C, building upon previous concepts like linked lists and iterators. It explores different key-value pair data structures, including a sorted tree map and an unordered hash map, with an emphasis on understanding the underlying code and debugging challenges.
+      This lecture explores the implementation of hash maps and tree maps in C, building upon previous concepts like linked lists and iterators. The course covers the differences between unordered hash maps and sorted tree maps, with a focus on understanding the underlying data structures and the challenges of writing efficient code.
     description: |
       This lecture covers the implementation of two map data structures in C: a hash map and a tree map. The course previously developed an unordered linked list-based hash map abstraction, and now implements a sorted tree map structure.
 
@@ -849,7 +990,7 @@ entries:
     title: Understanding Hash Computations
     title_ai: 'CC 11 02 Hash Map Implementation in C (8:48)'
     tags: hash map, linked list, hash function, bucket, modulo, cc4e, cc4e-lecture
-    tags_ai: hash map, hashing function, linked list, bucket, modulo operation, collision handling, data structure, C programming, hash value, hash bucket, hash calculation, cc4e, cc4e-lecture
+    tags_ai: hash map, hash function, linked list, bucket, modulo, collision, data structure, c programming, hash value, hash bucket, hash computation, cc4e, cc4e-lecture
     size: 278207118
     sha256: ead7e863fccbaf389c84071a5479da4acce249123d172c5713549361457b18f1
     md5: 525caa89fee8a513ec6a96db3cbabc10
@@ -857,12 +998,16 @@ entries:
     duration_text: '08:48'
     container_creation: '2024-05-07T16:32:06Z'
     caption_media_size: 278207118
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 7f2de8ed0ad6c89fd69e78c2967bc135e7e46ecedaf1c7b03b70165cd7aa017f
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: de58bf599186631f3a1f53a0051b81943eeac86f035f4d4e8db415895523f662
+    whisper_caption_sha256: 3bc69158d29fb492ab0fcc3503553c8dd0e1e9b3c248e449c439ce2623e649d2
+    ollama_caption_sha256: de58bf599186631f3a1f53a0051b81943eeac86f035f4d4e8db415895523f662
+    ollama_whisper_sha256: 3bc69158d29fb492ab0fcc3503553c8dd0e1e9b3c248e449c439ce2623e649d2
+    ai_caption_sha256: 4de200102fd770db2acd703662182136d7b3ac8934024638d384a552838886d5
     kaltura_id: null
     description_ai: |
-      This video explains the implementation of a hash map in C, focusing on its structure, hashing functions, and how it relates to linked lists. It discusses the process of mapping keys to buckets, handling collisions, and the simplicity of hash maps compared to tree maps.
+      This video explains the concept and implementation of a hash map in C, focusing on its simplicity and efficiency. It covers hash functions, bucketing, and how hash maps relate to linked lists. The content is part of a course on C programming, emphasizing fundamental data structures and algorithms.
     description: |
       This lecture explains a hash map implementation that uses linked lists for each bucket. The structure distributes key-value pairs across multiple buckets based on a hash function, which is derived from a list map by extending the single linked list to multiple linked lists.
 
@@ -875,7 +1020,7 @@ entries:
     title: Building a HashMap object in C
     title_ai: 'CC 11 03 Building a Hash Map in C (15:55)'
     tags: hash_map, list_map, linked_list, bucket, iterator, hash_function, cc4e, cc4e-lecture
-    tags_ai: hash map, hash function, linked list, bucket, hash map constructor, hash map get, hash map put, iterator, hash map find, hash map dump, cc4e, cc4e-lecture
+    tags_ai: hash map, hash function, linked list, bucket, iterator, hash computation, hash map constructor, hash map get, hash map put, cc4e, cc4e-lecture
     size: 475350491
     sha256: abeddf912b91aa1e359e006f8cacabb3861f55c504623027189d66eb5a3c4c26
     md5: 85ef8b3889ec8efcd91e206150bc2fbb
@@ -883,12 +1028,16 @@ entries:
     duration_text: '15:55'
     container_creation: '2024-05-07T16:34:53Z'
     caption_media_size: 475350491
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 917d5582e682e3da0549beb28d54e8fd7d34c9f0b72a32e04192780e7a63f783
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: c6f18d077fbd91a566277fd46a3051fb8258316d81bf14964e3bed59f1b0381f
+    whisper_caption_sha256: c6f18d077fbd91a566277fd46a3051fb8258316d81bf14964e3bed59f1b0381f
+    ollama_caption_sha256: c6f18d077fbd91a566277fd46a3051fb8258316d81bf14964e3bed59f1b0381f
+    ollama_whisper_sha256: c6f18d077fbd91a566277fd46a3051fb8258316d81bf14964e3bed59f1b0381f
+    ai_caption_sha256: 78d9b3f768107e0c5191a529a49b73180bbccfb09f7da0a4933808f1408d52a6
     kaltura_id: null
     description_ai: |
-      This video explains how to convert a list map implementation into a hash map by modifying the constructor, get, and put methods. It covers the structure of hash maps, bucket initialization, and iterator logic while emphasizing the importance of debugging and understanding hash functions.
+      This video explains how to implement a hash map in C by modifying existing list map code. It covers the construction of the hash map, the find and get operations, and the iterator logic. The focus is on understanding how to transition from a list map to a hash map, including bucket management and hash computation.
     description: |
       This lecture details how to implement a hash map by minimal modifications to a list map. The hash map uses an array of eight buckets, each containing a linked list. The find method now requires a bucket index, and the get and put methods compute the bucket index from the key.
 
@@ -899,9 +1048,9 @@ entries:
     logical_key: week11_maps_04_CC_05_04_Trees
     youtube_id: QWD3c4mZ-tU
     title: Using Binary Trees as Data Structures
-    title_ai: 'CC 11 04 Implementing a Linked Tree Map in C (17:56)'
+    title_ai: 'CC 11 04 Linked Tree Map for Efficient Key-Value Storage (17:56)'
     tags: TreeMap, binary tree, linked list, sorted key-value store, iteration, depth-first search, recursive dump, cc4e, cc4e-lecture
-    tags_ai: binary tree, linked list, tree map, recursion, data structure, sorted list, insertion, lookup, iterator, tree traversal, cc4e, cc4e-lecture
+    tags_ai: binary tree, key value store, recursion, linked list, tree map, sorted list, data structure, tree traversal, debugging, insertion, search, cc4e, cc4e-lecture
     size: 599430452
     sha256: b8cf888bcb3c68c69aa10796a10d8879133f3c330bd148da1e8ebddc893fa65c
     md5: c68876b5525d66e4e681dd9c4b874570
@@ -909,12 +1058,16 @@ entries:
     duration_text: '17:56'
     container_creation: '2024-05-07T16:37:06Z'
     caption_media_size: 599430452
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 255a31d0197b5af50935201143ab7e7e47c7de9e8d247b17bb86eb234aa269cf
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 7bdbe71772f20b2bb0a68cd542b97797fb56368f7ad7de18961b3e35bddb8979
+    whisper_caption_sha256: 7bdbe71772f20b2bb0a68cd542b97797fb56368f7ad7de18961b3e35bddb8979
+    ollama_caption_sha256: 7bdbe71772f20b2bb0a68cd542b97797fb56368f7ad7de18961b3e35bddb8979
+    ollama_whisper_sha256: 7bdbe71772f20b2bb0a68cd542b97797fb56368f7ad7de18961b3e35bddb8979
+    ai_caption_sha256: e37ccc251264de254395ecc939f82a0bf3eb782858f2ee8e56a25070d4dfab61
     kaltura_id: null
     description_ai: |
-      This video explains the implementation of a linked tree map in C, a data structure that combines the efficiency of a binary tree with the ordering of a linked list. The map supports fast lookups and maintains sorted order, allowing for efficient insertion, retrieval, and iteration. The video also covers the use of recursion for tree traversal and the challenges of implementing an iterator for a tree structure.
+      This video explains the concept of a Linked Tree Map, a data structure that combines the efficiency of a binary tree with the ordered nature of a linked list. It covers how keys are inserted, searched, and maintained in sorted order, while also demonstrating the use of recursion and debugging techniques for tree traversal and debugging.
     description: |
       The lecture details the implementation of a sorted linked TreeMap that combines a binary tree for fast key lookups with a linked list to support iteration. This structure maintains keys in sorted order, enabling logarithmic time complexity for key operations while providing ordered traversal. Each TreeMapEntry contains key, value, left, and right pointers to enforce the tree structure.
 
@@ -927,7 +1080,7 @@ entries:
     title: Inserting Data Into a LinkedTreeMap in C
     title_ai: 'CC 11 05 Simultaneous Maintenance of Tree and Linked List in C (14:15)'
     tags: TreeMap, sorted linked list, binary search tree, put method, simultaneous update, gap insertion, cc4e, cc4e-lecture
-    tags_ai: tree map, linked list, put method, binary search, insertion, data structures, algorithm, C programming, tree traversal, linked list insertion, data structure maintenance, cc4e, cc4e-lecture
+    tags_ai: binary tree, linked list, insertion, data structure, tree map, sorted list, algorithm, synchronization, C programming, tree search, linked list maintenance, cc4e, cc4e-lecture
     size: 448355962
     sha256: ac05e27457c3e52f5d1ea644b1e22a970609a091fd32c5d3a40386b11299a8c1
     md5: b8dd812dd6b0a46a790037be22c1fc86
@@ -935,12 +1088,16 @@ entries:
     duration_text: '14:15'
     container_creation: '2024-05-07T16:39:33Z'
     caption_media_size: 448355962
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: df911e5eb17d6e342edd9da5c452ee6f71a4ca537ee8e6d8a61d48422d0e685e
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 7dc10e49485252c2187abf4f1aa5535cdf004a9bfb92175e0e8430dd93d1f499
+    whisper_caption_sha256: 26f624dced3e9e83bb70c8fd84d3b5ded3748f1a3b9ed4c744cea359cb223a37
+    ollama_caption_sha256: 7dc10e49485252c2187abf4f1aa5535cdf004a9bfb92175e0e8430dd93d1f499
+    ollama_whisper_sha256: 26f624dced3e9e83bb70c8fd84d3b5ded3748f1a3b9ed4c744cea359cb223a37
+    ai_caption_sha256: 8426e2c39cc4ef825a8a4aab50a3587e74908f17c6233f7006b7a90774790715
     kaltura_id: null
     description_ai: |
-      This video explores the challenges of maintaining both a binary tree and a sorted linked list in C, focusing on the 'put' method for a tree map. The lecture emphasizes the need for careful implementation, the use of breadcrumbs (left and right pointers) to track gaps for insertion, and the importance of testing all edge cases including empty lists, existing keys, and insertion positions.
+      This video explains the process of maintaining both a binary tree and a sorted linked list in C, focusing on the 'put' method for inserting elements. The discussion covers the challenges of synchronizing both data structures, the importance of tracking gaps for insertion, and the efficiency of tree-based search compared to linear list search. The video also highlights the necessity of careful code implementation and debugging to ensure both structures remain consistent.
     description: |
       This lecture explains the implementation of the TreeMap put method that simultaneously maintains a sorted linked list and a binary search tree. It uses left and right pointers to track the gap (the largest key less than and smallest key greater than the new key) during tree traversal, enabling efficient insertion into the linked list without additional cost.
 
@@ -951,9 +1108,9 @@ entries:
     logical_key: week11_maps_06_CC_05_06_Counting
     youtube_id: g6Ew4vCPuSs
     title: Counting Words in Python and in C using a LinkedHashMap
-    title_ai: 'CC 11 06 Counting Common Words in a File using C (7:11)'
+    title_ai: 'CC 11 06 C Programming for Everybody: Data Structures Recap (7:11)'
     tags: tree map, c programming, file i/o, word count, dictionary, iterator, tolower, cc4e, cc4e-lecture
-    tags_ai: data structures, dictionary, counting words, file input, C programming, tree map, algorithm, programming concepts, Kernighan, Ritchie, C programming language, cc4e, cc4e-lecture
+    tags_ai: tree map, data structures, word count, C programming, algorithm foundation, dictionary implementation, file reading, pointer manipulation, string handling, data structure basics, cc4e, cc4e-lecture
     size: 235987385
     sha256: 4157b4566c52438bc4cc24bbfca2838b18dd1876bd0f8e86571a9c587caa588d
     md5: 99b861254e41368c986f4b81fd07be59
@@ -961,12 +1118,16 @@ entries:
     duration_text: '07:11'
     container_creation: '2024-05-07T16:41:32Z'
     caption_media_size: 235987385
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 3e6fc01f3d35bcd8257a31c046d771d2a3daa0cd403e5487fd01967ee0343579
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 7af8cc14f98cf83978defa5555b8c8a88ab53c1ce85fd7aa6b125842b5ecd4b2
+    whisper_caption_sha256: cf01a13b234e51626338e06edfd97f7eb9fcdfb588ab8253f12100a56a7a891c
+    ollama_caption_sha256: 7af8cc14f98cf83978defa5555b8c8a88ab53c1ce85fd7aa6b125842b5ecd4b2
+    ollama_whisper_sha256: cf01a13b234e51626338e06edfd97f7eb9fcdfb588ab8253f12100a56a7a891c
+    ai_caption_sha256: 6f8457dd0bb6b94afbeb993da89fb83ce00759cc6fe25f529b4338a1f72b7098
     kaltura_id: null
     description_ai: |
-      This video reviews the process of counting the most common word in a file using C, building on previous data structures and concepts learned in the C Programming for Everybody course. It compares Python and C approaches to the same task, highlighting the similarities and differences in implementing data structures like dictionaries in both languages.
+      This video reviews the fundamentals of data structures in C, demonstrating how to implement a word count program using a tree map. It connects C programming concepts to Python, emphasizing the importance of basic data structures in understanding more complex algorithms.
     description: |
       This lecture implements a word count program in C using a tree map data structure. The program reads a file, converts each word to lowercase using `tolower` from `ctype.h`, and maintains counts in a dictionary. It then uses an iterator to find and output the most frequent word.
 
@@ -977,9 +1138,9 @@ entries:
     logical_key: week12_epilogue_01_CC_06_01
     youtube_id: Jdu7vQbyTu4
     title: 'Welcome to the CC4E Epilogue (9:12)'
-    title_ai: 'CC 12 01 Implementing Python Data Structures in C (9:12)'
+    title_ai: 'CC 12 01 C Programming for Everybody: Implementing Python Data Structures (9:12)'
     tags: python, string class, list class, dictionary class, kernighan and ritchie, chapter 6, linked list, hash table, cc4e, cc4e-lecture
-    tags_ai: dynamic_allocation, linked_list, hash_table, memory_management, data_structures, c_programming, kernighan_ritchie, python_influence, struct_definition, string_class, cc4e, cc4e-lecture
+    tags_ai: C programming, data structures, linked lists, hash tables, Python implementation, Kernighan Ritchie, C programming book, string class, list class, dictionary class, cc4e, cc4e-lecture
     size: 347032841
     sha256: 6c0c8cd2a63ac1180182f861c041e0d96941040d63cf9a8c04861ab5157f0bb0
     md5: b9a590dd020a9d1c43736740c3b52e70
@@ -987,12 +1148,16 @@ entries:
     duration_text: '09:12'
     container_creation: '2024-05-07T16:42:43Z'
     caption_media_size: 347032841
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 3f5092c267b43df950bde806e1786e25d48d181abb4916b9ea9056d21237e015
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 89575aa3e31d0def7f4d9cd5e2381850e49fc4c81b93be83230a9821eca61864
+    whisper_caption_sha256: 6bef50cdfc564217c27e072b94b8299d1a18cbd5d6281aff75baf8b15833a610
+    ollama_caption_sha256: 89575aa3e31d0def7f4d9cd5e2381850e49fc4c81b93be83230a9821eca61864
+    ollama_whisper_sha256: 6bef50cdfc564217c27e072b94b8299d1a18cbd5d6281aff75baf8b15833a610
+    ai_caption_sha256: b0cfe73be9d880cd532c5f13b91e99336a74fee9c9f560f1470e4bdc3cb3a4d1
     kaltura_id: null
     description_ai: |
-      This lecture explores the implementation of Python-like data structures such as strings, lists, and dictionaries in C, drawing inspiration from Kernighan and Ritchie's book. The video demonstrates how to create a string class with dynamic memory allocation, a linked list for a list class, and a hash table for a dictionary, all while reflecting on the influence of classic programming concepts on modern language design.
+      This lecture serves as an epilogue to the C Programming for Everybody course, where the instructor explores how concepts from Kernighan and Ritchie's Chapter 6 were used to implement Python-like data structures in C, including string, list, and dictionary classes.
     description: |
       In the epilogue lecture of the C Programming for Everybody course, the instructor implemented Python string, list, and dictionary classes using techniques from Chapter 6 of Kernighan and Ritchie's C Programming book. The string class employs a dynamic array with chunking and realloc for extension, the list class is a linked list with head and tail pointers, and the dictionary class uses a hash table with buckets implemented as linked lists.
 
@@ -1005,7 +1170,7 @@ entries:
     title: 'Guido van Rossum: Inside the Object Implementations in Python (18:31)'
     title_ai: 'CC 12 02 Designing Python''s Data Structures (18:30)'
     tags: python, design, lexer, parser, reference_counting, string, list, dictionary, open_hashing, cc4e, cc4e-lecture
-    tags_ai: string implementation, list reallocation, dictionary ordering, data structure design, C interoperability, Python development, ABC influence, hash tables, memory allocation, linked lists, cache locality, cc4e, cc4e-lecture
+    tags_ai: reference counting, linear buffer, hash table, C interoperability, data structure design, string implementation, list structure, dictionary order, Python 0.01, ABC influence, cc4e, cc4e-lecture
     size: 979848448
     sha256: ac3da07a4a1f4916e404c4f9c3729062c2fce2320e344f3eabfcc96b915b7e86
     md5: 6327296628a515f147c2c710ed038931
@@ -1013,12 +1178,16 @@ entries:
     duration_text: '18:30'
     container_creation: '2024-05-07T16:48:50Z'
     caption_media_size: 979848448
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 85e8c364cd7beef9620bd37bd0166a02a55393deac51368cecec0ee01f5b70d8
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: a63a1c14b284af26fe8e74ebde6d0f44a64dce5427a041f7b96bdb12ddbef33c
+    whisper_caption_sha256: 734013dba3847f357969085443655470f433edb22817973ab7a9378e14435f43
+    ollama_caption_sha256: a63a1c14b284af26fe8e74ebde6d0f44a64dce5427a041f7b96bdb12ddbef33c
+    ollama_whisper_sha256: 734013dba3847f357969085443655470f433edb22817973ab7a9378e14435f43
+    ai_caption_sha256: be12e9c8221585c77edcee73b0e50033b1e15c16fc8b761648ba336d7785437a
     kaltura_id: null
     description_ai: |
-      This video explores the design decisions behind Python's data structures, including strings, lists, and dictionaries. The speaker discusses how they were inspired by ABC language concepts but made significant changes to better suit Python's goals, such as efficiency, extensibility, and interoperability with C. Key topics include string implementation, list reallocation, and dictionary ordering.
+      This video explores the design decisions behind Python's early data structures, including strings, lists, and dictionaries. The speaker discusses their motivations for choosing specific implementations, such as using reference counting for integers, linear buffers for strings, and hash tables for dictionaries. The conversation also touches on how these choices reflect the desire to interoperate with C libraries and optimize for common use cases.
     description: |
       The creator of Python began implementation with a lexer and parser, drawing from experience with the ABC language. He implemented reference counting for memory management and decided all data types should be objects, avoiding ABC's tree-based structures.
 
@@ -1029,9 +1198,9 @@ entries:
     logical_key: week12_epilogue_03_CC_06_02
     youtube_id: R0DInCT6SOQ
     title: 'Looking at Guido''s Implementation of String and List Classes in Python 0.0.9 (12:20)'
-    title_ai: 'CC 12 03 Linked Lists vs Extendable Arrays in Python 1.0 (12:20)'
+    title_ai: 'CC 12 03 C Programming Fundamentals with Kernighan and Ritchie (12:20)'
     tags: python1.0, extendable arrays, linked lists, data structures, cache efficiency, memory allocation, cc4e, cc4e-lecture
-    tags_ai: linked list, extendable array, Python 1.0, data structure, cache efficiency, array implementation, hash map, Kernighan Ritchie, memory management, realloc, computer science, cc4e, cc4e-lecture
+    tags_ai: C Programming, Kernighan, Ritchie, C Language, UNIX, Programming Basics, Course Context, Dr. Chuck Severance, CC4E, Programming Fundamentals, cc4e-lecture
     size: 510279473
     sha256: b91adcdba929b17feace4c03fa4e243e134a5c48eb340c4682f7fc906be01065
     md5: e8ceaddf10314dc65a7edd9d9b111f48
@@ -1039,12 +1208,16 @@ entries:
     duration_text: '12:20'
     container_creation: '2024-05-07T16:44:00Z'
     caption_media_size: 510279473
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: b63d1d8a5a9c7856337291d2ed873f6d8c0a88429e6d769a45539762dc2ab4ac
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 0b255a41a69f110c8621299e353050cf46f90ea8558c50e8771c2df7be4a36b5
+    whisper_caption_sha256: 0b255a41a69f110c8621299e353050cf46f90ea8558c50e8771c2df7be4a36b5
+    ollama_caption_sha256: 0b255a41a69f110c8621299e353050cf46f90ea8558c50e8771c2df7be4a36b5
+    ollama_whisper_sha256: 0b255a41a69f110c8621299e353050cf46f90ea8558c50e8771c2df7be4a36b5
+    ai_caption_sha256: 0f60694cae717f6c842bc6afbcf2536d70c5de86f17d3429a0e6e158a5f9317f
     kaltura_id: null
     description_ai: |
-      This video explores the differences between linked lists and extendable arrays in the implementation of Python 1.0. It discusses how Guido van Rossum chose to use extendable arrays for lists and dictionaries rather than linked lists, based on performance considerations and cache efficiency. The video also highlights the historical context and technical details behind these choices.
+      This video introduces the basics of C programming, focusing on the principles and practices outlined in the classic textbook 'The C Programming Language' by Kernighan and Ritchie. It covers the core concepts of the C language, including syntax, data types, control structures, and basic programming techniques, all within the context of the C Programming for Everybody course.
     description: |
       The speaker corrects the misconception that Guido van Rossum used linked lists in Python 1.0's core data structures. Instead, Python 1.0 list and dictionary objects were implemented as extendable arrays of pointers.
 
@@ -1057,7 +1230,7 @@ entries:
     title: 'Code Walkthrough: Exploring Reference Counting in the Python String Object (9:24)'
     title_ai: 'CC 12 04 Reference Counting in C for String Management (9:23)'
     tags: reference counting, string implementation, Python 1, chunked arrays, cc4e, cc4e-lecture
-    tags_ai: reference counting, string management, memory efficiency, C programming, Python 1.0, P1STR, dynamic allocation, object lifetime, data structures, chunked array, cc4e, cc4e-lecture
+    tags_ai: reference counting, memory management, string manipulation, C programming, data structures, object allocation, Python 1.0, Kernighan Ritchie, dynamic memory, cc4e, cc4e-lecture
     size: 154136984
     sha256: 4d74c11bb4d2863213f69a6e70f716d05eebb87a0f8e859f7c26da3e61d82e1a
     md5: 358ccb245a604adcb4c16f71657bd849
@@ -1065,12 +1238,16 @@ entries:
     duration_text: '09:23'
     container_creation: '2024-05-07T16:58:55Z'
     caption_media_size: 154136984
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: f69bdfa952596cbe50b9ae634e9b60705ade31d3095b1b794994adf5167f73dc
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 6ab0ce524ee8938a5e68f9cb1c2f7220958629b2c9d7f6677d95d4187211f41f
+    whisper_caption_sha256: ec18e76f63eddc11c17decce88863932d42585f6efc71fc767a60afc06ed42d6
+    ollama_caption_sha256: 6ab0ce524ee8938a5e68f9cb1c2f7220958629b2c9d7f6677d95d4187211f41f
+    ollama_whisper_sha256: ec18e76f63eddc11c17decce88863932d42585f6efc71fc767a60afc06ed42d6
+    ai_caption_sha256: 77f62a6fa1b2139aa1f97320a9e1cd07b4f36a59a786886b62409760b83caa57
     kaltura_id: null
     description_ai: |
-      This video explores the implementation of reference counting in C for managing string data, comparing it to Python's approach. It explains how reference counting allows multiple pointers to reference the same data without copying, and how this is crucial for memory efficiency in early Python versions.
+      This video walks through the implementation of string management in C, focusing on reference counting to efficiently manage memory and avoid unnecessary data duplication. The code demonstrates how variables can point to the same string without copying data, using reference counts to track and manage memory allocation and deallocation.
     description: |
       The lecture provides a code walkthrough of a C implementation for strings that uses reference counting, as seen in early Python versions (Python 1). This implementation employs chunked arrays of characters to allocate memory efficiently without copying data.
 
@@ -1081,9 +1258,9 @@ entries:
     logical_key: week12_epilogue_05_CC_06_p1list_demo
     youtube_id: f-AdH22VF34
     title: 'Code Walkthrough: Building the Python 0.0.9 list() Implementation (14:24)'
-    title_ai: 'CC 12 05 Comparing Python List Implementation with C Linked List (14:24)'
+    title_ai: 'CC 12 05 Comparing Python List Implementations in C (14:24)'
     tags: python list, linked list, array of pointers, realloc, dynamic resizing, c programming, carnegie and ritchie, python 0.01, cc4e, cc4e-lecture
-    tags_ai: linked list, array of pointers, realloc, data structure, c programming, python list, kernighan and Ritchie, struct, memory allocation, programming abstraction, cc4e, cc4e-lecture
+    tags_ai: linked list, array, memory allocation, dynamic resizing, C programming, Python list, struct, realloc, Kernighan Ritchie, data structure, cc4e, cc4e-lecture
     size: 215437553
     sha256: 40e5f49b328b6235e3380c20df0c1fe31a5dd08e87a83ebb587b236b2579818f
     md5: 9214eccb1746f65038a5273709182b2d
@@ -1091,12 +1268,17 @@ entries:
     duration_text: '14:24'
     container_creation: '2024-05-07T17:04:55Z'
     caption_media_size: 215437553
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 7698e625d4182fc16d99b1129df5e7f47605fdb9defa79061c987b3aa8c0856e
+    caption_source_sha256: 5bbac58dad60a813a681ccbe44c054f0eae83c20836144419693594f8c653a6e
+    whisper_caption_sha256: 5bbac58dad60a813a681ccbe44c054f0eae83c20836144419693594f8c653a6e
+    ollama_status: failed
+    ollama_failed_reason: model returned the wrong number of captions
+    ollama_failed_whisper_sha256: 5bbac58dad60a813a681ccbe44c054f0eae83c20836144419693594f8c653a6e
+    ai_caption_sha256: dcef395e18c1136a0117770679b542ed3af72b9498f58750e782c7860126db85
     kaltura_id: null
     description_ai: |
-      This video compares the implementation of lists in Python (version 0.01) as an array of pointers with the linked list approach used in Kernighan and Ritchie's chapter 6. It explores the differences in data structure design, the use of Realloc in Python, and the simplicity of array-based vs linked list-based approaches in C.
+      This video compares the implementation of lists in early Python versions with the linked list approach used in Kernighan and Ritchie's C programming textbook. It highlights the differences between Python's array-based list and the linked list structure, discussing memory allocation, dynamic resizing, and the simplicity of each approach.
     description: |
       The lecture compares the list data structure implementation in Python 0.01 with the linked list implementation from the book "Carnegie and Ritchie" Chapter 6. In Python 0.01, lists are implemented as arrays of pointers to characters allocated via malloc with an initial size of two elements. The Carnegie and Ritchie implementation uses a linked list with head and tail pointers, where each node contains a string pointer and a next pointer.
 
@@ -1109,7 +1291,7 @@ entries:
     title: 'Looking at Guido''s Implementation of the Dictionary Class in Python 0.0.9 (13:40)'
     title_ai: 'CC 12 06 Python 1.0 Dictionary Implementation Details (13:39)'
     tags: python1.0, dictionary, openhashing, linearprobing, rehashing, dnode, cc4e, cc4e-lecture
-    tags_ai: hash table, collision resolution, linear probing, rehashing, open hashing, array storage, key value pairs, memory management, dictionary implementation, Python 1.0, cc4e, cc4e-lecture
+    tags_ai: hashing, open_hashing, linear_probing, collision_resolution, rehashing, dictionary_implementation, array_based_hash, key_value_pairs, hash_computation, hash_table, cc4e, cc4e-lecture
     size: 347640914
     sha256: 1a4b201881e2547e8830c551f3b77b66f502ec5807013c35cd79c3a2c326ba42
     md5: 6f39fcbe102d9322f01b82c71e55759c
@@ -1117,12 +1299,16 @@ entries:
     duration_text: '13:39'
     container_creation: '2024-05-07T16:45:35Z'
     caption_media_size: 347640914
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: fa293829d1a7d56e2b3d42d41102a6f4dcd9414a7a872eae9a383b4bb877e704
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 5389abc10977ef19cd2933e2077d65af954eecf1a478ce31e44c71d41510a695
+    whisper_caption_sha256: 5389abc10977ef19cd2933e2077d65af954eecf1a478ce31e44c71d41510a695
+    ollama_caption_sha256: 5389abc10977ef19cd2933e2077d65af954eecf1a478ce31e44c71d41510a695
+    ollama_whisper_sha256: 5389abc10977ef19cd2933e2077d65af954eecf1a478ce31e44c71d41510a695
+    ai_caption_sha256: 7fe90d11934f1d4e7da23a20c5afc1c75eea2b7bebcac7e5d070ff29403390e6
     kaltura_id: null
     description_ai: |
-      This video explores the implementation of the Python 1.0 dictionary, focusing on its hash table structure, collision resolution techniques, and memory management strategies. It details how Guido van Rossum designed the dictionary using open hashing with an array of key-value pairs, linear probing for collision resolution, and rehashing to expand the array when full.
+      This video explores the design and implementation of the Python 1.0 dictionary, focusing on its use of open hashing with an array of linked lists. It discusses the hash computation, collision resolution through linear probing, and the rehashing mechanism to expand the dictionary when full. The code examples demonstrate how keys and values are stored, updated, and managed in the dictionary structure.
     description: |
       The lecture details the Python 1.0 dictionary implementation by Guido van Rossum from 1989-1991, which uses open hashing. This implementation stores key-value pairs in an array without linked lists and resolves collisions using linear probing through circular iteration.
 
@@ -1133,9 +1319,9 @@ entries:
     logical_key: week12_epilogue_07_CC_06_p1dict_demo
     youtube_id: Evau1mKsMvM
     title: 'Code Walkthrough: Building the Python 0.0.9 dict() Implementation (39:27)'
-    title_ai: 'CC 12 07 C Programming for Everybody: Comparing Dictionaries in Python and C (39:28)'
+    title_ai: 'CC 12 07 Comparing Dictionary Implementations in C and Python (39:28)'
     tags: hash tables, open hashing, linear probing, collision resolution, rehashing, Kernighan and Ritchie, Python 1.0, cc4e, cc4e-lecture
-    tags_ai: dictionary, hash, collision resolution, linked list, array, allocation, reallocation, hash function, open hashing, c programming, python dictionary, kernighan, Ritchie, unix, cc4e, cc4e-lecture
+    tags_ai: hash function, collision resolution, dictionary, linked list, array, key value pair, hash table, open hashing, rehashing, memory allocation, data structure, cc4e, cc4e-lecture
     size: 582023136
     sha256: bb28b824d0c365f5161c7eaf0c60c41eccfe66cc20ea525c8803c1d71a32e436
     md5: ee8f8ccff4c82703cc80f4666936cf1c
@@ -1143,12 +1329,17 @@ entries:
     duration_text: '39:28'
     container_creation: '2024-05-07T16:52:11Z'
     caption_media_size: 582023136
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 844aba8dd6c43e0e57e1a4425616c62fbe866bddc4ca29579375444854e60692
+    caption_source_sha256: 484c96df41a7ec014d36b8a32ad926b0b22d2eccfbd706e515097a734ac88b38
+    whisper_caption_sha256: 484c96df41a7ec014d36b8a32ad926b0b22d2eccfbd706e515097a734ac88b38
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 484c96df41a7ec014d36b8a32ad926b0b22d2eccfbd706e515097a734ac88b38
+    ai_caption_sha256: 1fcabec3e73f13695cd9b64ae8b7a9224c88dcc3f3582e5c083dcdea5f8d313f
     kaltura_id: null
     description_ai: |
-      This video compares the implementation of dictionaries in Python 1 and the C programming approach described in Kernighan and Ritchie's book. It highlights differences in data structures, hash functions, and collision resolution techniques between the two implementations.
+      This video compares the dictionary implementations from Kernighan and Ritchie's C programming book with Guido van Rossum's Python approach, focusing on data structures, hash functions, and collision resolution techniques.
     description: |
       This lecture compares two dictionary implementations: the author's adaptation of Kernighan and Ritchie Chapter 6 (using an array of linked lists) and the Python 1.0 implementation (a single array of key-value nodes with linear probing for collisions).
 
@@ -1161,7 +1352,7 @@ entries:
     title: 'Code Walkthrough: Building the Python 3.7 dict() Implementation (23:22)'
     title_ai: 'CC 12 08 Python Dictionary Evolution in C (23:22)'
     tags: Python, dictionary, Python_3_7, internal_structures, insert_order, hash_table, load_factor, rehashing, linear_probing, cc4e, cc4e-lecture
-    tags_ai: dictionary, hash, load factor, array, insert order, Python, data structure, hash computation, rehashing, key value pair, index array, linear probing, cc4e, cc4e-lecture
+    tags_ai: dictionary, hash, insertion order, data structure, Python, C programming, hash table, load factor, array, indexing, collision resolution, cc4e, cc4e-lecture
     size: 349031883
     sha256: 9e8a823829a3fd1a5dedfc54bb61782c8ff9d2292a299b6f48ca355d575a11b8
     md5: 6d05971dacfcacd5fc7e4b843d2c29c0
@@ -1169,12 +1360,17 @@ entries:
     duration_text: '23:22'
     container_creation: '2024-05-07T17:00:47Z'
     caption_media_size: 349031883
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: b719bc3adb5f4058aa031556fde6907c6e95e112a86ee613b8c4fe27653a94cb
+    caption_source_sha256: 9b8f9f4e2a70a68d8bb58641fe7c04ee85d707f9813f5ced6c4b2fc1c8653c73
+    whisper_caption_sha256: 9b8f9f4e2a70a68d8bb58641fe7c04ee85d707f9813f5ced6c4b2fc1c8653c73
+    ollama_status: failed
+    ollama_failed_reason: model returned the wrong number of captions
+    ollama_failed_whisper_sha256: 9b8f9f4e2a70a68d8bb58641fe7c04ee85d707f9813f5ced6c4b2fc1c8653c73
+    ai_caption_sha256: cae56f74318c6d579aa1e18e6f722915fdb27d35c8fc68744982f46c1c366372
     kaltura_id: null
     description_ai: |
-      This video explores the internal data structures of Python dictionaries, comparing the older version (Python 0.01-3.6) with the Python 3.7+ version that maintains insert order and improves efficiency. The discussion includes how hash computations, load factors, and array management have evolved to optimize performance and simplify code.
+      This video explores the evolution of Python's dictionary data structure from version 0.01 to 3.7, focusing on changes in internal data structures and efficiency improvements. It compares the older dictionary implementation with the new version that maintains insert order and uses a more efficient indexing approach.
     description: |
       The lecture details the changes in Python dictionary internal data structures from versions 0.01 to 3.6 to Python 3.7. In Python 3.7, dictionaries employ a linear array for key-value pairs (items) and a separate integer array (index) that is twice the size of the items array. This design ensures a load factor of 50% or less, reducing wastage compared to earlier versions which had a load factor of 0.7.
 
@@ -1185,9 +1381,9 @@ entries:
     logical_key: week12_epilogue_09_CC_06_04
     youtube_id: UcwlMNym0pc
     title: 'Looking at the Python 3.7 re-implementation of the Dictionary class (11:12)'
-    title_ai: 'CC 12 09 Python Dictionary Evolution and Data Structures (11:12)'
+    title_ai: 'CC 12 09 Python 3.7 Dictionary Changes and Language Influences (11:12)'
     tags: python, 3.7, dictionaries, insert order, hash table, rehashing, load factor, modula 3, abc, cc4e, cc4e-lecture
-    tags_ai: dictionary, hash table, insert order, data structure, Python 3.7, hash index, load factor, linked list, C programming, object orientation, Modula 3, ABC language, Python design, cc4e, cc4e-lecture
+    tags_ai: dictionaries, insert order, hash index, Python 3.7, C programming, ABC language, Modula 3, linked lists, realloc, garbage collection, cc4e, cc4e-lecture
     size: 377163339
     sha256: d3364ebe0eb3254655a4d002522a73719a15869c8a6e534367faa73112a60f42
     md5: f0bccaa5689be26d17249deba0b63960
@@ -1195,12 +1391,16 @@ entries:
     duration_text: '11:12'
     container_creation: '2024-05-07T16:47:19Z'
     caption_media_size: 377163339
-    caption_at: 2026-12-20
-    caption_by: whisper
-    ai_caption_sha256: 5819c3e0efa938500baeb42783017bbeaaa92cb440cbf730d818bd9bcc9d64b0
+    caption_at: 2026-12-27
+    caption_by: ollama
+    caption_source_sha256: 91a7cbb6da15206e64b39cd3e0b02fe19368b3a5c6671c35dde6b290fc28b0d2
+    whisper_caption_sha256: f65a6dba45e7753db101b6ade800ce2a88eaba0057c112856dee27f6cfd7d9dd
+    ollama_caption_sha256: 91a7cbb6da15206e64b39cd3e0b02fe19368b3a5c6671c35dde6b290fc28b0d2
+    ollama_whisper_sha256: f65a6dba45e7753db101b6ade800ce2a88eaba0057c112856dee27f6cfd7d9dd
+    ai_caption_sha256: 1139dd62c6b1203d353b6f52850a99754fbd8ad10467bf05f349656f2e84549d
     kaltura_id: null
     description_ai: |
-      This video explores the evolution of Python dictionaries from Python 3.6 to 3.7, focusing on how insert order is maintained and the underlying data structures that enable efficient hashing and lookup. It also discusses the influence of various programming languages on Python's design, including C, ABC, and Modula 3.
+      This video explores the evolution of Python dictionaries from Python 3.6 to 3.7, focusing on how insert order was introduced instead of key order. It also discusses the influence of various programming languages on Python's design, including C, ABC, and Modula 3.
     description: |
       Python 3.7 introduced insert order preservation for dictionaries by decoupling the hash index from the key-value store. This change resolved the inconsistent iteration order in Python 3.6, where dictionary order was pseudo-random and could change during rehashing. The implementation maintains an integer array (index) that points to the positions of key-value pairs in a list (items), ensuring iteration order matches insertion sequence while supporting efficient hash-based lookups.
 
@@ -1211,9 +1411,9 @@ entries:
     logical_key: week12_epilogue_10_2024_02_04_Guido_OO
     youtube_id: fU8BmX2Clsk
     title: 'Guido van Rossum: Designing the Python Object Oriented Pattern (15:40)'
-    title_ai: 'CC 12 10 From ABC to Python: The Evolution of Object Orientation (15:39)'
+    title_ai: 'CC 12 10 Object Orientation and Reference Counting in Python''s Early Development (15:39)'
     tags: Python, Modula 3, reference counting, class, function pointers, cc4e, cc4e-lecture
-    tags_ai: object orientation, ABC programming, reference counting, Modula 3, Python development, C++ influence, garbage collection, programming history, language design, class definition, cc4e, cc4e-lecture
+    tags_ai: object orientation, reference counting, Python development, ABC language, Modula 3, C++, cc4e, cc4e-lecture
     size: 830393953
     sha256: 32d143b2ccf04bb1db5fa83186895eed035ba180c629cff14fe4fdee1c3cdf18
     md5: 79190aa9d12b59b20c0de19f3682fb8d
@@ -1221,12 +1421,17 @@ entries:
     duration_text: '15:39'
     container_creation: '2024-05-07T17:07:28Z'
     caption_media_size: 830393953
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: c26f78554c49071c7b42667468273fd00ad69d7ce8a9a58a3cc31dca1a5703dc
+    caption_source_sha256: 36aa8f83e16d965463f00328b1cb2a53f2e0df2cbea02059f094144e5535e58d
+    whisper_caption_sha256: 36aa8f83e16d965463f00328b1cb2a53f2e0df2cbea02059f094144e5535e58d
+    ollama_status: failed
+    ollama_failed_reason: model returned the wrong number of captions
+    ollama_failed_whisper_sha256: 36aa8f83e16d965463f00328b1cb2a53f2e0df2cbea02059f094144e5535e58d
+    ai_caption_sha256: 10912a76fb8cd39da3362368142ce730073965f84b40426e3a3f2b6de20ef535
     kaltura_id: null
     description_ai: |
-      This video explores the historical development of object-oriented programming, focusing on the transition from ABC to Python. It discusses the limitations of ABC, the influence of C++ and Modula 3 on Python's design, and the challenges of implementing reference counting and object-oriented features in early Python versions.
+      This video explores the historical development of object orientation and reference counting in Python, drawing from the creator's experience with ABC, C++, and Modula 3. It discusses how Python evolved from a non-object-oriented language to one that incorporated object-oriented principles, influenced by concepts from other languages and the need to manage memory effectively.
     description: |
       Python's initial implementation, developed by Guido van Rossum, lacked user-defined classes for the first six months. The language used a structure-based approach inspired by Modula 3, where objects were represented as structures containing function pointers. This design avoided the need for a class keyword until later development.
 
@@ -1237,9 +1442,9 @@ entries:
     logical_key: week90_kr_07_01_Chapter_07
     youtube_id: p0utHe1VCKM
     title: A Reading of Chapter 7 - Input / Output
-    title_ai: 'CC 13 01 C Programming for Everybody: Input and Output (46:02)'
+    title_ai: 'CC 13 01 C Programming for Everybody: Standard I/O Library (46:02)'
     tags: stdio.h, standard input, standard output, file operations, printf, scanf, error handling, cc4e, cc4e-lecture
-    tags_ai: input output, standard library, getchar, putchar, printf, scanf, file access, error handling, C programming, UNIX, Kernighan, Ritchie, cc4e, cc4e-lecture
+    tags_ai: C programming, standard I/O, getchar, putchar, printf, scanf, file access, formatted output, error handling, stdin, stdout, stderr, cc4e, cc4e-lecture
     size: 1434516942
     sha256: 83db056891313c3139f4eaec5ead747f5d58489b4d8f51bdfeb0fa51aa1c38dc
     md5: d3af934db673449376f5a02341c50e96
@@ -1247,12 +1452,17 @@ entries:
     duration_text: '46:02'
     container_creation: '2022-07-05T16:54:25Z'
     caption_media_size: 1434516942
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: a13f1076d3e7aa258ad1549f4f560852dd44f13a40bfd798d352d22de54bb391
+    caption_source_sha256: e1cfa8678c84ff127dc5f013a4af6914ce78c995941301c676e27951d61eab8d
+    whisper_caption_sha256: e1cfa8678c84ff127dc5f013a4af6914ce78c995941301c676e27951d61eab8d
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: e1cfa8678c84ff127dc5f013a4af6914ce78c995941301c676e27951d61eab8d
+    ai_caption_sha256: 823cd315c53cf4e1b6a44768551db28b5c4559ae564b3229a084bca30ff681ff
     kaltura_id: null
     description_ai: |
-      This video covers the standard input and output library in C programming, explaining how to read and write data to and from files, the standard input and output streams, and the use of functions like getchar, putchar, printf, and scanf. It also discusses file access, error handling, and the historical context of C programming.
+      This video explores the standard I/O library in C, focusing on input and output facilities. It explains how to use functions like getchar, putchar, printf, and scanf for interacting with the environment. The discussion covers file access, formatted output, and error handling in C programs, with examples from the textbook by Kernighan and Ritchie.
     description: |
       The lecture covers the standard I/O library in C, which provides essential functions for interacting with the operating system environment. This library includes standard input and output operations, file handling, and formatted I/O, designed to be portable and efficient across different operating systems.
 
@@ -1265,7 +1475,7 @@ entries:
     title: A Reading of Chapter 8 - The UNIX System Interface
     title_ai: 'CC 14 01 UNIX System Interface in C Programming (36:17)'
     tags: file descriptors, read system call, write system call, open, create, close, unlink, lseek, file I/O, buffered I/O, unbuffered I/O, C programming, Unix, Kernighan Ritchie, cc4e, cc4e-lecture
-    tags_ai: UNIX, C programming, file descriptors, input output, storage allocator, system interface, standard library, file system, buffering, read write, cc4e, cc4e-lecture
+    tags_ai: UNIX, C programming, file descriptors, I/O operations, system interface, C standards, UNIX system, C programming language, file system, standard library, operating system, cc4e, cc4e-lecture
     size: 1250912528
     sha256: 5b166bed62dd366dd6951a73b5a55c0a621ae84d5babb0a913a6a69f25b669c0
     md5: a217dea64151925927ebe2d0c669caa9
@@ -1273,12 +1483,17 @@ entries:
     duration_text: '36:17'
     container_creation: '2022-07-05T16:21:17Z'
     caption_media_size: 1250912528
-    caption_at: 2026-12-20
+    caption_at: 2026-12-27
     caption_by: whisper
-    ai_caption_sha256: 8c1953b55f4dad00d64b47cb02bfc0cda7681600300c71d45c7290ec53795966
+    caption_source_sha256: 6c00338eca797d23fcff458c2033125689b42ce6fa71f3a0fe4f958d087c05aa
+    whisper_caption_sha256: 6c00338eca797d23fcff458c2033125689b42ce6fa71f3a0fe4f958d087c05aa
+    ollama_status: failed
+    ollama_failed_reason: lecture is 25 minutes or longer
+    ollama_failed_whisper_sha256: 6c00338eca797d23fcff458c2033125689b42ce6fa71f3a0fe4f958d087c05aa
+    ai_caption_sha256: e1dc5c33cbed06418880abf4ef6bfb50f98aee4a07f616576e2b9662c9a1fc34
     kaltura_id: null
     description_ai: |
-      This video explores the interface between C programs and the UNIX operating system, focusing on input/output, file system, and storage allocator. It discusses how C's features allow for efficient system programming and its historical significance in enabling modern computing.
+      This video explores the UNIX system interface in C programming, covering file descriptors, I/O operations, and the integration of C with UNIX. It discusses how C provides a high-level abstraction for system programming, and how it was instrumental in the development of modern programming languages.
     description: |
       This lecture covers Chapter 8 of the 1978 C Programming book by Brian Kernighan and Dennis Ritchie, which details the interface between C programs and the Unix operating system. The chapter explains that all input and output in Unix is handled through file descriptors (0 for standard input, 1 for standard output, 2 for standard error), and describes the low-level read and write system calls for direct file operations. It also covers the open, create, close, and unlink functions for file management.
 

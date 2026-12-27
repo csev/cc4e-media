@@ -1,0 +1,364 @@
+1
+00:00:00,000 --> 00:00:03,920
+So hello. Welcome to chapter six.
+In this chapter we talk about
+
+2
+00:00:03,920 --> 00:00:07,280
+structures, but so much more.
+
+3
+00:00:07,280 --> 00:00:14,240
+There is a mid-chapter surprise in
+this book and I'm sure that it's so
+
+4
+00:00:14,240 --> 00:00:15,920
+surprising that it's caused a
+
+5
+00:00:15,920 --> 00:00:21,280
+few too many people to drop out of
+computer science, first computer
+
+6
+00:00:21,280 --> 00:00:22,400
+science course.
+
+7
+00:00:23,200 --> 00:00:29,780
+And that's because in sections 6.1
+through 6.4, we're learning the C
+
+8
+00:00:29,780 --> 00:00:30,560
+language.
+
+9
+00:00:30,560 --> 00:00:36,160
+And we're learning just what a
+structure is. It's a simple, beautiful,
+
+10
+00:00:36,160 --> 00:00:37,920
+elegant concept. It's a sort
+
+11
+00:00:37,920 --> 00:00:40,720
+of a wrapper for a whole bunch of
+types. It groups them together so
+
+12
+00:00:40,720 --> 00:00:42,640
+that you can create a new type.
+
+13
+00:00:42,640 --> 00:00:46,400
+And it really, at this point, is the
+last foundational component of the
+
+14
+00:00:46,400 --> 00:00:47,520
+core C languages,
+
+15
+00:00:48,240 --> 00:00:58,160
+core C language. And then in section
+6.5, the authors pivot to talking
+
+16
+00:00:58,160 --> 00:00:59,680
+about data structures,
+
+17
+00:00:59,680 --> 00:01:06,320
+and that is the applications of C
+structures. And it's the foundational
+
+18
+00:01:06,320 --> 00:01:07,920
+notion in computer science.
+
+19
+00:01:07,920 --> 00:01:11,360
+It's the kind of thing where how do
+you build a Python dictionary in C.
+
+20
+00:01:13,680 --> 00:01:17,920
+And so this is a pattern we call
+the knee of the curve, where things
+
+21
+00:01:17,920 --> 00:01:19,680
+are going along just fine
+
+22
+00:01:19,680 --> 00:01:25,345
+up to 6.4. Like, oh, here's the
+for loop, and here's a string, and
+
+23
+00:01:25,345 --> 00:01:25,860
+here's
+
+24
+00:01:25,860 --> 00:01:26,320
+an array,
+
+25
+00:01:26,320 --> 00:01:30,250
+and here's even a pointer. That's
+not that hard. And structures are not
+
+26
+00:01:30,250 --> 00:01:31,360
+that hard. But then
+
+27
+00:01:31,360 --> 00:01:36,220
+when we start talking about
+applications of structures, what we call
+
+28
+00:01:36,220 --> 00:01:37,840
+data structures.
+
+29
+00:01:37,840 --> 00:01:42,700
+Structures was named because data
+structures was a concept. But how we
+
+30
+00:01:42,700 --> 00:01:44,960
+use structures is a next
+
+31
+00:01:44,960 --> 00:01:50,890
+level thing. We're kind of leveling
+up. So I want you, starting from
+
+32
+00:01:50,890 --> 00:01:53,040
+here, chapter 6 is the last
+
+33
+00:01:53,040 --> 00:01:57,440
+real chapter that I'm going to
+cover. But it is expanding because
+
+34
+00:01:57,440 --> 00:01:59,440
+chapter 6 is the beginning of a
+
+35
+00:01:59,440 --> 00:02:05,870
+whole additional course, a course on
+data structures. So I want you, if
+
+36
+00:02:05,870 --> 00:02:07,360
+you're rushing,
+
+37
+00:02:07,360 --> 00:02:12,720
+I want you to slow down. I want you
+to take your time and understand.
+
+38
+00:02:12,720 --> 00:02:15,200
+Because if you understand
+
+39
+00:02:15,200 --> 00:02:19,350
+this, you can literally, you have
+a doorway into a lot of computer
+
+40
+00:02:19,350 --> 00:02:21,360
+science. We'll talk about
+
+41
+00:02:21,360 --> 00:02:27,640
+recursion even by the end. And so
+just don't rush. Work on mastery.
+
+42
+00:02:27,640 --> 00:02:30,560
+These are complex concepts. They
+
+43
+00:02:30,560 --> 00:02:37,520
+are not natural to understand.
+And so before we start, I want to do
+
+44
+00:02:37,520 --> 00:02:40,160
+something different.
+
+45
+00:02:40,160 --> 00:02:45,020
+I want to read you a poem. One of
+my favorite poems from Robert Frost.
+
+46
+00:02:45,020 --> 00:02:47,600
+I was lucky enough,
+
+47
+00:02:47,600 --> 00:02:51,600
+fortunate enough to be a good friend
+of Bob Frost, who was a grandson
+
+48
+00:02:51,600 --> 00:02:52,800
+of Robert Frost.
+
+49
+00:02:52,800 --> 00:02:56,980
+Bob Frost had a connection to the
+University of Michigan. Robert Frost
+
+50
+00:02:56,980 --> 00:02:58,400
+has a Michigan and
+
+51
+00:02:58,400 --> 00:03:04,310
+University of Michigan connection.
+And I loved this poem that I'm about
+
+52
+00:03:04,310 --> 00:03:05,200
+to read you
+
+53
+00:03:05,200 --> 00:03:13,580
+long before I met Bob Frost, the
+grandson of Robert Frost. So the poem
+
+54
+00:03:13,580 --> 00:03:14,560
+that I
+
+55
+00:03:14,560 --> 00:03:22,143
+talk a lot about, and really it's
+one line, "Miles to go before I
+
+56
+00:03:22,143 --> 00:03:22,960
+sleep."
+
+57
+00:03:24,160 --> 00:03:28,730
+This is the poem called "Stopping by
+the Woods on a Snowy Evening." And
+
+58
+00:03:28,730 --> 00:03:31,040
+to me, it speaks of the
+
+59
+00:03:31,040 --> 00:03:39,280
+notion that journeys are not short
+nor easy, and it's okay, except that.
+
+60
+00:03:39,280 --> 00:03:42,160
+So here we go. Dr. Chuck
+
+61
+00:03:42,160 --> 00:03:49,930
+in poetry. "Whose woods these are,
+I think I know. His house is in the
+
+62
+00:03:49,930 --> 00:03:50,640
+village, though.
+
+63
+00:03:51,600 --> 00:03:55,360
+He will not see me stopping here to
+watch his woods fill up with snow.
+
+64
+00:03:55,360 --> 00:04:00,750
+My little horse must think it queer
+to stop without a farmhouse near,
+
+65
+00:04:00,750 --> 00:04:02,000
+between the woods
+
+66
+00:04:02,000 --> 00:04:08,360
+and frozen lake, the darkest evening
+of the year. He gives his harness
+
+67
+00:04:08,360 --> 00:04:10,720
+bells a shake to ask if there
+
+68
+00:04:10,720 --> 00:04:16,230
+is some mistake. The only other sounds
+the sweep of easy wind and downy
+
+69
+00:04:16,230 --> 00:04:18,960
+flake. The woods are lovely,
+
+70
+00:04:19,920 --> 00:04:27,690
+dark and deep, but I have promises
+to keep, and miles to go before I
+
+71
+00:04:27,690 --> 00:04:30,240
+sleep, and miles to go
+
+72
+00:04:30,240 --> 00:04:38,480
+before I sleep." So the essence of
+this is that you have come a long way
+
+73
+00:04:38,480 --> 00:04:47,990
+to get to 6.4 in this book, and
+it may feel like you've gone long
+
+74
+00:04:47,990 --> 00:04:49,440
+enough and you should just
+
+75
+00:04:50,000 --> 00:04:55,360
+pat yourself on the back. But after
+6.4, there are miles to go before I
+
+76
+00:04:55,360 --> 00:04:57,600
+sleep. But the good news is,
+
+77
+00:04:57,600 --> 00:05:03,210
+when you're done, you can relax. So
+what I want you to do is take your
+
+78
+00:05:03,210 --> 00:05:04,880
+time. Things get
+
+79
+00:05:04,880 --> 00:05:10,330
+much more complex really fast going
+forward, and I don't want to lose
+
+80
+00:05:10,330 --> 00:05:10,960
+you.
+
+81
+00:05:19,920 --> 00:05:21,920
+[ Music ]

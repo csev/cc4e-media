@@ -1,396 +1,793 @@
 1
-00:00:00,000 --> 00:00:05,760
- Hello and welcome to a code walkthrough for C programming for everybody. The
+00:00:00,000 --> 00:00:05,529
+Hello and welcome to a code walkthrough
+for C programming for everybody.
 
 2
-00:00:05,760 --> 00:00:11,160
- code we're walking through is some of the epilogue code where we're comparing
+00:00:05,529 --> 00:00:10,500
+The code we're walking through is
+some of the epilogue code where we're
 
 3
-00:00:11,160 --> 00:00:17,600
- kind of what I did in my chapter 6 Kernighan and Riitchie stuff to what
+00:00:10,500 --> 00:00:11,160
+comparing
 
 4
-00:00:17,600 --> 00:00:25,160
- Guido tells us was the Python 1 and then later the Python 3.7 approach to
+00:00:11,160 --> 00:00:17,600
+kind of what I did in my chapter 6
+Kernighan and Ritchie stuff to what
 
 5
-00:00:25,160 --> 00:00:30,920
- dictionaries, lists, and strings. So what I'm going to go through right in this one
+00:00:17,600 --> 00:00:24,520
+Guido tells us was the Python 1 and
+then later the Python 3.7 approach
 
 6
-00:00:30,920 --> 00:00:39,400
- is the string. So let's take a look at that code. This is basically the code
+00:00:24,520 --> 00:00:25,180
+to
 
 7
-00:00:39,400 --> 00:00:47,520
- that is the string code. Now the pattern that I'm using here is a chunked array
+00:00:25,180 --> 00:00:30,290
+dictionaries, lists, and strings. So
+what I'm going to go through right
 
 8
-00:00:47,520 --> 00:00:53,540
- of characters and so like like if you look at it the string has some data but
+00:00:30,290 --> 00:00:30,920
+in this one
 
 9
-00:00:53,540 --> 00:00:57,200
- what we're adding for this particular one was something that Guido was very
+00:00:30,920 --> 00:00:38,500
+is the string. So let's take a look
+at that code. This is basically the
 
 10
-00:00:57,200 --> 00:01:03,380
- obsessed with in the early Python version again from ABC and the idea is
+00:00:38,500 --> 00:00:46,089
+code that is the string code. Now
+the pattern that I'm using here is a
 
 11
-00:01:03,380 --> 00:01:08,640
- is that we use this thing called reference counting and it means that if
+00:00:46,089 --> 00:00:47,520
+chunked array
 
 12
-00:01:08,640 --> 00:01:12,200
- you sort of assign something you don't always have to copy all the data you can
+00:00:47,520 --> 00:00:52,260
+of characters and so like like if
+you look at it the string has some
 
 13
-00:01:12,200 --> 00:01:18,160
- kind of copy a pointer instead but then you have to be careful that reference
+00:00:52,260 --> 00:00:53,560
+data but
 
 14
-00:01:18,160 --> 00:01:24,120
- count because the del operation has to know when the reference count goes
+00:00:53,560 --> 00:00:56,880
+what we're adding for this particular
+one was something that Guido was
 
 15
-00:01:24,120 --> 00:01:30,000
- to zero. So this pretty much looks like the code that I wrote sort of based on
+00:00:56,880 --> 00:00:57,200
+very
 
 16
-00:01:30,000 --> 00:01:35,240
- the KNR for the KNR book to implement it with some reference counting and the
+00:00:57,200 --> 00:01:03,400
+obsessed with in the early Python
+version again from ABC and the idea is
 
 17
-00:01:35,240 --> 00:01:45,200
- easiest thing to do is look at the main code here and so we create a new string
+00:01:03,400 --> 00:01:08,640
+is that we use this thing called
+reference counting and it means that if
 
 18
-00:01:45,200 --> 00:01:55,960
- we dump it we add an H character we dump it we add LO world as a string and we
+00:01:08,640 --> 00:01:11,810
+you sort of assign something you
+don't always have to copy all the data
 
 19
-00:01:55,960 --> 00:02:02,800
- dump it and and then we're going to set it to a new value but then here's the
+00:01:11,810 --> 00:01:12,220
+you can
 
 20
-00:02:02,800 --> 00:02:08,760
- new part right here we're going to create this assignment and so this we're
+00:01:12,220 --> 00:01:17,950
+kind of copy a pointer instead but
+then you have to be careful that
 
 21
-00:02:08,760 --> 00:02:15,740
- creating a we have a variable called X which is a pointer to a P1STR and we
+00:01:17,950 --> 00:01:18,160
+reference
 
 22
-00:02:15,740 --> 00:02:20,840
- have a variable called Y which is also a pointer to a P1STR so what this is is
+00:01:18,160 --> 00:01:22,640
+count because you got an because the
+Del operation has to know when the
 
 23
-00:02:20,840 --> 00:02:27,800
- this is P1STR underscore assign and we're passing in a pointer and so what's
+00:01:22,640 --> 00:01:27,160
+reference count goes to zero so
+this pretty much looks like the code
 
 24
-00:02:27,800 --> 00:02:31,560
- going to happen here is this is like going to increment the reference count
+00:01:27,160 --> 00:01:27,400
+that I
 
 25
-00:02:31,560 --> 00:02:34,720
- you're going to see this it's going to increment the reference count because now
+00:01:27,400 --> 00:01:31,617
+wrote sort of based on the K and R
+for the Kernighan and Ritchie book to
 
 26
-00:02:34,720 --> 00:02:40,480
- we're going to have two variables X and Y that are literally pointing to the same
+00:01:31,617 --> 00:01:32,320
+implement it
 
 27
-00:02:40,480 --> 00:02:46,880
- string so let's let's even run this code okay and so I've got I've got it run
+00:01:32,320 --> 00:01:32,920
+with
 
 28
-00:02:46,880 --> 00:02:55,240
- here and so what we see in that last bit when we make a all the top bit here is
+00:01:32,920 --> 00:01:40,080
+some reference counting and the
+easiest thing to do is look at the main
 
 29
-00:02:55,240 --> 00:02:59,520
- all on the string X but the interesting part here is where we say string X
+00:01:40,080 --> 00:01:40,360
+code
 
 30
-00:02:59,520 --> 00:03:04,480
- equals a completely new string and we're pointing out the location in memory that
+00:01:40,360 --> 00:01:51,380
+here and so we create a new string
+we dump it we add an H character we
 
 31
-00:03:04,480 --> 00:03:08,640
- that is and then after the assignment statement we see string Y equals a
+00:01:51,380 --> 00:01:52,240
+dump
 
 32
-00:03:08,640 --> 00:03:13,120
- completely new string and it's at the same location but what we've done is we
+00:01:52,240 --> 00:01:58,790
+it we add LO world as a string and
+we dump it and and then we're gonna
 
 33
-00:03:13,120 --> 00:03:17,360
- have incremented the reference count then if you look at the main code we
+00:01:58,790 --> 00:01:59,320
+set it
 
 34
-00:03:17,360 --> 00:03:23,960
- del X which was the original P1STR del X which is the original one and all we do
+00:01:59,320 --> 00:02:05,690
+to a new value but then here's the
+new part right here we're going to
 
 35
-00:03:23,960 --> 00:03:28,640
- is we decrement the reference count but don't we don't actually deallocate data
+00:02:05,690 --> 00:02:06,160
+create
 
 36
-00:03:28,640 --> 00:03:35,080
- and then we still have the string Y we shouldn't have the string X but then
+00:02:06,160 --> 00:02:11,560
+this assignment and so this we're
+creating a we have a variable called X
 
 37
-00:03:35,080 --> 00:03:40,640
- what happens when we delete Y at the very end here P1STR underscore del open
+00:02:11,560 --> 00:02:17,400
+which is a pointer to a P1 STR and
+we have a variable called Y which is
 
 38
-00:03:40,640 --> 00:03:46,720
- print Y closed print then it actually frees the data okay and so the idea is
+00:02:17,400 --> 00:02:23,330
+also a pointer to a P1 STR so what
+this is is this is P1 STR underscore
 
 39
-00:03:46,720 --> 00:03:54,560
- we can copy a reference without copying all the data have X pointing to it Y
+00:02:23,330 --> 00:02:24,160
+assign and
 
 40
-00:03:54,560 --> 00:03:59,120
- pointing to it with a reference count of 2 and then we can free either X or Y
+00:02:24,160 --> 00:02:29,180
+we're passing in a pointer and so
+what's going to happen here is this
 
 41
-00:03:59,120 --> 00:04:03,040
- that'll instead of throwing away the data that decrements the reference count
+00:02:29,180 --> 00:02:29,660
+is like
 
 42
-00:04:03,040 --> 00:04:08,400
- so let's just sort of take a bit of a look now most of this is the same as
+00:02:29,660 --> 00:02:32,700
+going to increment the reference
+count you're going to see this it's
 
 43
-00:04:08,400 --> 00:04:17,780
- what we covered like if we look at let's look at sort of the the constructor P1
+00:02:32,700 --> 00:02:33,160
+going to
 
 44
-00:04:17,780 --> 00:04:25,920
- STR new we allocate a buffer we allocate the object and then we allocate 10 bytes
+00:02:33,160 --> 00:02:36,290
+increment the reference count
+because now we're going to have two
 
 45
-00:04:25,920 --> 00:04:32,080
- and we tell it that it's 10 long and we put a new line an end of string in there
+00:02:36,290 --> 00:02:36,920
+variables X
 
 46
-00:04:32,080 --> 00:04:37,560
- and we set the reference count to 1 so as soon as we create it we assume that
+00:02:36,920 --> 00:02:42,170
+and Y that are literally pointing
+to the same string so let's let's
 
 47
-00:04:37,560 --> 00:04:41,400
- this new is going to be assigned into a variable and then we make the reference
+00:02:42,170 --> 00:02:42,680
+even run this
 
 48
-00:04:41,400 --> 00:04:49,320
- count be 1 and so let if you look at the land and the dump and the etc use and
+00:02:42,680 --> 00:02:50,720
+code okay so I've got I've got it
+run here and so what we see in that
 
 49
-00:04:49,320 --> 00:04:53,320
- you look at the append we see the append is pretty much a clone of what I did
+00:02:50,720 --> 00:02:51,600
+last bit
 
 50
-00:04:53,320 --> 00:04:57,560
- where you know if we don't have enough space we allocate another block of 10
+00:02:51,600 --> 00:02:57,330
+when we make a all the top bit
+here is all on the string X but the
 
 51
-00:04:57,560 --> 00:05:03,280
- as Guido calls this chunking in the video and then we reallocate it and then
+00:02:57,330 --> 00:02:57,640
+interesting
 
 52
-00:05:03,280 --> 00:05:07,960
- we've got 10 more and so we can stick our character in to the end of it and
+00:02:57,640 --> 00:03:01,300
+part here is where we say string X
+equals a completely new string and
 
 53
-00:05:07,960 --> 00:05:12,880
- add one to it and then we we null terminate the string so that code is
+00:03:01,300 --> 00:03:01,680
+we're
 
 54
-00:05:12,880 --> 00:05:20,680
- identical to what I did in the Carnegie and Ritchie book and and so let's look
+00:03:01,680 --> 00:03:05,790
+pointing out the location in memory
+that that is and then after the
 
 55
-00:05:20,680 --> 00:05:29,720
- at the assign code so this is the interesting thing where P1 stir
+00:03:05,790 --> 00:03:06,320
+assignment
 
 56
-00:05:29,720 --> 00:05:36,840
- underscore assign we have one pointer and we're going to return this pointer
+00:03:06,320 --> 00:03:10,320
+statement we see string Y equals a
+completely new string and it's at the
 
 57
-00:05:36,840 --> 00:05:41,360
- so we have two variables pointing to the same block of dynamically allocated
+00:03:10,320 --> 00:03:14,540
+same location but what we've done
+is we have incremented the reference
 
 58
-00:05:41,360 --> 00:05:46,880
- memory so when we're doing this assignment statement in effect y equals
+00:03:14,540 --> 00:03:14,760
+count
 
 59
-00:05:46,880 --> 00:05:53,160
- X inside the object we don't need to worry too much about Y or X but we do
+00:03:14,760 --> 00:03:20,520
+then if you look at the main code
+we del X which was the original P1
 
 60
-00:05:53,160 --> 00:05:59,400
- need to know that we are now referenced two places so every time we reference at
+00:03:20,520 --> 00:03:21,160
+STR del X
 
 61
-00:05:59,400 --> 00:06:04,080
- a second or third reference we just add one to the reference count so self arrow
+00:03:21,160 --> 00:03:25,680
+which is the original one and all
+we do is we decrement the reference
 
 62
-00:06:04,080 --> 00:06:08,920
- refs plus plus and then we return it so then if we look at the code in the main
+00:03:25,680 --> 00:03:26,120
+count but
 
 63
-00:06:08,920 --> 00:06:14,480
- program where we're saying struct P1 str star y equals P1 str underscore
+00:03:26,120 --> 00:03:31,960
+don't we don't actually deallocate
+data and then we still have the
 
 64
-00:06:14,480 --> 00:06:19,960
- assign X we could have said y equals X but we wanted to record the fact that
+00:03:31,960 --> 00:03:32,800
+string Y we
 
 65
-00:06:19,960 --> 00:06:24,360
- we've added a reference so that we know that that has reference count of two so
+00:03:32,800 --> 00:03:37,180
+shouldn't have the string X but then
+what happens when we delete Y at
 
 66
-00:06:24,360 --> 00:06:29,160
- we don't inadvertently free the wrong thing and then the only other place that
+00:03:37,180 --> 00:03:43,090
+the very end here P1 STR underscore
+del open paren Y close paren then it
 
 67
-00:06:29,160 --> 00:06:34,640
- this gets interesting is in the Dell method so if we go into the Dell method
+00:03:43,090 --> 00:03:43,400
+actually
 
 68
-00:06:34,640 --> 00:06:39,880
- what's cool about this and this is where reference counts and so we in our main
+00:03:43,400 --> 00:03:51,440
+frees the data okay and so the idea
+is we can copy a reference without
 
 69
-00:06:39,880 --> 00:06:44,080
- code we just if we're we don't we delete Y with an underscore Dell method we
+00:03:51,440 --> 00:03:51,800
+copying
 
 70
-00:06:44,080 --> 00:06:48,060
- delete X we can do all that stuff and it's inside the object where these
+00:03:51,800 --> 00:03:56,200
+all the data have X pointing to it
+Y pointing to it with a reference
 
 71
-00:06:48,060 --> 00:06:51,920
- reference counts are being resolved and so what's cool about this is we're
+00:03:56,200 --> 00:03:56,520
+count of
 
 72
-00:06:51,920 --> 00:06:57,320
- saying okay we're gonna Dell X which was the original thing that we assigned it
+00:03:56,520 --> 00:04:00,510
+two and then we can free either X or
+Y that'll instead of throwing away
 
 73
-00:06:57,320 --> 00:07:03,080
- into and if the reference are greater than one we don't actually free any data
+00:04:00,510 --> 00:04:00,800
+the
 
 74
-00:07:03,080 --> 00:07:08,360
- we just decrement the reference count and we're done and so that's where we
+00:04:00,800 --> 00:04:05,540
+data that decrements the reference
+count so let's just sort of take a
 
 75
-00:07:08,360 --> 00:07:12,760
- see in the output we see decrementing reference and you see all these addresses
+00:04:05,540 --> 00:04:06,360
+bit of a
 
 76
-00:07:12,760 --> 00:07:20,600
- are the same 0 6 0 X 6 0 blah blah blah 9 1 C 0 okay and so they're they're
+00:04:06,360 --> 00:04:13,240
+look now most of this is the same as
+what we covered like if we look at
 
 77
-00:07:20,600 --> 00:07:26,120
- being decremented so the first free decrements it and that goes from 2 to
+00:04:13,240 --> 00:04:22,200
+let's look at sort of the constructor
+P1 STR new we allocate a buffer we
 
 78
-00:07:26,120 --> 00:07:31,280
- 1 in this case because we the underscore assign incremented it and then the
+00:04:22,200 --> 00:04:22,560
+allocate
 
 79
-00:07:31,280 --> 00:07:36,680
- underscore Dell decremented it but then when we get the ref count to 1 that
+00:04:22,560 --> 00:04:27,520
+the object and then we allocate 10
+bytes and we tell it that it's 10
 
 80
-00:07:36,680 --> 00:07:40,520
- means we're in effect freeing the last reference so it prints out freeing
+00:04:27,520 --> 00:04:29,080
+long and we
 
 81
-00:07:40,520 --> 00:07:44,280
- reference and you can see it says freeing we're actually freeing the data
+00:04:29,080 --> 00:04:33,620
+put a new line an end of string in
+there and we set the reference count
 
 82
-00:07:44,280 --> 00:07:49,480
- and so that's where we do the free of self data and then we free the the self
+00:04:33,620 --> 00:04:34,520
+to one so
 
 83
-00:07:49,480 --> 00:07:56,040
- to get rid of it which is the code we did before and so the real essence of
+00:04:34,520 --> 00:04:38,720
+as soon as we create it we assume
+that this new is going to be assigned
 
 84
-00:07:56,040 --> 00:08:03,760
- this code is the the obsession that this this code is the obsession with reference
+00:04:38,720 --> 00:04:38,960
+into a
 
 85
-00:08:03,760 --> 00:08:07,520
- counting and that has to do with the fact that you want to be able to point
+00:04:38,960 --> 00:04:43,950
+variable and then we make the reference
+count be one and so look if you
 
 86
-00:08:07,520 --> 00:08:12,480
- multiple places to the same string without wasting extra memory just to
+00:04:43,950 --> 00:04:44,680
+look at
 
 87
-00:08:12,480 --> 00:08:16,120
- make a bunch of copies for no real purpose so when you're when you're kind
+00:04:44,680 --> 00:04:50,640
+the land and the dump and the etc
+use and you look at the append we see
 
 88
-00:08:16,120 --> 00:08:20,760
- of making a copy that points to the original then you have to increment the
+00:04:50,640 --> 00:04:50,800
+the
 
 89
-00:08:20,760 --> 00:08:26,960
- reference count and decrement it and so in the rest of these sample code I will
+00:04:50,800 --> 00:04:54,990
+append is pretty much a clone of
+what I did where you know if we don't
 
 90
-00:08:26,960 --> 00:08:30,480
- not add reference counting to it because we're just going to look at the
+00:04:54,990 --> 00:04:59,684
+have enough space we allocate another
+block of 10 as Guido calls this
 
 91
-00:08:30,480 --> 00:08:34,800
- underlying data structures but it's really important to understand that
+00:04:59,684 --> 00:05:00,230
+chunking
 
 92
-00:08:34,800 --> 00:08:44,000
- reference counting was essential to the ABC implementation and Guido's C plus
+00:05:00,230 --> 00:05:04,430
+in the video and then we reallocate
+it and then we've got 10 more and so
 
 93
-00:08:44,000 --> 00:08:50,080
- plus implementation and Python 1.0 is implementation was all about reference
+00:05:04,430 --> 00:05:04,880
+we can
 
 94
-00:08:50,080 --> 00:08:55,240
- counting to save very scarce memory so that you could point to the same string
+00:05:04,880 --> 00:05:10,400
+stick our character in to the end
+of it and add one to it and then we
 
 95
-00:08:55,240 --> 00:08:58,960
- many times and the reference counts could get very high especially strings
+00:05:10,400 --> 00:05:10,600
+we null
 
 96
-00:08:58,960 --> 00:09:03,280
- that were constants so reference counting is important and this is just
+00:05:10,600 --> 00:05:15,800
+terminate the string so that code
+is identical to what I did in the
 
 97
-00:09:03,280 --> 00:09:08,240
- you can take a look at this code and compare it to the KR code that I built
+00:05:15,800 --> 00:05:24,966
+Kernighan and Ritchie book and and
+so let's look at the assign code so
 
 98
-00:09:08,240 --> 00:09:13,520
- reference counting is important part of Python
+00:05:24,966 --> 00:05:25,490
+this
 
 99
-00:09:20,080 --> 00:09:22,580
- (piano music)
+00:05:25,490 --> 00:05:25,960
+is the
 
+100
+00:05:25,960 --> 00:05:34,000
+interesting thing where p1 str
+underscore assign we have one pointer
+
+101
+00:05:34,000 --> 00:05:38,390
+and we're going to return this
+pointer so we have two variables
+
+102
+00:05:38,390 --> 00:05:39,400
+pointing to the
+
+103
+00:05:39,400 --> 00:05:44,000
+same block of dynamically allocated
+memory so when we're doing this
+
+104
+00:05:44,000 --> 00:05:50,710
+assignment statement in effect y
+equals x inside the object we don't
+
+105
+00:05:50,710 --> 00:05:51,360
+need to
+
+106
+00:05:51,360 --> 00:05:54,850
+worry too much about y or x but
+we do need to know that we are now
+
+107
+00:05:54,850 --> 00:05:55,480
+referenced
+
+108
+00:05:55,480 --> 00:06:01,340
+two places so every time we reference
+at a second or third reference we
+
+109
+00:06:01,340 --> 00:06:01,760
+just add
+
+110
+00:06:01,760 --> 00:06:06,140
+one to the reference count so self
+arrow refs plus plus and then we
+
+111
+00:06:06,140 --> 00:06:07,160
+return it so
+
+112
+00:06:07,160 --> 00:06:10,600
+then if we look at the code in the
+main program where we're saying
+
+113
+00:06:10,600 --> 00:06:12,080
+struct p1 str
+
+114
+00:06:12,080 --> 00:06:18,120
+star y equals p1 str underscore
+assign x we could have said y equals x
+
+115
+00:06:18,120 --> 00:06:18,520
+but we
+
+116
+00:06:18,520 --> 00:06:22,270
+wanted to record the fact that we've
+added a reference so that we know
+
+117
+00:06:22,270 --> 00:06:22,600
+that
+
+118
+00:06:22,600 --> 00:06:26,260
+that has a reference count of two
+so we don't inadvertently free the
+
+119
+00:06:26,260 --> 00:06:26,920
+wrong thing
+
+120
+00:06:26,920 --> 00:06:31,050
+and then the only other place that
+this gets interesting is in the del
+
+121
+00:06:31,050 --> 00:06:32,560
+method so
+
+122
+00:06:32,560 --> 00:06:36,940
+if we go into the del method what's
+cool about this and this is where
+
+123
+00:06:36,940 --> 00:06:37,240
+reference
+
+124
+00:06:37,240 --> 00:06:42,510
+counts and so we in our main code we
+just if we're we don't we delete y
+
+125
+00:06:42,510 --> 00:06:42,880
+with
+
+126
+00:06:42,880 --> 00:06:46,540
+an underscore del method we delete
+x we can do all that stuff and it's
+
+127
+00:06:46,540 --> 00:06:47,040
+inside
+
+128
+00:06:47,040 --> 00:06:50,700
+the object where these reference
+counts are being resolved and so what's
+
+129
+00:06:50,700 --> 00:06:55,080
+cool about this is we're saying
+okay we're gonna del x which was the
+
+130
+00:06:55,080 --> 00:06:55,760
+original thing
+
+131
+00:06:55,760 --> 00:07:01,082
+that we assigned it into and if
+the reference are greater than 1 we
+
+132
+00:07:01,082 --> 00:07:01,480
+don't
+
+133
+00:07:01,480 --> 00:07:05,590
+actually free any data we just
+decrement the reference count and we're
+
+134
+00:07:05,590 --> 00:07:07,720
+done and so
+
+135
+00:07:07,720 --> 00:07:11,660
+that's where we see in the output we
+see decrementing reference and you
+
+136
+00:07:11,660 --> 00:07:12,120
+see all
+
+137
+00:07:12,120 --> 00:07:18,360
+these addresses are the same 0 6 0
+x 6 0 blah blah blah 9 1 c 0 okay
+
+138
+00:07:18,360 --> 00:07:19,920
+and so
+
+139
+00:07:19,920 --> 00:07:24,390
+they're they're being decrement and
+so the first free decrements it and
+
+140
+00:07:24,390 --> 00:07:29,386
+that goes from 2 to 1 in this case
+because we the underscore assign
+
+141
+00:07:29,386 --> 00:07:30,480
+incremented it and
+
+142
+00:07:30,480 --> 00:07:34,950
+then the underscore del decremented
+it but then when we get the ref
+
+143
+00:07:34,950 --> 00:07:35,880
+count to 1
+
+144
+00:07:35,880 --> 00:07:40,020
+that means we're in effect freeing
+the last reference so it prints out
+
+145
+00:07:40,020 --> 00:07:40,520
+freeing
+
+146
+00:07:40,520 --> 00:07:43,960
+reference and you can see it says
+freeing we're actually freeing the
+
+147
+00:07:43,960 --> 00:07:44,280
+data
+
+148
+00:07:44,280 --> 00:07:49,200
+and so that's where we do the free
+of self data and then we free the
+
+149
+00:07:49,200 --> 00:07:49,480
+the self
+
+150
+00:07:49,480 --> 00:07:54,270
+to get rid of it which is the
+code we did before and so the real
+
+151
+00:07:54,270 --> 00:07:56,040
+essence of
+
+152
+00:07:56,040 --> 00:08:02,510
+this code is the the obsession that
+this this code is the obsession
+
+153
+00:08:02,510 --> 00:08:03,760
+with reference
+
+154
+00:08:03,760 --> 00:08:07,120
+counting and that has to do with
+the fact that you want to be able to
+
+155
+00:08:07,120 --> 00:08:07,520
+point
+
+156
+00:08:07,520 --> 00:08:12,500
+multiple places to the same string
+without wasting extra memory just to
+
+157
+00:08:12,500 --> 00:08:15,860
+make a bunch of copies for no real
+purpose so when you're when you're
+
+158
+00:08:15,860 --> 00:08:16,120
+kind
+
+159
+00:08:16,120 --> 00:08:20,600
+of making a copy that points to the
+original then you have to increment
+
+160
+00:08:20,600 --> 00:08:26,490
+the reference count and decrement it
+and so in the rest of these sample
+
+161
+00:08:26,490 --> 00:08:26,960
+code I will
+
+162
+00:08:26,960 --> 00:08:30,460
+not add reference counting to it
+because we're just going to look at the
+
+163
+00:08:30,460 --> 00:08:34,720
+underlying data structures but it's
+really important to understand that
+
+164
+00:08:34,720 --> 00:08:43,300
+reference counting was essential to
+the ABC implementation and Guido's
+
+165
+00:08:43,300 --> 00:08:49,730
+C plus plus implementation and Python
+1.0's implementation was all about
+
+166
+00:08:49,730 --> 00:08:50,080
+reference
+
+167
+00:08:50,080 --> 00:08:54,820
+counting to save very scarce memory
+so that you could point to the same
+
+168
+00:08:54,820 --> 00:08:55,240
+string
+
+169
+00:08:55,240 --> 00:08:58,520
+many times and the reference counts
+could get very high especially
+
+170
+00:08:58,520 --> 00:08:58,920
+strings
+
+171
+00:08:58,920 --> 00:09:03,280
+that were constants so reference
+counting is important and this is just
+
+172
+00:09:03,280 --> 00:09:06,940
+you can take a look at this code
+and compare it to the KR code that I
+
+173
+00:09:06,940 --> 00:09:08,240
+built
+
+174
+00:09:08,240 --> 00:09:24,320
+reference counting is an
+important part of Python

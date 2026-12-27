@@ -1,0 +1,559 @@
+1
+00:00:00,000 --> 00:00:05,796
+Well, it's been quite a journey.
+We have built in C a whole
+
+2
+00:00:05,796 --> 00:00:07,270
+object-oriented
+
+3
+00:00:07,270 --> 00:00:08,800
+pattern, reviewed all of
+
+4
+00:00:08,800 --> 00:00:14,870
+object-oriented programming,
+implemented a number of different Python
+
+5
+00:00:14,870 --> 00:00:16,960
+objects in C as a way to
+
+6
+00:00:16,960 --> 00:00:20,960
+understand how C++ works, how Java
+works, how Python works, how they
+
+7
+00:00:20,960 --> 00:00:22,720
+all work under the covers.
+
+8
+00:00:24,000 --> 00:00:28,640
+So we come to the end of this sort
+of walk through all these amazing
+
+9
+00:00:28,640 --> 00:00:30,160
+data structures. I hope you've
+
+10
+00:00:30,160 --> 00:00:33,940
+had fun. But one of the things I
+like to do at the end is I like to go
+
+11
+00:00:33,940 --> 00:00:35,440
+back to the beginning.
+
+12
+00:00:35,440 --> 00:00:39,130
+So some of you have been with me
+from the very beginning. Python for
+
+13
+00:00:39,130 --> 00:00:40,400
+Everybody may be the first
+
+14
+00:00:40,400 --> 00:00:46,470
+programming class that you ever
+took. And I want to now finish by
+
+15
+00:00:46,470 --> 00:00:49,680
+reviewing the very first program
+
+16
+00:00:49,680 --> 00:00:54,720
+that I ever showed you in Python for
+Everybody. It is from chapter one.
+
+17
+00:00:54,720 --> 00:00:57,600
+I love this example.
+
+18
+00:00:57,600 --> 00:01:02,920
+And this is counting the most common
+word in a file. So it's in Python.
+
+19
+00:01:02,920 --> 00:01:04,720
+We read a file name.
+
+20
+00:01:04,720 --> 00:01:09,680
+We create a dictionary. We read all
+the lines. We split it. I think we
+
+21
+00:01:09,680 --> 00:01:11,680
+don't do conversion to lower
+
+22
+00:01:11,680 --> 00:01:16,370
+case. But then we're going through
+all the word and words. And we're
+
+23
+00:01:16,370 --> 00:01:18,000
+saying we're going to set the
+
+24
+00:01:18,000 --> 00:01:22,650
+counts to counts.get word comma zero.
+Remember when you first saw that.
+
+25
+00:01:22,650 --> 00:01:23,600
+Zero is the default.
+
+26
+00:01:23,600 --> 00:01:26,840
+Then we're going to add one. And
+that's the way when we see the first
+
+27
+00:01:26,840 --> 00:01:29,840
+word, we sort of bootstrap
+
+28
+00:01:29,840 --> 00:01:32,900
+whatever the word is that we're
+looking at. Then we have a max loop. So
+
+29
+00:01:32,900 --> 00:01:34,480
+we're going to iterate
+
+30
+00:01:34,480 --> 00:01:39,110
+with items. We're going to look for
+word comma count items. And we're
+
+31
+00:01:39,110 --> 00:01:40,240
+going to do a simple max
+
+32
+00:01:40,240 --> 00:01:43,930
+loop. And then when it's all done,
+we're going to print out the largest
+
+33
+00:01:43,930 --> 00:01:45,200
+word and the count of the
+
+34
+00:01:45,200 --> 00:01:53,200
+number of times that large word was
+shown. So fast forward. Here we go.
+
+35
+00:01:53,200 --> 00:01:56,400
+Now you by now have built
+
+36
+00:01:56,400 --> 00:02:02,470
+a tree map, hopefully. So now what
+we're going to do is we're going to
+
+37
+00:02:02,470 --> 00:02:05,120
+use your tree map code and
+
+38
+00:02:05,120 --> 00:02:10,320
+we're going to implement this count.
+So we're going to have a tree map.
+
+39
+00:02:10,320 --> 00:02:12,560
+Call the constructor for it.
+
+40
+00:02:12,560 --> 00:02:16,200
+That's our dictionary. We're going
+to have the tree map entry that we're
+
+41
+00:02:16,200 --> 00:02:17,120
+going to need to use to
+
+42
+00:02:17,120 --> 00:02:20,810
+go through the iterator. We're going
+to have a tree map iterator. We're
+
+43
+00:02:20,810 --> 00:02:21,600
+going to create,
+
+44
+00:02:21,600 --> 00:02:26,500
+because we don't have strings, we're
+going to create a 100 item array
+
+45
+00:02:26,500 --> 00:02:28,800
+name char array and word.
+
+46
+00:02:28,800 --> 00:02:31,460
+And yes, it's dangerous. We're just
+not going to be too mean to our
+
+47
+00:02:31,460 --> 00:02:32,800
+code and blow it up, but we
+
+48
+00:02:32,800 --> 00:02:36,890
+could. And then variables like i and
+j and count max value and char max
+
+49
+00:02:36,890 --> 00:02:38,880
+key. That's all of our setup
+
+50
+00:02:38,880 --> 00:02:44,950
+stuff. So we're going to open the
+file name using scanf. Now we're in C.
+
+51
+00:02:44,950 --> 00:02:46,720
+It's not Python anymore,
+
+52
+00:02:46,720 --> 00:02:51,940
+but you can see the similarity. So
+then we're going to do an fopen of
+
+53
+00:02:51,940 --> 00:02:53,440
+the file using read.
+
+54
+00:02:53,440 --> 00:02:58,962
+And again, you see the similarity.
+We're going to do a scanf through
+
+55
+00:02:58,962 --> 00:02:59,450
+fscanf
+
+56
+00:02:59,450 --> 00:03:00,160
+with a file pointer.
+
+57
+00:03:00,160 --> 00:03:06,220
+And we're going to do a %s, which
+gives us a word. And word there is a
+
+58
+00:03:06,220 --> 00:03:07,040
+pass by reference,
+
+59
+00:03:07,040 --> 00:03:10,720
+because remember, word's an array.
+If we don't get an end of file, we're
+
+60
+00:03:10,720 --> 00:03:11,600
+going to-- then we're
+
+61
+00:03:11,600 --> 00:03:15,190
+going to write a for loop to go
+through word and call to lower, which
+
+62
+00:03:15,190 --> 00:03:17,280
+is in ctype.h. And then we
+
+63
+00:03:17,280 --> 00:03:22,480
+are going to carefully put a new line
+at the end of word. And then we're
+
+64
+00:03:22,480 --> 00:03:24,320
+going to get the current
+
+65
+00:03:24,320 --> 00:03:30,810
+count with map get. Ask for map,
+which is like self. Word is the key
+
+66
+00:03:30,810 --> 00:03:33,360
+and zero is the default.
+
+67
+00:03:33,360 --> 00:03:37,950
+And then we're going to do a map put
+into the word position with count
+
+68
+00:03:37,950 --> 00:03:39,920
+plus 1. And then we're going
+
+69
+00:03:39,920 --> 00:03:44,720
+to close the thing, and we're going
+to dump the map. Then what we're
+
+70
+00:03:44,720 --> 00:03:46,560
+going to do is write a max loop.
+
+71
+00:03:46,560 --> 00:03:53,200
+Max key equals null, max value
+equals negative 1. It's a count, so I
+
+72
+00:03:53,200 --> 00:03:54,800
+guess we can assume that
+
+73
+00:03:54,800 --> 00:03:58,490
+negative 1 works here, because
+there's only positive integers in our
+
+74
+00:03:58,490 --> 00:03:59,920
+dictionary/tree map.
+
+75
+00:04:00,960 --> 00:04:03,750
+We're going to ask for an iterator.
+We're going to create an infinite
+
+76
+00:04:03,750 --> 00:04:04,640
+loop.
+
+77
+00:04:04,640 --> 00:04:08,340
+We're going to ask for the next item
+from the iterator. If it's null,
+
+78
+00:04:08,340 --> 00:04:08,720
+we're done.
+
+79
+00:04:08,720 --> 00:04:13,370
+And if max key is null, or the curve
+value is greater than or equal to
+
+80
+00:04:13,370 --> 00:04:14,000
+max value,
+
+81
+00:04:14,000 --> 00:04:19,260
+the one we're looking at is greater
+than our current max, we retain max
+
+82
+00:04:19,260 --> 00:04:20,640
+key and max value.
+
+83
+00:04:20,640 --> 00:04:25,500
+And when we're done, we give back
+the iterator, and we print out the
+
+84
+00:04:25,500 --> 00:04:26,960
+max key and the max value,
+
+85
+00:04:27,600 --> 00:04:35,040
+and then we delete the map. And
+so that's the miles to go before I
+
+86
+00:04:35,040 --> 00:04:44,000
+sleep. Been a long time,
+but the end is really the beginning.
+
+87
+00:04:44,000 --> 00:04:50,060
+These are the most basic data
+structures. These are the classic data
+
+88
+00:04:50,060 --> 00:04:50,320
+structures.
+
+89
+00:04:50,320 --> 00:04:54,080
+These are the data structures from chapter 6 of Kernighan and Ritchie.
+
+90
+00:04:54,080 --> 00:04:55,440
+These are the data structures
+
+91
+00:04:56,400 --> 00:05:03,720
+for 40 plus years that people have
+been learning about. Once you get
+
+92
+00:05:03,720 --> 00:05:05,520
+good, and I hope you have
+
+93
+00:05:05,520 --> 00:05:09,240
+taken the time to get really good
+at these data structures, because
+
+94
+00:05:09,240 --> 00:05:11,520
+what these are is they're like
+
+95
+00:05:11,520 --> 00:05:18,080
+the omelet of cooking. They're easy.
+It seems like everyone knows how
+
+96
+00:05:18,080 --> 00:05:20,880
+to do them. But until you know
+
+97
+00:05:20,880 --> 00:05:26,890
+how to do the easy stuff, you can't
+understand the large fancy stuff.
+
+98
+00:05:26,890 --> 00:05:28,240
+In a recipe, you need
+
+99
+00:05:28,240 --> 00:05:34,300
+foundational notions, and you can
+create something amazing. If you have
+
+100
+00:05:34,300 --> 00:05:35,680
+done all the work in this
+
+101
+00:05:35,680 --> 00:05:39,370
+course and you've done it well,
+your journey can continue with many
+
+102
+00:05:39,370 --> 00:05:41,360
+great cookbooks. The one I'm
+
+103
+00:05:41,360 --> 00:05:47,420
+showing you now is what we called
+CLR. Because of the authors, when I
+
+104
+00:05:47,420 --> 00:05:49,360
+did it back in grad school,
+
+105
+00:05:49,360 --> 00:05:54,050
+there were only three authors,
+not four authors. CLR, and this is a
+
+106
+00:05:54,050 --> 00:05:56,080
+thick book, a very thick book.
+
+107
+00:05:56,080 --> 00:06:02,820
+What you're going to find is this
+is a very well-written book, and if
+
+108
+00:06:02,820 --> 00:06:04,240
+you know everything
+
+109
+00:06:04,240 --> 00:06:07,930
+in this course, you should be able to open this book up to Warshall's
+
+110
+00:06:07,930 --> 00:06:10,400
+algorithm and write an
+
+111
+00:06:10,400 --> 00:06:15,090
+implementation of C, Warshall's algorithm. Because you know how to
+
+112
+00:06:15,090 --> 00:06:16,720
+allocate things, you know how to
+
+113
+00:06:16,720 --> 00:06:19,920
+create structures with pointers in
+them, and you know how to deallocate
+
+114
+00:06:19,920 --> 00:06:21,280
+them. And if you learn
+
+115
+00:06:21,280 --> 00:06:26,000
+every lesson in this course,
+you can start, you can almost open
+
+116
+00:06:26,000 --> 00:06:29,120
+anywhere, alpha, beta, pruning,
+
+117
+00:06:29,120 --> 00:06:33,190
+all kinds of things. You just open
+it up and go four or five pages,
+
+118
+00:06:33,190 --> 00:06:34,160
+look at how they describe
+
+119
+00:06:34,160 --> 00:06:38,850
+the algorithm, and implement it.
+So I'm not going to teach you every
+
+120
+00:06:38,850 --> 00:06:40,960
+one of the algorithms in this book.
+
+121
+00:06:41,680 --> 00:06:47,750
+What I've taught you is what an
+algorithm is and what the foundational
+
+122
+00:06:47,750 --> 00:06:48,720
+pieces of all
+
+123
+00:06:48,720 --> 00:06:55,120
+algorithms are. Okay? So I wish you
+luck, and I encourage you to keep
+
+124
+00:06:55,120 --> 00:06:56,720
+going on your journey.
+
+125
+00:06:56,720 --> 00:07:00,640
+Your journey is not ending,
+it's beginning.

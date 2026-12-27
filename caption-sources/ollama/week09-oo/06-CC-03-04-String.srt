@@ -1,0 +1,1438 @@
+1
+00:00:00,000 --> 00:00:02,480
+So now we're gonna switch
+from my little point class,
+
+2
+00:00:02,480 --> 00:00:05,680
+which is just two doubles,
+to an actual string class.
+
+3
+00:00:05,680 --> 00:00:08,240
+So what's interesting about
+the Python string class
+
+4
+00:00:08,240 --> 00:00:10,720
+is that you can extend it.
+
+5
+00:00:10,720 --> 00:00:13,920
+And so we've been talking a
+lot about pointers and arrays,
+
+6
+00:00:13,920 --> 00:00:15,280
+and even when you call malloc,
+
+7
+00:00:15,280 --> 00:00:17,840
+you can't just keep
+extending things,
+
+8
+00:00:17,840 --> 00:00:22,400
+whereas in Python, thankfully,
+we can just extend things.
+
+9
+00:00:22,400 --> 00:00:25,120
+We create a string,
+we can append an H to it,
+
+10
+00:00:25,120 --> 00:00:28,160
+we can print it,
+append "lo world" and print it,
+
+11
+00:00:28,160 --> 00:00:30,560
+and then assign it
+to some other string,
+
+12
+00:00:30,560 --> 00:00:33,280
+and then print that
+and get its length.
+
+13
+00:00:33,280 --> 00:00:36,720
+And we never had to
+allocate or deallocate
+
+14
+00:00:36,720 --> 00:00:38,640
+any memory during this time.
+
+15
+00:00:38,640 --> 00:00:40,240
+When you get done
+looking at the code,
+
+16
+00:00:40,240 --> 00:00:41,440
+what we're going to have to do
+
+17
+00:00:41,440 --> 00:00:43,520
+to allocate and deallocate memory,
+
+18
+00:00:43,520 --> 00:00:44,800
+what you should be thinking is,
+
+19
+00:00:44,800 --> 00:00:48,720
+wow, I'm glad I'm
+programming in Python.
+
+20
+00:00:48,720 --> 00:00:52,640
+I'm glad that Guido van
+Rossum gave me a string class
+
+21
+00:00:52,640 --> 00:00:54,880
+rather than a character
+array of fixed length,
+
+22
+00:00:54,880 --> 00:00:56,640
+an expandable string class,
+
+23
+00:00:56,640 --> 00:00:58,320
+rather than a character
+array of fixed length.
+
+24
+00:00:58,320 --> 00:01:01,120
+So we're going to create in C,
+
+25
+00:01:01,120 --> 00:01:03,440
+using our little
+convention of naming,
+
+26
+00:01:03,440 --> 00:01:05,360
+a string class.
+
+27
+00:01:05,360 --> 00:01:09,440
+And so if we look at the code,
+
+28
+00:01:09,440 --> 00:01:11,040
+what we're going to try to do here
+
+29
+00:01:11,040 --> 00:01:17,600
+is we're going to basically emulate
+the Python syntax, but in C.
+
+30
+00:01:17,600 --> 00:01:19,760
+So we're going to start
+by making a structure,
+
+31
+00:01:19,760 --> 00:01:20,800
+pystr structure.
+
+32
+00:01:20,800 --> 00:01:23,760
+We're going to get a pointer back,
+we're going to name that X,
+
+33
+00:01:23,760 --> 00:01:25,760
+and we're going to call the constructor pystr new.
+
+34
+00:01:26,320 --> 00:01:28,720
+We're going to dump it.
+We're going to have a little dumper.
+
+35
+00:01:28,720 --> 00:01:30,400
+We're going to append an H to it.
+
+36
+00:01:30,400 --> 00:01:32,400
+We're going to dump it again.
+
+37
+00:01:32,400 --> 00:01:34,240
+Then we're going to
+append a whole string.
+
+38
+00:01:34,240 --> 00:01:36,720
+Now H in C is a character,
+
+39
+00:01:36,720 --> 00:01:39,360
+and LOWorld is a
+multi-character string,
+
+40
+00:01:39,360 --> 00:01:41,680
+and so we're appending
+many characters.
+
+41
+00:01:41,680 --> 00:01:42,800
+We're going to dump that.
+
+42
+00:01:42,800 --> 00:01:45,440
+Then we're going to assign it
+to a completely new string,
+
+43
+00:01:45,440 --> 00:01:46,640
+and then we're going
+to print it out,
+
+44
+00:01:46,640 --> 00:01:49,520
+like Py, give me the string
+version of this object,
+
+45
+00:01:49,520 --> 00:01:51,280
+or the length of it.
+
+46
+00:01:51,280 --> 00:01:53,040
+And then we're going to delete it,
+throw it away.
+
+47
+00:01:53,040 --> 00:01:57,040
+So you can see all of
+the Python operations
+
+48
+00:01:57,040 --> 00:01:58,080
+are sort of mimicked,
+
+49
+00:01:58,080 --> 00:02:01,120
+but with naming conventions in C.
+
+50
+00:02:01,120 --> 00:02:03,520
+Now the one thing
+you'll notice here is,
+
+51
+00:02:03,520 --> 00:02:07,520
+in this main code,
+we never allocated any memory,
+
+52
+00:02:07,520 --> 00:02:10,160
+and we never
+de-allocated any memory.
+
+53
+00:02:10,160 --> 00:02:12,000
+That is within the object.
+
+54
+00:02:12,000 --> 00:02:14,560
+Now within the object,
+we have a responsibility
+
+55
+00:02:14,560 --> 00:02:17,440
+to properly allocate
+and de-allocate.
+
+56
+00:02:17,440 --> 00:02:19,840
+But one of the interesting
+things here is,
+
+57
+00:02:19,840 --> 00:02:22,720
+is I haven't shown you the
+code to do any of that,
+
+58
+00:02:22,720 --> 00:02:25,600
+and so you don't know that.
+
+59
+00:02:25,600 --> 00:02:29,360
+But that's cool,
+because we can use this,
+
+60
+00:02:29,360 --> 00:02:32,880
+as long as we do a new,
+play with it, and then do a del,
+
+61
+00:02:32,880 --> 00:02:34,720
+we can do stuff with it.
+
+62
+00:02:34,720 --> 00:02:40,240
+Underneath pystr, it does all of that memory management for us,
+
+63
+00:02:40,240 --> 00:02:42,800
+and that's one of
+the beautiful things
+
+64
+00:02:42,800 --> 00:02:44,240
+about an object-oriented approach.
+
+65
+00:02:44,240 --> 00:02:49,600
+Again, the syntax on the one
+side in C is pretty heavy,
+
+66
+00:02:49,600 --> 00:02:54,000
+but in the syntax on the other side,
+which is the Python,
+
+67
+00:02:54,000 --> 00:02:57,600
+is pretty light,
+but the idea is that in Python,
+
+68
+00:02:57,600 --> 00:03:00,960
+we never had to worry about
+making a string too long,
+
+69
+00:03:00,960 --> 00:03:04,240
+or too short, or having buffer
+overrun, or anything like that.
+
+70
+00:03:04,240 --> 00:03:08,720
+So as we dive in, we have to realize
+
+71
+00:03:08,720 --> 00:03:12,560
+that part of the job of this pystr object
+
+72
+00:03:12,560 --> 00:03:16,000
+is to handle all memory
+allocation on our behalf,
+
+73
+00:03:16,000 --> 00:03:20,720
+so we, as programmers,
+can write much simpler code, okay?
+
+74
+00:03:20,720 --> 00:03:24,880
+So now we are going to build the pystr class.
+
+75
+00:03:24,880 --> 00:03:27,360
+We're going to create a structure called pystr,
+
+76
+00:03:27,360 --> 00:03:29,120
+and in that,
+we're going to have three things.
+
+77
+00:03:29,120 --> 00:03:30,320
+The length of the string,
+
+78
+00:03:30,320 --> 00:03:34,000
+we have how much data we've
+got allocated in the string,
+
+79
+00:03:34,000 --> 00:03:36,640
+and then char data is the
+actual character array.
+
+80
+00:03:36,640 --> 00:03:39,520
+And so we have to have a
+character array inside of it.
+
+81
+00:03:39,520 --> 00:03:43,040
+We're not going to
+let the outside code
+
+82
+00:03:43,040 --> 00:03:44,640
+touch this character array directly.
+
+83
+00:03:44,640 --> 00:03:47,360
+We're going to completely
+manage it inside this object.
+
+84
+00:03:47,360 --> 00:03:50,240
+We draw a little bubble around us,
+and it's like,
+
+85
+00:03:50,240 --> 00:03:53,040
+you can do stuff,
+you can use my object,
+
+86
+00:03:53,040 --> 00:03:54,800
+but I'm going to deal
+with everything for you,
+
+87
+00:03:54,800 --> 00:03:56,880
+so don't mess around
+with my internal stuff.
+
+88
+00:03:56,880 --> 00:03:59,040
+So what we would think
+of is all of this
+
+89
+00:03:59,040 --> 00:04:00,880
+instruct pystr is sort of private.
+
+90
+00:04:00,880 --> 00:04:03,680
+And see, we don't have a good
+way to force it to be private,
+
+91
+00:04:03,680 --> 00:04:07,200
+but in the concept of
+object orientation,
+
+92
+00:04:07,200 --> 00:04:09,840
+length, alloc,
+and data would be something
+
+93
+00:04:09,840 --> 00:04:11,520
+we'd think of as private.
+
+94
+00:04:11,520 --> 00:04:15,760
+In our constructor, we are being
+asked to create a new Python string,
+
+95
+00:04:15,760 --> 00:04:19,440
+and we're going to return a pointer
+to that structure when it's done.
+
+96
+00:04:19,440 --> 00:04:21,840
+So the first thing
+we do is we alloc it.
+
+97
+00:04:21,840 --> 00:04:24,720
+Now, int is usually 32 bits.
+
+98
+00:04:24,720 --> 00:04:29,520
+So that's four, alloc,
+there's four, eight,
+
+99
+00:04:29,520 --> 00:04:33,120
+there's probably 16 characters in pystr.
+
+100
+00:04:33,120 --> 00:04:36,560
+When we do malloc, size of p is 16.
+
+101
+00:04:36,560 --> 00:04:40,080
+That's the number 16, and so it's
+going to give me 16 characters.
+
+102
+00:04:40,080 --> 00:04:45,020
+Now, the key thing is that that is
+not allocating the actual string
+
+103
+00:04:45,020 --> 00:04:48,560
+data, it's just allocated eight
+bytes for a pointer to the string.
+
+104
+00:04:48,560 --> 00:04:50,320
+Star data is a pointer,
+
+105
+00:04:50,320 --> 00:04:53,950
+and that first malloc is only giving
+us the pointer, not the actual
+
+106
+00:04:53,950 --> 00:04:56,400
+data. So then we just
+sort of set it up.
+
+107
+00:04:56,400 --> 00:04:59,040
+We say our length of the string
+is zero, there's nothing in it.
+
+108
+00:04:59,040 --> 00:05:03,280
+Our allocated length of the
+underlying data string is 10,
+
+109
+00:05:03,280 --> 00:05:06,960
+and then we immediately call
+malloc to get 10 characters.
+
+110
+00:05:06,960 --> 00:05:10,240
+So now data is a 10-character array,
+
+111
+00:05:10,240 --> 00:05:13,280
+and alloc tells us how
+much we've allocated
+
+112
+00:05:13,280 --> 00:05:16,560
+because it's our job inside this
+thing to keep track of that stuff.
+
+113
+00:05:16,560 --> 00:05:20,640
+And then just to be good,
+we throw backslash zero
+
+114
+00:05:20,640 --> 00:05:24,080
+at the zero position in
+that allocated character.
+
+115
+00:05:24,080 --> 00:05:26,810
+We don't know what the rest of them
+are, we just know that the first
+
+116
+00:05:26,810 --> 00:05:27,600
+one is zero.
+
+117
+00:05:27,600 --> 00:05:31,430
+And then we return the pointer to
+the structure, not the pointer to the
+
+118
+00:05:31,430 --> 00:05:32,880
+data, the pointer to the structure.
+
+119
+00:05:32,880 --> 00:05:38,928
+And this gets called inside the main as struct pystr star x equals
+
+120
+00:05:38,928 --> 00:05:39,470
+pystr
+
+121
+00:05:39,470 --> 00:05:39,680
+new.
+
+122
+00:05:39,680 --> 00:05:43,840
+And when we're done, we get back
+this cool little two pieces of data
+
+123
+00:05:43,840 --> 00:05:45,520
+that have been
+dynamically allocated,
+
+124
+00:05:45,520 --> 00:05:48,400
+and it's all ready for
+us to do cool stuff with.
+
+125
+00:05:48,400 --> 00:05:51,680
+We got the struct,
+we've got the constructor,
+
+126
+00:05:51,680 --> 00:05:53,920
+and then we've got the destructor, which is pystr del.
+
+127
+00:05:53,920 --> 00:05:56,560
+And that again passes in self.
+
+128
+00:05:56,560 --> 00:05:59,120
+Now we're calling free.
+
+129
+00:05:59,120 --> 00:06:02,400
+Now if you recall,
+there are two allocated things.
+
+130
+00:06:02,400 --> 00:06:05,680
+One is the data, which is the
+character array that we've got.
+
+131
+00:06:05,680 --> 00:06:07,360
+We've got to get rid of that.
+
+132
+00:06:07,360 --> 00:06:09,520
+And then we got to get
+rid of the object itself.
+
+133
+00:06:09,520 --> 00:06:14,220
+And so at the end of del, we have
+given back all of the data that we've
+
+134
+00:06:14,220 --> 00:06:14,880
+allocated.
+
+135
+00:06:14,880 --> 00:06:17,520
+Now one thing important here is
+the order of these two statements
+
+136
+00:06:17,520 --> 00:06:18,320
+matters a lot.
+
+137
+00:06:18,320 --> 00:06:23,530
+So when we free self, we're not
+supposed to access self anymore after
+
+138
+00:06:23,530 --> 00:06:24,320
+that point.
+
+139
+00:06:24,320 --> 00:06:27,700
+I'm sure there could be some data
+just laying in there that's not been
+
+140
+00:06:27,700 --> 00:06:29,760
+ruined, but you just don't know.
+
+141
+00:06:29,760 --> 00:06:34,720
+And so that's why we have to free
+self arrow data before we free self,
+
+142
+00:06:34,720 --> 00:06:38,800
+just because it's just wrong
+to do that in the other order.
+
+143
+00:06:38,800 --> 00:06:42,320
+And so we do a pystr dump, and in that we dump out the length,
+
+144
+00:06:42,320 --> 00:06:46,890
+we dump out how much we've allocated
+so far and what the data is in it
+
+145
+00:06:46,890 --> 00:06:47,360
+so far.
+
+146
+00:06:47,360 --> 00:06:51,930
+And then pystr len, pystr len returns an integer and it takes self as
+
+147
+00:06:51,930 --> 00:06:54,960
+a parameter. The key to this
+is it returns self length.
+
+148
+00:06:54,960 --> 00:06:58,790
+And you might ask why it is that
+we don't just let our calling code
+
+149
+00:06:58,790 --> 00:07:00,000
+access self length.
+
+150
+00:07:00,000 --> 00:07:02,080
+And this again is encapsulation.
+
+151
+00:07:02,080 --> 00:07:04,890
+We don't want to reveal the fact
+that we're keeping track of length in
+
+152
+00:07:04,890 --> 00:07:05,440
+this variable
+
+153
+00:07:05,440 --> 00:07:08,560
+because we don't want the calling
+code to be messing with it.
+
+154
+00:07:08,560 --> 00:07:12,720
+Remember that length data and
+alloc are kind of private.
+
+155
+00:07:12,720 --> 00:07:17,440
+And so instead of saying,
+just go look at self length,
+
+156
+00:07:17,440 --> 00:07:21,320
+no, I would like you to call my
+function and I will give you the thing
+
+157
+00:07:21,320 --> 00:07:22,080
+you want.
+
+158
+00:07:22,080 --> 00:07:25,040
+So you just call the len function
+to pass in the instance, and that
+
+159
+00:07:25,040 --> 00:07:26,080
+allows me to change
+
+160
+00:07:26,080 --> 00:07:29,360
+the name of length, it allows me
+to interpret length differently,
+
+161
+00:07:29,360 --> 00:07:32,480
+allows me to do all kinds of things,
+but at least the object writer
+
+162
+00:07:32,480 --> 00:07:37,040
+is in control of the contract
+with the outside world.
+
+163
+00:07:37,040 --> 00:07:41,660
+So by hiding all the data and
+giving methods to act, we call these
+
+164
+00:07:41,660 --> 00:07:44,480
+accessors, to access
+this data is a good idea.
+
+165
+00:07:44,480 --> 00:07:47,860
+Now the underscore str, if you think of Python, it's like you can say
+
+166
+00:07:47,860 --> 00:07:51,470
+str, open paren, close paren, anything inside the parentheses and it
+
+167
+00:07:51,470 --> 00:07:53,120
+converts it to a string.
+
+168
+00:07:53,120 --> 00:07:57,360
+Well, it just so happens that we're
+going to maintain self.data as a
+
+169
+00:07:57,360 --> 00:07:58,160
+valid string.
+
+170
+00:07:58,160 --> 00:08:02,120
+So when you say take this string
+object and convert it to a string
+
+171
+00:08:02,120 --> 00:08:03,440
+ready for printing,
+
+172
+00:08:03,440 --> 00:08:06,390
+I'm just gonna return the pointer
+to the string we've been maintaining
+
+173
+00:08:06,390 --> 00:08:07,440
+all along internally.
+
+174
+00:08:07,440 --> 00:08:09,760
+We have some other methods
+that we've gotta add.
+
+175
+00:08:09,760 --> 00:08:12,880
+We've gotta add an append
+to add a single character.
+
+176
+00:08:12,880 --> 00:08:16,260
+You can see that it's got two
+parameters, it's got self and a single
+
+177
+00:08:16,260 --> 00:08:17,040
+character ch.
+
+178
+00:08:17,680 --> 00:08:23,840
+You got append s, which is a got two
+parameters, the self, the instance,
+
+179
+00:08:23,840 --> 00:08:27,040
+and a whole character string,
+which is a pointer to a character.
+
+180
+00:08:27,040 --> 00:08:32,000
+Then we have assign, which is
+got two parameters, one is self,
+
+181
+00:08:32,000 --> 00:08:34,320
+and one is a pointer
+to a character string.
+
+182
+00:08:34,320 --> 00:08:37,680
+Now, I'm not gonna give
+you these lines of code,
+
+183
+00:08:37,680 --> 00:08:40,800
+I'm gonna give you an assignment
+to write these lines of code.
+
+184
+00:08:40,800 --> 00:08:43,360
+I'm gonna show you how they're supposed
+to work, but I'm not gonna give
+
+185
+00:08:43,360 --> 00:08:43,920
+you the code.
+
+186
+00:08:44,560 --> 00:08:48,000
+So I'm telling you that pystr append is about ten lines of code.
+
+187
+00:08:48,000 --> 00:08:52,640
+Pystr append s is just one line of code, it's a for loop.
+
+188
+00:08:52,640 --> 00:08:54,960
+Pystr assign is about three lines of code.
+
+189
+00:08:54,960 --> 00:09:00,890
+So pystr append s calls pystr append, and pystr assign calls pystr
+
+190
+00:09:00,890 --> 00:09:03,200
+append s. And so we do
+a lot of reuse here.
+
+191
+00:09:03,200 --> 00:09:05,770
+So let's take a look at how these
+are going to be used in our main
+
+192
+00:09:05,770 --> 00:09:06,400
+program.
+
+193
+00:09:06,400 --> 00:09:10,850
+We say struct pystr star x equals pystr new, which is give me a new
+
+194
+00:09:10,850 --> 00:09:11,920
+string object.
+
+195
+00:09:11,920 --> 00:09:14,960
+And then we're going to append
+a single character h to it.
+
+196
+00:09:14,960 --> 00:09:18,880
+And then we're gonna append s,
+a multi-character string.
+
+197
+00:09:18,880 --> 00:09:20,480
+And we're gonna dump it each time.
+
+198
+00:09:20,480 --> 00:09:24,000
+And then we're going to overwrite
+our object with a completely new
+
+199
+00:09:24,000 --> 00:09:28,960
+string. And so the key thing
+is you have got to build this.
+
+200
+00:09:28,960 --> 00:09:31,520
+This is what you're
+going to build, okay?
+
+201
+00:09:31,520 --> 00:09:33,200
+But I'm gonna talk a little
+bit about how to do it.
+
+202
+00:09:33,200 --> 00:09:38,640
+So let's walk through what you might need to do in pystr append.
+
+203
+00:09:38,640 --> 00:09:43,440
+Now recall that when we set this
+thing up, we created length.
+
+204
+00:09:43,440 --> 00:09:46,480
+We allocated ten characters
+in a ten character array and
+
+205
+00:09:46,480 --> 00:09:48,720
+had data point to that
+ten character array.
+
+206
+00:09:48,720 --> 00:09:51,520
+And we remembered that
+we had ten characters.
+
+207
+00:09:51,520 --> 00:09:57,480
+So the first thing that append
+does is it checks if the length is
+
+208
+00:09:57,480 --> 00:09:57,920
+greater than what
+
+209
+00:09:57,920 --> 00:10:01,600
+we've allocated, meaning that if
+we're gonna put in character zero,
+
+210
+00:10:01,600 --> 00:10:03,120
+like the letter h,
+
+211
+00:10:03,120 --> 00:10:05,280
+we can just append it
+and then update length.
+
+212
+00:10:05,280 --> 00:10:08,000
+We still have ten characters
+allocated and we've used one of them.
+
+213
+00:10:08,560 --> 00:10:13,200
+And so we can just start
+appending into data, right?
+
+214
+00:10:13,200 --> 00:10:17,290
+And we have to put a zero after it
+so that the data is a valid string
+
+215
+00:10:17,290 --> 00:10:18,160
+all the time.
+
+216
+00:10:18,160 --> 00:10:23,280
+And so if you kind of imagine
+that we create the new object.
+
+217
+00:10:23,280 --> 00:10:27,600
+We have a new object that has a length
+of zero and it has ten character
+
+218
+00:10:27,600 --> 00:10:28,080
+array and
+
+219
+00:10:28,080 --> 00:10:32,240
+it has a string end character in
+the first character, we're good.
+
+220
+00:10:32,240 --> 00:10:35,040
+We have ten allocated and we
+know we have ten allocated.
+
+221
+00:10:35,040 --> 00:10:39,120
+Then if we add an h character, a
+single character h, all we have to do
+
+222
+00:10:39,120 --> 00:10:39,920
+is add h
+
+223
+00:10:39,920 --> 00:10:44,870
+into that array, data sub zero in
+that case, and then update length to
+
+224
+00:10:44,870 --> 00:10:45,200
+be one.
+
+225
+00:10:45,200 --> 00:10:49,640
+And then say data sub one is
+backslash zero so that we terminate it
+
+226
+00:10:49,640 --> 00:10:50,160
+correctly.
+
+227
+00:10:50,160 --> 00:10:55,520
+So after that first line, the
+data is h, it's a valid h string.
+
+228
+00:10:55,520 --> 00:10:57,200
+So we've appended
+a single character.
+
+229
+00:10:57,200 --> 00:10:59,680
+We've updated the length.
+
+230
+00:10:59,680 --> 00:11:03,520
+And then we have
+terminated the string.
+
+231
+00:11:03,520 --> 00:11:05,520
+And then we go to the next
+line and see where we're just,
+
+232
+00:11:05,520 --> 00:11:07,200
+in this case,
+we're going to append the letter e.
+
+233
+00:11:07,200 --> 00:11:12,000
+And we look at the length of it
+because it tells us where to put it.
+
+234
+00:11:12,000 --> 00:11:16,720
+The length is one, so we put it
+in sub one and add backslash zero.
+
+235
+00:11:16,720 --> 00:11:21,360
+And then we check to make sure that
+we have space for it because we've
+
+236
+00:11:21,360 --> 00:11:23,360
+got ten, but we've only used two.
+
+237
+00:11:23,360 --> 00:11:27,600
+We really use three because h,
+e, end of character string.
+
+238
+00:11:27,600 --> 00:11:30,800
+So we really use three, but the length
+of the string we've got is three.
+
+239
+00:11:31,360 --> 00:11:36,560
+So as long as no one asks us to
+append more than ten characters,
+
+240
+00:11:36,560 --> 00:11:39,600
+append is a pretty simple operation.
+
+241
+00:11:39,600 --> 00:11:44,320
+You just add to the character array
+that we've already got allocated,
+
+242
+00:11:44,320 --> 00:11:48,480
+okay? But of course,
+it gets interesting.
+
+243
+00:11:48,480 --> 00:11:53,040
+You can append h, e, l,
+l, o, space, w, o, r.
+
+244
+00:11:53,040 --> 00:11:57,120
+And at that point,
+we have nine characters in,
+
+245
+00:11:57,120 --> 00:12:00,720
+our length of the string
+that's in data is nine.
+
+246
+00:12:00,720 --> 00:12:02,800
+We've got it properly terminated.
+
+247
+00:12:02,800 --> 00:12:06,000
+So we have used the tenth
+character to terminate the string.
+
+248
+00:12:06,000 --> 00:12:07,440
+So we're really good.
+
+249
+00:12:07,440 --> 00:12:09,440
+Things are great.
+
+250
+00:12:09,440 --> 00:12:17,440
+But now the problem is we have
+got to append the l after the r.
+
+251
+00:12:17,440 --> 00:12:19,440
+So we have to append
+the l after the r.
+
+252
+00:12:19,440 --> 00:12:22,960
+So what we have to do is
+we have to call a function.
+
+253
+00:12:22,960 --> 00:12:25,200
+We called malloc in the constructor.
+
+254
+00:12:25,200 --> 00:12:29,520
+And now in append, we're going
+to have to call realloc to say,
+
+255
+00:12:29,520 --> 00:12:32,160
+ooh, I asked for ten characters.
+
+256
+00:12:32,160 --> 00:12:36,960
+But now I want to extend that
+from ten to twenty characters.
+
+257
+00:12:36,960 --> 00:12:38,480
+And realloc does that.
+
+258
+00:12:38,480 --> 00:12:39,920
+Realloc says, here's a pointer.
+
+259
+00:12:39,920 --> 00:12:44,000
+And it knows how many
+characters it is.
+
+260
+00:12:44,000 --> 00:12:45,840
+Please reallocate this pointer.
+
+261
+00:12:45,840 --> 00:12:51,240
+Take this date in this pointer and
+give me, make it twenty long instead
+
+262
+00:12:51,240 --> 00:12:53,360
+of ten long.
+It might have to copy it.
+
+263
+00:12:53,360 --> 00:12:55,520
+So let's take a look
+at what realloc does.
+
+264
+00:12:56,080 --> 00:13:00,080
+So we can extend the size of
+a dynamically allocated area
+
+265
+00:13:00,080 --> 00:13:03,590
+by calling realloc with the current
+pointer to the area and the new
+
+266
+00:13:03,590 --> 00:13:07,200
+size. So in the constructor,
+you see that we malloc'd ten.
+
+267
+00:13:07,200 --> 00:13:13,600
+And then we're in the append and we
+say if the length is greater than
+
+268
+00:13:13,600 --> 00:13:15,360
+self_alloc minus two,
+
+269
+00:13:15,360 --> 00:13:18,530
+we don't have space for two characters
+left, then we're going to have
+
+270
+00:13:18,530 --> 00:13:19,040
+to realloc.
+
+271
+00:13:19,040 --> 00:13:22,870
+So what we're going to do is we're
+going to change this from ten to
+
+272
+00:13:22,870 --> 00:13:23,520
+twenty characters.
+
+273
+00:13:23,520 --> 00:13:27,760
+So we're going to take self_alloc,
+which is ten, and add ten to it.
+
+274
+00:13:27,760 --> 00:13:29,680
+So now self_alloc is twenty.
+
+275
+00:13:29,680 --> 00:13:35,610
+And then we're going to set self_data
+to realloc, the old self_data,
+
+276
+00:13:35,610 --> 00:13:37,200
+twenty characters.
+
+277
+00:13:37,200 --> 00:13:44,070
+So this realloc takes a pointer and
+a new size and gives us back a new
+
+278
+00:13:44,070 --> 00:13:47,520
+pointer. Now it actually may
+have to move it in memory.
+
+279
+00:13:47,520 --> 00:13:53,280
+So you can't assume that self_data
+is the same before and after.
+
+280
+00:13:53,760 --> 00:13:59,690
+But you can assume that if it had to
+move the data to find you a twenty
+
+281
+00:13:59,690 --> 00:14:00,880
+character slot
+
+282
+00:14:00,880 --> 00:14:04,710
+in its free space, that it will
+have copied all the first ten
+
+283
+00:14:04,710 --> 00:14:06,800
+characters, it'll be copied,
+
+284
+00:14:06,800 --> 00:14:08,000
+and then you'll get a new parameter.
+
+285
+00:14:08,000 --> 00:14:12,852
+And that's why you see self_data
+on both sides, both in the call to
+
+286
+00:14:12,852 --> 00:14:13,360
+realloc
+
+287
+00:14:13,360 --> 00:14:15,920
+and as the assignment statement.
+
+288
+00:14:15,920 --> 00:14:18,880
+So we go back here and we can see
+that, oh yeah, now we have twenty
+
+289
+00:14:18,880 --> 00:14:23,440
+and it's got plenty of space for the
+L and the D and the backslash zero.
+
+290
+00:14:23,680 --> 00:14:27,510
+So now we're going to show the code
+that's going to basically test our
+
+291
+00:14:27,510 --> 00:14:31,360
+class. We're going to create a new,
+we're going to dump it.
+
+292
+00:14:31,360 --> 00:14:34,800
+We're going to append a single
+character H, we're going to dump it.
+
+293
+00:14:34,800 --> 00:14:36,720
+We're going to append a string.
+
+294
+00:14:36,720 --> 00:14:40,830
+One way to make this simple is
+just have append S, call append
+
+295
+00:14:40,830 --> 00:14:43,120
+repeatedly for nine characters
+
+296
+00:14:43,120 --> 00:14:46,680
+because appending nine character
+string is the same as appending nine
+
+297
+00:14:46,680 --> 00:14:50,480
+characters. Appending one
+character time nine times.
+
+298
+00:14:50,480 --> 00:14:55,560
+Then assign, assigning a completely
+new string, which means that you
+
+299
+00:14:55,560 --> 00:14:58,160
+got to take length back
+
+300
+00:14:58,160 --> 00:15:01,240
+and you got to set some things and
+you got to check the size and do a
+
+301
+00:15:01,240 --> 00:15:02,320
+whole bunch of stuff.
+
+302
+00:15:02,320 --> 00:15:08,220
+And then we're going to ask the pystr_str to give us back a printable
+
+303
+00:15:08,220 --> 00:15:08,320
+string.
+
+304
+00:15:08,320 --> 00:15:13,540
+And then we're going to ask the pystr_len to tell us how long this
+
+305
+00:15:13,540 --> 00:15:16,320
+thing is. And so you
+get to write some code.
+
+306
+00:15:16,320 --> 00:15:20,320
+Not too much code,
+probably fifteen lines of code.
+
+307
+00:15:20,320 --> 00:15:24,960
+But it is code that you will
+need to think deeply about.
+
+308
+00:15:24,960 --> 00:15:26,720
+And you're going to need to
+understand the structures,
+
+309
+00:15:26,720 --> 00:15:30,280
+you're going to need to understand
+the pointers, et cetera, et cetera,
+
+310
+00:15:30,280 --> 00:15:36,480
+et cetera. Up next,
+we are going to make a list class.

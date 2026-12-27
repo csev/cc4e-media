@@ -1,0 +1,780 @@
+1
+00:00:00,000 --> 00:00:04,260
+So now we're going to talk about a
+hashed-based implementation of our
+
+2
+00:00:04,260 --> 00:00:05,840
+map, and this is the answer
+
+3
+00:00:05,840 --> 00:00:09,400
+to the world's most common programming
+interview question. But we're
+
+4
+00:00:09,400 --> 00:00:10,480
+going to do hash maps and then
+
+5
+00:00:10,480 --> 00:00:13,890
+tree maps. Tree maps are harder.
+So hash maps turn out to be
+
+6
+00:00:13,890 --> 00:00:15,760
+beautifully simple, and that's
+
+7
+00:00:15,760 --> 00:00:20,480
+kind of the reason that everyone
+likes these as interview questions,
+
+8
+00:00:20,480 --> 00:00:21,840
+because the interviewer
+
+9
+00:00:21,840 --> 00:00:24,660
+can remember the answer.
+A tree map, they might have trouble
+
+10
+00:00:24,660 --> 00:00:25,680
+remembering, and so
+
+11
+00:00:26,720 --> 00:00:30,880
+it's the perfect thing in an interview
+to say, "Draw me a hash map,"
+
+12
+00:00:30,880 --> 00:00:31,840
+because they know that they
+
+13
+00:00:31,840 --> 00:00:34,450
+still remember the answer from when
+they went to school. They'd have to
+
+14
+00:00:34,450 --> 00:00:35,440
+do a little review to get
+
+15
+00:00:35,440 --> 00:00:39,360
+the tree map right. So here we go.
+So let's talk a little bit about our
+
+16
+00:00:39,360 --> 00:00:41,040
+hash map implementation.
+
+17
+00:00:41,040 --> 00:00:44,160
+It's got a weird order, and once you
+see the data structure internally,
+
+18
+00:00:44,160 --> 00:00:44,960
+it'll be clear why
+
+19
+00:00:44,960 --> 00:00:49,570
+there's a weird order. It is like a
+Python 2 dictionary, and it's like
+
+20
+00:00:49,570 --> 00:00:50,640
+a Java hash map.
+
+21
+00:00:50,640 --> 00:00:53,440
+It's very similar to both of these
+things. I'm guessing the code we're
+
+22
+00:00:53,440 --> 00:00:54,880
+going to write is very
+
+23
+00:00:54,880 --> 00:00:58,930
+similar to when Guido made his first
+dictionary. It's going to have an
+
+24
+00:00:58,930 --> 00:01:00,480
+extremely fast insert and
+
+25
+00:01:00,480 --> 00:01:04,310
+looked up, just like Python 2
+dictionaries and Java hash maps. It's
+
+26
+00:01:04,310 --> 00:01:05,520
+going to be iterable,
+
+27
+00:01:05,520 --> 00:01:10,750
+like Python 2's dictionaries and
+Java's hash maps, and it builds on
+
+28
+00:01:10,750 --> 00:01:12,800
+linked lists. Surprisingly,
+
+29
+00:01:12,800 --> 00:01:19,520
+it's really easy to build a hash map
+if you understand linked lists. So
+
+30
+00:01:19,520 --> 00:01:20,800
+it's covered in
+
+31
+00:01:20,800 --> 00:01:28,020
+chapters 6.5.1 and 6.6 in Kernighan and Ritchie. 6.5.2 is literally the
+
+32
+00:01:28,020 --> 00:01:30,400
+hardest part of the book,
+
+33
+00:01:30,400 --> 00:01:36,480
+and that's why we kind of start with
+6.6 and then kind of go back to 6.5.
+
+34
+00:01:36,480 --> 00:01:40,470
+Okay, so let's take a look at our
+data structures and how we're going
+
+35
+00:01:40,470 --> 00:01:42,320
+to go from the list map to
+
+36
+00:01:42,320 --> 00:01:47,720
+the hash map. So our list map is
+pretty simple. We've got the entries
+
+37
+00:01:47,720 --> 00:01:49,440
+in the map, which are key
+
+38
+00:01:49,440 --> 00:01:53,340
+value, which we've decided are going
+to stay public. We've got the prev
+
+39
+00:01:53,340 --> 00:01:55,280
+in the next for the
+
+40
+00:01:55,280 --> 00:01:57,970
+map entry, which is just, you know,
+we're going to link these things
+
+41
+00:01:57,970 --> 00:02:00,240
+together. And then the list
+
+42
+00:02:00,240 --> 00:02:03,260
+map itself, it's got a head and it's
+got a tail and maybe a count and a
+
+43
+00:02:03,260 --> 00:02:04,400
+few other things, and then
+
+44
+00:02:04,400 --> 00:02:09,020
+the methods, etc., because we've
+done encapsulation. So the hash map
+
+45
+00:02:09,020 --> 00:02:11,120
+entry, if you look at it, it's
+
+46
+00:02:11,120 --> 00:02:15,170
+pretty much identical, and that's
+because the entries in a hash map are
+
+47
+00:02:15,170 --> 00:02:16,320
+just part of a linked
+
+48
+00:02:16,320 --> 00:02:20,180
+list. The key to the hash map is
+there's multiple linked lists, and we
+
+49
+00:02:20,180 --> 00:02:23,280
+see that in struct hash map.
+
+50
+00:02:23,280 --> 00:02:26,390
+And underscore buckets is how many
+buckets we have, and in a more
+
+51
+00:02:26,390 --> 00:02:27,760
+sophisticated hash map
+
+52
+00:02:27,760 --> 00:02:32,310
+implementation, we would have the
+number of buckets grow as size grew
+
+53
+00:02:32,310 --> 00:02:33,600
+and the list got too long,
+
+54
+00:02:33,600 --> 00:02:36,610
+but we're going to keep that. So
+that's called rehashing, and we're
+
+55
+00:02:36,610 --> 00:02:38,400
+going to keep that out of
+
+56
+00:02:38,400 --> 00:02:41,330
+our conversation. But we're going
+to have a number of buckets, and in
+
+57
+00:02:41,330 --> 00:02:43,040
+this case it's going to be eight.
+
+58
+00:02:43,040 --> 00:02:46,800
+So those are called hash buckets.
+And then we're going to have heads,
+
+59
+00:02:46,800 --> 00:02:48,800
+plural, we're going to have
+
+60
+00:02:48,800 --> 00:02:53,350
+eight of them, and tails, eight of
+them. But within a particular head
+
+61
+00:02:53,350 --> 00:02:55,360
+and a tail, it really is a hash
+
+62
+00:02:55,360 --> 00:02:59,290
+map. So as you're writing the code
+for the hash map, go back to the
+
+63
+00:02:59,290 --> 00:03:01,440
+list map. I mean, literally copy
+
+64
+00:03:01,440 --> 00:03:04,690
+the list map code and then change
+the singular to plural, and you'll
+
+65
+00:03:04,690 --> 00:03:06,160
+see some of the things I show
+
+66
+00:03:06,160 --> 00:03:11,160
+you in the actual code. So if we look
+at how a list map looks, it's got
+
+67
+00:03:11,160 --> 00:03:12,720
+a head and it's got a bunch
+
+68
+00:03:12,720 --> 00:03:15,590
+of entries that have preves and necks.
+I'm not even showing the preves
+
+69
+00:03:15,590 --> 00:03:16,560
+and the arrows, I'm just
+
+70
+00:03:16,560 --> 00:03:19,630
+showing the necks, but assume there's
+always preves there because it's
+
+71
+00:03:19,630 --> 00:03:21,040
+a way for us to link things in.
+
+72
+00:03:21,040 --> 00:03:25,940
+But if you look at the hash map, so
+you take the actual key, you run it
+
+73
+00:03:25,940 --> 00:03:27,680
+through a hash function,
+
+74
+00:03:27,680 --> 00:03:32,080
+which creates some big number no
+matter how, but it is just a number.
+
+75
+00:03:32,080 --> 00:03:34,640
+No matter how long the key is,
+
+76
+00:03:34,640 --> 00:03:38,420
+it can be one character or 2,000
+characters, eventually the hash runs a
+
+77
+00:03:38,420 --> 00:03:39,120
+calculation
+
+78
+00:03:39,120 --> 00:03:43,270
+that gives us back a number, sort
+of a pseudo random number that has,
+
+79
+00:03:43,270 --> 00:03:44,320
+you know, equally likely,
+
+80
+00:03:44,320 --> 00:03:47,370
+and there's a whole science of hashing.
+And then we take a modulo, and
+
+81
+00:03:47,370 --> 00:03:48,720
+in this case we have four
+
+82
+00:03:48,720 --> 00:03:53,790
+buckets. So we take this hash
+calculation, modulo four, and that gives
+
+83
+00:03:53,790 --> 00:03:55,680
+us a number from zero through
+
+84
+00:03:55,680 --> 00:04:01,590
+three. And with that number, we pick
+the linked list, and then we add
+
+85
+00:04:01,590 --> 00:04:03,120
+it to the linked list,
+
+86
+00:04:03,120 --> 00:04:08,340
+just as if we were doing this with
+a linked list. So the moment, once
+
+87
+00:04:08,340 --> 00:04:09,840
+we've done the hash,
+
+88
+00:04:09,840 --> 00:04:14,400
+and we picked a bucket, it really is
+exactly the same as a linked list.
+
+89
+00:04:14,400 --> 00:04:16,800
+So a hash map with four
+
+90
+00:04:16,800 --> 00:04:22,020
+buckets is the same as four linked
+lists, and you pick the linked list
+
+91
+00:04:22,020 --> 00:04:24,160
+by the hash computation.
+
+92
+00:04:24,160 --> 00:04:28,270
+And hash computation is deterministic
+and predictable, so wherever we
+
+93
+00:04:28,270 --> 00:04:29,440
+put D, it's going
+
+94
+00:04:29,440 --> 00:04:33,150
+to be in bucket one, and we can look
+it up in bucket one, we can store
+
+95
+00:04:33,150 --> 00:04:34,240
+it in bucket one,
+
+96
+00:04:34,240 --> 00:04:38,080
+etc. And so if we're inserting m
+equals 90, that's going to hash into
+
+97
+00:04:38,080 --> 00:04:39,680
+bucket two, and we're going to
+
+98
+00:04:39,680 --> 00:04:45,730
+put it in that linked list, okay? So
+it is beautifully simple. Now what
+
+99
+00:04:45,730 --> 00:04:47,360
+is a hash calculation? This
+
+100
+00:04:47,360 --> 00:04:52,690
+is actually from my Postgres for
+Everybody course. Basically the hash
+
+101
+00:04:52,690 --> 00:04:54,880
+maps large data items to a
+
+102
+00:04:54,880 --> 00:05:00,530
+single number, basically, and these
+are called hash values. So the
+
+103
+00:05:00,530 --> 00:05:02,800
+whole concept of a hash function,
+
+104
+00:05:02,800 --> 00:05:07,720
+when used with a modulo, in this
+case I've got 16, modulo 16 in this
+
+105
+00:05:07,720 --> 00:05:08,560
+picture,
+
+106
+00:05:08,560 --> 00:05:14,610
+it maps a big string into some fixed
+number of buckets, and often the
+
+107
+00:05:14,610 --> 00:05:15,600
+buckets are power of two,
+
+108
+00:05:15,600 --> 00:05:19,707
+but they don't have to be. It's
+really a modulo operation. And so
+
+109
+00:05:19,707 --> 00:05:20,150
+there's
+
+110
+00:05:20,150 --> 00:05:23,280
+a whole science of
+
+111
+00:05:23,280 --> 00:05:26,100
+hashing and hash functions. And
+it turns out the hashing and hash
+
+112
+00:05:26,100 --> 00:05:29,040
+functions are a big part of
+
+113
+00:05:29,040 --> 00:05:33,770
+security and digital signatures and
+all that stuff. And so there are
+
+114
+00:05:33,770 --> 00:05:36,640
+people who spend their whole lives
+
+115
+00:05:36,640 --> 00:05:42,101
+researching how to build good hash
+functions. And so there's this
+
+116
+00:05:42,101 --> 00:05:42,690
+SHA-256
+
+117
+00:05:42,690 --> 00:05:43,760
+compression function,
+
+118
+00:05:43,760 --> 00:05:48,010
+you can go look it up. You can see
+what's going on here is like the
+
+119
+00:05:48,010 --> 00:05:50,080
+arrows are shifting and the plus
+
+120
+00:05:50,080 --> 00:05:54,640
+with a circle is exclusive ORs.
+And they sort of both show you the
+
+121
+00:05:54,640 --> 00:05:56,720
+shifting and the exclusive OR,
+
+122
+00:05:56,720 --> 00:05:59,520
+and they give you a diagram of all
+these things, and they shift and
+
+123
+00:05:59,520 --> 00:06:00,720
+exclusive OR, yada yada,
+
+124
+00:06:00,720 --> 00:06:05,660
+and they're taking the pieces of a
+value that's computed in a loop and
+
+125
+00:06:05,660 --> 00:06:07,120
+updated. And what they're
+
+126
+00:06:07,120 --> 00:06:14,700
+showing you is what happens each
+iteration through the loop. And so the
+
+127
+00:06:14,700 --> 00:06:16,400
+idea is we are going to take
+
+128
+00:06:16,400 --> 00:06:21,280
+a string, string array, and we're
+going to take a number of buckets.
+
+129
+00:06:21,280 --> 00:06:24,400
+And the idea of a hash is it is
+
+130
+00:06:24,400 --> 00:06:28,550
+just some integer number. And we're
+going to go through each of the
+
+131
+00:06:28,550 --> 00:06:30,560
+items, each of the characters
+
+132
+00:06:30,560 --> 00:06:34,794
+in the string. That's the four star,
+star plus, star plus plus. And
+
+133
+00:06:34,794 --> 00:06:35,110
+we're
+
+134
+00:06:35,110 --> 00:06:36,480
+going to take the current
+
+135
+00:06:36,480 --> 00:06:41,040
+value of hash. In this case, we're
+going to shift it three to the left,
+
+136
+00:06:41,040 --> 00:06:42,240
+and then we're going to
+
+137
+00:06:42,240 --> 00:06:46,230
+exclusive OR it with the character
+we're looking at. So you can say
+
+138
+00:06:46,230 --> 00:06:48,000
+shift three, exclusive OR,
+
+139
+00:06:48,000 --> 00:06:50,870
+shift three, exclusive OR.
+So you can think of it as like an
+
+140
+00:06:50,870 --> 00:06:53,360
+accumulation. But the exclusive OR
+
+141
+00:06:53,360 --> 00:06:59,990
+is a nice form of accumulation in
+that it increases the randomness, the
+
+142
+00:06:59,990 --> 00:07:01,920
+pseudo randomness of this
+
+143
+00:07:01,920 --> 00:07:06,300
+thing. And so exclusive OR just
+turns out to be a super valuable
+
+144
+00:07:06,300 --> 00:07:08,640
+calculation. And so this loop is
+
+145
+00:07:08,640 --> 00:07:11,890
+going to run so many times. And so
+we're going to print it out. You're
+
+146
+00:07:11,890 --> 00:07:12,880
+going to see the hex. If
+
+147
+00:07:12,880 --> 00:07:17,550
+we're just taking the letters HI,
+you can see kind of the internal hash
+
+148
+00:07:17,550 --> 00:07:19,760
+value growing and changing.
+
+149
+00:07:19,760 --> 00:07:24,080
+And you can kind of see it going from
+right to left as it sort of grows.
+
+150
+00:07:24,080 --> 00:07:26,240
+And there's new data
+
+151
+00:07:26,240 --> 00:07:30,160
+being put in bitwise. It's a bit,
+you know, bit exclusive OR. But at
+
+152
+00:07:30,160 --> 00:07:32,000
+the very end, it says return
+
+153
+00:07:32,000 --> 00:07:36,260
+hash percent buckets, which takes
+the modulo operator of the number of
+
+154
+00:07:36,260 --> 00:07:37,520
+buckets. And in this
+
+155
+00:07:37,520 --> 00:07:40,930
+case, I'm going to be using eight
+buckets just to run the hash function,
+
+156
+00:07:40,930 --> 00:07:42,480
+right? Give me the bucket
+
+157
+00:07:42,480 --> 00:07:46,470
+for this string. So you can see
+me running different things on the
+
+158
+00:07:46,470 --> 00:07:47,600
+right-hand side
+
+159
+00:07:47,600 --> 00:07:51,760
+and getting back the ultimate final
+bucket. So HI goes in bucket one.
+
+160
+00:07:51,760 --> 00:07:53,520
+Hello goes in bucket seven.
+
+161
+00:07:53,520 --> 00:07:59,570
+And world goes into bucket four.
+This is really inspired by, you know,
+
+162
+00:07:59,570 --> 00:08:01,760
+the shifting and the masking.
+
+163
+00:08:01,760 --> 00:08:05,330
+But I've simplified it so you can
+kind of see what's going on. And in
+
+164
+00:08:05,330 --> 00:08:07,120
+our particular hash,
+
+165
+00:08:07,120 --> 00:08:10,770
+it's good enough for our purposes.
+But it's probably going to have
+
+166
+00:08:10,770 --> 00:08:12,720
+collisions when treated
+
+167
+00:08:12,720 --> 00:08:15,680
+against a whole series of random
+data. It's not going to be as good.
+
+168
+00:08:15,680 --> 00:08:17,200
+And that's where a fancy
+
+169
+00:08:17,200 --> 00:08:24,200
+hash like SHA-256 would be helpful.
+So now that we understand the basic
+
+170
+00:08:24,200 --> 00:08:24,960
+data structures
+
+171
+00:08:24,960 --> 00:08:29,840
+and how hashing functions work,
+let's up next, we're going to take a
+
+172
+00:08:29,840 --> 00:08:31,200
+look at actually building
+
+173
+00:08:31,200 --> 00:08:45,550
+a hash map, or at least adapting
+our list map and turning it into a
+
+174
+00:08:45,550 --> 00:08:48,320
+hash map.

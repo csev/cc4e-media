@@ -1,0 +1,772 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:20.560
+[Music]
+
+00:00:20.560 --> 00:00:27.080
+Can you walk us up to the inspirations
+and the history of how perhaps
+
+00:00:27.080 --> 00:00:29.200
+ADC got so good
+
+00:00:29.200 --> 00:00:30.880
+at POHO?
+
+00:00:30.880 --> 00:00:45.460
+Ha. So, ABC was actually not object
+oriented. ABC had a fixed set of
+
+00:00:45.460 --> 00:00:46.960
+data types.
+
+00:00:46.960 --> 00:00:57.600
+The data types were composable,
+like you could have, say, a list of
+
+00:00:57.600 --> 00:00:59.040
+integers or a list of
+
+00:00:59.040 --> 00:01:06.410
+strings. And those would share the
+operations on lists, but sort of
+
+00:01:06.410 --> 00:01:08.640
+there was no concept
+
+00:01:08.640 --> 00:01:16.780
+of class. There was no concept of
+users defining classes. There was no
+
+00:01:16.780 --> 00:01:20.320
+concept of subclassing,
+
+00:01:20.320 --> 00:01:25.440
+either in the implementation or for
+the built-in types. There was like…
+
+00:01:25.440 --> 00:01:30.490
+ABC had a bunch of really
+convenient-to-use primitives that did a lot
+
+00:01:30.490 --> 00:01:31.680
+of work for you,
+
+00:01:31.680 --> 00:01:34.160
+but they weren't really OO.
+
+00:01:34.160 --> 00:01:40.350
+That's correct. And they even,
+they insisted that there was only a
+
+00:01:40.350 --> 00:01:44.560
+single numeric type,
+
+00:01:44.560 --> 00:01:51.940
+in part so that they could sort
+of not deal with the complicated
+
+00:01:51.940 --> 00:01:54.720
+hierarchy of integers
+
+00:01:54.720 --> 00:01:58.240
+and floats and
+rationals and sort of…
+
+00:01:58.240 --> 00:02:03.320
+So then, but when you started Python,
+you had like object orientation
+
+00:02:03.320 --> 00:02:04.320
+very front of
+
+00:02:04.320 --> 00:02:08.540
+mind, not just a convenient set of
+primitives, but a convenient set of
+
+00:02:08.540 --> 00:02:10.400
+object-based primitives.
+
+00:02:10.400 --> 00:02:15.820
+Where, where, did you, did you
+read that in, or did you read that
+
+00:02:15.820 --> 00:02:17.560
+somewhere else?
+
+00:02:17.560 --> 00:02:26.980
+I was familiar with C++. Yeah.
+And I think that might have been the
+
+00:02:26.980 --> 00:02:28.760
+only object-oriented
+
+00:02:28.760 --> 00:02:35.420
+language that I knew at the time.
+At least I can't think of any… Well,
+
+00:02:35.420 --> 00:02:36.720
+I own a big
+
+00:02:36.720 --> 00:02:41.487
+book about Simula, which is the
+sort of the granddaddy of all
+
+00:02:41.487 --> 00:02:42.660
+object-oriented
+
+00:02:42.660 --> 00:02:43.800
+languages.
+
+00:02:43.800 --> 00:02:49.990
+I don't think I ever managed to get
+my hands on a Simula compiler. And
+
+00:02:49.990 --> 00:02:50.960
+I have to admit,
+
+00:02:50.960 --> 00:02:55.840
+I also only skimmed the book
+because it was actually sort of…
+
+00:02:55.840 --> 00:02:58.200
+Had you written C++ before?
+
+00:02:58.200 --> 00:02:59.200
+Yes.
+
+00:02:59.200 --> 00:03:02.880
+Like what kind of,
+how much have you written C++?
+
+00:03:02.880 --> 00:03:07.170
+Enough to invent automatic,
+or I forget what they're called, the
+
+00:03:07.170 --> 00:03:08.680
+pointers that are like
+
+00:03:08.680 --> 00:03:13.840
+automatically ref counted.
+So, yeah, I forget. C++…
+
+00:03:13.840 --> 00:03:14.840
+They're a standard…
+
+00:03:14.840 --> 00:03:19.755
+On top of C++ so that you would not
+lose your sanity while working in
+
+00:03:19.755 --> 00:03:20.040
+C++?
+
+00:03:20.040 --> 00:03:24.450
+No, because I was very familiar
+with ref counts because ABC's
+
+00:03:24.450 --> 00:03:26.200
+implementation is written
+
+00:03:26.200 --> 00:03:32.200
+in C and all, everything uses
+reference counting. And it works out
+
+00:03:32.200 --> 00:03:33.960
+better in ABC because there
+
+00:03:33.960 --> 00:03:40.450
+are no cycles possible in the data
+types, because there are no mutable
+
+00:03:40.450 --> 00:03:41.860
+data types. You
+
+00:03:41.860 --> 00:03:47.830
+can't have an object that contains
+itself or references itself directly
+
+00:03:47.830 --> 00:03:49.120
+or indirectly
+
+00:03:49.120 --> 00:03:55.660
+in ABC. I don't think that I sort
+of realized all the details of why
+
+00:03:55.660 --> 00:03:57.160
+that is important,
+
+00:03:57.160 --> 00:04:03.070
+and I didn't care, because pragmatically,
+those things aren't always as
+
+00:04:03.070 --> 00:04:04.200
+important as
+
+00:04:04.200 --> 00:04:08.050
+they seem to be theoretically.
+But anyway, I was very familiar with
+
+00:04:08.050 --> 00:04:09.240
+reference counting
+
+00:04:09.240 --> 00:04:15.600
+in C, sort of how it was used for
+ABC. I think that's where I learned
+
+00:04:15.600 --> 00:04:17.400
+about it, and I didn't
+
+00:04:17.400 --> 00:04:22.820
+sort of hear much about it elsewhere.
+Then at some point when I was
+
+00:04:22.820 --> 00:04:26.320
+teaching myself C++,
+
+00:04:26.320 --> 00:04:31.180
+this must have been in the mid-80s.
+One of the things I tried was, I
+
+00:04:31.180 --> 00:04:32.600
+mean, my experience
+
+00:04:32.600 --> 00:04:37.160
+with ABC and reference counts in
+the implementation was that it was
+
+00:04:37.160 --> 00:04:41.040
+very error-prone. We regularly
+
+00:04:41.040 --> 00:04:47.900
+had to sort of deal with bugs in
+the implementation where we either
+
+00:04:47.900 --> 00:04:51.320
+leaked memory or sort of crashed
+
+00:04:51.320 --> 00:04:55.360
+because we had freed things early,
+and it was always like, oh, there's
+
+00:04:55.360 --> 00:04:56.360
+a missing incref
+
+00:04:56.360 --> 00:05:02.800
+or decref. Of course, the missing
+decref is much harder to debug,
+
+00:05:02.800 --> 00:05:04.720
+because you leak a byte
+
+00:05:04.720 --> 00:05:08.185
+here and you leak a byte there,
+and nobody notices, because people
+
+00:05:08.185 --> 00:05:08.500
+didn't
+
+00:05:08.500 --> 00:05:09.200
+write large
+
+00:05:09.200 --> 00:05:19.720
+applications in ABC. So anyway,
+someone probably put me on the idea of
+
+00:05:19.720 --> 00:05:23.460
+in C++, you can override
+
+00:05:23.460 --> 00:05:29.140
+primitive operations to the extent
+that you can build automatic
+
+00:05:29.140 --> 00:05:31.340
+reference counting. And
+
+00:05:31.340 --> 00:05:41.830
+I built that for some toy application
+and played with it, and realized
+
+00:05:41.830 --> 00:05:44.080
+that it didn't
+
+00:05:44.080 --> 00:05:50.620
+work right. The problem was that
+it was like, and I probably didn't
+
+00:05:50.620 --> 00:05:52.360
+know enough C++ at the
+
+00:05:52.360 --> 00:05:58.320
+time, or possibly C++ hadn't developed
+certain subtle mechanisms like
+
+00:05:58.320 --> 00:06:01.240
+move operations. It
+
+00:06:01.240 --> 00:06:07.650
+was very crude, like overloading
+assignment. That was basically what I
+
+00:06:07.650 --> 00:06:09.360
+did. And so I found
+
+00:06:09.360 --> 00:06:16.390
+that where if I had handwritten
+reference count operations, I would
+
+00:06:16.390 --> 00:06:18.280
+sort of, you know,
+
+00:06:18.280 --> 00:06:23.870
+okay, this object is owned here,
+so we pass it to some function. That
+
+00:06:23.870 --> 00:06:25.040
+function doesn't
+
+00:06:25.040 --> 00:06:29.150
+have to increment the reference
+count just because it's using that
+
+00:06:29.150 --> 00:06:30.640
+object, because it's
+
+00:06:30.640 --> 00:06:34.720
+not going anywhere as long as
+the color of that function has a
+
+00:06:34.720 --> 00:06:36.200
+reference to it. On the
+
+00:06:36.200 --> 00:06:41.640
+other hand, the automatic reference
+counting as I had implemented it
+
+00:06:41.640 --> 00:06:43.520
+using C++ would say,
+
+00:06:43.520 --> 00:06:47.240
+oh, we're passing this thing as an
+argument to a function. So increment
+
+00:06:47.240 --> 00:06:48.040
+the reference
+
+00:06:48.040 --> 00:06:51.700
+count. Oh, that function returns,
+decrement the reference count. So
+
+00:06:51.700 --> 00:06:52.760
+there was much, much,
+
+00:06:52.760 --> 00:06:57.350
+much more reference counting activity
+and sort of that part I didn't
+
+00:06:57.350 --> 00:06:58.680
+like. And so Python
+
+00:06:58.680 --> 00:07:05.600
+still does it manually and is written
+in C, not in C++. But somehow I
+
+00:07:05.600 --> 00:07:08.040
+picked up the idea
+
+00:07:08.040 --> 00:07:16.740
+of vTables or at least arrays of
+pointers to functions as a handy way
+
+00:07:16.740 --> 00:07:19.880
+to implement objects.
+
+00:07:19.880 --> 00:07:25.910
+And actually, initially for the
+first probably six months, Python was
+
+00:07:25.910 --> 00:07:27.980
+not object oriented.
+
+00:07:27.980 --> 00:07:34.580
+And so very few people saw that,
+like a handful of my coworkers saw
+
+00:07:34.580 --> 00:07:36.160
+that. And the sort of
+
+00:07:36.160 --> 00:07:44.510
+the implementation had this notion
+of you can implement an object type
+
+00:07:44.510 --> 00:07:46.000
+by putting a
+
+00:07:46.000 --> 00:07:50.320
+bunch of function pointers and a bit
+of other information in a standard
+
+00:07:50.320 --> 00:07:52.000
+structure that describes
+
+00:07:52.000 --> 00:07:57.330
+the type. I called it a type, not
+an object. So in a way that you were
+
+00:07:57.330 --> 00:07:59.240
+emulating C++ as
+
+00:07:59.240 --> 00:08:03.730
+way of kind of like creating
+perception object oriented programming
+
+00:08:03.730 --> 00:08:05.120
+without truly being an
+
+00:08:05.120 --> 00:08:13.750
+object. Yeah. Oh, and wait a second.
+There is another step that I just
+
+00:08:13.750 --> 00:08:17.400
+missed. So in
+
+00:08:17.400 --> 00:08:25.420
+around 88, I spent a summer as an
+intern at DeckCirc. And I talked to
+
+00:08:25.420 --> 00:08:26.680
+the designers and
+
+00:08:26.680 --> 00:08:35.030
+inventors of a language named Modula
+3. And they were like putting the
+
+00:08:35.030 --> 00:08:37.320
+last proof reading
+
+00:08:37.320 --> 00:08:43.630
+efforts for the Modula 3 report, but
+they had built a Modula two and a
+
+00:08:43.630 --> 00:08:45.160
+half compiler.
+
+00:08:45.160 --> 00:08:53.280
+They called it Modula 2+. And in
+their documentation, either the draft
+
+00:08:53.280 --> 00:08:55.580
+of the Modula 3 manual or
+
+00:08:55.580 --> 00:09:04.750
+the internal Modula 2+ manual, I
+learned this concept of how Modula 2+
+
+00:09:04.750 --> 00:09:06.920
+and 3 do kind of
+
+00:09:06.920 --> 00:09:12.830
+not quite object orientation. And
+I think they meant it as sort of a
+
+00:09:12.830 --> 00:09:14.340
+reaction to how
+
+00:09:14.340 --> 00:09:20.000
+it was done in C++. They said
+Modula 3 is not actually an object
+
+00:09:20.000 --> 00:09:22.360
+oriented language,
+
+00:09:22.360 --> 00:09:31.730
+but the sort of the key part of
+object oriented use where you define a
+
+00:09:31.730 --> 00:09:34.900
+class through a bunch
+
+00:09:34.900 --> 00:09:41.500
+of functions and the notation where
+you say object dot method, and then
+
+00:09:41.500 --> 00:09:43.560
+the argument instead
+
+00:09:43.560 --> 00:09:50.280
+of function and then the object
+and then the rest of the arguments.
+
+00:09:50.280 --> 00:09:51.540
+They said if you use
+
+00:09:51.540 --> 00:09:57.730
+that notation object dot or thing
+dot dot method paren and then
+
+00:09:57.730 --> 00:10:00.060
+arguments, thing had
+
+00:10:00.060 --> 00:10:08.020
+to be something that had a type.
+I think it was a structure type that
+
+00:10:08.020 --> 00:10:09.800
+had a bunch of function
+
+00:10:09.800 --> 00:10:19.980
+pointers in it. And so the method
+names were simply fields or members
+
+00:10:19.980 --> 00:10:21.120
+of that structure
+
+00:10:21.120 --> 00:10:29.190
+in Modula 3. And so to create the
+equivalent of a class, you defined a
+
+00:10:29.190 --> 00:10:32.140
+structure that had
+
+00:10:32.140 --> 00:10:35.140
+a bunch of function pointers. They
+were all typed. So you could say
+
+00:10:35.140 --> 00:10:35.920
+this is a function
+
+00:10:35.920 --> 00:10:40.040
+that takes one argument of this
+type and it returns blah, blah, and
+
+00:10:40.040 --> 00:10:41.360
+then a bunch of those
+
+00:10:41.360 --> 00:10:46.360
+with names. And the trick was if the
+compiler sort of noticed that you
+
+00:10:46.360 --> 00:10:47.440
+were using that and
+
+00:10:47.440 --> 00:10:53.140
+then you were calling it, it would
+say, oh, we're going to insert the
+
+00:10:53.140 --> 00:10:54.820
+thing whose method
+
+00:10:54.820 --> 00:11:00.870
+you just used as the very first
+parameter to the function. This is
+
+00:11:00.870 --> 00:11:02.000
+where Python's explicit
+
+00:11:02.000 --> 00:11:10.960
+itself comes from. And so that is
+all Modula 3's design that I copied.
+
+00:11:10.960 --> 00:11:13.080
+And so originally
+
+00:11:13.080 --> 00:11:19.890
+in Python, I didn't have a user
+level notation to even do that. The
+
+00:11:19.890 --> 00:11:21.240
+type system was only
+
+00:11:21.240 --> 00:11:31.210
+extensible by writing a C extension.
+And so the author of this keyword,
+
+00:11:31.210 --> 00:11:32.360
+what we think
+
+00:11:32.360 --> 00:11:37.370
+of as a class keyword was not there
+a month and a half. That in the
+
+00:11:37.370 --> 00:11:38.240
+first probably five
+
+00:11:38.240 --> 00:11:47.210
+or six months, it wasn't there. And
+I think we had an intern who knew
+
+00:11:47.210 --> 00:11:47.600
+C++
+
+00:11:47.600 --> 00:11:49.320
+better or who
+
+00:11:49.320 --> 00:11:58.480
+somehow had the right, who knows,
+he was younger than me. And he said,
+
+00:11:58.480 --> 00:12:01.680
+hey, if you want to
+
+00:12:01.680 --> 00:12:07.150
+give users the ability to define
+their own classes, here's a hack how
+
+00:12:07.150 --> 00:12:08.800
+you could do it.
+
+00:12:08.800 --> 00:12:14.000
+You add this little bit of syntax
+and then you map it to this structure
+
+00:12:14.000 --> 00:12:15.840
+at the implementation
+
+00:12:15.840 --> 00:12:22.670
+time and it all works. And that's
+five months in. Yeah. And so
+
+00:12:22.670 --> 00:12:25.600
+everything else was working.
+
+00:12:25.600 --> 00:12:30.950
+We had like a working interpreter
+with a REPL and integers and floats
+
+00:12:30.950 --> 00:12:32.820
+and strings and tuples
+
+00:12:32.820 --> 00:12:40.100
+and lists and dictionaries and
+functions and types that were sort of
+
+00:12:40.100 --> 00:12:42.480
+internal things. I
+
+00:12:42.480 --> 00:12:49.040
+think even then you could ask for
+the type of an object. Did you at the
+
+00:12:49.040 --> 00:12:50.520
+time, in these
+
+00:12:50.520 --> 00:12:56.080
+first six months of Python, did
+you feel like you were doing core
+
+00:12:56.080 --> 00:12:58.240
+research on what object
+
+00:12:58.240 --> 00:13:04.750
+orientation was going to mean in
+the future? No. I was just hacking
+
+00:13:04.750 --> 00:13:07.200
+together an implementation
+
+00:13:07.200 --> 00:13:12.690
+of a language that I didn't know
+where it was going. I obviously spent
+
+00:13:12.690 --> 00:13:13.920
+enough time on
+
+00:13:13.920 --> 00:13:22.810
+it that I was hoping it would go
+somewhere. I didn't think of yourself
+
+00:13:22.810 --> 00:13:24.520
+as like that you
+
+00:13:24.520 --> 00:13:28.390
+were going to someday write a paper
+about how object orientation should
+
+00:13:28.390 --> 00:13:29.240
+be done. You
+
+00:13:29.240 --> 00:13:33.260
+weren't thinking like a researcher
+would think. Definitely not that. I
+
+00:13:33.260 --> 00:13:35.760
+was not a researcher.
+
+00:13:35.760 --> 00:13:46.070
+I was a programmer. I do not have
+a PhD. I was employed by CWI as a
+
+00:13:46.070 --> 00:13:48.920
+programmer. Do you
+
+00:13:48.920 --> 00:13:55.000
+now even think maybe that you made
+a profound contribution? You're the
+
+00:13:55.000 --> 00:13:55.840
+first person to tell
+
+00:13:55.840 --> 00:14:04.660
+me that and I'm not sure that I
+totally believe it. I would say that
+
+00:14:04.660 --> 00:14:08.080
+the Modula 3 inventors
+
+00:14:08.080 --> 00:14:16.180
+sort of made that contribution
+because they were much more sort of
+
+00:14:16.180 --> 00:14:19.480
+researchy types, theory
+
+00:14:19.480 --> 00:14:25.670
+types. They thought long and deep
+about all the sort of theoretical and
+
+00:14:25.670 --> 00:14:27.840
+eventual repercussions
+
+00:14:27.840 --> 00:14:36.010
+of designs like that. I was happy
+to implement something even if there
+
+00:14:36.010 --> 00:14:37.080
+were edge cases where
+
+00:14:37.080 --> 00:14:43.270
+it would just not do the right thing
+at all. Until we finally, after
+
+00:14:43.270 --> 00:14:44.720
+about a decade or
+
+00:14:44.720 --> 00:14:51.230
+so, added a cyclic garbage collector
+to the language, Python would leak
+
+00:14:51.230 --> 00:14:53.320
+memory irretrievably
+
+00:14:53.320 --> 00:15:00.000
+in many situations where you had
+created a cycle and then lost the last
+
+00:15:00.000 --> 00:15:01.360
+pointer into
+
+00:15:01.360 --> 00:15:08.380
+the cycle from outside it. It took
+a very long time before our users
+
+00:15:08.380 --> 00:15:09.840
+convinced us that
+
+00:15:09.840 --> 00:15:14.840
+there were some edge cases where
+that was actually a real problem and
+
+00:15:14.840 --> 00:15:16.160
+there was no good
+
+00:15:16.160 --> 00:15:17.240
+existing solution.

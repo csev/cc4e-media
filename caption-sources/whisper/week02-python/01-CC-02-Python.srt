@@ -1,0 +1,4173 @@
+1
+00:00:00,000 --> 00:00:02,280
+- Hello and welcome to C
+Programming for Everybody.
+
+2
+00:00:02,280 --> 00:00:05,860
+I'm Charles Severance and I'm
+your professor for this course.
+
+3
+00:00:05,860 --> 00:00:10,860
+In this lecture, we are going
+to do a very rapid translation
+
+4
+00:00:10,860 --> 00:00:12,460
+from Python to C.
+
+5
+00:00:12,460 --> 00:00:15,740
+So as I've shown you in
+our earlier lectures,
+
+6
+00:00:15,740 --> 00:00:18,120
+C is kind of like the mother tongue
+
+7
+00:00:18,120 --> 00:00:20,400
+of advanced programming languages.
+
+8
+00:00:20,400 --> 00:00:23,440
+Python itself was written
+and still is written in C.
+
+9
+00:00:23,440 --> 00:00:25,900
+And Python is deeply
+influenced by C,
+
+10
+00:00:25,900 --> 00:00:28,880
+even though the syntax
+looks very different, right?
+
+11
+00:00:30,120 --> 00:00:32,360
+And if you've taken
+all my other classes,
+
+12
+00:00:32,360 --> 00:00:35,720
+you will have seen PHP,
+you'll have seen JavaScript.
+
+13
+00:00:35,720 --> 00:00:40,080
+And to some degree, even CSS
+takes some of its inspiration
+
+14
+00:00:40,080 --> 00:00:42,120
+from the syntax of C.
+
+15
+00:00:42,120 --> 00:00:45,200
+And so I'm not intending for this
+
+16
+00:00:45,200 --> 00:00:46,740
+to be your first programming class.
+
+17
+00:00:46,740 --> 00:00:49,280
+I intend for you to be
+an expert at Python.
+
+18
+00:00:49,280 --> 00:00:51,400
+Well, not expert, but certainly,
+
+19
+00:00:51,400 --> 00:00:52,880
+I'm not gonna tell you
+what an if statement is.
+
+20
+00:00:52,880 --> 00:00:55,080
+I'm not gonna tell you
+what a variable is.
+
+21
+00:00:55,080 --> 00:00:56,960
+I'm gonna just tell you
+how to use variables in C
+
+22
+00:00:56,960 --> 00:00:58,680
+and I'm gonna tell you how
+to use if statements in C.
+
+23
+00:00:58,680 --> 00:01:01,720
+And so that's why solid
+foundation of Python,
+
+24
+00:01:01,720 --> 00:01:05,200
+not wizard, but solid foundation
+of Python is essential.
+
+25
+00:01:05,200 --> 00:01:08,560
+And frankly, I would rather
+that you learned a bit of PHP,
+
+26
+00:01:08,560 --> 00:01:13,400
+some JavaScript and all this
+other stuff before you come.
+
+27
+00:01:13,400 --> 00:01:16,280
+I think that C programming
+is not the first class
+
+28
+00:01:16,280 --> 00:01:17,360
+that you should take.
+
+29
+00:01:17,360 --> 00:01:21,760
+But instead, it is your
+gateway to the advanced work
+
+30
+00:01:21,760 --> 00:01:24,360
+that you're going to do. And so I
+think C is very, very important.
+
+31
+00:01:24,360 --> 00:01:27,480
+I just don't think it's your
+first programming class.
+
+32
+00:01:27,480 --> 00:01:31,760
+So you might think Python
+and C are not very different,
+
+33
+00:01:31,760 --> 00:01:35,480
+although Python is written in C.
+
+34
+00:01:35,480 --> 00:01:38,680
+Python has whitespace that
+is part of its syntax.
+
+35
+00:01:38,680 --> 00:01:41,220
+C whitespace is ignored.
+
+36
+00:01:41,220 --> 00:01:43,520
+I do like C better in that.
+
+37
+00:01:43,520 --> 00:01:45,920
+Python is very object oriented.
+
+38
+00:01:45,920 --> 00:01:48,740
+If you read an article
+I wrote on Quora,
+
+39
+00:01:48,740 --> 00:01:50,800
+you'll see I rank all my languages
+
+40
+00:01:50,800 --> 00:01:53,160
+and I put JavaScript and Python
+
+41
+00:01:53,160 --> 00:01:55,720
+as the most object
+oriented languages.
+
+42
+00:01:55,720 --> 00:01:57,440
+Java is a little
+less object oriented
+
+43
+00:01:57,440 --> 00:02:00,480
+and C is like the least
+on object oriented.
+
+44
+00:02:00,480 --> 00:02:02,360
+C is not object oriented at all.
+
+45
+00:02:02,360 --> 00:02:06,500
+Python has wonderfully
+convenient data structures
+
+46
+00:02:06,500 --> 00:02:08,280
+in the form of lists
+and dictionaries.
+
+47
+00:02:08,280 --> 00:02:13,280
+PHP has arrays and
+JavaScript has objects,
+
+48
+00:02:13,280 --> 00:02:15,720
+the all beautiful, beautiful stuff,
+
+49
+00:02:15,720 --> 00:02:17,720
+they're very object
+oriented structures.
+
+50
+00:02:17,720 --> 00:02:19,360
+Python, C does not.
+
+51
+00:02:19,360 --> 00:02:21,480
+It's fast, it's efficient,
+it's powerful,
+
+52
+00:02:21,480 --> 00:02:24,300
+it's got structs and
+pointers and by golly,
+
+53
+00:02:24,300 --> 00:02:28,120
+you will use them and
+they're not convenient,
+
+54
+00:02:28,120 --> 00:02:30,260
+but they are scorchingly fast.
+
+55
+00:02:30,260 --> 00:02:32,720
+And by the time we're
+done with all this,
+
+56
+00:02:32,720 --> 00:02:36,740
+we will see how to use
+structs and pointers
+
+57
+00:02:36,740 --> 00:02:38,660
+to build lists and dictionaries.
+
+58
+00:02:38,660 --> 00:02:43,560
+And that really is, we will follow
+down the path of building Python.
+
+59
+00:02:43,560 --> 00:02:46,540
+So you'll see a common
+theme throughout this class
+
+60
+00:02:46,540 --> 00:02:50,500
+of how Python achieves
+what it's trying to achieve
+
+61
+00:02:50,500 --> 00:02:51,720
+by writing C.
+
+62
+00:02:52,940 --> 00:02:54,800
+Python has automatic
+memory management
+
+63
+00:02:54,800 --> 00:02:57,440
+to the point where if you've
+been a Python programmer
+
+64
+00:02:57,440 --> 00:03:00,800
+or a PHP programmer or a Java
+programmer or JavaScript programmer,
+
+65
+00:03:00,800 --> 00:03:03,820
+you probably don't even know
+what memory management is.
+
+66
+00:03:03,820 --> 00:03:06,040
+Well, you're going to
+by the end of this class
+
+67
+00:03:06,040 --> 00:03:08,040
+and by the end of this class,
+
+68
+00:03:08,040 --> 00:03:11,480
+you're going to be
+able to see how Python
+
+69
+00:03:11,480 --> 00:03:14,860
+automates memory
+management for you, right?
+
+70
+00:03:14,860 --> 00:03:18,000
+Python is written in the 80s
+and C was written in the 70s.
+
+71
+00:03:18,000 --> 00:03:22,560
+In many ways,
+I see Python as a convenience layer
+
+72
+00:03:22,560 --> 00:03:24,880
+that was built on top of C.
+
+73
+00:03:24,880 --> 00:03:28,320
+Just C programmers look at C,
+it's like it's great,
+
+74
+00:03:28,320 --> 00:03:29,160
+it's great, it's great.
+
+75
+00:03:29,160 --> 00:03:33,620
+If we just had this layer
+of easiness on top of it,
+
+76
+00:03:33,620 --> 00:03:34,960
+then things would be better.
+
+77
+00:03:34,960 --> 00:03:37,380
+And so that's what Python is.
+
+78
+00:03:37,380 --> 00:03:40,680
+Now, Python also
+introduced things like
+
+79
+00:03:40,680 --> 00:03:44,340
+quite different syntax
+to make it indentation
+
+80
+00:03:44,340 --> 00:03:48,940
+required because they
+thought it was a good idea.
+
+81
+00:03:48,940 --> 00:03:52,640
+So we could argue one way or the
+other. I mean, I'll tell you,
+
+82
+00:03:52,640 --> 00:03:55,380
+when I'm writing a
+million lines of code,
+
+83
+00:03:55,380 --> 00:03:58,720
+white space is not, to me,
+a good way to have syntax.
+
+84
+00:03:58,720 --> 00:04:02,300
+So we're going to look at
+C through a Python lens
+
+85
+00:04:02,300 --> 00:04:05,000
+and we're going to learn by example.
+
+86
+00:04:05,000 --> 00:04:08,000
+Now, most of the time, I tell you,
+
+87
+00:04:08,000 --> 00:04:12,040
+don't copy and paste.
+
+88
+00:04:12,040 --> 00:04:14,160
+Don't cheat.
+
+89
+00:04:14,160 --> 00:04:16,880
+Don't look for solutions.
+
+90
+00:04:16,880 --> 00:04:20,360
+This lecture is the
+exception to that rule.
+
+91
+00:04:20,360 --> 00:04:22,980
+I've written this lecture
+as a Rosetta Stone.
+
+92
+00:04:22,980 --> 00:04:26,120
+It's just a little
+tiny bit of connection
+
+93
+00:04:26,120 --> 00:04:28,160
+to what you already know in Python
+
+94
+00:04:28,160 --> 00:04:30,400
+to what you're going to do in C.
+
+95
+00:04:30,400 --> 00:04:33,640
+And so I'm not
+intending at this point
+
+96
+00:04:33,640 --> 00:04:37,200
+for you to build your own
+stuff based on reading a book.
+
+97
+00:04:37,200 --> 00:04:40,280
+I actually just want you,
+and if I give you assignments
+
+98
+00:04:40,280 --> 00:04:41,800
+to do these particular things,
+
+99
+00:04:41,800 --> 00:04:44,560
+I really do want you to
+just watch this lecture,
+
+100
+00:04:44,560 --> 00:04:47,040
+grab the PowerPoint,
+and feel free to cut and paste
+
+101
+00:04:47,040 --> 00:04:50,040
+from my PowerPoint
+into my assignments
+
+102
+00:04:50,040 --> 00:04:53,880
+because this is,
+I don't know if you've ever seen it
+
+103
+00:04:53,880 --> 00:04:57,560
+where the mama tiger is teaching
+a baby tiger how to hunt
+
+104
+00:04:57,560 --> 00:05:00,000
+and the mama tiger goes out
+and gets something or other
+
+105
+00:05:00,000 --> 00:05:01,800
+and brings it back and
+puts it near the baby tiger
+
+106
+00:05:01,800 --> 00:05:03,920
+and lets the baby tiger chase it.
+
+107
+00:05:03,920 --> 00:05:05,420
+Well, that's kind of what I'm doing.
+
+108
+00:05:05,420 --> 00:05:08,440
+I'm the mama tiger and
+I'm giving you some C code
+
+109
+00:05:08,440 --> 00:05:09,840
+and I'm putting it
+right in front of you
+
+110
+00:05:09,840 --> 00:05:11,280
+and then I want you
+to take that C code
+
+111
+00:05:11,280 --> 00:05:14,360
+and I want you to run it and
+play with it and understand it.
+
+112
+00:05:14,360 --> 00:05:16,560
+So I'm not expecting in this lecture
+
+113
+00:05:16,560 --> 00:05:19,160
+that you're going to derive it,
+
+114
+00:05:19,160 --> 00:05:22,120
+that you're going to sort of
+somehow read the textbook,
+
+115
+00:05:22,120 --> 00:05:23,920
+look at a problem and
+solve the problem.
+
+116
+00:05:23,920 --> 00:05:26,480
+That's later,
+that's absolutely later.
+
+117
+00:05:26,480 --> 00:05:28,440
+So this is the beginning.
+
+118
+00:05:28,440 --> 00:05:30,240
+This is trying to make connections,
+
+119
+00:05:30,240 --> 00:05:33,400
+conceptual connections
+to the complex knowledge
+
+120
+00:05:33,400 --> 00:05:36,140
+you have about Python
+to little places
+
+121
+00:05:36,140 --> 00:05:39,080
+where you can hook things onto in C.
+
+122
+00:05:39,080 --> 00:05:41,160
+And so the idea is to
+go through it quickly.
+
+123
+00:05:41,160 --> 00:05:46,160
+So I do assign some of these
+as programming exercises.
+
+124
+00:05:47,200 --> 00:05:49,600
+It's intended for me,
+my intent is that
+
+125
+00:05:49,600 --> 00:05:50,840
+you'll watch the lectures
+
+126
+00:05:50,840 --> 00:05:53,060
+and just work on the
+code at the same time.
+
+127
+00:05:53,060 --> 00:05:56,320
+I'm not trying to
+test what you learned.
+
+128
+00:05:56,320 --> 00:06:01,160
+I really want you to
+watch and listen and type.
+
+129
+00:06:01,160 --> 00:06:03,760
+That's how we learn, right?
+
+130
+00:06:03,760 --> 00:06:05,640
+You could cut and paste
+it or you could type it
+
+131
+00:06:05,640 --> 00:06:07,480
+and you could type it
+one piece at a time.
+
+132
+00:06:07,480 --> 00:06:09,440
+And the mere act of you typing,
+
+133
+00:06:09,440 --> 00:06:12,400
+even though you're just looking
+at a slide and typing it in,
+
+134
+00:06:12,400 --> 00:06:14,220
+at this point in the course,
+
+135
+00:06:14,220 --> 00:06:16,600
+that is the learning
+objective is this lecture.
+
+136
+00:06:16,600 --> 00:06:20,040
+Now, that whole rule
+of just typing code in
+
+137
+00:06:20,040 --> 00:06:22,320
+that you're looking at
+some from someone else,
+
+138
+00:06:22,320 --> 00:06:24,480
+don't do that forever.
+
+139
+00:06:24,480 --> 00:06:26,400
+Later, I want you to do things like
+
+140
+00:06:26,400 --> 00:06:28,080
+synthesize what you
+learn in the book,
+
+141
+00:06:28,080 --> 00:06:29,800
+synthesize it, struggle through it,
+
+142
+00:06:29,800 --> 00:06:32,200
+and figure things out and
+do the assignment yourself.
+
+143
+00:06:32,200 --> 00:06:33,700
+So don't go searching.
+
+144
+00:06:33,700 --> 00:06:35,040
+If you wanna gain maximum benefit,
+
+145
+00:06:35,040 --> 00:06:37,720
+if you're just in the biggest hurry
+of all, just go ahead and search.
+
+146
+00:06:37,720 --> 00:06:41,320
+But please, if you want
+benefit from this class,
+
+147
+00:06:41,320 --> 00:06:42,640
+don't cheat yourself.
+
+148
+00:06:42,640 --> 00:06:45,880
+There's a lot of similarities
+that I'm not gonna cover.
+
+149
+00:06:45,880 --> 00:06:48,200
+You can go read the textbook,
+
+150
+00:06:48,200 --> 00:06:51,800
+like the plus, minus,
+asterisk, slash, and percent.
+
+151
+00:06:51,800 --> 00:06:53,760
+Hey, probably when you
+were learning Python,
+
+152
+00:06:53,760 --> 00:06:55,400
+you're like, whoa,
+what's this percent thing?
+
+153
+00:06:55,400 --> 00:06:56,520
+And why did they choose percent?
+
+154
+00:06:56,520 --> 00:06:58,440
+And the answer is,
+that's what C chose.
+
+155
+00:06:58,440 --> 00:07:01,840
+And so modulo is just percent
+in all these other languages
+
+156
+00:07:01,840 --> 00:07:03,880
+because they flipped a coin in C
+
+157
+00:07:03,880 --> 00:07:05,700
+and decided percent was modulo.
+
+158
+00:07:05,700 --> 00:07:08,400
+The comparison operators,
+
+159
+00:07:08,400 --> 00:07:10,280
+the assignment
+operator is equal sign,
+
+160
+00:07:10,280 --> 00:07:12,480
+which means that the
+equality operator's
+
+161
+00:07:12,480 --> 00:07:15,080
+gotta be double equals,
+exclamation equals,
+
+162
+00:07:15,080 --> 00:07:16,480
+less than, greater than,
+less than, equal,
+
+163
+00:07:16,480 --> 00:07:17,780
+all that stuff's the same.
+
+164
+00:07:17,780 --> 00:07:20,600
+Variable naming rules, the same.
+
+165
+00:07:20,600 --> 00:07:22,040
+You start with a letter, underscore,
+
+166
+00:07:22,040 --> 00:07:23,740
+and then numbers,
+letters, and underscores,
+
+167
+00:07:23,740 --> 00:07:26,120
+and case matters, both languages.
+
+168
+00:07:26,120 --> 00:07:28,680
+While loops,
+the concept of break and continue,
+
+169
+00:07:28,680 --> 00:07:32,000
+which some people get
+all worried about.
+
+170
+00:07:32,000 --> 00:07:33,280
+I love break and continue.
+
+171
+00:07:33,280 --> 00:07:34,640
+If you've taken my other courses
+
+172
+00:07:34,640 --> 00:07:36,760
+and you'll see when
+we talk about it in C,
+
+173
+00:07:36,760 --> 00:07:38,680
+I love break and continue in C too.
+
+174
+00:07:38,680 --> 00:07:41,400
+Maybe 'cause I learned C first,
+
+175
+00:07:41,400 --> 00:07:43,680
+and I just love break, and you,
+
+176
+00:07:43,680 --> 00:07:44,840
+okay, enough about that.
+
+177
+00:07:44,840 --> 00:07:46,040
+I love break and continue.
+
+178
+00:07:46,040 --> 00:07:47,840
+Okay, enough about that.
+
+179
+00:07:47,840 --> 00:07:50,900
+Constants, about the only thing
+
+180
+00:07:50,900 --> 00:07:53,520
+that's really different in constants
+
+181
+00:07:53,520 --> 00:07:56,280
+is like strings and
+characters and booleans,
+
+182
+00:07:56,280 --> 00:07:58,780
+and strings and characters
+are like the biggest thing
+
+183
+00:07:58,780 --> 00:08:00,400
+in the beginning.
+
+184
+00:08:00,400 --> 00:08:04,160
+Both have int and float
+and char and byte.
+
+185
+00:08:04,160 --> 00:08:08,220
+Now, again, byte and string and
+char are not the same thing.
+
+186
+00:08:08,220 --> 00:08:11,320
+C has no str class,
+which is the string class,
+
+187
+00:08:11,320 --> 00:08:12,720
+list or dictionary,
+
+188
+00:08:12,720 --> 00:08:15,440
+and Python has no concept
+of struct or double.
+
+189
+00:08:15,440 --> 00:08:18,800
+And in a sense,
+you could think of Python's float
+
+190
+00:08:18,800 --> 00:08:20,880
+is really C's double, right?
+
+191
+00:08:20,880 --> 00:08:23,740
+And so, by the time
+Python was written,
+
+192
+00:08:23,740 --> 00:08:26,520
+the notion of shorter
+floating point numbers
+
+193
+00:08:26,520 --> 00:08:28,220
+is less critical.
+
+194
+00:08:28,220 --> 00:08:30,360
+There are some differences.
+
+195
+00:08:30,360 --> 00:08:33,700
+A lot of this, I think,
+was in the design of Python,
+
+196
+00:08:33,700 --> 00:08:35,920
+trying to be a little less
+obtuse and a little more
+
+197
+00:08:35,920 --> 00:08:37,000
+convenient.
+
+198
+00:08:37,000 --> 00:08:38,200
+For me, it's annoying.
+
+199
+00:08:38,200 --> 00:08:40,320
+I write the C versions
+of the operators,
+
+200
+00:08:40,320 --> 00:08:43,920
+like and, double ampersand,
+not is exclamation point,
+
+201
+00:08:43,920 --> 00:08:47,080
+we call that bang,
+or double vertical bar,
+
+202
+00:08:47,080 --> 00:08:50,080
+and in Python,
+they're all convenient.
+
+203
+00:08:50,080 --> 00:08:52,680
+We use the word A and B,
+but okay, whatever.
+
+204
+00:08:52,680 --> 00:08:57,740
+So there, in C, we have a for loop,
+
+205
+00:08:57,740 --> 00:08:59,660
+but it's an indeterminate loop,
+
+206
+00:08:59,660 --> 00:09:02,120
+if you remember the definition
+from Python for everybody.
+
+207
+00:09:02,120 --> 00:09:04,120
+Indeterminate loop is one
+that you have to examine
+
+208
+00:09:04,120 --> 00:09:05,560
+to see if it's got an infinite loop,
+
+209
+00:09:05,560 --> 00:09:10,560
+whereas in Python,
+if you say for x in some list,
+
+210
+00:09:10,560 --> 00:09:12,680
+you're gonna go
+through the whole list.
+
+211
+00:09:12,680 --> 00:09:13,800
+It's a determinate loop.
+
+212
+00:09:13,800 --> 00:09:16,920
+It only runs until
+that list is exhausted.
+
+213
+00:09:16,920 --> 00:09:19,280
+C does not have such a thing, right?
+
+214
+00:09:19,280 --> 00:09:22,680
+It just, every loop has got
+a condition to finish it.
+
+215
+00:09:22,680 --> 00:09:25,700
+Now, we write loops like
+for i equals one to 100,
+
+216
+00:09:25,700 --> 00:09:27,640
+or zero to 99.
+
+217
+00:09:27,640 --> 00:09:29,200
+We write them,
+and you can look at them and say,
+
+218
+00:09:29,200 --> 00:09:30,420
+yeah, that's not an infinite loop.
+
+219
+00:09:30,420 --> 00:09:33,120
+It's just, technically,
+you have to look at the loop
+
+220
+00:09:33,120 --> 00:09:37,480
+to make sure that you have
+inadvertently made an infinite loop.
+
+221
+00:09:37,480 --> 00:09:39,360
+There's no predefined
+true and false.
+
+222
+00:09:39,360 --> 00:09:41,640
+I find this really,
+like, wow, couldn't they?
+
+223
+00:09:41,640 --> 00:09:45,200
+They got EOF,
+capital EOF for end of file in C.
+
+224
+00:09:45,200 --> 00:09:49,400
+None and null are similar concepts,
+but quite different.
+
+225
+00:09:49,400 --> 00:09:51,920
+None in Python is its own type.
+
+226
+00:09:51,920 --> 00:09:55,720
+Null is the number zero.
+
+227
+00:09:55,720 --> 00:09:59,640
+That's cast to be a
+pointer to nothing.
+
+228
+00:09:59,640 --> 00:10:04,640
+And so, none is, like,
+specially marked empty.
+
+229
+00:10:04,640 --> 00:10:08,200
+Null is a zero.
+
+230
+00:10:08,200 --> 00:10:11,280
+We'll get there, we'll get there.
+
+231
+00:10:11,280 --> 00:10:15,520
+Strings and character arrays,
+for a while,
+
+232
+00:10:15,520 --> 00:10:18,520
+you can kind of pretend
+that character arrays in C
+
+233
+00:10:18,520 --> 00:10:21,200
+are mostly like strings, like,
+when you throw a constant
+
+234
+00:10:21,200 --> 00:10:24,700
+and you pass it to a function,
+they kind of look the same.
+
+235
+00:10:24,700 --> 00:10:26,920
+But, like, once we
+start working with them,
+
+236
+00:10:26,920 --> 00:10:29,040
+you'll see they're very,
+very different.
+
+237
+00:10:29,040 --> 00:10:31,440
+And that's kind of
+the first fun part,
+
+238
+00:10:31,440 --> 00:10:33,320
+the first part of this class,
+
+239
+00:10:33,320 --> 00:10:36,480
+is, like, strings are
+now your responsibility.
+
+240
+00:10:36,480 --> 00:10:39,240
+There's no help, right?
+
+241
+00:10:39,240 --> 00:10:42,400
+And C, of course,
+has no list or dictionary,
+
+242
+00:10:42,400 --> 00:10:46,080
+and Python has no concept of,
+like, tightly packed data,
+
+243
+00:10:46,080 --> 00:10:50,120
+which is what structs are,
+and doubles and floats.
+
+244
+00:10:50,120 --> 00:10:51,460
+So, here we go.
+
+245
+00:10:51,460 --> 00:10:52,700
+Let's get started.
+
+246
+00:10:52,700 --> 00:10:55,120
+Let's see if my pen
+is working here. Yeah.
+
+247
+00:10:55,120 --> 00:10:57,040
+So, what we're gonna see is,
+on one side,
+
+248
+00:10:57,040 --> 00:10:58,160
+we're gonna see some Python.
+
+249
+00:10:58,160 --> 00:11:00,680
+On the other side,
+we're gonna see some C.
+
+250
+00:11:00,680 --> 00:11:02,960
+And so, this is just
+talking about output.
+
+251
+00:11:02,960 --> 00:11:04,920
+This is Python 3, of course.
+
+252
+00:11:04,920 --> 00:11:07,160
+And so, we have a print function,
+
+253
+00:11:07,160 --> 00:11:09,360
+and it takes any
+number of parameters.
+
+254
+00:11:09,360 --> 00:11:11,320
+One of the things you'll
+notice about the print function
+
+255
+00:11:11,320 --> 00:11:13,080
+is, like, hello, space world.
+
+256
+00:11:13,080 --> 00:11:14,920
+Well, that's part of this constant.
+
+257
+00:11:14,920 --> 00:11:18,200
+But, answer comma 42
+puts a little space
+
+258
+00:11:18,200 --> 00:11:20,420
+in between answer and
+42 and the output.
+
+259
+00:11:20,420 --> 00:11:22,120
+So, if you wanna suppress
+
+260
+00:11:22,120 --> 00:11:25,040
+that kind of automatic
+addition of spacing,
+
+261
+00:11:25,040 --> 00:11:27,400
+you have to maybe
+concatenate things together,
+
+262
+00:11:27,400 --> 00:11:29,220
+or are some other trick.
+
+263
+00:11:29,220 --> 00:11:32,240
+The print statement
+automatically knows
+
+264
+00:11:32,240 --> 00:11:35,120
+if it's got a string or
+a float or an integer,
+
+265
+00:11:35,120 --> 00:11:37,560
+and it just does things
+kind of all automatically.
+
+266
+00:11:37,560 --> 00:11:39,520
+And so, if you wanna see something,
+
+267
+00:11:39,520 --> 00:11:42,160
+usually you just print it, okay?
+
+268
+00:11:42,160 --> 00:11:44,400
+So, let's take a look at
+the compare and contrast.
+
+269
+00:11:44,400 --> 00:11:47,080
+So, first off, pretty much
+you're gonna have to start
+
+270
+00:11:47,080 --> 00:11:48,340
+every one of your C programs
+
+271
+00:11:48,340 --> 00:11:50,520
+with #includesstandardio.h.
+
+272
+00:11:50,520 --> 00:11:51,680
+Comments are different.
+
+273
+00:11:55,080 --> 00:11:58,320
+Python comments are pound
+sign to the end of the line.
+
+274
+00:11:58,320 --> 00:12:04,160
+C comments are slash star across
+multiple lines to star slash.
+
+275
+00:12:04,160 --> 00:12:05,560
+So, everything in between there,
+
+276
+00:12:05,560 --> 00:12:07,000
+that can be multiple lines.
+
+277
+00:12:07,000 --> 00:12:09,280
+Later versions of C also add the,
+
+278
+00:12:09,280 --> 00:12:12,300
+what's called the C++ style
+of comments in the JavaScript,
+
+279
+00:12:12,300 --> 00:12:14,960
+uses those as comments,
+which is the double slash.
+
+280
+00:12:14,960 --> 00:12:17,020
+So, when you're writing,
+
+281
+00:12:17,020 --> 00:12:20,360
+you probably can use double
+slash in the C that you're using,
+
+282
+00:12:20,360 --> 00:12:21,940
+but I'm kind of
+being kind of strict,
+
+283
+00:12:21,940 --> 00:12:24,640
+and so I'm pretending I'm in 1978,
+
+284
+00:12:24,640 --> 00:12:28,240
+so I'm not using that
+C++ style comment.
+
+285
+00:12:28,240 --> 00:12:32,080
+Again, that came from C++,
+it didn't come from JavaScript.
+
+286
+00:12:32,080 --> 00:12:33,800
+Some of you have
+taken Python classes
+
+287
+00:12:33,800 --> 00:12:36,060
+where there's this like
+underscore underscore main,
+
+288
+00:12:36,060 --> 00:12:38,040
+and it calls this thing,
+and it makes a function,
+
+289
+00:12:38,040 --> 00:12:41,340
+and calls it,
+and indents everything one tab.
+
+290
+00:12:41,340 --> 00:12:44,480
+And they're really
+imitating C in that respect.
+
+291
+00:12:44,480 --> 00:12:46,940
+And I think,
+I don't like that style.
+
+292
+00:12:46,940 --> 00:12:49,920
+I think those people
+who do that in Python,
+
+293
+00:12:49,920 --> 00:12:52,000
+I'm sure they have a good reason,
+
+294
+00:12:52,000 --> 00:12:56,060
+but I think they're just
+like wishing it was C.
+
+295
+00:12:56,060 --> 00:13:00,400
+'Cause the definition of C is code,
+a program starts,
+
+296
+00:13:00,400 --> 00:13:03,780
+when it starts running,
+it searches for a function
+
+297
+00:13:03,780 --> 00:13:06,620
+named main, and later we'll
+see that this function
+
+298
+00:13:06,620 --> 00:13:09,880
+can actually have arguments,
+and it returns an integer
+
+299
+00:13:09,880 --> 00:13:11,240
+as to the success or failure.
+
+300
+00:13:11,240 --> 00:13:14,520
+So really, main is a function.
+
+301
+00:13:14,520 --> 00:13:16,120
+And so that first line there,
+
+302
+00:13:16,120 --> 00:13:19,400
+int main open paren close
+paren open curly brace,
+
+303
+00:13:19,400 --> 00:13:21,580
+that is the definition of a function
+
+304
+00:13:21,580 --> 00:13:23,760
+that happens to be named main.
+
+305
+00:13:23,760 --> 00:13:26,920
+And then we have printf.
+
+306
+00:13:26,920 --> 00:13:31,500
+Now, again, I don't know
+if you've learned Python 2,
+
+307
+00:13:31,500 --> 00:13:34,360
+but in Python 2 there
+was a print statement.
+
+308
+00:13:34,360 --> 00:13:38,240
+In Python 3,
+there is a print function.
+
+309
+00:13:38,240 --> 00:13:41,400
+And so here we're using a
+Python 3 print function,
+
+310
+00:13:41,400 --> 00:13:45,440
+and C never did the statement.
+
+311
+00:13:45,440 --> 00:13:48,800
+So C decided,
+as we'll talk about later,
+
+312
+00:13:48,800 --> 00:13:53,760
+to not have any input/output,
+any reading or writing
+
+313
+00:13:53,760 --> 00:13:56,000
+in the language itself, but instead,
+
+314
+00:13:56,000 --> 00:13:57,320
+put them in standard libraries.
+
+315
+00:13:57,320 --> 00:14:01,120
+And that's what this pound includes,
+stdio.h is saying,
+
+316
+00:14:01,120 --> 00:14:04,400
+okay, I'm gonna do some IO here,
+input/output here,
+
+317
+00:14:04,400 --> 00:14:08,200
+and so include the
+input/output library.
+
+318
+00:14:08,200 --> 00:14:13,200
+Okay, and so printf takes as
+its first parameter a string.
+
+319
+00:14:13,200 --> 00:14:18,120
+The other thing you see in C
+is you can't use single quotes
+
+320
+00:14:18,120 --> 00:14:20,260
+for long strings,
+later we'll see single quotes,
+
+321
+00:14:20,260 --> 00:14:22,720
+but in C there's a major difference
+
+322
+00:14:22,720 --> 00:14:25,240
+between single quotes
+and double quotes.
+
+323
+00:14:25,240 --> 00:14:27,800
+Single quotes are single characters,
+
+324
+00:14:27,800 --> 00:14:30,680
+and double quotes are
+a character array.
+
+325
+00:14:30,680 --> 00:14:33,760
+Not a string, character array.
+
+326
+00:14:33,760 --> 00:14:36,240
+The other thing is things
+like the end of line.
+
+327
+00:14:36,240 --> 00:14:40,800
+So in Python,
+the new line is added implicitly.
+
+328
+00:14:40,800 --> 00:14:43,580
+In C, you have to add it explicitly.
+
+329
+00:14:43,580 --> 00:14:46,860
+And so that's basically saying,
+print hello world,
+
+330
+00:14:46,860 --> 00:14:49,160
+and then go to the
+beginning of the next line.
+
+331
+00:14:49,160 --> 00:14:52,800
+Now, this first parameter is
+actually not just a string.
+
+332
+00:14:52,800 --> 00:14:56,080
+It's a string with
+embedded format codes
+
+333
+00:14:56,080 --> 00:14:58,160
+that start with percent.
+
+334
+00:14:58,160 --> 00:15:03,160
+Percent D says there is a
+corresponding integer number,
+
+335
+00:15:03,160 --> 00:15:08,240
+and I want you to convert
+that into a string
+
+336
+00:15:08,240 --> 00:15:09,600
+and print it out.
+
+337
+00:15:09,600 --> 00:15:12,780
+I guess I should probably
+just re-erase some of this.
+
+338
+00:15:12,780 --> 00:15:16,160
+So it says answer,
+and then a number.
+
+339
+00:15:17,680 --> 00:15:21,000
+And so you can have more
+than one of these things,
+
+340
+00:15:21,000 --> 00:15:22,280
+and then they match.
+
+341
+00:15:22,280 --> 00:15:25,160
+So that says there's an
+integer as another parameter.
+
+342
+00:15:25,160 --> 00:15:28,560
+So you can have one parameter,
+two parameters, et cetera.
+
+343
+00:15:28,560 --> 00:15:32,240
+So for beyond one parameter,
+like in this one,
+
+344
+00:15:32,240 --> 00:15:35,760
+X percent dot one F,
+that corresponds
+
+345
+00:15:35,760 --> 00:15:37,160
+to this first floating point number,
+
+346
+00:15:37,160 --> 00:15:40,160
+and this percent D corresponds
+to the integer one.
+
+347
+00:15:40,160 --> 00:15:42,600
+Okay, so you have
+these percent things.
+
+348
+00:15:42,600 --> 00:15:45,640
+Now, we will learn that
+these percent things
+
+349
+00:15:45,640 --> 00:15:50,640
+have a language unto
+themselves in chapter eight,
+
+350
+00:15:50,640 --> 00:15:53,440
+and this is basically saying,
+
+351
+00:15:53,440 --> 00:15:55,680
+please print me a
+floating point number
+
+352
+00:15:55,680 --> 00:15:58,440
+with only one digit
+of precision, right?
+
+353
+00:15:58,440 --> 00:16:03,140
+So percent dot one F says
+print a floating point number.
+
+354
+00:16:03,140 --> 00:16:06,800
+And then if we want a string,
+it's percent S,
+
+355
+00:16:06,800 --> 00:16:09,840
+but this really, Sarah here,
+double quote Sarah,
+
+356
+00:16:09,840 --> 00:16:12,940
+double quote, is a character array,
+
+357
+00:16:12,940 --> 00:16:17,080
+and it's actually not
+five characters, but six,
+
+358
+00:16:17,080 --> 00:16:19,040
+because there is
+always a terminating
+
+359
+00:16:19,040 --> 00:16:20,800
+zero character at the end.
+
+360
+00:16:20,800 --> 00:16:23,840
+And so percent S says the parameter
+
+361
+00:16:23,840 --> 00:16:28,240
+needs to be a character
+array and properly terminated
+
+362
+00:16:28,240 --> 00:16:32,240
+by an end of string indicator,
+which is a zero character.
+
+363
+00:16:32,240 --> 00:16:36,720
+So that's this, right? (laughs)
+
+364
+00:16:36,720 --> 00:16:40,520
+It's pretty simple, but we got
+a lot of stuff to cover here,
+
+365
+00:16:40,520 --> 00:16:42,760
+and this is the Rosetta Stone.
+
+366
+00:16:42,760 --> 00:16:45,880
+It's more complex than C,
+you have more control,
+
+367
+00:16:45,880 --> 00:16:48,960
+you're doing things more explicitly,
+
+368
+00:16:48,960 --> 00:16:52,160
+and it's not doing it
+for you automatically.
+
+369
+00:16:52,160 --> 00:16:55,720
+So let's take a look at
+a simple number input.
+
+370
+00:16:55,720 --> 00:16:57,060
+Now, you'll see that
+some of these things
+
+371
+00:16:57,060 --> 00:17:00,980
+come from my Python
+for everybody class.
+
+372
+00:17:00,980 --> 00:17:02,840
+This is the famous U.S. floor
+
+373
+00:17:02,840 --> 00:17:07,480
+to European floor
+elevator converter.
+
+374
+00:17:07,480 --> 00:17:09,760
+So we're gonna print something out.
+
+375
+00:17:10,640 --> 00:17:14,000
+Now, one thing about
+C is that you've got
+
+376
+00:17:14,000 --> 00:17:16,580
+to declare all your variables.
+
+377
+00:17:16,580 --> 00:17:18,620
+Python is sort of a
+typeless language.
+
+378
+00:17:18,620 --> 00:17:20,720
+It's increasingly
+getting more typey,
+
+379
+00:17:20,720 --> 00:17:23,880
+but it's a typeless language.
+
+380
+00:17:23,880 --> 00:17:26,840
+So we have to declare that
+we're gonna have two variables,
+
+381
+00:17:26,840 --> 00:17:29,660
+usf and euf,
+and they're gonna be integers.
+
+382
+00:17:29,660 --> 00:17:33,080
+We print the statement,
+but the only difference there
+
+383
+00:17:33,080 --> 00:17:34,720
+is we have to put
+the backslash n in,
+
+384
+00:17:34,720 --> 00:17:37,000
+otherwise it won't
+automatically do that.
+
+385
+00:17:37,000 --> 00:17:38,880
+And then we have this io routine,
+
+386
+00:17:38,880 --> 00:17:42,320
+again, coming from stdio.h,
+called scanf.
+
+387
+00:17:42,320 --> 00:17:44,640
+And its first parameter,
+much like printf,
+
+388
+00:17:44,640 --> 00:17:46,560
+is actually a formatting string.
+
+389
+00:17:46,560 --> 00:17:48,800
+And what this says is this says,
+
+390
+00:17:48,800 --> 00:17:52,080
+read four little ways,
+find me a number,
+
+391
+00:17:52,080 --> 00:17:53,880
+as long as it seems like a number,
+keep reading,
+
+392
+00:17:53,880 --> 00:17:56,020
+and turn that into an integer
+and give it back to me.
+
+393
+00:17:56,020 --> 00:17:59,880
+And so it actually has got
+some scanning built into it.
+
+394
+00:17:59,880 --> 00:18:02,680
+And it reads until
+it finds a non-digit,
+
+395
+00:18:02,680 --> 00:18:04,360
+and then stops and
+says that's the number.
+
+396
+00:18:04,360 --> 00:18:08,060
+So it turns out in C,
+the way you could type
+
+397
+00:18:08,060 --> 00:18:09,760
+a lot of different things here.
+
+398
+00:18:09,760 --> 00:18:11,440
+We won't go into that
+in too much detail.
+
+399
+00:18:11,440 --> 00:18:12,880
+We'll hold that until chapter eight.
+
+400
+00:18:12,880 --> 00:18:16,420
+But the idea is it doesn't
+work exactly the same,
+
+401
+00:18:16,420 --> 00:18:20,160
+although this input in
+Python reads a line.
+
+402
+00:18:20,160 --> 00:18:22,520
+Now, again, I got
+this little note here.
+
+403
+00:18:22,520 --> 00:18:26,560
+If you recall,
+if you recall, in Python 2,
+
+404
+00:18:26,560 --> 00:18:28,420
+there was an input and a raw input.
+
+405
+00:18:28,420 --> 00:18:30,320
+And raw input was what read a line,
+
+406
+00:18:30,320 --> 00:18:33,080
+which I tended to use when
+I was teaching Python 2.
+
+407
+00:18:33,080 --> 00:18:37,720
+Input was a weird thing that
+had some kind of scanning thing
+
+408
+00:18:37,720 --> 00:18:39,960
+going on, and it scanned
+and threw stuff away,
+
+409
+00:18:39,960 --> 00:18:41,440
+and it grabbed something,
+and it might go
+
+410
+00:18:41,440 --> 00:18:46,440
+to multiple lines,
+and it was totally inconsistent,
+
+411
+00:18:46,440 --> 00:18:49,160
+and it was worse than scanf.
+
+412
+00:18:49,160 --> 00:18:52,520
+So I was really glad when
+they just got rid of it
+
+413
+00:18:52,520 --> 00:18:55,800
+in Python 3,
+and then they changed the name.
+
+414
+00:18:55,800 --> 00:18:57,600
+What used to be Python 2's raw input
+
+415
+00:18:57,600 --> 00:19:00,200
+became input in Python 3.
+
+416
+00:19:00,200 --> 00:19:04,880
+So the old input from Python
+2 is kind of like homage
+
+417
+00:19:04,880 --> 00:19:09,120
+to scanf in C,
+but it's not exactly the same.
+
+418
+00:19:09,120 --> 00:19:11,840
+And the reason it's not the same is
+
+419
+00:19:11,840 --> 00:19:18,920
+the input in Python 2 was
+deriving the type of the data
+
+420
+00:19:18,920 --> 00:19:20,060
+from what it encountered.
+
+421
+00:19:20,060 --> 00:19:21,480
+So it might give you back a string,
+
+422
+00:19:21,480 --> 00:19:22,840
+it might give you
+back a floating point,
+
+423
+00:19:22,840 --> 00:19:25,200
+it might go like, ooh,
+that's dangerous, right?
+
+424
+00:19:25,200 --> 00:19:28,960
+And that's because the
+type of usf in Python here
+
+425
+00:19:28,960 --> 00:19:32,820
+is determined,
+it's not pre-declared.
+
+426
+00:19:32,820 --> 00:19:36,240
+So it's known because we're
+gonna convert it to an integer.
+
+427
+00:19:36,240 --> 00:19:40,400
+And by the way,
+both the input and the scanf,
+
+428
+00:19:40,400 --> 00:19:42,560
+we can write stuff
+that confuses it badly
+
+429
+00:19:42,560 --> 00:19:45,080
+and causes it to blow up,
+but we're not worrying
+
+430
+00:19:45,080 --> 00:19:47,360
+too much about that right now.
+
+431
+00:19:47,360 --> 00:19:49,040
+We're just kinda
+getting the basics done.
+
+432
+00:19:49,040 --> 00:19:52,320
+So we have a, we read an integer,
+we subtract one,
+
+433
+00:19:52,320 --> 00:19:54,320
+we print it out, right?
+
+434
+00:19:54,320 --> 00:19:59,160
+We read an integer, oh,
+I forgot to say this ampersand.
+
+435
+00:19:59,160 --> 00:20:01,120
+Call by reference and call by value.
+
+436
+00:20:01,120 --> 00:20:04,800
+So in Python, this is coming
+back as a function return,
+
+437
+00:20:04,800 --> 00:20:07,280
+so it's really easy
+to assign it into usf.
+
+438
+00:20:07,280 --> 00:20:12,280
+Whereas in C, we put these
+parameters on scanf call
+
+439
+00:20:12,280 --> 00:20:15,560
+and we have to say,
+oh, and by the way,
+
+440
+00:20:15,560 --> 00:20:18,620
+I want you to change
+it because ultimately,
+
+441
+00:20:18,620 --> 00:20:21,080
+if we don't put ampersand on,
+
+442
+00:20:21,080 --> 00:20:23,880
+it's what's called call by value,
+not call by reference.
+
+443
+00:20:23,880 --> 00:20:27,180
+And ampersand usf is a way to tell C
+
+444
+00:20:27,180 --> 00:20:31,140
+to actually give it the
+address of the usf variable
+
+445
+00:20:31,140 --> 00:20:33,480
+rather than the value
+in the usf variable.
+
+446
+00:20:33,480 --> 00:20:38,320
+And in that is a whole
+chapter that we will cover,
+
+447
+00:20:38,320 --> 00:20:42,580
+like I think four and five
+will be all about the ampersand
+
+448
+00:20:42,580 --> 00:20:44,000
+and call by reference.
+
+449
+00:20:44,000 --> 00:20:45,560
+And call by, we're way ahead
+
+450
+00:20:45,560 --> 00:20:47,880
+'cause I don't think chapters
+one through four would,
+
+451
+00:20:47,880 --> 00:20:49,640
+all they ever do is
+mention call by reference
+
+452
+00:20:49,640 --> 00:20:52,960
+and then say, oh,
+that's in the future.
+
+453
+00:20:52,960 --> 00:20:55,480
+So I'm gonna just say,
+oh, that's in the future.
+
+454
+00:20:55,480 --> 00:20:58,720
+I will tell you that that
+ampersand is really important
+
+455
+00:20:58,720 --> 00:21:00,240
+and the code doesn't work without it
+
+456
+00:21:00,240 --> 00:21:04,200
+because it is the way that
+C does call by reference
+
+457
+00:21:04,200 --> 00:21:07,080
+for simple variables
+like integers and floats.
+
+458
+00:21:07,080 --> 00:21:10,200
+As you're gonna see
+on the next slide,
+
+459
+00:21:10,200 --> 00:21:11,800
+there's always an exception.
+
+460
+00:21:11,800 --> 00:21:13,800
+(laughs)
+
+461
+00:21:13,800 --> 00:21:16,620
+String input, okay.
+
+462
+00:21:16,620 --> 00:21:18,800
+So here we're gonna,
+this is a help my hello Sarah thing,
+
+463
+00:21:18,800 --> 00:21:21,980
+right, we say enter your name
+and then we say name input.
+
+464
+00:21:21,980 --> 00:21:24,020
+Now the beauty is here in Python
+
+465
+00:21:24,020 --> 00:21:26,940
+is input gives us
+a whole line, okay.
+
+466
+00:21:26,940 --> 00:21:28,680
+And then we just print hello name
+
+467
+00:21:28,680 --> 00:21:30,600
+and you'll notice that
+there's like this little space
+
+468
+00:21:30,600 --> 00:21:32,880
+that comes out automatically.
+
+469
+00:21:32,880 --> 00:21:36,320
+So switching over to C,
+we have our included library,
+
+470
+00:21:36,320 --> 00:21:38,880
+we have the int main, which is the,
+
+471
+00:21:38,880 --> 00:21:42,000
+and then we have to
+pre-declare a character array.
+
+472
+00:21:42,000 --> 00:21:44,400
+There is no like make it a string.
+
+473
+00:21:44,400 --> 00:21:46,320
+If this were Python, we could say,
+
+474
+00:21:46,320 --> 00:21:49,200
+hey, let's make a string,
+but you can't.
+
+475
+00:21:49,200 --> 00:21:50,460
+And what's even more important
+
+476
+00:21:50,460 --> 00:21:52,580
+is you gotta tell it how long,
+
+477
+00:21:52,580 --> 00:21:55,200
+which means that we could
+type too much stuff in here
+
+478
+00:21:55,200 --> 00:21:56,360
+and blow our program up.
+
+479
+00:21:56,360 --> 00:21:58,760
+And that's one of
+the difficulties of C
+
+480
+00:21:58,760 --> 00:22:01,720
+is the fact that arrays,
+including character arrays,
+
+481
+00:22:01,720 --> 00:22:04,200
+have fixed length and
+they don't auto extend.
+
+482
+00:22:04,200 --> 00:22:09,200
+There is no,
+there is no dot append in C.
+
+483
+00:22:09,200 --> 00:22:13,340
+You can't like say, oh,
+name dot append, you can't do it.
+
+484
+00:22:13,340 --> 00:22:16,720
+Python, it's an object,
+it's not an actual array.
+
+485
+00:22:16,720 --> 00:22:19,360
+Python, it's an object,
+name is a string object.
+
+486
+00:22:19,360 --> 00:22:22,280
+Here, name is a character
+array with 100 elements
+
+487
+00:22:22,280 --> 00:22:24,360
+and if you put 20 in,
+you'll be fine.
+
+488
+00:22:24,360 --> 00:22:25,840
+If you put 80 in, you'll be fine.
+
+489
+00:22:25,840 --> 00:22:28,300
+If you put 101 in,
+it's gonna blow up.
+
+490
+00:22:28,300 --> 00:22:31,040
+Ah, well, that's okay.
+
+491
+00:22:31,040 --> 00:22:32,960
+That's why C is fast.
+
+492
+00:22:32,960 --> 00:22:34,880
+We'll get to all that,
+we'll get to all that.
+
+493
+00:22:34,880 --> 00:22:37,120
+So we print out a
+prompt and we say scanf
+
+494
+00:22:37,120 --> 00:22:40,880
+and we say, in this case,
+percent s, give me a string,
+
+495
+00:22:40,880 --> 00:22:42,580
+and you can put a limit on it.
+
+496
+00:22:42,580 --> 00:22:46,520
+So we're saying, look,
+only read up to 100 characters.
+
+497
+00:22:46,520 --> 00:22:49,480
+And you'll notice there
+is no ampersand on name
+
+498
+00:22:49,480 --> 00:22:52,240
+and that is because
+name is an array.
+
+499
+00:22:52,240 --> 00:22:56,280
+And so when you put name
+in with no square brackets,
+
+500
+00:22:56,280 --> 00:23:00,280
+no index operator,
+then you're passing the address
+
+501
+00:23:00,280 --> 00:23:01,760
+of the beginning of the array.
+
+502
+00:23:01,760 --> 00:23:05,400
+And so that is,
+in a sense, an ampersand.
+
+503
+00:23:05,400 --> 00:23:07,040
+That is the location
+of the beginning
+
+504
+00:23:07,040 --> 00:23:09,020
+of a 100-character array.
+
+505
+00:23:09,020 --> 00:23:11,400
+We're gonna scan up to
+100 characters into it
+
+506
+00:23:11,400 --> 00:23:15,560
+and so it really is roughly
+equivalent to the input.
+
+507
+00:23:15,560 --> 00:23:19,120
+And then we just, again,
+say, hello, percent s
+
+508
+00:23:19,120 --> 00:23:21,360
+and then name is the
+corresponding thing.
+
+509
+00:23:21,360 --> 00:23:24,280
+And so it says, hello, Sarah.
+
+510
+00:23:24,280 --> 00:23:26,440
+Now, a lot of what we did
+in the Python for everybody
+
+511
+00:23:26,440 --> 00:23:28,000
+is read whole lines of input.
+
+512
+00:23:28,000 --> 00:23:30,800
+And we tended to use string
+parsing of those lines,
+
+513
+00:23:30,800 --> 00:23:32,460
+like we would trim
+the stuff off the end
+
+514
+00:23:32,460 --> 00:23:34,320
+and then we'd split it
+and do all these things.
+
+515
+00:23:34,320 --> 00:23:36,580
+And there's no good split in C.
+
+516
+00:23:36,580 --> 00:23:38,360
+So we won't be doing
+too much of that,
+
+517
+00:23:38,360 --> 00:23:40,280
+but it does help to understand
+
+518
+00:23:40,280 --> 00:23:41,960
+how to read a whole line of input.
+
+519
+00:23:41,960 --> 00:23:44,080
+So now we're gonna read
+something that doesn't have,
+
+520
+00:23:44,080 --> 00:23:46,320
+it has lots of spaces,
+we're gonna read the whole line
+
+521
+00:23:46,320 --> 00:23:48,660
+and we're just gonna echo
+the whole line, right?
+
+522
+00:23:48,660 --> 00:23:51,160
+Enter line, read the line,
+print the line.
+
+523
+00:23:51,160 --> 00:23:53,020
+So now we're gonna have, again,
+
+524
+00:23:53,020 --> 00:23:56,760
+we have to declare how big of
+a string we're willing to take,
+
+525
+00:23:56,760 --> 00:24:01,240
+char line with 1,000
+characters in it.
+
+526
+00:24:01,240 --> 00:24:03,720
+The prompt, by now,
+should be pretty easy
+
+527
+00:24:03,720 --> 00:24:06,240
+and we have a really weird-looking
+
+528
+00:24:06,240 --> 00:24:12,440
+percent square bracket
+caret backslash n
+
+529
+00:24:12,440 --> 00:24:15,520
+closed square bracket 1,000 s.
+
+530
+00:24:15,520 --> 00:24:18,880
+Well, if you took
+Python for Everybody
+
+531
+00:24:18,880 --> 00:24:21,520
+and you remember chapter 11,
+regular expressions,
+
+532
+00:24:21,520 --> 00:24:23,120
+that should look familiar to you.
+
+533
+00:24:23,120 --> 00:24:27,640
+Open bracket caret backslash
+n closed bracket says,
+
+534
+00:24:27,640 --> 00:24:30,600
+match any character
+that's not a new line.
+
+535
+00:24:30,600 --> 00:24:34,840
+So that says scan up
+to the end of a line
+
+536
+00:24:34,840 --> 00:24:39,100
+or until you hit 1,000 characters.
+
+537
+00:24:39,100 --> 00:24:44,100
+Read a whole line,
+but stop at 1,000 characters.
+
+538
+00:24:44,120 --> 00:24:46,200
+And then, of course,
+a line is just a parameter
+
+539
+00:24:46,200 --> 00:24:48,360
+and then we print
+that thing out, okay?
+
+540
+00:24:48,360 --> 00:24:50,800
+And so a lot of C programmers
+probably never written
+
+541
+00:24:50,800 --> 00:24:54,240
+this particular line of code,
+but it gives you a sense
+
+542
+00:24:54,240 --> 00:24:57,680
+that there's a lot of
+sort of programmability
+
+543
+00:24:57,680 --> 00:25:02,640
+and things like regular
+expressions that Python had.
+
+544
+00:25:02,640 --> 00:25:04,540
+Well, those are kind
+of an old concept.
+
+545
+00:25:04,540 --> 00:25:07,000
+Those are seven 1970s concepts.
+
+546
+00:25:07,000 --> 00:25:12,000
+This C language had that
+concept in it in 1970.
+
+547
+00:25:13,000 --> 00:25:16,540
+There's another way that's
+a little safer to do this
+
+548
+00:25:16,540 --> 00:25:18,180
+and these are the exact same thing
+
+549
+00:25:18,180 --> 00:25:20,680
+where this command fgit s.
+
+550
+00:25:20,680 --> 00:25:25,160
+So fgit s says,
+put it into up to 1,000 characters,
+
+551
+00:25:25,160 --> 00:25:27,560
+looking for a new line and reading
+
+552
+00:25:27,560 --> 00:25:28,880
+from what's called standard input.
+
+553
+00:25:28,880 --> 00:25:31,560
+So in C, there are
+three basic files.
+
+554
+00:25:31,560 --> 00:25:32,860
+One is the standard input,
+
+555
+00:25:32,860 --> 00:25:35,280
+which usually is read
+through up to EOF.
+
+556
+00:25:35,280 --> 00:25:37,160
+Standard output,
+which is where printf is going.
+
+557
+00:25:37,160 --> 00:25:39,480
+And then there's a thing
+called standard error,
+
+558
+00:25:39,480 --> 00:25:41,400
+which is where you
+send error messages
+
+559
+00:25:41,400 --> 00:25:43,120
+that you don't just
+wanna go to the output.
+
+560
+00:25:43,120 --> 00:25:45,000
+So the input and the output,
+
+561
+00:25:45,000 --> 00:25:49,160
+like if you're gonna make
+a program to do uppercase,
+
+562
+00:25:49,160 --> 00:25:52,020
+you would read your input,
+you would uppercase it,
+
+563
+00:25:52,020 --> 00:25:53,920
+and then send it out.
+
+564
+00:25:53,920 --> 00:25:57,420
+But if, for example,
+you encountered a character
+
+565
+00:25:57,420 --> 00:25:59,360
+that you didn't wanna copy and
+you wanted to send an error,
+
+566
+00:25:59,360 --> 00:26:01,040
+says, I'm not gonna copy,
+
+567
+00:26:01,040 --> 00:26:02,480
+you wouldn't just send
+it to standard output,
+
+568
+00:26:02,480 --> 00:26:04,160
+you actually send it
+to standard error.
+
+569
+00:26:04,160 --> 00:26:07,680
+When you're running
+just on a terminal,
+
+570
+00:26:07,680 --> 00:26:11,120
+like in your command line,
+standard input is your keyboard,
+
+571
+00:26:11,120 --> 00:26:12,440
+standard output is your screen,
+
+572
+00:26:12,440 --> 00:26:13,900
+and standard error is your screen.
+
+573
+00:26:13,900 --> 00:26:15,640
+So you can see both
+the error messages
+
+574
+00:26:15,640 --> 00:26:17,720
+and the output of the program.
+
+575
+00:26:17,720 --> 00:26:18,960
+But if you're running sort of
+
+576
+00:26:18,960 --> 00:26:20,740
+with redirecting input and output,
+
+577
+00:26:20,740 --> 00:26:23,760
+you do tend to still see the
+error message on your screen,
+
+578
+00:26:23,760 --> 00:26:27,440
+and it doesn't end up hidden
+in some standard output.
+
+579
+00:26:27,440 --> 00:26:30,240
+But in this case, we're using FGITS,
+
+580
+00:26:30,240 --> 00:26:33,320
+which is part of the
+standard library,
+
+581
+00:26:33,320 --> 00:26:36,680
+and we are saying,
+read this from standard input.
+
+582
+00:26:36,680 --> 00:26:39,760
+Now, you'll see in a
+second when we read a file,
+
+583
+00:26:39,760 --> 00:26:41,200
+FGITS can read a file,
+
+584
+00:26:41,200 --> 00:26:43,800
+and that third parameter
+is the file handle.
+
+585
+00:26:43,800 --> 00:26:47,120
+But there are three predefined
+file handles in C programs,
+
+586
+00:26:47,120 --> 00:26:49,720
+standard in, standard out,
+and standard error.
+
+587
+00:26:49,720 --> 00:26:52,360
+They're all named STDIN,
+that's their name.
+
+588
+00:26:52,360 --> 00:26:57,360
+They're predefined constants in
+the C standard SDIO.H library.
+
+589
+00:26:57,360 --> 00:27:01,440
+Okay, so now we're
+gonna read a file.
+
+590
+00:27:01,440 --> 00:27:03,500
+We do this a lot in Python.
+
+591
+00:27:03,500 --> 00:27:05,340
+We go get a file handle,
+it reads it.
+
+592
+00:27:05,340 --> 00:27:07,760
+This might fail, of course,
+if the file doesn't exist.
+
+593
+00:27:07,760 --> 00:27:10,400
+Then we got a nice determinant loop.
+
+594
+00:27:10,400 --> 00:27:11,920
+Remember, we're talking
+about independent loops
+
+595
+00:27:11,920 --> 00:27:15,200
+and this for in, it's so Python-y,
+and it's so awesome,
+
+596
+00:27:15,200 --> 00:27:20,200
+and it's like so expressive,
+I love it, I miss it, okay.
+
+597
+00:27:20,200 --> 00:27:24,640
+And then line.strip,
+which takes the new line off.
+
+598
+00:27:24,640 --> 00:27:26,520
+And so that's gonna read, you know,
+
+599
+00:27:26,520 --> 00:27:29,520
+just reads a little file,
+writes it out.
+
+600
+00:27:29,520 --> 00:27:32,080
+So we have to create a variable.
+
+601
+00:27:32,080 --> 00:27:33,720
+We'll call it 1,000 characters.
+
+602
+00:27:33,720 --> 00:27:38,040
+Now we are, and in Python,
+we could have any length
+
+603
+00:27:38,040 --> 00:27:40,280
+of characters in our
+file and it would work.
+
+604
+00:27:40,280 --> 00:27:43,480
+But in C, now we're going
+to have to actually say
+
+605
+00:27:43,480 --> 00:27:45,360
+we can only handle up
+to 1,000 characters
+
+606
+00:27:45,360 --> 00:27:47,720
+because we've declared the
+line that we're gonna use,
+
+607
+00:27:47,720 --> 00:27:50,940
+the line variable we're
+gonna read this in has 1,000.
+
+608
+00:27:50,940 --> 00:27:53,960
+There is a equivalent to the handle.
+
+609
+00:27:53,960 --> 00:27:58,540
+File is a type,
+it's defined in STDIO.H, star hand,
+
+610
+00:27:58,540 --> 00:28:01,360
+which means it's a
+pointer to a file object.
+
+611
+00:28:02,720 --> 00:28:06,880
+And hand equals fopen,
+romeo.text, r.
+
+612
+00:28:06,880 --> 00:28:11,080
+So that's two character arrays,
+romeo.txt and r.
+
+613
+00:28:11,080 --> 00:28:14,920
+And actually, the open in Python
+
+614
+00:28:14,920 --> 00:28:17,920
+is inspired by the fopen in C.
+
+615
+00:28:17,920 --> 00:28:23,400
+And that's 'cause, again,
+when they were writing Python,
+
+616
+00:28:23,400 --> 00:28:25,360
+they were writing it in C,
+why don't we take an open?
+
+617
+00:28:25,360 --> 00:28:28,000
+And all they did was
+made the open in Python
+
+618
+00:28:28,000 --> 00:28:29,260
+be a little easier.
+
+619
+00:28:30,880 --> 00:28:35,080
+So we don't have any
+kind of a io for in,
+
+620
+00:28:35,080 --> 00:28:37,640
+so we have to write our
+own while loop here.
+
+621
+00:28:37,640 --> 00:28:40,840
+So we're gonna call fget s, line,
+
+622
+00:28:40,840 --> 00:28:42,320
+give me up to 1,000 characters
+
+623
+00:28:42,320 --> 00:28:45,240
+from the file handle named hand.
+
+624
+00:28:45,240 --> 00:28:49,120
+And fget s returns null,
+which is a constant
+
+625
+00:28:49,120 --> 00:28:52,880
+that's defined in STDIO.H,
+if it reaches end of file.
+
+626
+00:28:52,880 --> 00:28:55,440
+So this basically
+is a loop that says
+
+627
+00:28:55,440 --> 00:28:57,360
+read everything up till end of file.
+
+628
+00:28:57,360 --> 00:28:59,880
+Very similar to this
+for line in hand.
+
+629
+00:28:59,880 --> 00:29:00,880
+And then we're printing it.
+
+630
+00:29:00,880 --> 00:29:02,580
+Now, I don't have to strip it
+
+631
+00:29:02,580 --> 00:29:06,360
+because fget s actually
+takes the new line
+
+632
+00:29:06,360 --> 00:29:08,440
+that is the end of each line.
+
+633
+00:29:08,440 --> 00:29:12,000
+So in Python,
+you would get double spacing
+
+634
+00:29:12,000 --> 00:29:13,400
+if you didn't strip the new line
+
+635
+00:29:13,400 --> 00:29:16,800
+at the end of each one of these
+little things, right? Each line.
+
+636
+00:29:16,800 --> 00:29:19,560
+Whereas the fget s is nice enough
+
+637
+00:29:19,560 --> 00:29:22,800
+not to give us the new line.
+So there we go.
+
+638
+00:29:22,800 --> 00:29:27,620
+So a counted loop.
+
+639
+00:29:27,620 --> 00:29:30,560
+Now, this honestly is not
+one of my favorite things
+
+640
+00:29:30,560 --> 00:29:33,560
+in Python, but this
+range is a generator
+
+641
+00:29:33,560 --> 00:29:36,160
+that's gonna generate the
+numbers zero through four.
+
+642
+00:29:36,160 --> 00:29:38,240
+For i in range, this is effectively
+
+643
+00:29:38,240 --> 00:29:42,760
+kind of a dynamically generated set.
+And then we're gonna print it.
+
+644
+00:29:42,760 --> 00:29:44,320
+So we're gonna have zero,
+one, two, three, four.
+
+645
+00:29:44,320 --> 00:29:46,160
+In C, we of course have to declare
+
+646
+00:29:46,160 --> 00:29:47,840
+the i is gonna be an int.
+
+647
+00:29:47,840 --> 00:29:52,360
+And the for loop has three
+pieces separated by semicolons.
+
+648
+00:29:52,360 --> 00:29:54,040
+There's the initialization piece.
+
+649
+00:29:54,040 --> 00:29:57,900
+Now, PHP and JavaScript
+are the exact same thing.
+
+650
+00:29:57,900 --> 00:29:59,040
+So this looks familiar to you.
+
+651
+00:29:59,040 --> 00:30:00,680
+That's because you
+took those classes.
+
+652
+00:30:00,680 --> 00:30:01,800
+Congratulations.
+
+653
+00:30:01,800 --> 00:30:04,800
+So for i equals zero
+is the initialization
+
+654
+00:30:04,800 --> 00:30:07,320
+that says before the loop starts,
+set i to zero.
+
+655
+00:30:07,320 --> 00:30:09,740
+Then there is the
+middle part is the test
+
+656
+00:30:09,740 --> 00:30:12,700
+whether or not the loop
+should run or continue to run.
+
+657
+00:30:12,700 --> 00:30:14,160
+It's a top tested loop.
+
+658
+00:30:14,160 --> 00:30:16,800
+And so i less than five must be true
+
+659
+00:30:16,800 --> 00:30:18,520
+or the loop won't run at all.
+
+660
+00:30:18,520 --> 00:30:20,920
+But given that i is zero at the
+beginning, it's less than five.
+
+661
+00:30:20,920 --> 00:30:22,600
+So it's gonna run at least once.
+
+662
+00:30:22,600 --> 00:30:24,640
+And then each time through
+the loop at the bottom,
+
+663
+00:30:24,640 --> 00:30:27,040
+after the loop is run,
+we're gonna add one to i
+
+664
+00:30:27,040 --> 00:30:30,320
+with a i++, a post
+increment operator.
+
+665
+00:30:30,320 --> 00:30:34,960
+And again, that line of code,
+PHP, JavaScript, Java,
+
+666
+00:30:34,960 --> 00:30:37,320
+all look the same except
+PHP has dollar signs
+
+667
+00:30:37,320 --> 00:30:40,320
+for variable prefixes,
+which bothers me,
+
+668
+00:30:40,320 --> 00:30:42,160
+but it is what it is.
+
+669
+00:30:42,160 --> 00:30:45,840
+And of course we have a block,
+curly brace,
+
+670
+00:30:45,840 --> 00:30:48,320
+open curly brace and close
+curly brace denote the block.
+
+671
+00:30:48,320 --> 00:30:50,560
+And then we simply
+print the variable out
+
+672
+00:30:50,560 --> 00:30:54,560
+and both bits of code produce
+the exact same output.
+
+673
+00:30:54,560 --> 00:30:57,520
+So if we get a little bit trickier,
+
+674
+00:30:57,520 --> 00:31:00,280
+we're going to take an example
+
+675
+00:31:00,280 --> 00:31:01,880
+from my Python for everybody class
+
+676
+00:31:01,880 --> 00:31:04,360
+and look at the max and min.
+
+677
+00:31:04,360 --> 00:31:06,280
+And because we need
+to prime the loop,
+
+678
+00:31:06,280 --> 00:31:08,120
+we're going to set
+our max val to none
+
+679
+00:31:08,120 --> 00:31:09,400
+and the min val to none.
+
+680
+00:31:09,400 --> 00:31:12,480
+And we're gonna do a middle
+tested infinite loop.
+
+681
+00:31:12,480 --> 00:31:16,840
+While true, we're gonna
+read the input line,
+
+682
+00:31:16,840 --> 00:31:19,480
+each line like five, two, nine.
+
+683
+00:31:19,480 --> 00:31:21,480
+We're gonna strip it just because.
+
+684
+00:31:21,480 --> 00:31:23,560
+We're gonna check to see
+if it's the string done.
+
+685
+00:31:23,560 --> 00:31:26,160
+If it is, we're gonna break
+out of the loop, right?
+
+686
+00:31:26,160 --> 00:31:29,400
+And then we're gonna
+convert it to an integer
+
+687
+00:31:29,400 --> 00:31:32,000
+and we're gonna check to
+see if max val is none
+
+688
+00:31:32,000 --> 00:31:35,160
+or the value we read is
+greater than max val.
+
+689
+00:31:35,160 --> 00:31:36,760
+We're gonna remember it.
+
+690
+00:31:36,760 --> 00:31:39,680
+And if min val is none
+or the value we just read
+
+691
+00:31:39,680 --> 00:31:41,560
+is less than min val,
+we're gonna remember it.
+
+692
+00:31:41,560 --> 00:31:44,800
+And when the loop finally
+reads all the way through,
+
+693
+00:31:44,800 --> 00:31:47,480
+we're gonna print out the
+maximum and the minimum.
+
+694
+00:31:47,480 --> 00:31:49,000
+So this is pretty much the same code
+
+695
+00:31:49,000 --> 00:31:53,040
+except we're using scanf
+with a %d format input format
+
+696
+00:31:53,040 --> 00:31:55,720
+and scanning into the
+val integer variable
+
+697
+00:31:55,720 --> 00:31:59,120
+and using ampersand to indicate
+that it's called by reference
+
+698
+00:31:59,120 --> 00:32:01,920
+and to replace the current val.
+
+699
+00:32:01,920 --> 00:32:03,760
+And then the rest of
+it's the same, right?
+
+700
+00:32:03,760 --> 00:32:08,040
+If it's the first one or we've
+got a larger one, we keep it.
+
+701
+00:32:08,040 --> 00:32:09,680
+If it's the first one
+or we got a smaller one,
+
+702
+00:32:09,680 --> 00:32:11,080
+we keep that one as well.
+
+703
+00:32:11,080 --> 00:32:12,520
+We loop through and it all goes.
+
+704
+00:32:12,520 --> 00:32:15,360
+Now, one thing that
+if we're using scanf,
+
+705
+00:32:15,360 --> 00:32:19,160
+as I mentioned before,
+scanf doesn't sort of stop
+
+706
+00:32:19,160 --> 00:32:21,400
+at the end of lines,
+it keeps on going.
+
+707
+00:32:21,400 --> 00:32:25,280
+And so if I have five,
+two, and nine,
+
+708
+00:32:25,280 --> 00:32:27,760
+and again, we have to
+use control D or EOF here
+
+709
+00:32:27,760 --> 00:32:29,200
+to finish this.
+
+710
+00:32:29,200 --> 00:32:32,240
+Or we have two, five,
+space two, five, space nine,
+
+711
+00:32:32,240 --> 00:32:34,240
+and then EOF, it does the same
+
+712
+00:32:34,240 --> 00:32:37,600
+because scanf is just
+looking for an integer.
+
+713
+00:32:37,600 --> 00:32:39,480
+It's really, it's algorithm.
+
+714
+00:32:39,480 --> 00:32:40,560
+We'll see this in chapter eight,
+
+715
+00:32:40,560 --> 00:32:43,440
+but the thing that it does,
+it's like get me an integer,
+
+716
+00:32:43,440 --> 00:32:45,920
+which means throw away
+stuff that's not an integer.
+
+717
+00:32:45,920 --> 00:32:48,000
+So away you go.
+
+718
+00:32:48,000 --> 00:32:52,320
+So that's a slightly
+more sephonic version
+
+719
+00:32:52,320 --> 00:32:55,240
+of this min-max using scanf.
+
+720
+00:32:55,240 --> 00:32:58,600
+And it doesn't suffer from
+the problem of using get us
+
+721
+00:32:58,600 --> 00:33:03,160
+and having to worry about
+the size of the arrays,
+
+722
+00:33:03,160 --> 00:33:05,200
+that's character arrays.
+
+723
+00:33:05,200 --> 00:33:06,640
+Here's a guessing game.
+
+724
+00:33:06,640 --> 00:33:08,280
+That's one of my
+favorite applications.
+
+725
+00:33:08,280 --> 00:33:10,080
+So we have an infinite loop,
+
+726
+00:33:10,080 --> 00:33:12,160
+the ultimate non-determinant loop,
+
+727
+00:33:12,160 --> 00:33:13,920
+a loop that you gotta examine
+
+728
+00:33:13,920 --> 00:33:16,200
+to know that it's gonna finish.
+
+729
+00:33:16,200 --> 00:33:18,520
+And in this particular one,
+we're just looping to EOF.
+
+730
+00:33:18,520 --> 00:33:21,120
+You're using try and accept. Why?
+
+731
+00:33:21,120 --> 00:33:23,600
+Because line doesn't give
+you any return indication
+
+732
+00:33:23,600 --> 00:33:24,680
+that it's hit into file.
+
+733
+00:33:24,680 --> 00:33:26,800
+So we just have to
+like have it blow up
+
+734
+00:33:26,800 --> 00:33:28,800
+and then do an accept
+and then jump out.
+
+735
+00:33:28,800 --> 00:33:31,440
+Oh well.
+
+736
+00:33:31,440 --> 00:33:33,560
+So we throw away the new line,
+
+737
+00:33:33,560 --> 00:33:36,200
+and then we convert
+the line to an integer,
+
+738
+00:33:36,200 --> 00:33:40,120
+and we say if guess
+is 42, nice work,
+
+739
+00:33:40,120 --> 00:33:41,800
+and then break,
+which gets out of the loop.
+
+740
+00:33:41,800 --> 00:33:44,360
+The break affects
+the loop, not the if.
+
+741
+00:33:44,360 --> 00:33:47,720
+And then LF,
+guess less than 42, too low,
+
+742
+00:33:47,720 --> 00:33:49,480
+else print too high.
+
+743
+00:33:49,480 --> 00:33:52,920
+So this is a classic multi-way if.
+We're gonna have an if,
+
+744
+00:33:52,920 --> 00:33:55,240
+you can have kind of as
+many LFs as you want,
+
+745
+00:33:55,240 --> 00:33:57,560
+dot, dot, dot, and then an else.
+
+746
+00:33:57,560 --> 00:33:59,920
+We're gonna do the same thing in C.
+
+747
+00:33:59,920 --> 00:34:01,440
+We're gonna use the scanf pattern,
+
+748
+00:34:01,440 --> 00:34:03,760
+waiting till we see EOF.
+
+749
+00:34:03,760 --> 00:34:07,160
+If the guess is 42,
+
+750
+00:34:09,840 --> 00:34:12,000
+we print nice work, and then break.
+
+751
+00:34:12,000 --> 00:34:14,240
+Now we have to have
+curly braces here,
+
+752
+00:34:14,240 --> 00:34:17,280
+because that is a
+two-statement block,
+
+753
+00:34:17,280 --> 00:34:19,280
+and so if you're having
+more than one statement,
+
+754
+00:34:19,280 --> 00:34:21,760
+you've gotta do curly braces.
+
+755
+00:34:21,760 --> 00:34:26,240
+And then else,
+this else matches up with that if,
+
+756
+00:34:26,240 --> 00:34:28,720
+else if guess less than 42, printf.
+
+757
+00:34:28,720 --> 00:34:32,400
+Now modern programmers would
+tend to put curly braces,
+
+758
+00:34:32,400 --> 00:34:34,280
+even though this is only one line,
+
+759
+00:34:34,280 --> 00:34:38,320
+but this printf is the
+statement connected to the if,
+
+760
+00:34:38,320 --> 00:34:39,880
+and it does not need curly braces,
+
+761
+00:34:39,880 --> 00:34:42,280
+'cause what comes after
+an if is a statement
+
+762
+00:34:42,280 --> 00:34:45,960
+or block of statements
+with curly braces.
+
+763
+00:34:45,960 --> 00:34:47,440
+And the same is true of this else.
+
+764
+00:34:47,440 --> 00:34:49,160
+The printf is the single statement,
+
+765
+00:34:49,160 --> 00:34:52,080
+so you're not seeing
+curly braces here.
+
+766
+00:34:52,080 --> 00:34:55,120
+And I would write this
+with curly braces,
+
+767
+00:34:55,120 --> 00:34:57,320
+but because the authors of the book
+
+768
+00:34:57,320 --> 00:34:59,280
+are really very succinct,
+
+769
+00:34:59,280 --> 00:35:01,240
+they tend to not
+put curly braces in,
+
+770
+00:35:01,240 --> 00:35:03,120
+so I'm calling your
+attention to that.
+
+771
+00:35:03,120 --> 00:35:08,240
+Now a really important thing
+to call your attention to
+
+772
+00:35:08,240 --> 00:35:13,240
+is the difference between
+else space if and l if.
+
+773
+00:35:13,240 --> 00:35:18,120
+Now the high level is
+what we're doing in C
+
+774
+00:35:18,120 --> 00:35:21,440
+is not really a multi-way if.
+
+775
+00:35:21,440 --> 00:35:24,880
+What we're doing in Python
+is truly a multi-way if.
+
+776
+00:35:24,880 --> 00:35:27,280
+This if and l if and else
+
+777
+00:35:27,280 --> 00:35:29,440
+are really part of the
+same block of code.
+
+778
+00:35:29,440 --> 00:35:34,680
+But this else if is two keywords,
+
+779
+00:35:34,680 --> 00:35:38,480
+and so if you look at the first if,
+
+780
+00:35:38,480 --> 00:35:40,880
+the first if has one block of code,
+
+781
+00:35:40,880 --> 00:35:44,920
+which is the printf
+nice work and the break,
+
+782
+00:35:44,920 --> 00:35:47,520
+and then the else
+clause of the first if
+
+783
+00:35:47,520 --> 00:35:49,320
+is this entire block of code here,
+
+784
+00:35:49,320 --> 00:35:52,400
+which is if guess less than 42,
+printf, yada yada,
+
+785
+00:35:52,400 --> 00:35:54,000
+and then another else.
+
+786
+00:35:54,000 --> 00:35:55,440
+And so this is a block.
+
+787
+00:35:55,440 --> 00:35:57,680
+So this is a block if,
+
+788
+00:35:57,680 --> 00:36:01,080
+and in the else clause,
+there is another block if.
+
+789
+00:36:01,080 --> 00:36:03,520
+And so if you look at this,
+
+790
+00:36:03,520 --> 00:36:07,840
+really the indentation of this stuff
+
+791
+00:36:07,840 --> 00:36:09,320
+ought to be in this,
+
+792
+00:36:09,320 --> 00:36:11,120
+like the else if part and the else,
+
+793
+00:36:11,120 --> 00:36:13,240
+that indentation
+should be further in.
+
+794
+00:36:13,240 --> 00:36:18,760
+Now by convention,
+we don't add that indentation,
+
+795
+00:36:18,760 --> 00:36:20,240
+even though it's
+technically correct,
+
+796
+00:36:20,240 --> 00:36:22,040
+because this is an else,
+
+797
+00:36:22,040 --> 00:36:23,120
+and then there's one statement,
+
+798
+00:36:23,120 --> 00:36:25,760
+and that statement is the if, okay?
+
+799
+00:36:25,760 --> 00:36:30,760
+And so we use this
+idiomatically all the time.
+
+800
+00:36:31,680 --> 00:36:36,400
+It looks like a multi-way if,
+else if, else,
+
+801
+00:36:36,400 --> 00:36:37,400
+but it's not.
+
+802
+00:36:37,400 --> 00:36:42,240
+It's actually a further and
+further deeply nested else if,
+
+803
+00:36:42,240 --> 00:36:44,280
+an else with an if inside the else,
+
+804
+00:36:44,280 --> 00:36:46,560
+and then another else with
+an if inside the else.
+
+805
+00:36:46,560 --> 00:36:48,080
+We just don't indent it.
+
+806
+00:36:48,080 --> 00:36:52,320
+We indent it by convention
+as if it were a multi-way if.
+
+807
+00:36:52,320 --> 00:36:57,720
+You don't need to
+know this precisely
+
+808
+00:36:57,720 --> 00:37:02,720
+when you are writing code,
+but I just wanna point that out
+
+809
+00:37:02,720 --> 00:37:05,320
+in case, like in the
+back of your mind,
+
+810
+00:37:05,320 --> 00:37:07,920
+you're like,
+why is Python called LF,
+
+811
+00:37:07,920 --> 00:37:09,760
+which is one reserved word,
+
+812
+00:37:09,760 --> 00:37:14,400
+and why does C not have an LF,
+but instead has an else if?
+
+813
+00:37:14,400 --> 00:37:16,880
+I think when the
+Guido invented Python,
+
+814
+00:37:16,880 --> 00:37:19,680
+he said, look,
+that's a cool convention.
+
+815
+00:37:19,680 --> 00:37:22,240
+Let's make it actually
+part of the language
+
+816
+00:37:22,240 --> 00:37:25,520
+rather than a idiomatic
+use of the language.
+
+817
+00:37:25,520 --> 00:37:27,320
+Okay, enough of that,
+enough of that.
+
+818
+00:37:28,520 --> 00:37:30,080
+Calling by value functions.
+
+819
+00:37:30,080 --> 00:37:32,240
+This is pretty easy, right?
+
+820
+00:37:32,240 --> 00:37:34,280
+There's no def keyword.
+
+821
+00:37:34,280 --> 00:37:36,480
+You have the return value,
+the name of the function,
+
+822
+00:37:36,480 --> 00:37:38,520
+and the parameters,
+and then, of course,
+
+823
+00:37:38,520 --> 00:37:39,640
+before the curly braces,
+
+824
+00:37:39,640 --> 00:37:41,640
+you have to have the
+type of the parameters.
+
+825
+00:37:41,640 --> 00:37:43,840
+Those are not the type of the
+variables in the function.
+
+826
+00:37:43,840 --> 00:37:45,480
+Those are the type
+of the parameters.
+
+827
+00:37:45,480 --> 00:37:48,200
+In Python, you don't need to
+tell it what type they are.
+
+828
+00:37:48,200 --> 00:37:51,600
+Python is kind of a flexible,
+typeless language.
+
+829
+00:37:51,600 --> 00:37:54,080
+The type of a variable
+goes right along with it.
+
+830
+00:37:54,080 --> 00:37:56,320
+Any, you could be
+inside MyMult and say,
+
+831
+00:37:56,320 --> 00:37:58,320
+what kind of a thing is A?
+
+832
+00:37:58,320 --> 00:38:00,680
+And then A could be an integer.
+It could be a float.
+
+833
+00:38:00,680 --> 00:38:03,000
+It could be whatever.
+It could be a string, right?
+
+834
+00:38:03,000 --> 00:38:06,000
+Because that's an object,
+and an object can have a type.
+
+835
+00:38:06,000 --> 00:38:08,840
+Whereas A is just a number,
+
+836
+00:38:08,840 --> 00:38:11,400
+and you have to tell it in C,
+
+837
+00:38:11,400 --> 00:38:13,680
+that number that's coming in,
+it is an integer.
+
+838
+00:38:13,680 --> 00:38:16,520
+And if someone miscalls it in C,
+
+839
+00:38:16,520 --> 00:38:20,640
+like put 6.0 here, it just blows up,
+doesn't work right.
+
+840
+00:38:20,640 --> 00:38:22,400
+I mean, it might do something.
+
+841
+00:38:22,400 --> 00:38:24,280
+It's just unexpected, right?
+
+842
+00:38:24,280 --> 00:38:26,080
+So there's no cleverness.
+
+843
+00:38:26,080 --> 00:38:28,320
+Now there might be some checking.
+
+844
+00:38:28,320 --> 00:38:29,960
+You might get a compiler
+warning that says,
+
+845
+00:38:29,960 --> 00:38:32,240
+how come it's an integer here,
+
+846
+00:38:32,240 --> 00:38:33,640
+and it's a floating point here?
+
+847
+00:38:33,640 --> 00:38:36,200
+That will be dangerous,
+but it won't fix it for you.
+
+848
+00:38:36,200 --> 00:38:38,240
+And it doesn't
+automatically convert it.
+
+849
+00:38:38,240 --> 00:38:40,080
+Whereas if you did this in Python,
+
+850
+00:38:40,080 --> 00:38:41,560
+it would automatically convert.
+
+851
+00:38:41,560 --> 00:38:44,280
+So you have a far
+greater responsibility
+
+852
+00:38:44,280 --> 00:38:47,680
+to match your types up in C.
+
+853
+00:38:47,680 --> 00:38:51,440
+Things like return statement,
+
+854
+00:38:51,440 --> 00:38:53,160
+pretty much functions the same.
+
+855
+00:38:53,160 --> 00:38:55,200
+That was, you know,
+the Python return statement
+
+856
+00:38:55,200 --> 00:38:57,160
+is an imitation of the
+C return statement.
+
+857
+00:38:57,160 --> 00:38:59,600
+You do have to declare
+your variable types
+
+858
+00:38:59,600 --> 00:39:02,000
+that aren't going to be used
+temporary inside the function.
+
+859
+00:39:02,000 --> 00:39:06,320
+Scope-wise, right,
+this C is not outside.
+
+860
+00:39:06,320 --> 00:39:09,160
+We will see later when we
+get to the functions chapter
+
+861
+00:39:09,160 --> 00:39:12,240
+about external values and
+static values, et cetera.
+
+862
+00:39:12,240 --> 00:39:14,520
+But the default scoping
+is that any variable
+
+863
+00:39:14,520 --> 00:39:16,560
+that you declare
+inside of a function
+
+864
+00:39:16,560 --> 00:39:18,080
+only lives inside the function.
+
+865
+00:39:18,080 --> 00:39:21,360
+There is no A, B,
+or C in the main code.
+
+866
+00:39:21,360 --> 00:39:24,840
+And that's the same
+as how Python works.
+
+867
+00:39:25,600 --> 00:39:29,960
+Whew, that's a lot of Rosetta stone.
+
+868
+00:39:29,960 --> 00:39:32,040
+We talked about input-output.
+We talked about looping.
+
+869
+00:39:32,040 --> 00:39:33,240
+We talked about reading a file.
+
+870
+00:39:33,240 --> 00:39:34,320
+We've talked about strings,
+
+871
+00:39:34,320 --> 00:39:36,400
+which are really character arrays.
+
+872
+00:39:36,400 --> 00:39:38,560
+We've talked about float.
+
+873
+00:39:38,560 --> 00:39:41,360
+And later, later,
+later, later, later,
+
+874
+00:39:41,360 --> 00:39:42,840
+we're going to learn a lot.
+
+875
+00:39:42,840 --> 00:39:45,680
+And chapters five and six
+are the crazy chapters,
+
+876
+00:39:45,680 --> 00:39:48,880
+but we're going to play
+with how would we implement
+
+877
+00:39:48,880 --> 00:39:51,960
+some of the things that
+Python strings, lists,
+
+878
+00:39:51,960 --> 00:39:53,720
+and dictionaries handle.
+
+879
+00:39:53,720 --> 00:39:56,000
+And before this course is over,
+
+880
+00:39:56,000 --> 00:40:00,120
+we're going to come back
+and get inside the mind
+
+881
+00:40:00,120 --> 00:40:04,920
+of what it would take to build
+Python using the C language.
+
+882
+00:40:04,920 --> 00:40:09,920
+So we'll see how alloc,
+structures, pointers, et cetera,
+
+883
+00:40:09,920 --> 00:40:15,600
+character arrays can be
+used to build string object,
+
+884
+00:40:15,600 --> 00:40:17,360
+list object, and dict object.
+
+885
+00:40:17,360 --> 00:40:19,840
+And that, to me, is the learning
+objective of this course,
+
+886
+00:40:19,840 --> 00:40:24,800
+is not so much how to code
+C because it's your job,
+
+887
+00:40:24,800 --> 00:40:29,280
+but what in C is necessary to
+make a higher level language
+
+888
+00:40:29,280 --> 00:40:34,040
+like Python or JavaScript
+or Java or C# work.
+
+889
+00:40:34,040 --> 00:40:36,120
+And we'll get to that before
+the end of the course.
+
+890
+00:40:36,120 --> 00:40:38,240
+It is a long course.
+
+891
+00:40:38,240 --> 00:40:43,760
+And again, this was a long lecture.
+
+892
+00:40:43,760 --> 00:40:46,600
+This takes some time to absorb.
+
+893
+00:40:46,600 --> 00:40:51,600
+And just zooming through this,
+you achieve nothing
+
+894
+00:40:51,600 --> 00:40:55,000
+if you just do the homework
+without understanding it.
+
+895
+00:40:55,000 --> 00:40:56,960
+So take your time.
+
+896
+00:40:56,960 --> 00:40:58,600
+I put the lines in this lecture.
+
+897
+00:40:58,600 --> 00:41:02,440
+The lines of code are
+there very much on purpose.
+
+898
+00:41:02,440 --> 00:41:05,360
+Every single one is
+trying to teach something.
+
+899
+00:41:05,360 --> 00:41:10,120
+So I hope you'll take the time to
+learn all this material. Cheers.
+
+900
+00:41:10,120 --> 00:41:12,700
+(gentle music)
+
+901
+00:41:16,600 --> 00:41:19,180
+(gentle music)

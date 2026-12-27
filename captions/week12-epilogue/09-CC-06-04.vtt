@@ -1,185 +1,709 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.000
- So now let's talk about what happened between Python 3.6 and Python 3.7, where dictionaries began to maintain insert order, not key order, but insert order.
+00:00:00.000 --> 00:00:01.000
+Severance.
 
-00:00:13.000 --> 00:00:22.000
- So it really, what the basic idea here is, is that the hashing is a quick way to find a starting position in an array.
+00:00:01.000 --> 00:00:07.080
+So now let's talk about what happened
+between Python 3.6 and Python 3.7,
 
-00:00:22.000 --> 00:00:26.000
- But it doesn't necessarily mean that everything has to be stored in hash list.
+00:00:07.080 --> 00:00:08.920
+where dictionaries
 
-00:00:26.000 --> 00:00:33.000
- So now what happens, and you saw this, the code we wrote with trees, the tree map exercises.
+00:00:08.920 --> 00:00:13.440
+began to maintain insert order,
+not key order, but insert order.
 
-00:00:33.000 --> 00:00:38.000
- You can have sort of more than one data structure that you're maintaining at the same time.
+00:00:13.440 --> 00:00:19.330
+So it really, the basic idea here is
+that the hashing is a quick way to
 
-00:00:38.000 --> 00:00:41.000
- And so that's what's happening in Python 3.7.
+00:00:19.330 --> 00:00:20.720
+find a starting
 
-00:00:41.000 --> 00:00:47.000
- Now in Python 3.6, we made a big fuss about how there was no order.
+00:00:20.720 --> 00:00:22.480
+position in an array.
 
-00:00:47.000 --> 00:00:53.000
- And when you go through the code walkthroughs, you'll see that sometimes the order changes at the moment of rehashing.
+00:00:22.480 --> 00:00:26.220
+But it doesn't necessarily mean
+that everything has to be stored in
 
-00:00:53.000 --> 00:01:01.000
- So the order is pseudorandom, as it were, but the order can then change at any moment because of rehashing.
+00:00:26.220 --> 00:00:27.040
+hash list.
 
-00:01:01.000 --> 00:01:14.000
- But the pseudorandomness is because of hashing, and it's not even consistent from insert to insert because rehashing and not database hash map reorganization.
+00:00:27.040 --> 00:00:31.810
+So now what happens, and you saw
+this, the code we wrote with trees,
 
-00:01:14.000 --> 00:01:24.000
- So like I said, Python 3.7 separated the notion of the hash index from the key value store.
+00:00:31.810 --> 00:00:33.720
+the tree map exercises.
 
-00:01:24.000 --> 00:01:37.000
- And so this leads to the fact that iterators that go through Python 3.7 dictionaries function much more like Python lists, which are iterated in key order.
+00:00:33.720 --> 00:00:36.790
+You can have sort of more than
+one data structure that you're
 
-00:01:37.000 --> 00:01:44.000
- You don't have a sub 0 or sub 1 because dictionaries don't want to give you that semantic.
+00:00:36.790 --> 00:00:38.480
+maintaining at the same time.
 
-00:01:44.000 --> 00:01:51.000
- But it basically is a Python list plus a hash index for quick lookup and quick for inserts and gets.
+00:00:38.480 --> 00:00:41.000
+And so that's what's
+happening in Python 3.7.
 
-00:01:51.000 --> 00:01:55.000
- And iterating through the dictionary is just like the Python 1.0 list.
+00:00:41.000 --> 00:00:47.280
+Now in Python 3.6, we made a big
+fuss about how there was no order.
 
-00:01:55.000 --> 00:02:00.000
- Key lookup by key and insert by key is still very quick.
+00:00:47.280 --> 00:00:50.630
+And when you go through the code
+walkthroughs, you'll see that
 
-00:02:00.000 --> 00:02:09.000
- Now I have a whole long walkthrough that goes through all this and I'll just kind of give you the high level picture.
+00:00:50.630 --> 00:00:52.280
+sometimes the order changes
 
-00:02:09.000 --> 00:02:12.000
- And that will help you when you go through the walkthrough.
+00:00:52.280 --> 00:00:53.720
+at the moment of rehashing.
 
-00:02:12.000 --> 00:02:22.000
- So if you look at struct P dict, it's got an allocation and it's got a length and it's got a struct D node that is an array of items.
+00:00:53.720 --> 00:00:58.780
+So the order is pseudo-random,
+as it were, but the order can then
 
-00:02:22.000 --> 00:02:37.000
- OK, but now we have an integer array, this index, and in the code that I wrote, I just made index be twice as big as the number of items and index was twice as big as the number of items and items.
+00:00:58.780 --> 00:01:00.480
+change at any moment
 
-00:02:37.000 --> 00:02:40.000
- And that basically meant that I.
+00:01:00.480 --> 00:01:03.700
+because of rehashing.
 
-00:02:40.000 --> 00:02:45.000
- Always had space and so I end up with a load factor of point five.
+00:01:03.700 --> 00:01:07.630
+But the pseudo-randomness is because
+of hashing, and it's not even
 
-00:02:45.000 --> 00:03:00.000
- And so if you look at items, it's a list, meaning that we insert Z equals catchphrase Z equals W Y equals B and C equals 42 and they maintain insert order and a new insert is just done at the end.
+00:01:07.630 --> 00:01:09.160
+consistent from insert to
 
-00:03:00.000 --> 00:03:03.000
- So what we're seeing here is a list that's three quarters full.
+00:01:09.160 --> 00:01:14.800
+insert because rehashing and not
+database, hash map reorganization.
 
-00:03:03.000 --> 00:03:12.000
- But we don't care about that in the same way as we did in the Python 1 because the load factor of the items is irrelevant.
+00:01:14.800 --> 00:01:22.310
+So like I said, Python 3.7 separated
+the notion of the hash index from
 
-00:03:12.000 --> 00:03:28.000
- It's the load factor of the index that matters and because I'm making the index twice as large as items, it never reaches a load factor above 50, meaning we we reallocate when we need to make the list bigger, but then we also make index bigger too.
+00:01:22.310 --> 00:01:24.680
+the key value store.
 
-00:03:28.000 --> 00:03:36.000
- And so we never exceed a load factor of 50 percent, which makes things really smooth and really easy.
+00:01:24.680 --> 00:01:29.620
+And so this leads to the fact that
+iterators that go through Python 3.7
 
-00:03:36.000 --> 00:03:50.000
- Now, the key thing is the index is an array of integers and what's stored in each integer, as you can see with these arrows, is simply the index that the key value pair lives in the items.
+00:01:29.620 --> 00:01:31.280
+dictionaries function
 
-00:03:50.000 --> 00:03:55.000
- So, again, this is kind of two simultaneous data structures.
+00:01:31.280 --> 00:01:36.840
+much more like Python lists,
+which are iterated in key order.
 
-00:03:55.000 --> 00:03:58.000
- The index is a hash.
+00:01:36.840 --> 00:01:41.200
+Now you don't have a sub 0 or sub 1
+because dictionaries don't want to
 
-00:03:58.000 --> 00:04:02.000
- Items is a list.
+00:01:41.200 --> 00:01:44.240
+give you that semantic.
 
-00:04:02.000 --> 00:04:20.000
- And index points to the offset within the list. Now, I didn't do it, but Guido could easily have they could easily have shared some of the code between and some of the optimizations between list and the items in a dict.
+00:01:44.240 --> 00:01:48.170
+But it basically is a Python list
+plus a hash index for quick lookup
 
-00:04:20.000 --> 00:04:26.000
- So I'm not going to go into it. I do have a code walkthrough that takes a good bit of time that goes through all this code.
+00:01:48.170 --> 00:01:49.520
+and quick for inserts
 
-00:04:26.000 --> 00:04:34.000
- Just remember this picture, but it's really kind of extracting the hash index into its own table.
+00:01:49.520 --> 00:01:51.000
+and gets.
 
-00:04:34.000 --> 00:04:56.000
- In summary, we learned from Guido, surprisingly, that he loved Realloc and expandable arrays of structs with pointers to his objects. linked list is not hardly used in Python's core data structures. And it turns out to be a really, really good choice in retrospect. The code is surprisingly simple once you start taking a look at it.
+00:01:51.000 --> 00:01:54.680
+And iterating through the dictionary
+is just like the Python 1.0 list.
 
-00:04:56.000 --> 00:05:01.000
- And you're kind of glad. I was kind of glad to leave linked list behind, even though I'm pretty good at linked lists.
+00:01:54.680 --> 00:02:00.600
+And key lookup by key and insert
+by key is still very quick.
 
-00:05:01.000 --> 00:05:09.000
- And moving memory management into Python from Realloc was something that happened like 10 years later that Guido mentioned.
+00:02:00.600 --> 00:02:05.760
+Now I have a whole long walkthrough
+that goes through all this.
 
-00:05:09.000 --> 00:05:18.000
- Because the Realloc wasn't as predictable as he wanted it to be. And eventually there's this concept of garbage collection, which is underneath Realloc.
+00:02:05.760 --> 00:02:10.080
+And I'll just kind of give
+you the high level picture.
 
-00:05:18.000 --> 00:05:26.000
- And it was too difficult to hope that Realloc was going to do the things that Python wanted done.
+00:02:10.080 --> 00:02:13.080
+And that will help you when
+you go through the walkthrough.
 
-00:05:26.000 --> 00:05:32.000
- So the places in the code that you've looked at here that use Realloc now use a Python allocator.
+00:02:13.080 --> 00:02:16.480
+So if you look at struct pdict, it's
+got an allocation, and it's got a
 
-00:05:32.000 --> 00:05:43.000
- And Realloc, what happens is Realloc gives us bigger chunks of memory and then Python manages those and garbage collects them and cleans them up, etc.
+00:02:16.480 --> 00:02:23.920
+length, and it's got a struct
+dnode that is an array of items.
 
-00:05:43.000 --> 00:06:01.000
- And so that's, you know, that's the modern era of Python really depended a lot less on the cleverness of Realloc because it just turned out to not always be as clever as we thought.
+00:02:23.920 --> 00:02:26.880
+But now we have an
+integer array, this index.
 
-00:06:01.000 --> 00:06:15.000
- But there's more. Guido and I didn't stop talking after we talked about the data structure shape, the whole surprise linked list thing.
+00:02:26.880 --> 00:02:33.000
+And in the code that I wrote, I
+just made index be twice as big as--
 
-00:06:15.000 --> 00:06:37.000
- I'm like, oh, and so if you recall, I had this picture, which was kind of like not just how things worked, I was placing in this picture, I'm placing C in the context of all the languages that influenced C and all the languages that influenced that C influenced.
+00:02:33.000 --> 00:02:33.760
+the number of items
 
-00:06:37.000 --> 00:06:47.000
- Right. And so this is the you've seen this picture before. But what I wanted to talk to Guido about is I wanted to talk to him about what were the influences on Python.
+00:02:33.760 --> 00:02:37.660
+in index was twice as big as
+the number of items in items.
 
-00:06:47.000 --> 00:07:10.000
- C, C++, ABC, and as you will see in the video, Modula. I wasn't expecting that. But I was expecting, I don't know what I was, well, I do know what I was expecting. I was expecting that he didn't like C++ and he loves C. And I've forgotten, I didn't know as much how strongly ABC had influenced him.
+00:02:37.660 --> 00:02:41.560
+And that basically meant
+that I always had space.
 
-00:07:10.000 --> 00:07:34.000
- So there was, in ABC, there was much to like and for him much to dislike. So C++, something Guido used it, he wrote code in it. He wrote a series, sounds like a series of experimentation as to like, to some degree, I guess maybe his question was, should I, is C++ so awesome that I can get done what I want to get done in Python and C++?
+00:02:41.560 --> 00:02:45.340
+And so I end up with
+a load factor of 0.5.
 
-00:07:34.000 --> 00:07:47.000
- And so he, he did some C++ experiments that he found somewhat disappointing. And so that's why he used C instead of C++ because he had to, he could get done what he wanted to get done.
+00:02:45.340 --> 00:02:50.980
+And so if you look at items, it's
+a list, meaning that we insert z
 
-00:07:47.000 --> 00:08:12.000
- And so Guido chose C as a language to build Python, but Guido learned a lot about how to layer object oriented concepts on top of an otherwise procedural programming language. And so C++ had a big influence and I bet at some point he thought C++ was the answer and then said no, I gotta use C.
+00:02:50.980 --> 00:02:52.960
+equals catchphrase,
 
-00:08:12.000 --> 00:08:23.000
- And of course ABC, if you look at the Wikipedia entries, like ABC influenced Python and the answer is yes, but it influenced it more than you might think.
+00:02:52.960 --> 00:02:56.200
+z equals w, y equals b,
+and c equals 42.
 
-00:08:23.000 --> 00:08:36.000
- And that is that there were things that Guido liked and things that Guido didn't like about ABC, places he wanted to improve. So it had a lot of, ABC had a lot of cool types.
+00:02:56.200 --> 00:02:57.640
+And they maintain insert order.
 
-00:08:36.000 --> 00:08:49.000
- ABC handled allocation and deallocation using reference counting. Guido liked all that stuff. But it used B-trees internally and B-trees are not binary trees. B-trees are a thing that's most commonly done on databases.
+00:02:57.640 --> 00:03:00.480
+And a new insert is
+just done at the end.
 
-00:08:49.000 --> 00:09:04.000
- The other thing is it had no mechanism for user defined classes. All the concept of object orientation was in the language itself and in the language implementation itself and there was no chance for users to define their own objects in ABC.
+00:03:00.480 --> 00:03:03.920
+So what we're seeing here
+is a list that's 3/4 full.
 
-00:09:04.000 --> 00:09:15.000
- And so I mean ABC did what it did well and Guido knew ABC well and worked on ABC and knew what he wanted to take from ABC and knew what he wanted to build beyond ABC.
+00:03:03.920 --> 00:03:07.400
+But we don't care about that in the
+same way as we did in the Python 1,
 
-00:09:15.000 --> 00:09:37.000
- I mean I think that in some ways the language, ABC, is kind of pretty. I mean I can read that and you can see things like split and in and other concepts, the for loop, the sort of implicit iteration in the for loop, for line and document. You can see that that just came straight to Python, except he made it all lowercase of course.
+00:03:07.400 --> 00:03:12.960
+because the load factor of
+the items is irrelevant.
 
-00:09:37.000 --> 00:09:48.000
- ABC was kind of cobol-like where you wanted how to return words, document as parameter. That first line is a little bit tricky, right?
+00:03:12.960 --> 00:03:15.380
+It's the load factor of
+the index that matters.
 
-00:09:48.000 --> 00:10:03.000
- He also wanted real object orientation and he wanted to stay much closer to the C libraries because ABC didn't really care about being able to call C string libraries or C socket libraries or anything like that. And he wanted lowercase keywords.
+00:03:15.380 --> 00:03:19.640
+And because I'm making the index
+twice as large as items, it never
 
-00:10:03.000 --> 00:10:18.000
- Another thing that surprised me was the fact that Modula 3 was a significant influence. So Modula 3 was a rather European centered language. It kind of came from Pascal, which came from Zurich, Etihad, and Zurich.
+00:03:19.640 --> 00:03:21.200
+reaches a load factor
 
-00:10:18.000 --> 00:10:43.000
- And so this was the kind of thing where folks like myself in the United States really didn't think too much of Modula, but Guido was clearly investigating how to do things and there were some really good ideas in Modula 3 and he went and talked to the folks at Modula 3 and the concept of self as the first parameter is a way to layer an object oriented mechanism on top of a procedural language.
+00:03:21.200 --> 00:03:26.400
+above 50, meaning we reallocate when
+we need to make the list bigger.
 
-00:10:43.000 --> 00:10:49.000
- So it was really the concept of self that was inspired by Guido's interaction with Modula 3.
+00:03:26.400 --> 00:03:29.000
+But then we also make
+index bigger, too.
 
-00:10:49.000 --> 00:11:01.000
- I'm going to give Guido the last word here. So I'm going to put the second half of my interview and just let Guido talk about what inspired him as he was designing object orientation in Python.
+00:03:29.000 --> 00:03:33.820
+And so we never exceed a load factor
+of 50%, which makes things really
 
+00:03:33.820 --> 00:03:35.120
+smooth and really
+
+00:03:35.120 --> 00:03:36.120
+easy.
+
+00:03:36.120 --> 00:03:41.800
+Now, the key thing is the
+index is an array of integers.
+
+00:03:41.800 --> 00:03:45.410
+And what's stored in each integer,
+as you can see with these arrows, is
+
+00:03:45.410 --> 00:03:50.480
+simply the index that the key
+value pair lives in the items.
+
+00:03:50.480 --> 00:03:55.320
+So again, this is kind of two
+simultaneous data structures.
+
+00:03:55.320 --> 00:03:58.560
+The index is a hash.
+
+00:03:58.560 --> 00:04:02.240
+Items is a list.
+
+00:04:02.240 --> 00:04:05.200
+And index points to the
+offset within the list.
+
+00:04:05.200 --> 00:04:09.930
+Now, I didn't do it, but Guido could
+easily have-- they could easily
+
+00:04:09.930 --> 00:04:10.600
+have shared some
+
+00:04:10.600 --> 00:04:18.210
+of the code between-- and some of
+the optimizations between list and
+
+00:04:18.210 --> 00:04:20.720
+the items in a dict.
+
+00:04:20.720 --> 00:04:21.720
+So I'm not going to go into it.
+
+00:04:21.720 --> 00:04:24.790
+I do have a code walkthrough that
+takes a good bit of time that goes
+
+00:04:24.790 --> 00:04:26.680
+through all this code.
+
+00:04:26.680 --> 00:04:27.680
+Just remember this picture.
+
+00:04:27.680 --> 00:04:33.980
+But it's really kind of extracting
+the hash index into its own table.
+
+00:04:33.980 --> 00:04:39.875
+So in summary, we learned from
+Guido, surprisingly, that he loved
+
+00:04:39.875 --> 00:04:42.520
+realloc and expandable arrays
+
+00:04:42.520 --> 00:04:45.920
+of structs with
+pointers to his objects.
+
+00:04:45.920 --> 00:04:49.440
+Linked list is not hardly used
+in Python's core data structures.
+
+00:04:49.440 --> 00:04:53.280
+And it turns out to be a really,
+really good choice in retrospect.
+
+00:04:53.280 --> 00:04:56.440
+The code is surprisingly simple
+once you start taking a look at it.
+
+00:04:56.440 --> 00:04:57.440
+And you're kind of glad.
+
+00:04:57.440 --> 00:05:00.920
+I was kind of glad to leave linked
+list behind, even though I'm pretty
+
+00:05:00.920 --> 00:05:01.980
+good at linked lists.
+
+00:05:01.980 --> 00:05:05.310
+And moving memory management into
+Python from realloc was something
+
+00:05:05.310 --> 00:05:06.520
+that happened like 10
+
+00:05:06.520 --> 00:05:10.240
+years later that Guido mentioned.
+
+00:05:10.240 --> 00:05:14.360
+Because the realloc wasn't as
+predictable as he wanted it to be.
+
+00:05:14.360 --> 00:05:18.160
+And eventually, there's this concept
+of garbage collection, which is
+
+00:05:18.160 --> 00:05:19.520
+underneath realloc.
+
+00:05:19.520 --> 00:05:23.520
+And it was too difficult to hope
+that realloc was going to do the
+
+00:05:23.520 --> 00:05:25.400
+things that Python wanted
+
+00:05:25.400 --> 00:05:26.800
+done.
+
+00:05:26.800 --> 00:05:30.550
+So the places in the code that you've
+looked at here that use realloc
+
+00:05:30.550 --> 00:05:33.120
+now use a Python allocator.
+
+00:05:33.120 --> 00:05:37.760
+And what happens is realloc
+gives us bigger chunks of memory.
+
+00:05:37.760 --> 00:05:42.490
+And then Python manages those and
+garbage collects them and cleans them
+
+00:05:42.490 --> 00:05:43.680
+up, et cetera.
+
+00:05:43.680 --> 00:05:49.780
+And so the modern era of Python
+really depended a lot less on the
+
+00:05:49.780 --> 00:05:52.520
+cleverness of realloc.
+
+00:05:52.520 --> 00:06:01.960
+Because it just turned out to not
+always be as clever as we thought.
+
+00:06:01.960 --> 00:06:02.960
+But there's more.
+
+00:06:02.960 --> 00:06:12.560
+Guido and I didn't stop talking
+after we talked about the data
+
+00:06:12.560 --> 00:06:13.960
+structure shape.
+
+00:06:13.960 --> 00:06:17.280
+The whole surprise linked
+list thing, I'm like, oh.
+
+00:06:17.280 --> 00:06:25.220
+And so if you recall, I had this
+picture, which was not just how things
+
+00:06:25.220 --> 00:06:26.560
+worked.
+
+00:06:26.560 --> 00:06:32.140
+In this picture, I'm placing C in
+the context of all the languages that
+
+00:06:32.140 --> 00:06:33.400
+influence C and
+
+00:06:33.400 --> 00:06:38.280
+all the languages that C influenced.
+
+00:06:38.280 --> 00:06:41.200
+And so you've seen
+this picture before.
+
+00:06:41.200 --> 00:06:44.860
+But what I wanted to talk to Guido
+about is I wanted to talk to him
+
+00:06:44.860 --> 00:06:46.040
+about what were the
+
+00:06:46.040 --> 00:06:52.040
+influences on Python, C, C++, ABC.
+
+00:06:52.040 --> 00:06:55.720
+And as you will see
+in the video, Modula.
+
+00:06:55.720 --> 00:06:57.560
+I wasn't expecting that.
+
+00:06:57.560 --> 00:06:59.960
+But I was expect-- I don't know what
+I was-- well, I do know what I was
+
+00:06:59.960 --> 00:07:00.480
+expecting.
+
+00:07:00.480 --> 00:07:04.470
+I was expecting that he didn't
+like C++ and he loves C. And I've
+
+00:07:04.470 --> 00:07:10.700
+forgotten-- I didn't know as much
+how strongly ABC had influenced him.
+
+00:07:10.700 --> 00:07:15.020
+So there was-- in ABC, there was
+much to like and for him, much to
+
+00:07:15.020 --> 00:07:19.260
+dislike. So C++,
+something Guido used it.
+
+00:07:19.260 --> 00:07:20.700
+He wrote code in it.
+
+00:07:20.700 --> 00:07:26.120
+He wrote a series-- sounds like a
+series of experimentation as to like--
+
+00:07:26.120 --> 00:07:26.600
+to some degree,
+
+00:07:26.600 --> 00:07:31.090
+I guess maybe his question was, should
+I-- is C++ so awesome that I can
+
+00:07:31.090 --> 00:07:35.120
+get done what I want to
+get done in Python and C++?
+
+00:07:35.120 --> 00:07:40.280
+And so he did some C++ experiments
+that he found somewhat disappointing.
+
+00:07:40.280 --> 00:07:45.010
+And so that's why he used C instead
+of C++ because he had to-- he could
+
+00:07:45.010 --> 00:07:49.200
+get done what he wanted to get done.
+
+00:07:49.200 --> 00:07:53.600
+And so Guido chose C as a
+language to build Python.
+
+00:07:53.600 --> 00:07:59.260
+But Guido learned a lot about how
+to layer object-oriented concepts on
+
+00:07:59.260 --> 00:08:00.880
+top of an otherwise
+
+00:08:00.880 --> 00:08:03.600
+procedural programming language.
+
+00:08:03.600 --> 00:08:06.300
+And so C++ had a big influence.
+
+00:08:06.300 --> 00:08:10.170
+And I bet at some point he thought
+C++ was the answer and then said, no,
+
+00:08:10.170 --> 00:08:12.800
+I've got to use C.
+
+00:08:12.800 --> 00:08:17.140
+And of course, ABC-- if you look
+at the Wikipedia entries, like ABC
+
+00:08:17.140 --> 00:08:18.600
+influenced Python.
+
+00:08:18.600 --> 00:08:23.960
+And the answer is yes, but it
+influenced it more than you might think.
+
+00:08:23.960 --> 00:08:28.240
+And that is that there were things
+that Guido liked and things that
+
+00:08:28.240 --> 00:08:29.800
+Guido didn't like about
+
+00:08:29.800 --> 00:08:33.160
+ABC, places he wanted to improve.
+
+00:08:33.160 --> 00:08:36.520
+So it had a lot of-- ABC
+had a lot of cool types.
+
+00:08:36.520 --> 00:08:39.720
+ABC handled allocation and
+deallocation using reference counting.
+
+00:08:39.720 --> 00:08:42.420
+Guido liked all that stuff.
+
+00:08:42.420 --> 00:08:43.880
+But it used B-trees internally.
+
+00:08:43.880 --> 00:08:45.560
+And B-trees are not binary trees.
+
+00:08:45.560 --> 00:08:49.480
+B-trees are a thing that's most
+commonly done on databases.
+
+00:08:49.480 --> 00:08:52.880
+The other thing is it had no
+mechanism for user-defined classes.
+
+00:08:52.880 --> 00:08:56.810
+All the concept of object orientation
+was in the language itself and in
+
+00:08:56.810 --> 00:08:57.600
+the language
+
+00:08:57.600 --> 00:09:01.770
+implementation itself, and there
+was no chance for users to define
+
+00:09:01.770 --> 00:09:03.540
+their own objects in ABC.
+
+00:09:03.540 --> 00:09:07.420
+And so, I mean,
+ABC did what it did well.
+
+00:09:07.420 --> 00:09:11.560
+And Guido knew ABC well and worked
+on ABC and knew what he wanted to
+
+00:09:11.560 --> 00:09:12.720
+take from ABC and
+
+00:09:12.720 --> 00:09:14.840
+knew what he wanted
+to build beyond ABC.
+
+00:09:14.840 --> 00:09:20.920
+I mean, I think that in some ways,
+the language ABC is kind of pretty.
+
+00:09:20.920 --> 00:09:22.160
+I mean, I can read that.
+
+00:09:22.160 --> 00:09:27.210
+And you can see things like split
+and in and other concepts, the for
+
+00:09:27.210 --> 00:09:28.660
+loop, the sort of
+
+00:09:28.660 --> 00:09:32.480
+implicit iteration in the for loop,
+for line and document.
+
+00:09:32.480 --> 00:09:35.990
+You can see that that just came
+straight to Python, except he made it
+
+00:09:35.990 --> 00:09:37.080
+all lowercase, of
+
+00:09:37.080 --> 00:09:38.080
+course.
+
+00:09:38.080 --> 00:09:41.680
+ABC was kind of cobol-like, where
+it would want to-- you wanted how to
+
+00:09:41.680 --> 00:09:45.920
+return words, how to return words,
+document as parameter.
+
+00:09:45.920 --> 00:09:48.160
+That first line is a
+little bit tricky, right?
+
+00:09:48.160 --> 00:09:51.950
+He also wanted real object orientation,
+and he wanted to stay much
+
+00:09:51.950 --> 00:09:53.520
+closer to the C libraries
+
+00:09:53.520 --> 00:09:57.650
+because ABC didn't really care about
+being able to call, like, C string
+
+00:09:57.650 --> 00:10:00.960
+libraries or C socket libraries
+or anything like that.
+
+00:10:00.960 --> 00:10:04.000
+And he wanted lowercase keywords.
+
+00:10:04.000 --> 00:10:07.600
+Another thing that surprised me
+was the fact that Modula 3 was a
+
+00:10:07.600 --> 00:10:09.220
+significant influence.
+
+00:10:09.220 --> 00:10:13.720
+So Modula 3 was a rather
+European-centered language.
+
+00:10:13.720 --> 00:10:18.440
+It kind of came from Pascal, which
+came from Zurich, Etihad, and Zurich.
+
+00:10:18.440 --> 00:10:21.910
+And so this was the kind of thing
+where folks like myself in the United
+
+00:10:21.910 --> 00:10:23.120
+States really didn't
+
+00:10:23.120 --> 00:10:25.200
+think too much of Modula.
+
+00:10:25.200 --> 00:10:29.130
+But Guido was clearly investigating
+how to do things, and there were
+
+00:10:29.130 --> 00:10:32.280
+some really good ideas in Modula 3.
+
+00:10:32.280 --> 00:10:35.470
+And he went and talked to the folks
+at Modula 3, and the concept of
+
+00:10:35.470 --> 00:10:36.920
+self as the first parameter
+
+00:10:36.920 --> 00:10:41.730
+is a way to layer an object-oriented
+mechanism on top of a procedural
+
+00:10:41.730 --> 00:10:42.720
+language.
+
+00:10:42.720 --> 00:10:47.890
+Really, the concept of self was
+inspired by Guido's interaction with
+
+00:10:47.890 --> 00:10:48.920
+Modula 3.
+
+00:10:48.920 --> 00:10:52.160
+I'm going to give Guido the last
+word here, so I'm going to put the
+
+00:10:52.160 --> 00:10:53.040
+second half of my
+
+00:10:53.040 --> 00:10:57.530
+interview and just let Guido talk
+about what inspired him as he was
+
+00:10:57.530 --> 00:11:00.160
+designing object
+orientation in Python.

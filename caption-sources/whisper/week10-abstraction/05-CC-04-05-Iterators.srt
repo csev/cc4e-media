@@ -1,0 +1,1075 @@
+1
+00:00:00,000 --> 00:00:04,202
+So now we come to the last section
+of this module, and that is
+
+2
+00:00:04,202 --> 00:00:04,880
+iterators.
+
+3
+00:00:04,880 --> 00:00:06,400
+It's all been building up to
+
+4
+00:00:06,400 --> 00:00:11,700
+iterators. And this is a situation
+where you might say, "Wow, I don't
+
+5
+00:00:11,700 --> 00:00:14,160
+like iterators." Iterators seem
+
+6
+00:00:14,160 --> 00:00:19,450
+like a more complex way to write
+loops than just looking at like head
+
+7
+00:00:19,450 --> 00:00:21,520
+and next and sneaking in and
+
+8
+00:00:21,520 --> 00:00:25,420
+violating the abstraction boundary.
+But as you'll see in the overall
+
+9
+00:00:25,420 --> 00:00:27,280
+next module, you're going to
+
+10
+00:00:27,280 --> 00:00:32,110
+have to have very different underlying
+data structures, and we want to
+
+11
+00:00:32,110 --> 00:00:33,440
+be able to write the
+
+12
+00:00:33,440 --> 00:00:39,890
+same code over and over again. So
+at some level, what we're doing here
+
+13
+00:00:39,890 --> 00:00:42,160
+is we're building a map
+
+14
+00:00:42,160 --> 00:00:48,230
+implementation that can be a linked
+list, a hash map list, I mean a
+
+15
+00:00:48,230 --> 00:00:51,840
+hash-based map, a list-based map,
+
+16
+00:00:51,840 --> 00:00:57,210
+or a tree-based map. And what we
+want is this code right here. This
+
+17
+00:00:57,210 --> 00:00:58,960
+code should not change.
+
+18
+00:00:58,960 --> 00:01:03,310
+We should say, "Hey, give me a map."
+We got a map entry. We got a map
+
+19
+00:01:03,310 --> 00:01:05,360
+iterator. Those are all part
+
+20
+00:01:05,360 --> 00:01:10,680
+of the contract that we have with the
+object, be it a linked list, tree,
+
+21
+00:01:10,680 --> 00:01:13,200
+or map, a hash. We're going
+
+22
+00:01:13,200 --> 00:01:18,790
+to do a put, put, put, put, dump,
+get, get. Now we're going to iterate.
+
+23
+00:01:18,790 --> 00:01:21,680
+The hash won't even have
+
+24
+00:01:21,680 --> 00:01:25,800
+like a, it doesn't have a head. And
+the next, it's not going to work,
+
+25
+00:01:25,800 --> 00:01:27,520
+right? So we're going to have
+
+26
+00:01:27,520 --> 00:01:32,820
+to say, "Hey, there's this abstraction.
+Give me an iterator for your
+
+27
+00:01:32,820 --> 00:01:37,040
+map." Okay? And we don't know
+
+28
+00:01:37,040 --> 00:01:39,760
+what's in the iterator. We don't
+need to know what's in the iterator.
+
+29
+00:01:39,760 --> 00:01:41,440
+The only thing we need to know
+
+30
+00:01:41,440 --> 00:01:45,819
+is it has a method called next.
+That's it. So we're basically saying,
+
+31
+00:01:45,819 --> 00:01:46,200
+"Let's
+
+32
+00:01:46,200 --> 00:01:47,200
+get started.
+
+33
+00:01:47,760 --> 00:01:53,100
+Give me an iterator from the map.
+Call the iterator method, passing the
+
+34
+00:01:53,100 --> 00:01:53,840
+map instance
+
+35
+00:01:53,840 --> 00:01:57,060
+as a parameter, and give me back
+iterator." And then we write a while
+
+36
+00:01:57,060 --> 00:01:58,640
+loop and we say, "Hey,
+
+37
+00:01:58,640 --> 00:02:03,140
+iterator, give me the next thing."
+It is up to the iterator to start at
+
+38
+00:02:03,140 --> 00:02:04,800
+the beginning and then
+
+39
+00:02:04,800 --> 00:02:11,200
+advance and move down. And when we
+get null, we break. If not, we print
+
+40
+00:02:11,200 --> 00:02:13,120
+key and value from the
+
+41
+00:02:13,120 --> 00:02:19,040
+curr. Now, curr is of type map entry.
+There's a map iter, iter next,
+
+42
+00:02:19,040 --> 00:02:19,840
+and then
+
+43
+00:02:19,840 --> 00:02:23,760
+curr is what we get back from iterator.
+So we get from iter, iter next,
+
+44
+00:02:23,760 --> 00:02:25,280
+we get back a map entry.
+
+45
+00:02:25,280 --> 00:02:30,890
+And so if you recall, key and value
+are public in the map entry. So we,
+
+46
+00:02:30,890 --> 00:02:32,160
+we could, I could have had
+
+47
+00:02:32,160 --> 00:02:36,070
+you hide those behind sort of getters
+and get key and whatever and name
+
+48
+00:02:36,070 --> 00:02:37,920
+those underscore, but we're
+
+49
+00:02:37,920 --> 00:02:42,440
+just going to leave them public
+attributes for now. If we were really
+
+50
+00:02:42,440 --> 00:02:44,000
+going to be the, if we were
+
+51
+00:02:44,000 --> 00:02:47,740
+implementing Java, I mean, right
+now we're kind of hard coding this
+
+52
+00:02:47,740 --> 00:02:49,280
+string key integer throughout,
+
+53
+00:02:49,280 --> 00:02:52,780
+so it's going to be okay. And then
+of course we call the destructor on
+
+54
+00:02:52,780 --> 00:02:54,000
+the iterator once we're
+
+55
+00:02:54,000 --> 00:02:57,190
+kind of done with that loop. And
+then we call the destructor on the
+
+56
+00:02:57,190 --> 00:03:00,160
+overall map. And this code should
+
+57
+00:03:00,160 --> 00:03:08,130
+be roughly the same when we go from
+linked lists, hashes to trees. This
+
+58
+00:03:08,130 --> 00:03:10,240
+is the moment. And it's this
+
+59
+00:03:10,240 --> 00:03:15,900
+iteration pattern. So I'm going to
+do a bunch of pictures. And so I
+
+60
+00:03:15,900 --> 00:03:18,480
+just want to, we, I've been
+
+61
+00:03:18,480 --> 00:03:21,570
+drawing some pretty complex pictures
+on these things, but by now the
+
+62
+00:03:21,570 --> 00:03:23,040
+whole pattern of what next
+
+63
+00:03:23,040 --> 00:03:28,280
+means and prev and these things being
+null and doubly linked lists and
+
+64
+00:03:28,280 --> 00:03:30,320
+that key pointing to another
+
+65
+00:03:30,320 --> 00:03:34,809
+little, you know, a char star key,
+which points to another little
+
+66
+00:03:34,809 --> 00:03:35,500
+statically
+
+67
+00:03:35,500 --> 00:03:36,560
+allocated thing. And the
+
+68
+00:03:36,560 --> 00:03:40,300
+head points to the tail and head
+and the tail and all that stuff. I'm
+
+69
+00:03:40,300 --> 00:03:42,160
+just going to, for this section,
+
+70
+00:03:42,160 --> 00:03:47,830
+really simplify these pictures to
+say, look, there's a variable called
+
+71
+00:03:47,830 --> 00:03:49,360
+head somewhere and
+
+72
+00:03:49,360 --> 00:03:52,890
+it points to a Z equals 22. Then it
+points to a W equals 42. And then
+
+73
+00:03:52,890 --> 00:03:54,160
+that's the last one. And that
+
+74
+00:03:54,160 --> 00:03:58,710
+points to the next there points to
+null. And so I'm going to really use
+
+75
+00:03:58,710 --> 00:04:00,640
+a succinct representation
+
+76
+00:04:00,640 --> 00:04:07,360
+of linked lists going forward. If
+we review what we don't want to do,
+
+77
+00:04:07,360 --> 00:04:10,080
+right? We do not want our
+
+78
+00:04:10,080 --> 00:04:14,170
+call and code to know about count.
+We do not want it to know about head.
+
+79
+00:04:14,170 --> 00:04:15,520
+We don't even want it to
+
+80
+00:04:15,520 --> 00:04:20,080
+know about next within the entries,
+right? We don't want to know that.
+
+81
+00:04:20,080 --> 00:04:21,760
+We do want to know about key
+
+82
+00:04:21,760 --> 00:04:26,940
+and value. And so the calling code
+where map arrow number underscore
+
+83
+00:04:26,940 --> 00:04:29,200
+head, current underscore next,
+
+84
+00:04:29,200 --> 00:04:34,380
+no, no, no, no, no, that's not allowed,
+right? Those are private. So in
+
+85
+00:04:34,380 --> 00:04:36,080
+our calling code, if we're,
+
+86
+00:04:36,080 --> 00:04:39,130
+if we're looking at things have
+underscores, technically we could do it
+
+87
+00:04:39,130 --> 00:04:39,760
+because there's
+
+88
+00:04:39,760 --> 00:04:44,400
+nothing in C that's stopping us,
+right? We create those things, right?
+
+89
+00:04:44,400 --> 00:04:45,440
+So we don't want to call
+
+90
+00:04:45,440 --> 00:04:50,620
+head or count because then if we
+change when we're doing a map, head's
+
+91
+00:04:50,620 --> 00:04:52,080
+not there anymore.
+
+92
+00:04:52,080 --> 00:04:55,840
+I mean, a hash head's not there.
+Next doesn't work. I mean, we got to
+
+93
+00:04:55,840 --> 00:04:57,920
+hide that. We got to like wrap
+
+94
+00:04:57,920 --> 00:05:01,660
+it. We got to create a strong
+abstraction around this notion of
+
+95
+00:05:01,660 --> 00:05:03,680
+starting a loop and then iterating
+
+96
+00:05:03,680 --> 00:05:08,900
+one iteration of a loop and then
+ending the loop. We have to abstract
+
+97
+00:05:08,900 --> 00:05:11,440
+that away. This is the concept
+
+98
+00:05:11,440 --> 00:05:15,250
+of separation of concerns.
+Our calling code does not need to be
+
+99
+00:05:15,250 --> 00:05:18,000
+concerned about how the object can
+
+100
+00:05:18,000 --> 00:05:24,450
+be looped through, right? So we
+need a generic notion of looping. So
+
+101
+00:05:24,450 --> 00:05:26,480
+you can think of the
+
+102
+00:05:26,480 --> 00:05:31,660
+iterator object itself as a thing
+you create and it sort of starts at
+
+103
+00:05:31,660 --> 00:05:33,440
+the beginning and then you
+
+104
+00:05:33,440 --> 00:05:38,020
+hit it. Next, give me another one.
+Give me another one. Give me another
+
+105
+00:05:38,020 --> 00:05:39,760
+one. And inside the iterator,
+
+106
+00:05:39,760 --> 00:05:44,680
+the state is changing. It's like
+advancing. And it just gives them to
+
+107
+00:05:44,680 --> 00:05:46,480
+you one at a time. You can't
+
+108
+00:05:46,480 --> 00:05:50,400
+ask it for the same one. Once it's
+been given to you, it's sort of like
+
+109
+00:05:50,400 --> 00:05:52,000
+ratcheted down to the next
+
+110
+00:05:52,000 --> 00:05:56,500
+one. So if we look at this Python
+code, we start with a dictionary. A
+
+111
+00:05:56,500 --> 00:05:58,320
+maps to one, B to two, C to
+
+112
+00:05:58,320 --> 00:06:01,580
+three. And we print it and there's
+the dictionary. And we say, oh, let's
+
+113
+00:06:01,580 --> 00:06:02,560
+convert that to a list.
+
+114
+00:06:02,560 --> 00:06:07,050
+And that list is the keys, which is
+A, B, C. And then say, give me an
+
+115
+00:06:07,050 --> 00:06:09,440
+iterator from that dictionary.
+
+116
+00:06:09,440 --> 00:06:13,850
+We print that out and we print
+the type of it. It is of type dict
+
+117
+00:06:13,850 --> 00:06:16,320
+underscore key iterator object.
+
+118
+00:06:16,320 --> 00:06:20,920
+And so the iterator itself is not
+the entire dictionary. It is not a
+
+119
+00:06:20,920 --> 00:06:22,400
+list of all the keys.
+
+120
+00:06:22,400 --> 00:06:26,390
+It is an internal structure that
+Python is going to maintain. And then
+
+121
+00:06:26,390 --> 00:06:27,280
+we're going to poke it
+
+122
+00:06:27,280 --> 00:06:32,560
+by calling next, next, next. Now,
+the whole next thing, that's probably
+
+123
+00:06:32,560 --> 00:06:33,440
+calling an internal
+
+124
+00:06:33,440 --> 00:06:38,610
+method like double underscore next
+double underscore. So next is part
+
+125
+00:06:38,610 --> 00:06:39,920
+of the Python language.
+
+126
+00:06:39,920 --> 00:06:44,320
+So if you look at the while loop,
+it's a while true loop. We say item
+
+127
+00:06:44,320 --> 00:06:46,400
+equals next. So that means
+
+128
+00:06:46,400 --> 00:06:50,480
+give me the next available item in
+the iterator and then advance it.
+
+129
+00:06:50,480 --> 00:06:52,080
+And if we're past the end,
+
+130
+00:06:52,080 --> 00:06:56,020
+return me false. And I say if item
+is false, break. And otherwise I
+
+131
+00:06:56,020 --> 00:06:58,960
+print the item. And so I'm getting
+
+132
+00:06:58,960 --> 00:07:03,310
+the item is A, B, and C. But the
+key thing here in Python, just we're
+
+133
+00:07:03,310 --> 00:07:04,720
+using Python to keep it as
+
+134
+00:07:04,720 --> 00:07:10,240
+simple as possible, is the iterator
+is something that's created. The
+
+135
+00:07:10,240 --> 00:07:12,480
+iterator doesn't contain all
+
+136
+00:07:12,480 --> 00:07:17,390
+the data. The iterator contains
+pointers inside of it so that it knows
+
+137
+00:07:17,390 --> 00:07:20,240
+what to do next. And we
+
+138
+00:07:20,240 --> 00:07:25,160
+repeatedly probe the iterator with
+the next call to get the next thing.
+
+139
+00:07:25,160 --> 00:07:27,600
+And that both advances,
+
+140
+00:07:27,600 --> 00:07:33,410
+returns, and indicates when we have
+run out of things. So it's weird
+
+141
+00:07:33,410 --> 00:07:36,320
+because we're so used to
+
+142
+00:07:36,320 --> 00:07:42,916
+say like for blah, in blah, or
+for this, that. But that's not how
+
+143
+00:07:42,916 --> 00:07:43,830
+iterators
+
+144
+00:07:43,830 --> 00:07:45,680
+work. Iterators want
+
+145
+00:07:45,680 --> 00:07:49,780
+this next thing to happen. Let's C
+code to do the iterator. You create
+
+146
+00:07:49,780 --> 00:07:51,520
+it. You loop next through.
+
+147
+00:07:51,520 --> 00:07:55,920
+And the C one is going to look pretty
+much the same as the Python one.
+
+148
+00:07:55,920 --> 00:07:56,960
+So if we look at the map
+
+149
+00:07:56,960 --> 00:08:00,780
+iterator structure, it's going to
+have the kind of things that we
+
+150
+00:08:00,780 --> 00:08:02,640
+needed. We just are going to pull
+
+151
+00:08:02,640 --> 00:08:05,380
+them in. So the concept of current,
+like we've used the variable
+
+152
+00:08:05,380 --> 00:08:07,360
+current in the past for these loops,
+
+153
+00:08:07,360 --> 00:08:11,920
+is in the map iterator structure.
+And it's private. So we've moved that
+
+154
+00:08:11,920 --> 00:08:13,520
+from sort of a variable that
+
+155
+00:08:13,520 --> 00:08:17,610
+was in the main scope to inside
+this and made it private. The only
+
+156
+00:08:17,610 --> 00:08:19,200
+public things we have are
+
+157
+00:08:19,200 --> 00:08:22,940
+a next method and a del method.
+And so now what we have is a simple
+
+158
+00:08:22,940 --> 00:08:24,640
+contract. You can see our
+
+159
+00:08:24,640 --> 00:08:30,160
+kind of outside contract for this
+class is it's created by the map
+
+160
+00:08:30,160 --> 00:08:31,840
+class. But once it's
+
+161
+00:08:31,840 --> 00:08:34,920
+constructed, next and del are the
+only thing that you can do with this.
+
+162
+00:08:34,920 --> 00:08:36,320
+And that's that. And then we
+
+163
+00:08:36,320 --> 00:08:41,920
+get to decide inside this class.
+And so when we construct it, we're
+
+164
+00:08:41,920 --> 00:08:44,560
+basically going to start it.
+
+165
+00:08:44,560 --> 00:08:48,480
+We're going to allocate the right
+size. We're going to take the current
+
+166
+00:08:48,480 --> 00:08:49,280
+and point it at the
+
+167
+00:08:49,280 --> 00:08:54,190
+first item, pulling from the head
+of the linked list. And then we're
+
+168
+00:08:54,190 --> 00:08:55,840
+going to set the two methods
+
+169
+00:08:55,840 --> 00:08:59,210
+next and del based on the address
+of the implementations of the
+
+170
+00:08:59,210 --> 00:09:01,120
+functions that implement it.
+And then we're
+
+171
+00:09:01,120 --> 00:09:06,880
+done. And so because we're inside
+of the map, and that's map iterator,
+
+172
+00:09:06,880 --> 00:09:08,160
+so this is what you get when
+
+173
+00:09:08,160 --> 00:09:13,550
+you go map arrow iterator, you get
+this code. And so we're totally
+
+174
+00:09:13,550 --> 00:09:15,680
+allowed to do everything
+
+175
+00:09:15,680 --> 00:09:20,860
+private with map, because again, the
+developer of the map class is the
+
+176
+00:09:20,860 --> 00:09:22,880
+same person or team that's
+
+177
+00:09:22,880 --> 00:09:28,480
+developing map iterator. And if we
+wanted to change head to x, we could,
+
+178
+00:09:28,480 --> 00:09:29,280
+because we would just go
+
+179
+00:09:29,280 --> 00:09:32,330
+inside all our code and change it.
+But head is not exposed to the
+
+180
+00:09:32,330 --> 00:09:33,680
+calling code, so they wouldn't
+
+181
+00:09:33,680 --> 00:09:37,150
+notice that change. Again,
+that's the key. At the moment the
+
+182
+00:09:37,150 --> 00:09:39,440
+constructor is called,
+before the first
+
+183
+00:09:39,440 --> 00:09:43,180
+call to next, this is what the map
+iterator looks like. Current is
+
+184
+00:09:43,180 --> 00:09:45,360
+pointing to the first item in our
+
+185
+00:09:45,360 --> 00:09:50,540
+linked list. Then the while loop
+starts, and it calls head. Now you'll
+
+186
+00:09:50,540 --> 00:09:51,920
+notice that it's kind of
+
+187
+00:09:51,920 --> 00:09:56,040
+got this weird thing where it grabs
+the current, and that's because
+
+188
+00:09:56,040 --> 00:09:58,320
+current starts at, we could
+
+189
+00:09:58,320 --> 00:10:01,660
+have implemented this differently,
+but the way I did it was current is
+
+190
+00:10:01,660 --> 00:10:03,760
+pointing at head, and I have
+
+191
+00:10:03,760 --> 00:10:08,940
+to, for the return, it's got to
+return the first call to next, I grab
+
+192
+00:10:08,940 --> 00:10:11,120
+current, and then I advance
+
+193
+00:10:11,120 --> 00:10:16,300
+current. So at the moment that it
+returns, the return value is b = 14,
+
+194
+00:10:16,300 --> 00:10:18,240
+and current now points at
+
+195
+00:10:18,240 --> 00:10:25,210
+21, d = 21, preparing for the next
+call to the next function. So then
+
+196
+00:10:25,210 --> 00:10:28,720
+it comes in, and retval
+
+197
+00:10:28,720 --> 00:10:33,390
+grabs 21, and that's what we return,
+and then we advance to 19, and you
+
+198
+00:10:33,390 --> 00:10:35,120
+can kind of see retval and
+
+199
+00:10:35,120 --> 00:10:40,530
+current chase each other down this
+linked list. So we return f = 19,
+
+200
+00:10:40,530 --> 00:10:42,960
+and then current points to null,
+
+201
+00:10:42,960 --> 00:10:46,700
+and then we notice that current is
+null, and then we return null to
+
+202
+00:10:46,700 --> 00:10:49,120
+tell our calling code that we are
+
+203
+00:10:49,120 --> 00:10:53,780
+finished. So to start the iteration,
+to prime the iteration, we call
+
+204
+00:10:53,780 --> 00:10:55,280
+the map object and say, hey,
+
+205
+00:10:55,280 --> 00:10:58,740
+give me an iterator for the map, and
+we get that back, and we're going
+
+206
+00:10:58,740 --> 00:11:00,000
+to store that in our variable
+
+207
+00:11:00,000 --> 00:11:04,240
+iterator. Then we're going to start
+an infinite loop that says while
+
+208
+00:11:04,240 --> 00:11:07,840
+one, or while true, cur = iter
+
+209
+00:11:07,840 --> 00:11:10,440
+next, give me the next one, which
+the first time too is going to give
+
+210
+00:11:10,440 --> 00:11:12,240
+me the first one. Then if I
+
+211
+00:11:12,240 --> 00:11:15,340
+got a null, I'm done with the loop,
+otherwise I print the key and the
+
+212
+00:11:15,340 --> 00:11:16,480
+value of the one I got,
+
+213
+00:11:16,480 --> 00:11:20,010
+and then I go up and I iterate to
+the next one, print it, up print, up
+
+214
+00:11:20,010 --> 00:11:21,360
+print, up print, oop,
+
+215
+00:11:21,360 --> 00:11:26,540
+I got a null, and then I delete
+the iterator. And this is super
+
+216
+00:11:26,540 --> 00:11:28,960
+equivalent to what we do in Python,
+
+217
+00:11:28,960 --> 00:11:33,310
+where we say x equal, give me the
+iterator for the dictionary x in the
+
+218
+00:11:33,310 --> 00:11:35,920
+variable it, then while true,
+
+219
+00:11:35,920 --> 00:11:41,030
+we advance to the advanced next of
+it, otherwise give me false. If we
+
+220
+00:11:41,030 --> 00:11:42,000
+got a false, we're done,
+
+221
+00:11:42,000 --> 00:11:46,870
+and otherwise we print it. So these
+two are very, very parallel. And
+
+222
+00:11:46,870 --> 00:11:49,200
+you'll notice that Java and
+
+223
+00:11:49,200 --> 00:11:54,390
+C++ don't do iterators the same thing,
+but I wrote this C code to mimic
+
+224
+00:11:54,390 --> 00:11:56,320
+Python's way of doing this.
+
+225
+00:11:58,080 --> 00:12:05,100
+So it's been quite a long journey.
+We really focused on abstraction and
+
+226
+00:12:05,100 --> 00:12:06,320
+encapsulation,
+
+227
+00:12:06,320 --> 00:12:10,450
+and we've done it with iterators.
+And all we've done now is we've laid
+
+228
+00:12:10,450 --> 00:12:11,440
+the groundwork
+
+229
+00:12:11,440 --> 00:12:16,620
+for multiple implementations of the
+map. We shouldn't have to change
+
+230
+00:12:16,620 --> 00:12:18,560
+our main code anymore.
+
+231
+00:12:18,560 --> 00:12:23,390
+We should be able to put a, we build
+a list map, a list map, and then
+
+232
+00:12:23,390 --> 00:12:24,400
+we're going to build a hash
+
+233
+00:12:24,400 --> 00:12:28,140
+map, and we're going to build a
+tree map. Those have increasing
+
+234
+00:12:28,140 --> 00:12:30,720
+complexity and improved performance
+
+235
+00:12:30,720 --> 00:12:36,370
+characteristics. And now you really
+are going to start seeing why we
+
+236
+00:12:36,370 --> 00:12:38,400
+say have abstraction so that
+
+237
+00:12:38,400 --> 00:12:42,540
+we can fool around underneath the
+abstraction and accomplish really
+
+238
+00:12:42,540 --> 00:12:44,400
+cool things and get closer to
+
+239
+00:12:45,200 --> 00:12:59,920
+what Python really does underneath
+of a dictionary implementation.

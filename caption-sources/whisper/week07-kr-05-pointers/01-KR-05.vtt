@@ -1,0 +1,1517 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.170
+Hello, and welcome to our lecture
+on Kernighan and Riitchie Chapter 5,
+
+00:00:04.170 --> 00:00:04.960
+putting some context
+
+00:00:04.960 --> 00:00:11.320
+around it. Chapter 5 is Functions
+and Program Structure. So, the first
+
+00:00:11.320 --> 00:00:12.240
+thing I want to call
+
+00:00:12.240 --> 00:00:18.760
+your attention to is Section 5.1.
+I actually think that Section 5.1 is
+
+00:00:18.760 --> 00:00:20.240
+the most poignant
+
+00:00:20.240 --> 00:00:24.870
+and beautiful section in the book.
+Everything you've learned up till
+
+00:00:24.870 --> 00:00:26.320
+now, everything I've
+
+00:00:26.320 --> 00:00:31.210
+talked about, size of data, etc.,
+has led to the point where you can
+
+00:00:31.210 --> 00:00:33.440
+read 5.1 and understand
+
+00:00:33.440 --> 00:00:37.230
+every word of it. You should enjoy
+reading it. I think of it as like a
+
+00:00:37.230 --> 00:00:38.240
+love letter from
+
+00:00:38.240 --> 00:00:43.370
+the creators of C to future computer
+scientists. So, 5.1 is important.
+
+00:00:43.370 --> 00:00:44.280
+We'll talk a little
+
+00:00:44.280 --> 00:00:50.290
+bit about pointer arithmetic. 5.6,
+we'll look at sort of the duality
+
+00:00:50.290 --> 00:00:52.000
+between pointers and
+
+00:00:52.000 --> 00:00:55.890
+integers, then we'll hit call by
+reference and call by value that are
+
+00:00:55.890 --> 00:00:56.800
+enabled in C by
+
+00:00:56.800 --> 00:01:01.790
+pointers, and then look at the biggest
+security hole that C has caused
+
+00:01:01.790 --> 00:01:03.640
+over the past 40 plus
+
+00:01:03.640 --> 00:01:09.770
+years, buffer overflow. Now, the
+chapter gets a little dense in some of
+
+00:01:09.770 --> 00:01:11.160
+the sections, and
+
+00:01:11.160 --> 00:01:15.730
+so I'll just have you skim some
+of those sections. This is the
+
+00:01:15.730 --> 00:01:18.320
+essential example of
+
+00:01:18.320 --> 00:01:24.860
+pointers. We have two variables,
+int x and y. We have a variable px,
+
+00:01:24.860 --> 00:01:26.000
+which is of type
+
+00:01:26.000 --> 00:01:31.850
+pointer. It points to an integer.
+That's what int star means. We store
+
+00:01:31.850 --> 00:01:33.480
+42 in x, and we store
+
+00:01:33.480 --> 00:01:39.510
+the address of x into px using the
+ampersand operator, and then we use
+
+00:01:39.510 --> 00:01:41.120
+the address of x,
+
+00:01:41.120 --> 00:01:44.970
+which is in px, and then we use a
+lookup operator or a dereference
+
+00:01:44.970 --> 00:01:47.040
+operator, star px. It says,
+
+00:01:47.040 --> 00:01:50.080
+"Go to the memory location, point
+to 2 by px, and load me an integer
+
+00:01:50.080 --> 00:01:50.960
+and put that into
+
+00:01:50.960 --> 00:01:56.540
+y." And so we can see when we print
+out x is 42 and y is 42, and px is
+
+00:01:56.540 --> 00:01:57.800
+a long hexadecimal
+
+00:01:57.800 --> 00:02:02.921
+number that is some memory location
+inside the actual computer. So
+
+00:02:02.921 --> 00:02:03.620
+ampersand
+
+00:02:03.620 --> 00:02:04.360
+and asterisk
+
+00:02:04.360 --> 00:02:10.210
+and int star, the star is sort
+of a modifier for a type, are the
+
+00:02:10.210 --> 00:02:11.960
+important things. One
+
+00:02:11.960 --> 00:02:15.180
+of the things that you've probably
+never seen in Python is the id
+
+00:02:15.180 --> 00:02:16.440
+function. We've used
+
+00:02:16.440 --> 00:02:20.980
+x functions like type and dere,
+and there are ways for us to inquire
+
+00:02:20.980 --> 00:02:22.200
+about variables
+
+00:02:22.200 --> 00:02:27.791
+and constants. Id is a way to ask
+for the id of something. Now in
+
+00:02:27.791 --> 00:02:28.480
+CPython,
+
+00:02:28.480 --> 00:02:29.040
+and just
+
+00:02:29.040 --> 00:02:33.230
+to be clear, there are multiple
+versions of Python. CPython is the
+
+00:02:33.230 --> 00:02:34.440
+classic one. It's the
+
+00:02:34.440 --> 00:02:38.610
+implementation of Python that
+happens to be written in C. There are
+
+00:02:38.610 --> 00:02:39.720
+other implementations
+
+00:02:39.720 --> 00:02:45.580
+of Python. And so what I'm telling
+you with this id function is
+
+00:02:45.580 --> 00:02:48.000
+something that will work
+
+00:02:48.000 --> 00:02:51.950
+for the moment in CPython, but not
+necessarily every other one. If you
+
+00:02:51.950 --> 00:02:52.760
+print it out and you
+
+00:02:52.760 --> 00:02:57.790
+say, "What is x and what is the id
+of x?" It's kind of like the address.
+
+00:02:57.790 --> 00:02:58.360
+And if you
+
+00:02:58.360 --> 00:03:02.550
+look at the documentation, it says,
+"Don't think this is the address,"
+
+00:03:02.550 --> 00:03:03.400
+right? And it
+
+00:03:03.400 --> 00:03:06.760
+says the Python id function is not
+intended to be dereferenceable,
+
+00:03:06.760 --> 00:03:08.000
+meaning we're not supposed
+
+00:03:08.000 --> 00:03:11.760
+to lookup memory from that. The
+fact that it's based on the memory
+
+00:03:11.760 --> 00:03:14.880
+address is a CPython
+
+00:03:14.880 --> 00:03:18.680
+implementation detail that other
+Python implementations do not follow.
+
+00:03:18.680 --> 00:03:19.640
+Now if you download the source
+
+00:03:19.640 --> 00:03:26.530
+code kr0501.py, I actually
+have a completely unauthorized
+
+00:03:26.530 --> 00:03:30.440
+implementation of a lookup, a
+
+00:03:30.440 --> 00:03:34.015
+dereference. And it has to know
+the type of the thing that it's
+
+00:03:34.015 --> 00:03:34.810
+dereferencing,
+
+00:03:34.810 --> 00:03:35.360
+y equals
+
+00:03:35.360 --> 00:03:41.190
+deref of px. And it can then give
+me back that integer pointed to by
+
+00:03:41.190 --> 00:03:42.400
+the address. But
+
+00:03:42.400 --> 00:03:46.620
+this is not guaranteed to work. It's
+not supposed to be how it works.
+
+00:03:46.620 --> 00:03:48.600
+It just is. There is kind
+
+00:03:48.600 --> 00:03:52.960
+-- things have addresses. And in
+CPython, at least for this particular
+
+00:03:52.960 --> 00:03:54.040
+version of Python
+
+00:03:54.040 --> 00:04:00.170
+that I'm using, you can use them.
+Pointers gives us the ability to do
+
+00:04:00.170 --> 00:04:01.740
+call by reference.
+
+00:04:01.740 --> 00:04:05.930
+And so if you've done Python, you
+see that we had a slide in an early
+
+00:04:05.930 --> 00:04:07.320
+version of my Python
+
+00:04:07.320 --> 00:04:11.860
+class that said, "Sorry, Python
+doesn't do call by reference. It only
+
+00:04:11.860 --> 00:04:13.200
+does call by value."
+
+00:04:13.200 --> 00:04:16.700
+And that means that within a function,
+you change the parameters and
+
+00:04:16.700 --> 00:04:17.800
+nothing happens.
+
+00:04:17.800 --> 00:04:21.010
+But some languages do have call
+by reference, which means the
+
+00:04:21.010 --> 00:04:22.440
+parameters that come into
+
+00:04:22.440 --> 00:04:27.080
+a function are somehow handles that
+allow us to actually change the
+
+00:04:27.080 --> 00:04:28.400
+values in the main
+
+00:04:28.400 --> 00:04:33.850
+program or where we've been calling
+from. So the language Pascal and C
+
+00:04:33.850 --> 00:04:34.940
+and C++, PHP
+
+00:04:34.940 --> 00:04:39.300
+and C# have this notion, a formal
+notion of call by reference. And
+
+00:04:39.300 --> 00:04:40.480
+languages that don't
+
+00:04:40.480 --> 00:04:45.910
+have it are like Python and Java and
+JavaScript. Now, there is a notion
+
+00:04:45.910 --> 00:04:47.120
+-- the fact that I
+
+00:04:47.120 --> 00:04:52.550
+said this is for simple types like
+integers. Objects are passed in, but
+
+00:04:52.550 --> 00:04:53.720
+then if you call
+
+00:04:53.720 --> 00:04:57.010
+methods and objects, you can actually
+change the data that the object
+
+00:04:57.010 --> 00:04:57.920
+has. But it's not
+
+00:04:57.920 --> 00:05:01.360
+like you're changing the object.
+You're changing the object's data.
+
+00:05:01.360 --> 00:05:04.570
+So let's take a look at a bit of
+code. Now, the first example is
+
+00:05:04.570 --> 00:05:06.360
+actually Pascal. Now,
+
+00:05:06.360 --> 00:05:11.390
+Pascal is a programming language
+that was written by Nicholas Werth in
+
+00:05:11.390 --> 00:05:12.560
+Switzerland in
+
+00:05:12.560 --> 00:05:17.730
+1970. And it had a call by reference.
+And it had this notion of var.
+
+00:05:17.730 --> 00:05:18.960
+And so you're creating
+
+00:05:18.960 --> 00:05:23.850
+a function named func, takes two
+parameters. One is a call by value,
+
+00:05:23.850 --> 00:05:25.600
+which is a, and another
+
+00:05:25.600 --> 00:05:30.260
+one's call by reference, which is
+a b. And we set a and b to two new
+
+00:05:30.260 --> 00:05:31.440
+numbers. And then
+
+00:05:31.440 --> 00:05:35.880
+in the main program, we set x equals
+42, y equals 43. And then we call
+
+00:05:35.880 --> 00:05:36.360
+the function.
+
+00:05:36.360 --> 00:05:40.960
+And you'll notice there's no extra
+syntax in the function. And then we
+
+00:05:40.960 --> 00:05:41.680
+come back and
+
+00:05:41.680 --> 00:05:47.040
+you will see that the y variable is
+changed and the x variable is not.
+
+00:05:47.040 --> 00:05:51.890
+And then the C version of this, we
+have x equals 42, y equals 43. And
+
+00:05:51.890 --> 00:05:53.040
+then when we call
+
+00:05:53.040 --> 00:05:57.270
+func, we say we're going to pass
+in x and then ampersand y, which is
+
+00:05:57.270 --> 00:05:58.280
+the address of
+
+00:05:58.280 --> 00:06:02.670
+y. And if you go back to the very
+first example in section 5.1, we're
+
+00:06:02.670 --> 00:06:04.240
+passing in a number,
+
+00:06:04.240 --> 00:06:07.920
+which we're actually passing in by
+value, but the value is the address.
+
+00:06:07.920 --> 00:06:08.240
+And then inside
+
+00:06:08.240 --> 00:06:13.210
+the function, we take a and then a
+pointer to b, pb. And we say that a
+
+00:06:13.210 --> 00:06:14.200
+is just an integer
+
+00:06:14.200 --> 00:06:19.200
+and pb is an address of an integer
+by adding the little asterisk there.
+
+00:06:19.200 --> 00:06:20.120
+So the address
+
+00:06:20.120 --> 00:06:26.140
+where it's at has been passed by
+value. But using that value, we can
+
+00:06:26.140 --> 00:06:27.400
+dereference it and
+
+00:06:27.400 --> 00:06:31.940
+get to the thing. So we say a equals
+one and then we say star pb equals
+
+00:06:31.940 --> 00:06:32.720
+two. That says
+
+00:06:32.720 --> 00:06:38.300
+store two as an integer into the
+location pointed to by pb. And then
+
+00:06:38.300 --> 00:06:39.440
+when you come back,
+
+00:06:39.440 --> 00:06:41.990
+the second parameter will have been
+changed, y will have been changed,
+
+00:06:41.990 --> 00:06:45.400
+and x will not be changed. If we
+take a look at a few other languages,
+
+00:06:45.400 --> 00:06:52.400
+so here we have the C code again.
+Python, 1989, doesn't have the notion
+
+00:06:52.400 --> 00:06:53.920
+of pass by reference.
+
+00:06:53.920 --> 00:06:59.760
+And so one of the things that I
+think is an excellent compromise that
+
+00:06:59.760 --> 00:07:01.380
+is the case in Python
+
+00:07:01.380 --> 00:07:06.020
+is the notion of returning a tuple.
+Not just a single value, but a tuple
+
+00:07:06.020 --> 00:07:06.960
+return. And so
+
+00:07:06.960 --> 00:07:12.840
+that way we could, if we really
+wanted to get back a value, more than
+
+00:07:12.840 --> 00:07:14.200
+one value, we
+
+00:07:14.200 --> 00:07:19.200
+could return a tuple and then in the
+main program, we assign the tuple.
+
+00:07:19.200 --> 00:07:19.600
+So if we really
+
+00:07:19.600 --> 00:07:25.430
+wanted x and y to change from inside
+the function, we could do so by
+
+00:07:25.430 --> 00:07:27.960
+just explicitly saying function
+
+00:07:27.960 --> 00:07:30.760
+is going to return two values and
+we're going to change them both.
+
+00:07:30.760 --> 00:07:37.120
+And if we look at php, which is 1994,
+we see a very elegant, I think.
+
+00:07:37.120 --> 00:07:38.120
+Whenever you look
+
+00:07:38.120 --> 00:07:40.240
+at php, you've got to realize the
+dollar sign is just part of the
+
+00:07:40.240 --> 00:07:41.120
+variable name. That's
+
+00:07:41.120 --> 00:07:45.510
+just the first character of all
+variables in php. So what we do inside
+
+00:07:45.510 --> 00:07:46.320
+a function is
+
+00:07:46.320 --> 00:07:50.940
+we say ampersand dollar b, which is
+the second parameter is b, dollar b,
+
+00:07:50.940 --> 00:07:52.360
+and we're expecting
+
+00:07:52.360 --> 00:07:55.810
+to change it. And you'll note that
+we don't change the syntax inside
+
+00:07:55.810 --> 00:07:56.640
+the function. Dollar
+
+00:07:56.640 --> 00:08:01.100
+b equals two, dollar a equals one.
+The syntax doesn't change. And when
+
+00:08:01.100 --> 00:08:02.040
+we make the call,
+
+00:08:02.040 --> 00:08:05.860
+func dollar x comma dollar y, we
+don't change that either and yet call
+
+00:08:05.860 --> 00:08:07.200
+by reference works.
+
+00:08:07.200 --> 00:08:10.840
+So if you look at all these examples,
+other than the weird dollar sign
+
+00:08:10.840 --> 00:08:12.040
+convention, I would
+
+00:08:12.040 --> 00:08:15.590
+say that the simplest and most
+elegant is probably the php
+
+00:08:15.590 --> 00:08:17.760
+implementation, right? Because
+
+00:08:17.760 --> 00:08:21.580
+we don't have to do anything inside
+the function except I'm planning on
+
+00:08:21.580 --> 00:08:22.640
+changing this.
+
+00:08:22.640 --> 00:08:29.530
+Now, C#, which is much later, 2000,
+has this notion of ref, which is
+
+00:08:29.530 --> 00:08:31.360
+somewhat a throwback
+
+00:08:31.360 --> 00:08:37.240
+to Pascal, but also, you know, it's
+the ampersand thing. But the one
+
+00:08:37.240 --> 00:08:39.200
+thing I like about it is
+
+00:08:39.200 --> 00:08:45.700
+inside the call to func, you have
+to kind of agree the calling code by
+
+00:08:45.700 --> 00:08:46.920
+saying ref x
+
+00:08:46.920 --> 00:08:52.120
+is in a sense agreeing that it is
+aware that x is likely to be changed
+
+00:08:52.120 --> 00:08:53.640
+by that function.
+
+00:08:53.640 --> 00:08:57.820
+And so that's call by reference. Now,
+you know, we're in a C class, and
+
+00:08:57.820 --> 00:08:58.920
+so ampersand
+
+00:08:58.920 --> 00:09:03.110
+and asterisk are how we do it. So
+again, that's just it's really quite
+
+00:09:03.110 --> 00:09:04.400
+straightforward inside
+
+00:09:04.400 --> 00:09:08.213
+a C code, as long as you are very
+good at understanding what the
+
+00:09:08.213 --> 00:09:08.690
+asterisk
+
+00:09:08.690 --> 00:09:09.640
+and ampersand
+
+00:09:09.640 --> 00:09:14.930
+do in C. Another important thing
+that's easily understood with a very
+
+00:09:14.930 --> 00:09:15.880
+simple bit of code
+
+00:09:15.880 --> 00:09:20.880
+is pointer arithmetic. The key to
+pointer arithmetic is that a pointer
+
+00:09:20.880 --> 00:09:21.520
+to an integer
+
+00:09:21.520 --> 00:09:25.950
+is different than a pointer to a
+character. Now, both these pointers
+
+00:09:25.950 --> 00:09:26.800
+are the same size
+
+00:09:26.800 --> 00:09:30.970
+because they are an address, and
+addresses are all the same size. But
+
+00:09:30.970 --> 00:09:32.020
+if you add one
+
+00:09:32.020 --> 00:09:35.690
+to a character pointer, that actually
+adds one to the address. And if
+
+00:09:35.690 --> 00:09:36.520
+you add one to
+
+00:09:36.520 --> 00:09:41.390
+an integer pointer, then it adds
+four. And that's because on each
+
+00:09:41.390 --> 00:09:42.880
+integer takes four
+
+00:09:42.880 --> 00:09:47.540
+characters. And so when you're
+doing increments and subtracts, et
+
+00:09:47.540 --> 00:09:50.680
+cetera, you are, when they're
+
+00:09:50.680 --> 00:09:53.860
+pointers, it increments based on
+the type of the thing that's pointed
+
+00:09:53.860 --> 00:09:54.520
+to. So a pointer
+
+00:09:54.520 --> 00:09:57.850
+is not just a pointer. It's a pointer
+to a thing with a type. And when
+
+00:09:57.850 --> 00:09:59.000
+you're incrementing
+
+00:09:59.000 --> 00:10:02.700
+and decrementing, the type that's
+being pointed to is more important
+
+00:10:02.700 --> 00:10:03.800
+than the fact that it's
+
+00:10:03.800 --> 00:10:07.960
+a pointer. It goes up and goes down,
+but it doesn't always just go up
+
+00:10:07.960 --> 00:10:09.240
+and down by one.
+
+00:10:09.240 --> 00:10:13.440
+Pointers are not integers. So if you
+go back to chapter two, there was
+
+00:10:13.440 --> 00:10:14.320
+from the book a
+
+00:10:14.320 --> 00:10:19.750
+table of the sizes of things. And
+so if you look in a PDP 11, integers
+
+00:10:19.750 --> 00:10:21.320
+are 16 bits and
+
+00:10:21.320 --> 00:10:26.597
+Honeywell 6000, they're 36 bits.
+In IBM 370, they're 32 bits. In
+
+00:10:26.597 --> 00:10:27.340
+Interdata
+
+00:10:27.340 --> 00:10:28.280
+832, there's
+
+00:10:28.280 --> 00:10:32.520
+32 bits. Now I've added a line to
+this that tells the number of bits
+
+00:10:32.520 --> 00:10:33.660
+and addresses in
+
+00:10:33.660 --> 00:10:37.920
+these systems. And you can see if
+you compare the int numbers to the
+
+00:10:37.920 --> 00:10:39.240
+address numbers, that
+
+00:10:39.240 --> 00:10:45.090
+in all the cases except the PDP 11,
+the integer is larger than the
+
+00:10:45.090 --> 00:10:47.360
+address, which means that
+
+00:10:47.360 --> 00:10:51.340
+there is extra space in the address,
+and we can almost treat addresses
+
+00:10:51.340 --> 00:10:52.840
+as unsigned integers.
+
+00:10:52.840 --> 00:10:57.840
+Now, the PDP 11 is a little weird
+in that that 16 to 32 is a range of
+
+00:10:57.840 --> 00:10:59.400
+delivered computers
+
+00:10:59.400 --> 00:11:05.250
+over the years, and not all computers
+had full memory, and not all
+
+00:11:05.250 --> 00:11:06.520
+applications use
+
+00:11:06.520 --> 00:11:11.550
+the entire memory of the entire
+computer. So most of the time, you can
+
+00:11:11.550 --> 00:11:13.080
+conveniently
+
+00:11:13.080 --> 00:11:16.830
+put an address into an integer and
+then get that address back out and
+
+00:11:16.830 --> 00:11:19.000
+not have truncated
+
+00:11:19.000 --> 00:11:24.060
+that address or messed it up. So
+treating pointers as integers almost
+
+00:11:24.060 --> 00:11:26.760
+works. And the
+
+00:11:26.760 --> 00:11:30.480
+longer going history it was, the more
+likely it did work. Addresses are
+
+00:11:30.480 --> 00:11:31.600
+generally positive
+
+00:11:31.600 --> 00:11:34.940
+numbers that often start from zero.
+Sometimes heap numbers come down
+
+00:11:34.940 --> 00:11:35.980
+and sometimes stack
+
+00:11:35.980 --> 00:11:39.670
+numbers go up or whatever. But
+most computers did not come with a
+
+00:11:39.670 --> 00:11:41.480
+maximum memory installed.
+
+00:11:41.480 --> 00:11:44.500
+And if you're a multi-user computer,
+you didn't give all the system's
+
+00:11:44.500 --> 00:11:47.160
+memory to every application,
+
+00:11:47.160 --> 00:11:50.690
+and we tended to use very little
+memory in applications. We were very
+
+00:11:50.690 --> 00:11:52.080
+careful about it.
+
+00:11:52.080 --> 00:11:56.270
+So we just never ran into the
+problem of our memory addresses not
+
+00:11:56.270 --> 00:11:57.840
+fitting into integers.
+
+00:11:57.840 --> 00:12:02.170
+So in the early 70s, applications
+could get away with having a function
+
+00:12:02.170 --> 00:12:03.080
+that returned
+
+00:12:03.080 --> 00:12:07.490
+an address, return it as an integer,
+and then copy it into a pointer
+
+00:12:07.490 --> 00:12:09.220
+without conversion.
+
+00:12:09.220 --> 00:12:15.380
+And so by like the early 80s, the
+notion of a void pointer gave us a
+
+00:12:15.380 --> 00:12:17.320
+way to have a generic
+
+00:12:17.320 --> 00:12:21.490
+address that is a pointer to something
+we don't know what type it is.
+
+00:12:21.490 --> 00:12:22.380
+Because all addresses
+
+00:12:22.380 --> 00:12:28.150
+are addresses, but what they point
+to is different. And so if you take
+
+00:12:28.150 --> 00:12:30.000
+a look at the alloc function,
+
+00:12:30.000 --> 00:12:33.820
+which we'll play a lot more in the
+next chapter, the alloc says, "Oh,
+
+00:12:33.820 --> 00:12:35.240
+give me 42 bytes and
+
+00:12:35.240 --> 00:12:39.810
+give it back to me as a pointer. Give
+me a pointer to 42 new bytes that
+
+00:12:39.810 --> 00:12:41.420
+you just allocated."
+
+00:12:41.420 --> 00:12:45.780
+So if you go in the early 70s, alloc
+returned an int, but then we would
+
+00:12:45.780 --> 00:12:47.020
+cast it to whatever
+
+00:12:47.020 --> 00:12:50.310
+type we wanted. So we would say alloc
+42, it would give us an address,
+
+00:12:50.310 --> 00:12:50.940
+that'd be an
+
+00:12:50.940 --> 00:12:55.130
+integer, but then we'd cast it to
+an integer star, which is a no-loss
+
+00:12:55.130 --> 00:12:56.400
+cast, and then we
+
+00:12:56.400 --> 00:13:01.610
+would store it. By the time in the
+1978 CNR book, we tended to call it
+
+00:13:01.610 --> 00:13:02.880
+a char star, because
+
+00:13:02.880 --> 00:13:06.530
+of the 42 is how many characters
+we're going to allocate. And then you
+
+00:13:06.530 --> 00:13:07.200
+would take the pointer
+
+00:13:07.200 --> 00:13:11.530
+to a character and cast it to a
+pointer to an integer, and so alloc of
+
+00:13:11.530 --> 00:13:12.840
+42 would give
+
+00:13:12.840 --> 00:13:18.380
+us 14 integers, actually. I think if
+I got my multiplication right. But
+
+00:13:18.380 --> 00:13:19.080
+in modern C,
+
+00:13:19.080 --> 00:13:22.780
+we have this pointer, a void pointer,
+which basically says, "Look,
+
+00:13:22.780 --> 00:13:24.060
+alloc is going to return
+
+00:13:24.060 --> 00:13:29.880
+an address, and you have to cast it
+to something." So alloc 42 returns
+
+00:13:29.880 --> 00:13:31.280
+a void star, which is
+
+00:13:31.280 --> 00:13:34.772
+casted to an int star, which is a
+lossless cast, and not something
+
+00:13:34.772 --> 00:13:35.090
+that's
+
+00:13:35.090 --> 00:13:36.060
+going to confuse
+
+00:13:36.060 --> 00:13:41.900
+the compiler, and then we store it
+in our int star variable. And so
+
+00:13:41.900 --> 00:13:44.980
+void, everything
+
+00:13:44.980 --> 00:13:48.340
+you'll ever touch will be using void,
+but I just wanted to give you a
+
+00:13:48.340 --> 00:13:49.080
+little bit of
+
+00:13:49.080 --> 00:13:53.780
+the history of it, and why void's
+kind of not mentioned in this 1978
+
+00:13:53.780 --> 00:13:54.660
+book. Every time
+
+00:13:54.660 --> 00:13:56.890
+in the class, I'm like, "Hey, it's
+time to learn about security," and
+
+00:13:56.890 --> 00:13:57.520
+everybody kind
+
+00:13:57.520 --> 00:14:02.060
+of groans like, "Oh, no!" Back when
+I taught HTML injection and SQL
+
+00:14:02.060 --> 00:14:03.520
+injection, and cross-site
+
+00:14:03.520 --> 00:14:09.370
+scripting in all my previous classes.
+And here's the classic XKCD,
+
+00:14:09.370 --> 00:14:11.220
+where the mom has
+
+00:14:11.220 --> 00:14:15.080
+named their child with a bit of
+SQL and some single quotes and some
+
+00:14:15.080 --> 00:14:16.520
+comments, and that's
+
+00:14:16.520 --> 00:14:22.030
+all fun. It's important that we,
+as software developers, are aware of
+
+00:14:22.030 --> 00:14:23.200
+how the things that
+
+00:14:23.200 --> 00:14:31.600
+we build could be corrupted by those
+with evil intent, right? So it has
+
+00:14:31.600 --> 00:14:32.280
+come time to
+
+00:14:32.280 --> 00:14:41.830
+talk about that for C. Probably the
+single worst security hole in all
+
+00:14:41.830 --> 00:14:44.160
+of computing history,
+
+00:14:44.160 --> 00:14:51.050
+from 1950 to today, even before C
+was a thing, is what's called buffer
+
+00:14:51.050 --> 00:14:52.320
+overflow. And it
+
+00:14:52.320 --> 00:14:59.210
+has to do with the fact that
+there is no sense that a string of
+
+00:14:59.210 --> 00:15:02.440
+characters has a length.
+
+00:15:02.440 --> 00:15:06.900
+It has an allocated length, but it
+doesn't have a runtime length. And
+
+00:15:06.900 --> 00:15:07.800
+so when we put
+
+00:15:07.800 --> 00:15:12.210
+more data into a string than can
+hold the string, it just keeps on
+
+00:15:12.210 --> 00:15:13.620
+storing beyond the
+
+00:15:13.620 --> 00:15:18.160
+end of the string. It doesn't, like,
+make a little more space. And so
+
+00:15:18.160 --> 00:15:18.800
+this is from the
+
+00:15:18.800 --> 00:15:26.290
+Wikipedia page, where you have an
+eight-character string followed by a
+
+00:15:26.290 --> 00:15:28.800
+two-character integer
+
+00:15:28.800 --> 00:15:32.589
+or something, and we copy the
+string excessive, which is a
+
+00:15:32.589 --> 00:15:33.570
+nine-character,
+
+00:15:33.570 --> 00:15:34.640
+which includes
+
+00:15:34.640 --> 00:15:39.164
+nine characters and the slash zero,
+the zero. And that completely
+
+00:15:39.164 --> 00:15:39.930
+overwrites,
+
+00:15:39.930 --> 00:15:40.920
+by just trying
+
+00:15:40.920 --> 00:15:46.700
+to write into the A string, it
+overwrites the B variable as well. And
+
+00:15:46.700 --> 00:15:47.960
+so that's buffer
+
+00:15:47.960 --> 00:15:52.190
+overflow. It's sort of like somehow
+we're going to push too much into
+
+00:15:52.190 --> 00:15:53.160
+this variable
+
+00:15:53.160 --> 00:15:57.460
+so that it extends where it's been
+allocated and that never is detected,
+
+00:15:57.460 --> 00:15:58.540
+and then it keeps
+
+00:15:58.540 --> 00:16:03.480
+going on. And it means that you can
+do all kinds of things with buffer
+
+00:16:03.480 --> 00:16:04.280
+overflow. You
+
+00:16:04.280 --> 00:16:08.580
+can change variables. You can, like,
+turn on super user permission. Who
+
+00:16:08.580 --> 00:16:08.880
+knows? You've
+
+00:16:08.880 --> 00:16:12.540
+got to look at the source code.
+You've got to carefully construct a
+
+00:16:12.540 --> 00:16:13.920
+sort of nasty attack.
+
+00:16:13.920 --> 00:16:19.770
+But the attack vector is the fact
+that string arrays bounds are not
+
+00:16:19.770 --> 00:16:21.480
+checked when we're copying
+
+00:16:21.480 --> 00:16:25.210
+stuff in. And if you write bad code,
+or if the system writes bad code,
+
+00:16:25.210 --> 00:16:26.040
+it's just going
+
+00:16:26.040 --> 00:16:30.866
+to go wiping out memory. So it
+turns out that probably the worst
+
+00:16:30.866 --> 00:16:31.470
+offender
+
+00:16:31.470 --> 00:16:32.120
+of this is the
+
+00:16:32.120 --> 00:16:38.610
+getS function. And this was part of
+standard C for a long time. And so
+
+00:16:38.610 --> 00:16:39.280
+here what I'm doing
+
+00:16:39.280 --> 00:16:44.730
+is I'm creating a 15 character string
+array, a character array, which
+
+00:16:44.730 --> 00:16:46.440
+is 15 elements. And
+
+00:16:46.440 --> 00:16:50.600
+I'm calling getS. And the problem
+with getS is like somebody's going to
+
+00:16:50.600 --> 00:16:51.480
+give us that data
+
+00:16:51.480 --> 00:16:57.360
+and it's not us. And then I print it
+out. So the first thing you see is
+
+00:16:57.360 --> 00:16:58.760
+when I compile
+
+00:16:58.760 --> 00:17:06.910
+a bit of code that has getS, the
+compiler is upset. I have greatly
+
+00:17:06.910 --> 00:17:10.240
+simplified the errors.
+
+00:17:10.240 --> 00:17:13.890
+It comes up with three errors and
+this is a subset of one of the errors.
+
+00:17:13.890 --> 00:17:14.500
+The compiler
+
+00:17:14.500 --> 00:17:18.290
+is telling you don't use getS. If
+you didn't hear what I said the first
+
+00:17:18.290 --> 00:17:19.320
+time, don't use
+
+00:17:19.320 --> 00:17:25.160
+getS. And so the compiler is not
+happy. But it's like, you know, people
+
+00:17:25.160 --> 00:17:25.720
+write that so
+
+00:17:25.720 --> 00:17:31.150
+we're going to run it, okay. A.out,
+which starts the code, as soon as
+
+00:17:31.150 --> 00:17:32.280
+that line getS
+
+00:17:32.280 --> 00:17:40.390
+runs, the runtime of the C standard
+sdio.h says before it prompts us
+
+00:17:40.390 --> 00:17:42.440
+for the data, it
+
+00:17:42.440 --> 00:17:45.950
+actually adds a print statement. It's
+not our print statement. It's the
+
+00:17:45.950 --> 00:17:46.760
+library saying
+
+00:17:46.760 --> 00:17:50.950
+you really, really should not be
+using getS. And if you think this
+
+00:17:50.950 --> 00:17:52.720
+program is trustworthy,
+
+00:17:52.720 --> 00:17:59.720
+you're probably wrong. So I type
+hello world, which is 11 characters.
+
+00:17:59.720 --> 00:18:00.800
+Hello space world.
+
+00:18:00.800 --> 00:18:04.460
+Yeah, it's 11 characters. Hello
+world's 11 characters. I type 11
+
+00:18:04.460 --> 00:18:05.520
+characters in. That
+
+00:18:05.520 --> 00:18:11.370
+includes the 12th character, which
+is the backslash zero. And that fits
+
+00:18:11.370 --> 00:18:12.720
+into s15, a
+
+00:18:12.720 --> 00:18:17.530
+15 element character array in the
+variable s. So the program works just
+
+00:18:17.530 --> 00:18:18.160
+fine. Then I
+
+00:18:18.160 --> 00:18:21.496
+type a.out again and it once again
+tells me please don't use getS.
+
+00:18:21.496 --> 00:18:21.800
+You're
+
+00:18:21.800 --> 00:18:22.400
+going to be
+
+00:18:22.400 --> 00:18:27.400
+in so much trouble. And now I type
+instead a bunch of a hello and a
+
+00:18:27.400 --> 00:18:28.880
+bunch of spaces in
+
+00:18:28.880 --> 00:18:32.670
+then world. And it prints out hello
+bunch of spaces in world, but has
+
+00:18:32.670 --> 00:18:33.680
+overwritten all
+
+00:18:33.680 --> 00:18:39.870
+kinds of unknown data after the s15.
+So that's, you know, that's like
+
+00:18:39.870 --> 00:18:43.040
+30 or 25 or 30 characters.
+
+00:18:43.040 --> 00:18:48.210
+And the first 15 are in s, but then
+the next 15 are somewhere else. And
+
+00:18:48.210 --> 00:18:49.400
+s is on the stack
+
+00:18:49.400 --> 00:18:53.600
+because it's an automatic variable
+in main. And it goes wiping out the
+
+00:18:53.600 --> 00:18:54.760
+rest of the stack.
+
+00:18:54.760 --> 00:18:59.370
+Now it turns out that the C runtime
+puts things on the stack to kind of
+
+00:18:59.370 --> 00:19:01.000
+mark or to catch this
+
+00:19:01.000 --> 00:19:04.790
+overflow. And so what happens is as
+soon as that code finishes, it says
+
+00:19:04.790 --> 00:19:05.840
+abort trap six,
+
+00:19:05.840 --> 00:19:10.010
+which is basically the C runtime
+saying, you know what, I'm not going
+
+00:19:10.010 --> 00:19:11.200
+to let this program
+
+00:19:11.200 --> 00:19:15.580
+proceed any further because there
+has been an array that got messed up.
+
+00:19:15.580 --> 00:19:16.000
+And it's not
+
+00:19:16.000 --> 00:19:21.830
+that it caught, it's not that it
+caught the array messing up. It didn't
+
+00:19:21.830 --> 00:19:22.600
+know how long
+
+00:19:22.600 --> 00:19:26.050
+it was. It just put characters in.
+But what it did is I put something
+
+00:19:26.050 --> 00:19:26.700
+after the array
+
+00:19:26.700 --> 00:19:30.460
+and then it checked for it later and
+that got wiped out. And it's like,
+
+00:19:30.460 --> 00:19:31.320
+okay, you wiped
+
+00:19:31.320 --> 00:19:36.780
+out my magic little secret. And so
+I'm going to not let you continue.
+
+00:19:36.780 --> 00:19:38.120
+And so we don't want
+
+00:19:38.120 --> 00:19:42.890
+you to use getS. And this is a
+buffer overflow. And I can give you,
+
+00:19:42.890 --> 00:19:44.160
+eventually maybe we will
+
+00:19:44.160 --> 00:19:48.140
+look at some much more complex
+examples of this where we try to like
+
+00:19:48.140 --> 00:19:49.360
+use something like
+
+00:19:49.360 --> 00:19:52.910
+getS to manipulate what the program
+does rather than just blow the
+
+00:19:52.910 --> 00:19:54.040
+program up. But this is
+
+00:19:54.040 --> 00:20:01.530
+a very simple example of buffer
+overflow. So in summary, pointers are
+
+00:20:01.530 --> 00:20:03.520
+the beautiful,
+
+00:20:03.520 --> 00:20:08.060
+most beautiful part of C. They're
+complex, but basically pointers make
+
+00:20:08.060 --> 00:20:09.040
+it so that a high
+
+00:20:09.040 --> 00:20:13.230
+level language can function like a
+low level language. If we don't have
+
+00:20:13.230 --> 00:20:14.180
+pointers, and I
+
+00:20:14.180 --> 00:20:18.490
+mean not even kind of crappy Python
+ones, I mean pointers that we can
+
+00:20:18.490 --> 00:20:19.560
+look up and then
+
+00:20:19.560 --> 00:20:22.750
+dereference officially and formally
+and not have it be a sneaky way
+
+00:20:22.750 --> 00:20:24.680
+that we're doing it.
+
+00:20:24.680 --> 00:20:27.860
+That means that you can do the things
+that operating systems need to do.
+
+00:20:27.860 --> 00:20:28.360
+The kinds of
+
+00:20:28.360 --> 00:20:31.540
+things that we used to write assembly
+language for. Meaning we're going
+
+00:20:31.540 --> 00:20:32.480
+to, here's a buffer
+
+00:20:32.480 --> 00:20:34.920
+of memory, we're going to copy this
+buffer, we're going to do another
+
+00:20:34.920 --> 00:20:35.520
+thing and there's
+
+00:20:35.520 --> 00:20:41.560
+another buffer and there's a linked
+list of all the different buffers.
+
+00:20:41.560 --> 00:20:42.160
+So understanding
+
+00:20:42.160 --> 00:20:45.330
+pointers leads you to the path of
+assembly language, machine language,
+
+00:20:45.330 --> 00:20:46.280
+and then ultimately
+
+00:20:46.280 --> 00:20:52.610
+hardware. So you should not rush
+through this material. Pointers are
+
+00:20:52.610 --> 00:20:55.360
+really, really important.
+
+00:20:55.360 --> 00:20:58.530
+Everything we're going to do from
+now on, pointer is just, I'm just
+
+00:20:58.530 --> 00:20:59.560
+going to say pointer,
+
+00:20:59.560 --> 00:21:02.180
+pointer, pointer, just like I say
+object oriented all the time, I'm
+
+00:21:02.180 --> 00:21:03.200
+going to say pointer all
+
+00:21:03.200 --> 00:21:09.370
+the time. Sections 5.7 and 5.10
+through 5.12 are a little dense. So
+
+00:21:09.370 --> 00:21:10.600
+what I really want
+
+00:21:10.600 --> 00:21:14.050
+you to do is understand the
+stuff I just talked about and the
+
+00:21:14.050 --> 00:21:15.720
+corresponding sections. And
+
+00:21:15.720 --> 00:21:19.990
+chapter six will be more fun because
+we'll be doing much more with the
+
+00:21:19.990 --> 00:21:21.120
+pointers rather
+
+00:21:21.120 --> 00:21:33.160
+than just what is a pointer.

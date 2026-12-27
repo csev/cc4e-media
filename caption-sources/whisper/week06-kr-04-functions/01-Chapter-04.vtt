@@ -1,0 +1,5877 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.640
+Welcome to C Programming for Everybody.
+My name is Charles Severance
+
+00:00:04.640 --> 00:00:05.500
+and this is
+
+00:00:05.500 --> 00:00:09.880
+my reading of the 1978 C Programming
+book written by Brian Kernighan and
+
+00:00:09.880 --> 00:00:14.120
+Dennis Ritchie. At times I add my
+own interpretation of the material
+
+00:00:14.120 --> 00:00:14.520
+from a
+
+00:00:14.520 --> 00:00:19.738
+historical perspective. Chapter 4,
+Functions and Program Structure.
+
+00:00:19.738 --> 00:00:20.440
+Functions
+
+00:00:20.440 --> 00:00:24.250
+break large computing tasks into
+smaller ones and enable people to
+
+00:00:24.250 --> 00:00:25.100
+build on what
+
+00:00:25.100 --> 00:00:28.730
+others have done instead of starting
+over from scratch. Appropriate
+
+00:00:28.730 --> 00:00:29.380
+functions
+
+00:00:29.380 --> 00:00:33.200
+can often hide details of operation
+from parts of the program that don't
+
+00:00:33.200 --> 00:00:33.480
+need to
+
+00:00:33.480 --> 00:00:37.090
+know about them, thus clarifying
+the whole and easing the pain of
+
+00:00:37.090 --> 00:00:38.300
+making changes.
+
+00:00:38.300 --> 00:00:43.680
+C has been designed to make functions
+efficient and easy to use. C
+
+00:00:43.680 --> 00:00:44.080
+programs
+
+00:00:44.080 --> 00:00:47.370
+generally consist of numerous small
+functions rather than a few big
+
+00:00:47.370 --> 00:00:47.800
+ones. A
+
+00:00:47.800 --> 00:00:52.480
+program may reside on one or more
+source files in any convenient way.
+
+00:00:52.480 --> 00:00:53.200
+The source
+
+00:00:53.200 --> 00:00:56.770
+files may be compiled separately
+and loaded together along with
+
+00:00:56.770 --> 00:00:57.560
+previously
+
+00:00:57.560 --> 00:01:01.050
+compiled functions from libraries.
+We will not go into that process
+
+00:01:01.050 --> 00:01:01.960
+here since
+
+00:01:01.960 --> 00:01:06.750
+the details vary according to the
+local system. Most programmers are
+
+00:01:06.750 --> 00:01:07.520
+familiar
+
+00:01:07.520 --> 00:01:11.480
+with library functions for input and
+output like getchar, inputchar, and
+
+00:01:11.480 --> 00:01:15.960
+numerical computations like sine,
+cosine, and square root. In this
+
+00:01:15.960 --> 00:01:16.920
+chapter we will
+
+00:01:16.920 --> 00:01:24.680
+show more about writing new functions.
+4.1 Basics. To begin, let us
+
+00:01:24.680 --> 00:01:25.400
+design and
+
+00:01:25.400 --> 00:01:28.880
+write a program to print each line
+of input that contains a particular
+
+00:01:28.880 --> 00:01:29.540
+pattern
+
+00:01:29.540 --> 00:01:33.840
+or string of characters. This is a
+special function of the Unix utility
+
+00:01:33.840 --> 00:01:38.690
+program "grap". For example, searching
+for the pattern "the" in the set
+
+00:01:38.690 --> 00:01:39.900
+of lines "now
+
+00:01:39.900 --> 00:01:45.700
+is the time for all good men to
+come to the aid of their party" will
+
+00:01:45.700 --> 00:01:46.280
+produce the
+
+00:01:46.280 --> 00:01:52.150
+output "now is the time men to come
+to the aid of their party". The
+
+00:01:52.150 --> 00:01:52.880
+basic
+
+00:01:52.880 --> 00:01:56.810
+structure of the task falls neatly
+into three pieces. While there's
+
+00:01:56.810 --> 00:01:57.620
+another line,
+
+00:01:57.620 --> 00:02:02.580
+if that line contains a pattern,
+print it. Although it's certainly
+
+00:02:02.580 --> 00:02:03.480
+possible to
+
+00:02:03.480 --> 00:02:07.030
+put the code for all of this in one
+main routine, a better way is to
+
+00:02:07.030 --> 00:02:07.540
+use the
+
+00:02:07.540 --> 00:02:12.240
+natural structure to advantage by
+making each part a separate function.
+
+00:02:12.240 --> 00:02:16.220
+Three small pieces are easier to deal
+with than the one big one because
+
+00:02:16.220 --> 00:02:16.880
+irrelevant
+
+00:02:16.880 --> 00:02:20.840
+details can be buried in the
+functions and the chance of unwanted
+
+00:02:20.840 --> 00:02:21.400
+interactions
+
+00:02:21.400 --> 00:02:26.880
+minimized. And the pieces might even
+be useful later in their own right.
+
+00:02:26.880 --> 00:02:27.840
+While
+
+00:02:27.840 --> 00:02:31.190
+there is another line is "getline",
+a function we wrote in chapter 1,
+
+00:02:31.190 --> 00:02:32.520
+and "printit"
+
+00:02:32.520 --> 00:02:36.940
+is "printf", which someone has already
+provided for us. This means that
+
+00:02:36.940 --> 00:02:40.890
+we need to only write a routine
+which decides if the line contains an
+
+00:02:40.890 --> 00:02:42.040
+occurrence of the
+
+00:02:42.040 --> 00:02:47.640
+pattern. We can solve that problem
+by stealing a design from PL1. The
+
+00:02:47.640 --> 00:02:48.040
+function
+
+00:02:48.040 --> 00:02:54.320
+"index" "s,t" returns the position
+or index in the string "s" where the
+
+00:02:54.320 --> 00:02:54.800
+string "t"
+
+00:02:54.800 --> 00:03:01.920
+begins, or -1 if "s" doesn't contain
+"t". We use 0 rather than 1 as the
+
+00:03:01.920 --> 00:03:02.280
+starting
+
+00:03:02.280 --> 00:03:07.080
+position in "s" because C arrays
+always begin in position 0. When we
+
+00:03:07.080 --> 00:03:07.560
+later need
+
+00:03:07.560 --> 00:03:11.760
+more sophisticated pattern matching,
+we only have to replace "index".
+
+00:03:11.760 --> 00:03:12.080
+The rest of
+
+00:03:12.080 --> 00:03:18.400
+the code can remain the same. Recall
+that because the modern STDL.h
+
+00:03:18.400 --> 00:03:19.040
+defines a
+
+00:03:19.040 --> 00:03:22.840
+getline function, whenever the book
+writes this function to teach a
+
+00:03:22.840 --> 00:03:23.480
+feature
+
+00:03:23.480 --> 00:03:29.440
+of functions, we rename it to
+"get_line". Given this much design,
+
+00:03:29.440 --> 00:03:29.960
+filling in
+
+00:03:29.960 --> 00:03:33.640
+the details of the program is
+straightforward. Here's the whole thing so
+
+00:03:33.640 --> 00:03:37.160
+you can see how the pieces fit
+together. For now, the pattern to be
+
+00:03:37.160 --> 00:03:38.280
+searched for
+
+00:03:38.280 --> 00:03:41.960
+is a literal string in the argument
+of "index", which is not the most
+
+00:03:41.960 --> 00:03:42.640
+general of
+
+00:03:42.640 --> 00:03:46.800
+mechanisms. We will return shortly
+to a discussion of how to initialize
+
+00:03:46.800 --> 00:03:50.941
+character arrays, and in chapter 5
+we will show how to make the pattern
+
+00:03:50.941 --> 00:03:51.000
+a
+
+00:03:51.000 --> 00:03:55.240
+parameter that is set when the
+program is run. This is also a new
+
+00:03:55.240 --> 00:03:56.160
+version of
+
+00:03:56.160 --> 00:04:00.200
+getline. You might find it instructive
+to compare it to the one in
+
+00:04:00.200 --> 00:04:01.800
+chapter 1.
+
+00:04:01.800 --> 00:04:09.250
+#include stdio.h #define maxline
+1000 main open parenthesis close
+
+00:04:09.250 --> 00:04:09.720
+parenthesis
+
+00:04:09.720 --> 00:04:15.790
+open curly brace char line open
+square bracket maxline close square
+
+00:04:15.790 --> 00:04:16.200
+bracket
+
+00:04:16.200 --> 00:04:21.840
+semicolon while parenthesis getline
+open parenthesis line comma maxline
+
+00:04:21.840 --> 00:04:22.440
+close
+
+00:04:22.440 --> 00:04:27.480
+parenthesis greater than zero close
+parenthesis if open parenthesis
+
+00:04:27.480 --> 00:04:28.800
+index open
+
+00:04:28.800 --> 00:04:33.880
+parenthesis line comma double quote
+the double quote close parenthesis
+
+00:04:33.880 --> 00:04:34.320
+greater
+
+00:04:34.320 --> 00:04:39.560
+than or equal to zero close parenthesis
+printf open parenthesis double
+
+00:04:39.560 --> 00:04:39.760
+quote
+
+00:04:39.760 --> 00:04:46.920
+percent s double quote comma line
+close parenthesis semicolon and close
+
+00:04:46.920 --> 00:04:47.320
+curly
+
+00:04:47.320 --> 00:04:54.920
+brace to finish the main function.
+The next function is getline. getline
+
+00:04:54.920 --> 00:05:01.280
+open parenthesis comma lim close
+parenthesis char s open square bracket
+
+00:05:01.280 --> 00:05:01.720
+close square
+
+00:05:01.720 --> 00:05:08.720
+bracket semicolon int lim semicolon
+open curly brace int c comma i
+
+00:05:08.720 --> 00:05:11.560
+semicolon for
+
+00:05:11.560 --> 00:05:18.670
+i equals zero semicolon i less than
+lim minus 1 and paren c equals get
+
+00:05:18.670 --> 00:05:18.800
+char
+
+00:05:18.800 --> 00:05:25.520
+open paren close paren close paren
+not equal eof double ampersand c not
+
+00:05:25.520 --> 00:05:26.000
+equal
+
+00:05:26.000 --> 00:05:30.840
+double quote backslash and double
+quote semicolon plus plus i close
+
+00:05:30.840 --> 00:05:31.480
+parenthesis
+
+00:05:31.480 --> 00:05:38.640
+s sub i equals c. That loop basically
+read until it found a new line or
+
+00:05:38.640 --> 00:05:38.960
+end a
+
+00:05:38.960 --> 00:05:46.560
+file. If open parenthesis c double
+equals quote backslash and quote
+
+00:05:46.560 --> 00:05:47.160
+close
+
+00:05:47.160 --> 00:05:52.800
+parenthesis open curly brace s sub
+i equals c plus plus i semicolon
+
+00:05:52.800 --> 00:05:53.240
+close
+
+00:05:53.240 --> 00:06:03.600
+curly brace closing the if. s sub
+i equals quote backslash zero quote
+
+00:06:03.600 --> 00:06:11.240
+semicolon to terminate the string
+properly return open paren i close
+
+00:06:11.240 --> 00:06:15.880
+paren semicolon to return the length
+of the line and then close curly
+
+00:06:15.880 --> 00:06:16.480
+brace to
+
+00:06:16.480 --> 00:06:22.440
+finish the getline function. Now
+the new code index open parenthesis
+
+00:06:22.440 --> 00:06:23.080
+comma t
+
+00:06:23.080 --> 00:06:28.720
+close parenthesis char s open square
+bracket close square bracket comma
+
+00:06:28.720 --> 00:06:33.520
+t open square bracket close square
+bracket semicolon. I would note that
+
+00:06:33.520 --> 00:06:34.960
+when we are
+
+00:06:34.960 --> 00:06:38.440
+declaring a character array and we
+don't give the length of the array
+
+00:06:38.440 --> 00:06:38.920
+that means
+
+00:06:38.920 --> 00:06:43.050
+that we're inside of a function. The
+length of the array exists but it
+
+00:06:43.050 --> 00:06:49.960
+was from the calling code. So char
+s open square bracket close square
+
+00:06:49.960 --> 00:06:54.040
+bracket t open square bracket close
+square bracket semicolon means
+
+00:06:54.040 --> 00:06:59.240
+parameters s and t are strings of
+some length and we will use backslash
+
+00:06:59.240 --> 00:07:00.040
+zero to
+
+00:07:00.040 --> 00:07:04.480
+know when that length is done.
+Beginning the code in index with an open
+
+00:07:04.480 --> 00:07:04.880
+curly
+
+00:07:04.880 --> 00:07:12.800
+brace int i comma j comma k semicolon
+and then we have two nested for
+
+00:07:12.800 --> 00:07:13.720
+loops for
+
+00:07:13.720 --> 00:07:19.960
+open paren i equals zero s sub i not
+equal to quote backslash zero quote
+
+00:07:19.960 --> 00:07:28.960
+semicolon i plus plus open curly
+brace for j equals i comma k equals 0
+
+00:07:28.960 --> 00:07:29.960
+semicolon
+
+00:07:29.960 --> 00:07:38.760
+t sub k not equal to backslash zero
+and double ampersand s sub j double
+
+00:07:38.760 --> 00:07:39.840
+equals t
+
+00:07:39.840 --> 00:07:48.870
+sub k semicolon j plus plus k plus
+plus semicolon. If open paren t sub
+
+00:07:48.870 --> 00:07:49.800
+k double
+
+00:07:49.800 --> 00:07:55.480
+equals quote backslash zero quote
+close paren return open paren i close
+
+00:07:55.480 --> 00:07:55.800
+paren
+
+00:07:55.800 --> 00:08:01.870
+semicolon close curly brace return
+open paren minus one close paren
+
+00:08:01.870 --> 00:08:02.760
+semicolon
+
+00:08:02.760 --> 00:08:13.330
+curly brace. Each function has the
+form name argument list if any in
+
+00:08:13.330 --> 00:08:14.480
+parentheses
+
+00:08:14.480 --> 00:08:19.000
+argument declarations if any
+open curly brace declarations and
+
+00:08:19.000 --> 00:08:19.800
+statements if any
+
+00:08:19.800 --> 00:08:24.420
+close curly brace. As suggested
+various parts may be absent a minimal
+
+00:08:24.420 --> 00:08:24.960
+function
+
+00:08:24.960 --> 00:08:29.840
+is dummy open paren close paren
+open curly brace close curly brace
+
+00:08:29.840 --> 00:08:30.920
+which does
+
+00:08:30.920 --> 00:08:35.080
+nothing. A do nothing function is
+sometimes useful as a placeholder
+
+00:08:35.080 --> 00:08:39.280
+during program development. The
+function name may also be preceded by a
+
+00:08:39.280 --> 00:08:39.840
+type if
+
+00:08:39.840 --> 00:08:44.000
+the function returns something other
+than an integer value. This is the
+
+00:08:44.000 --> 00:08:44.360
+topic
+
+00:08:44.360 --> 00:08:49.950
+of the next section. A program is
+just a set of individual function
+
+00:08:49.950 --> 00:08:50.560
+definitions
+
+00:08:50.560 --> 00:08:54.320
+communication between the functions
+is in this case by arguments and
+
+00:08:54.320 --> 00:08:54.760
+values
+
+00:08:54.760 --> 00:08:59.180
+returned by the functions. It can
+also be via external variables. The
+
+00:08:59.180 --> 00:09:00.040
+functions can
+
+00:09:00.040 --> 00:09:03.340
+occur in any order in the source
+file and the source program can be
+
+00:09:03.340 --> 00:09:03.880
+split into
+
+00:09:03.880 --> 00:09:08.890
+multiple files so long as no function
+is split. The return statement is
+
+00:09:08.890 --> 00:09:13.140
+the mechanism for returning a residual
+value from the called function to
+
+00:09:13.140 --> 00:09:14.000
+its caller.
+
+00:09:14.000 --> 00:09:20.080
+Any expression can follow return
+return open parentheses expression
+
+00:09:20.080 --> 00:09:20.360
+close
+
+00:09:20.360 --> 00:09:24.570
+parentheses. The calling function is
+free to ignore the return value if
+
+00:09:24.570 --> 00:09:25.600
+it wishes.
+
+00:09:25.600 --> 00:09:30.660
+Furthermore there need there is no
+need to have an expression after the
+
+00:09:30.660 --> 00:09:31.240
+return.
+
+00:09:31.240 --> 00:09:35.710
+In that case no value is returned
+to the caller. Control also returns
+
+00:09:35.710 --> 00:09:36.120
+to the
+
+00:09:36.120 --> 00:09:41.040
+caller with no value when execution
+falls off the end of the function by
+
+00:09:41.040 --> 00:09:45.430
+reaching the right closing brace. It
+is not illegal but probably a sign
+
+00:09:45.430 --> 00:09:45.680
+of
+
+00:09:45.680 --> 00:09:49.900
+trouble if a function returns a value
+from one place and no value from
+
+00:09:49.900 --> 00:09:50.480
+another
+
+00:09:50.480 --> 00:09:55.450
+place. In any case the residual
+value of a function which does not
+
+00:09:55.450 --> 00:09:56.400
+return one is
+
+00:09:56.400 --> 00:10:02.680
+certain to be garbage. The C
+verifier lint checks for such errors.
+
+00:10:02.680 --> 00:10:03.760
+Mechanics of
+
+00:10:03.760 --> 00:10:07.050
+how to compile and load a C program
+which resides on multiple source
+
+00:10:07.050 --> 00:10:07.200
+files
+
+00:10:07.200 --> 00:10:11.920
+vary from one system to the next. On
+the UNIX system for example the CC
+
+00:10:11.920 --> 00:10:15.580
+command mentioned in chapter 1
+does the job. Suppose that three
+
+00:10:15.580 --> 00:10:16.640
+functions are in
+
+00:10:16.640 --> 00:10:23.400
+three files called main.c getline.c
+and index.c then the command CC
+
+00:10:23.400 --> 00:10:24.400
+main.c
+
+00:10:24.400 --> 00:10:30.400
+getline.c index.c compiles the
+three files and places the resulting
+
+00:10:30.400 --> 00:10:35.800
+relocatable object code in files
+main.o getline.o and index.o and loads
+
+00:10:35.800 --> 00:10:40.960
+them all into an executable file
+named a.out. If there is an error say
+
+00:10:40.960 --> 00:10:41.200
+in
+
+00:10:41.200 --> 00:10:46.080
+main.c that file can be recompiled
+by itself and the result loaded with
+
+00:10:46.080 --> 00:10:46.240
+the
+
+00:10:46.240 --> 00:10:53.040
+previous object files with the command
+CC main.c getline.o index.o. The
+
+00:10:53.040 --> 00:10:53.440
+CC
+
+00:10:53.440 --> 00:10:58.280
+command uses the .c suffix versus
+the .o suffix name and convention to
+
+00:10:58.280 --> 00:11:03.880
+distinguish source files from object
+files. I would note that this CC
+
+00:11:03.880 --> 00:11:04.400
+example
+
+00:11:04.400 --> 00:11:07.700
+exactly as the authors wrote it
+does not quite work as described in
+
+00:11:07.700 --> 00:11:08.320
+modern C
+
+00:11:08.320 --> 00:11:11.760
+compilers. If you want to compile
+your source code and leave the
+
+00:11:11.760 --> 00:11:12.320
+compiled
+
+00:11:12.320 --> 00:11:16.480
+object code around after the
+compile you add the -c option to the
+
+00:11:16.480 --> 00:11:17.440
+compiler call.
+
+00:11:17.440 --> 00:11:21.750
+Modern C compilers generally do accept
+multiple files with either .c or
+
+00:11:21.750 --> 00:11:21.920
+.o
+
+00:11:21.920 --> 00:11:28.300
+suffixes and can combine them into
+a runnable application. Section 4.2
+
+00:11:28.300 --> 00:11:33.700
+functions returning non-integers.
+So far none of our programs has
+
+00:11:33.700 --> 00:11:34.320
+contained any
+
+00:11:34.320 --> 00:11:38.600
+declaration of the type of a function.
+This is because by default a
+
+00:11:38.600 --> 00:11:39.680
+function is
+
+00:11:39.680 --> 00:11:43.360
+implicitly declared by its appearance
+in an expression or statement
+
+00:11:43.360 --> 00:11:44.980
+such as while
+
+00:11:44.980 --> 00:11:49.640
+open paren getline open paren line
+comma max line close paren greater
+
+00:11:49.640 --> 00:11:50.080
+than zero
+
+00:11:50.080 --> 00:11:55.360
+close paren. If a name which has not
+been previously declared occurs in
+
+00:11:55.360 --> 00:11:59.230
+an expression and is followed by a
+left parentheses it is declared by
+
+00:11:59.230 --> 00:11:59.880
+context to
+
+00:11:59.880 --> 00:12:05.080
+be a function name. Furthermore by
+default the function is assumed to
+
+00:12:05.080 --> 00:12:10.320
+return an int. Since char promotes
+to int in expressions there is no
+
+00:12:10.320 --> 00:12:14.270
+need to declare functions that return
+char. These assumptions cover the
+
+00:12:14.270 --> 00:12:14.880
+majority of
+
+00:12:14.880 --> 00:12:21.360
+classes including all of our examples
+so far. I would add that's not
+
+00:12:21.360 --> 00:12:22.200
+true quite
+
+00:12:22.200 --> 00:12:26.440
+true anymore. In modern C languages
+you are required to provide a type
+
+00:12:26.440 --> 00:12:26.800
+for each
+
+00:12:26.800 --> 00:12:30.470
+function. If you leave off the type
+for a function declaration at a
+
+00:12:30.470 --> 00:12:31.240
+minimum you
+
+00:12:31.240 --> 00:12:36.040
+will get a stern warning message.
+But sometimes functions do not intend
+
+00:12:36.040 --> 00:12:41.240
+to return anything at all and so the
+void type was invented to indicate
+
+00:12:41.240 --> 00:12:41.440
+that a
+
+00:12:41.440 --> 00:12:45.600
+function returns nothing. The rule
+of requiring a type on a modern
+
+00:12:45.600 --> 00:12:46.280
+function
+
+00:12:46.280 --> 00:12:50.280
+definition in C even if it's void
+allows the compiler to check to make
+
+00:12:50.280 --> 00:12:50.680
+sure all
+
+00:12:50.680 --> 00:12:57.160
+of your return values in a function
+match the expected return type.
+
+00:12:57.160 --> 00:12:57.200
+Back to
+
+00:12:57.200 --> 00:13:02.360
+the text. But what happens if a
+function must return some other type?
+
+00:13:02.360 --> 00:13:03.440
+Many
+
+00:13:03.440 --> 00:13:07.240
+numerical function like square root
+sine and cosine return double. Other
+
+00:13:07.240 --> 00:13:10.880
+specialized functions return other
+types. To illustrate how to deal
+
+00:13:10.880 --> 00:13:11.800
+with this let
+
+00:13:11.800 --> 00:13:16.790
+us write and use the function a to
+f which converts its argument string
+
+00:13:16.790 --> 00:13:17.520
+s to
+
+00:13:17.520 --> 00:13:22.450
+its double precision floating point
+equivalent. a to f is an extension
+
+00:13:22.450 --> 00:13:22.800
+of a
+
+00:13:22.800 --> 00:13:27.800
+to i which we wrote versions of in
+chapters two and three. It handles an
+
+00:13:27.800 --> 00:13:31.390
+optional sine and decimal point and
+the presence or absence of either
+
+00:13:31.390 --> 00:13:36.440
+the integer or fractional part. We
+note that this is not a high-quality
+
+00:13:36.440 --> 00:13:37.160
+input
+
+00:13:37.160 --> 00:13:40.920
+conversion routine it takes doing
+everything takes a bit more space than
+
+00:13:40.920 --> 00:13:46.160
+we care to use here in this book.
+First a to f must declare the type of
+
+00:13:46.160 --> 00:13:46.500
+the value
+
+00:13:46.500 --> 00:13:50.520
+it returns since it's not int. Because
+float is converted to double and
+
+00:13:50.520 --> 00:13:54.160
+expressions there is no point in
+saying that a to f returns float. We
+
+00:13:54.160 --> 00:13:54.760
+might as
+
+00:13:54.760 --> 00:13:58.440
+well make use of the extra precision
+and thus declare it to return
+
+00:13:58.440 --> 00:13:59.200
+double. The
+
+00:13:59.200 --> 00:14:05.240
+type name precedes the function
+name like this. Double a to f open
+
+00:14:05.240 --> 00:14:05.760
+parentheses
+
+00:14:05.760 --> 00:14:10.920
+s close parentheses char s open
+square bracket close square bracket
+
+00:14:10.920 --> 00:14:11.640
+open curly
+
+00:14:11.640 --> 00:14:19.840
+brace double val comma power int i
+comma sine semicolon for i equals
+
+00:14:19.840 --> 00:14:20.040
+zero
+
+00:14:20.040 --> 00:14:25.960
+semicolon s sub i double equals
+quote space quotes or s sub i double
+
+00:14:25.960 --> 00:14:26.320
+equals
+
+00:14:26.320 --> 00:14:33.240
+quote backslash end quote or s sub
+i double equals quote backslash t
+
+00:14:33.240 --> 00:14:40.520
+quote semicolon i plus plus semicolon.
+That skips the white space. Sine
+
+00:14:40.520 --> 00:14:42.560
+equals 1 if
+
+00:14:42.560 --> 00:14:48.560
+s sub i double equals quote plus
+quote or s sub i double equals quote
+
+00:14:48.560 --> 00:14:48.880
+minus
+
+00:14:48.880 --> 00:14:54.686
+quote sine equals and now we're
+going to use a turner operator here
+
+00:14:54.686 --> 00:14:55.120
+paren
+
+00:14:55.120 --> 00:14:56.240
+s sub i
+
+00:14:56.240 --> 00:15:02.460
+plus plus close bracket double
+equals quote plus quote close paren
+
+00:15:02.460 --> 00:15:03.420
+question
+
+00:15:03.420 --> 00:15:10.440
+mark 1 colon minus 1 semicolon and
+that basically tells us that it
+
+00:15:10.440 --> 00:15:11.280
+makes sine be
+
+00:15:11.280 --> 00:15:17.290
+1 or negative 1 based on the presence
+or absence of a plus or minus.
+
+00:15:17.290 --> 00:15:18.120
+For val
+
+00:15:18.120 --> 00:15:22.520
+equals zero semicolon s sub i greater
+than or equal to quote zero quote
+
+00:15:22.520 --> 00:15:23.480
+double
+
+00:15:23.480 --> 00:15:28.270
+ampersand s sub i less than or
+equal to double quote 9 quote i plus
+
+00:15:28.270 --> 00:15:29.640
+plus close
+
+00:15:29.640 --> 00:15:36.810
+paren. Val equals 10 times val
+plus s sub i minus quote zero quote
+
+00:15:36.810 --> 00:15:38.320
+semicolon. What
+
+00:15:38.320 --> 00:15:41.610
+this is doing is multiplying the
+current value by 10 in effect shifting
+
+00:15:41.610 --> 00:15:41.920
+it left
+
+00:15:41.920 --> 00:15:46.880
+and then adding in that new lower
+empty spot the digit that we're
+
+00:15:46.880 --> 00:15:47.480
+encountering
+
+00:15:47.480 --> 00:15:51.140
+which is somewhere between the
+character 0 and the character 9.
+
+00:15:51.140 --> 00:15:52.680
+Continuing if
+
+00:15:52.680 --> 00:15:57.840
+parentheses s sub i double equals
+quote dot quote close parentheses i
+
+00:15:57.840 --> 00:16:00.760
+plus plus
+
+00:16:00.760 --> 00:16:08.520
+for open parentheses power equals
+1 semicolon s sub i greater than or
+
+00:16:08.520 --> 00:16:13.720
+equal to quote zero quote double
+ampersand s sub i less than or equal to
+
+00:16:13.720 --> 00:16:14.400
+quote 9
+
+00:16:14.400 --> 00:16:21.080
+quote semicolon i plus plus open
+curly brace val equals 10 times a val
+
+00:16:21.080 --> 00:16:21.880
+plus s
+
+00:16:21.880 --> 00:16:28.560
+sub i minus quote zero quote. Again
+shifting the number to the left as
+
+00:16:28.560 --> 00:16:28.920
+it's
+
+00:16:28.920 --> 00:16:35.400
+as we encounter characters power
+star equals 10 semicolon close curly
+
+00:16:35.400 --> 00:16:36.120
+brace
+
+00:16:36.120 --> 00:16:43.960
+return open parentheses sine times
+val over power close parentheses
+
+00:16:43.960 --> 00:16:45.680
+semicolon
+
+00:16:45.680 --> 00:16:52.670
+close curly brace. Second and just
+as important the calling routine
+
+00:16:52.670 --> 00:16:53.200
+must state
+
+00:16:53.200 --> 00:16:57.360
+that a to f returns a non-int value
+the declaration is shown in the
+
+00:16:57.360 --> 00:16:58.040
+following
+
+00:16:58.040 --> 00:17:03.160
+primitive desk calculator barely
+adequate for checkbook balancing which
+
+00:17:03.160 --> 00:17:06.760
+reads one number per line optionally
+preceded by sine and adds them all
+
+00:17:06.760 --> 00:17:06.880
+up
+
+00:17:06.880 --> 00:17:13.800
+printing the sum after each input.
+This example is from page 70 of the
+
+00:17:13.800 --> 00:17:14.640
+textbook
+
+00:17:14.640 --> 00:17:22.240
+pound include stdio.h pound define
+max line 100 main open parentheses
+
+00:17:22.240 --> 00:17:22.540
+close
+
+00:17:22.540 --> 00:17:28.720
+parentheses open curly brace double
+sum comma a to f open parentheses
+
+00:17:28.720 --> 00:17:33.960
+close parentheses semicolon char line
+open square bracket max line close
+
+00:17:33.960 --> 00:17:34.240
+square
+
+00:17:34.240 --> 00:17:40.160
+bracket semicolon sum equals zero
+while open parentheses get line open
+
+00:17:40.160 --> 00:17:44.500
+parentheses line comma max line
+close parentheses greater than zero
+
+00:17:44.500 --> 00:17:44.920
+close
+
+00:17:44.920 --> 00:17:54.680
+parentheses print f quote backslash
+t percent dot 2f backslash n comma
+
+00:17:54.680 --> 00:17:56.200
+sum plus
+
+00:17:56.200 --> 00:18:01.880
+equals a to f open parentheses line
+close parentheses close parentheses
+
+00:18:01.880 --> 00:18:08.520
+semicolon close curly brace. That
+code used the plus equals side effect
+
+00:18:08.520 --> 00:18:13.740
+operator and merge the call to a to
+f right into the parameter of the
+
+00:18:13.740 --> 00:18:14.400
+second
+
+00:18:14.400 --> 00:18:20.400
+parameter of printf. The declaration
+double sum a to f open parentheses
+
+00:18:20.400 --> 00:18:20.560
+close
+
+00:18:20.560 --> 00:18:24.740
+parentheses says that sum is a
+double variable and that a to f is a
+
+00:18:24.740 --> 00:18:25.440
+function
+
+00:18:25.440 --> 00:18:30.480
+that returns a double value. As a
+mnemonic it suggests that sum and a to
+
+00:18:30.480 --> 00:18:34.150
+f parentheses dot dot dot are both
+double precision floating point
+
+00:18:34.150 --> 00:18:34.680
+values.
+
+00:18:34.680 --> 00:18:40.240
+Unless a to f is explicitly declared
+in both places, C assumes it
+
+00:18:40.240 --> 00:18:40.720
+returns an
+
+00:18:40.720 --> 00:18:46.480
+integer and you will get nonsense
+answers. If a to f itself and the
+
+00:18:46.480 --> 00:18:47.000
+call to
+
+00:18:47.000 --> 00:18:51.120
+it in main aren't typed inconsistently
+within the same source file,
+
+00:18:51.120 --> 00:18:55.800
+it will be detected by the compiler.
+But if, as is more likely, a to f
+
+00:18:55.800 --> 00:19:00.080
+were compiled separately, the mismatch
+would not be detected and a to f
+
+00:19:00.080 --> 00:19:00.800
+would return
+
+00:19:00.800 --> 00:19:05.360
+a double which main would treat as
+an end and meaningless answers would
+
+00:19:05.360 --> 00:19:06.200
+result.
+
+00:19:06.200 --> 00:19:12.720
+Lindt catches this error. Given a to
+f we could in principle write a to
+
+00:19:12.720 --> 00:19:18.560
+i to convert a string to an integer
+in terms of it. Int a to i open
+
+00:19:18.560 --> 00:19:19.640
+parentheses close
+
+00:19:19.640 --> 00:19:24.440
+parentheses char s open square bracket
+close square brackets semicolon
+
+00:19:24.440 --> 00:19:25.120
+open
+
+00:19:25.120 --> 00:19:30.960
+curly brace double a to f open
+parentheses close parentheses semicolon
+
+00:19:30.960 --> 00:19:31.240
+return
+
+00:19:31.240 --> 00:19:36.400
+open parentheses a to f close
+parentheses s close parentheses close
+
+00:19:36.400 --> 00:19:36.920
+parentheses
+
+00:19:36.920 --> 00:19:41.880
+semicolon close curly brace. Note
+the structure of the declarations in
+
+00:19:41.880 --> 00:19:41.920
+the
+
+00:19:41.920 --> 00:19:45.360
+return statement. The value in the
+expression in return expression is
+
+00:19:45.360 --> 00:19:50.160
+always converted to the type of the
+function before the return is taken.
+
+00:19:50.160 --> 00:19:55.440
+Therefore the value of a to f, a
+double, is converted automatically to
+
+00:19:55.440 --> 00:19:56.480
+int when it
+
+00:19:56.480 --> 00:20:03.680
+appears in a return since the
+function a to i returns an int. The
+
+00:20:03.680 --> 00:20:04.240
+conversion of a
+
+00:20:04.240 --> 00:20:07.850
+floating-point value to int
+truncates any fractional part as we
+
+00:20:07.850 --> 00:20:08.720
+discussed in
+
+00:20:08.720 --> 00:20:14.380
+chapter 2. More on function arguments.
+In chapter 1 we discussed the
+
+00:20:14.380 --> 00:20:14.720
+fact that
+
+00:20:14.720 --> 00:20:18.930
+function arguments are passed by
+value, that is the called function
+
+00:20:18.930 --> 00:20:19.640
+receives a
+
+00:20:19.640 --> 00:20:24.440
+private temporary copy of each
+argument, not its address. This means
+
+00:20:24.440 --> 00:20:25.200
+that the
+
+00:20:25.200 --> 00:20:28.490
+function cannot affect the original
+argument in the calling function.
+
+00:20:28.490 --> 00:20:29.440
+Within
+
+00:20:29.440 --> 00:20:33.810
+a function each argument is in effect
+a local variable initialized to
+
+00:20:33.810 --> 00:20:34.360
+the value
+
+00:20:34.360 --> 00:20:38.420
+with which the function was called.
+When an array name appears as an
+
+00:20:38.420 --> 00:20:39.160
+argument to
+
+00:20:39.160 --> 00:20:43.560
+a function the location of the
+beginning of the array is passed.
+
+00:20:43.560 --> 00:20:44.110
+Elements
+
+00:20:44.110 --> 00:20:44.640
+are not
+
+00:20:44.640 --> 00:20:49.180
+copied. The function can alter
+elements of the array by subscripting
+
+00:20:49.180 --> 00:20:49.620
+from the
+
+00:20:49.620 --> 00:20:54.850
+location. The effect is that arrays
+are always passed by reference. In
+
+00:20:54.850 --> 00:20:55.760
+chapter
+
+00:20:55.760 --> 00:21:00.550
+5 we will discuss the use of pointers
+to permit functions to affect non
+
+00:21:00.550 --> 00:21:01.360
+arrays in
+
+00:21:01.360 --> 00:21:08.160
+calling functions. A bit of a
+digression. Since including array as an
+
+00:21:08.160 --> 00:21:08.600
+argument
+
+00:21:08.600 --> 00:21:12.040
+passes the location or memory address
+of the array into the function
+
+00:21:12.040 --> 00:21:12.680
+the function
+
+00:21:12.680 --> 00:21:16.880
+cannot can change the items in the
+array using array subscripts. In
+
+00:21:16.880 --> 00:21:18.040
+particular the
+
+00:21:18.040 --> 00:21:23.042
+array contents are not copied when
+an array is passed into a C function.
+
+00:21:23.042 --> 00:21:23.320
+When
+
+00:21:23.320 --> 00:21:26.650
+we get to structs in a future chapter
+we will find that the content of
+
+00:21:26.650 --> 00:21:27.040
+structs
+
+00:21:27.040 --> 00:21:31.880
+also are passed using the address
+of the entire struct so structs are
+
+00:21:31.880 --> 00:21:32.400
+passed by
+
+00:21:32.400 --> 00:21:37.190
+reference as well. When thinking
+about pass by reference or pass by
+
+00:21:37.190 --> 00:21:41.080
+value remember that a char variable
+is a single item similar to int and
+
+00:21:41.080 --> 00:21:41.800
+passed by
+
+00:21:41.800 --> 00:21:47.180
+value i.e. it is copied. In C strings
+are arrays of characters so they
+
+00:21:47.180 --> 00:21:48.400
+are passed by
+
+00:21:48.400 --> 00:21:54.310
+reference. Python follows this design
+for the same efficiency reason as
+
+00:21:54.310 --> 00:21:55.440
+C. Normal
+
+00:21:55.440 --> 00:21:59.440
+single variables like int or float
+are copied before being passed into a
+
+00:21:59.440 --> 00:22:04.510
+function and therefore passed by
+value. Collections like list or dict
+
+00:22:04.510 --> 00:22:05.600
+are passed
+
+00:22:05.600 --> 00:22:09.360
+into functions by reference so the
+contents can be changed within a
+
+00:22:09.360 --> 00:22:14.320
+function. Python strings are not
+technically copied when being passed
+
+00:22:14.320 --> 00:22:18.280
+into a function but the way assignments
+happen in Python make it seem
+
+00:22:18.280 --> 00:22:18.640
+like
+
+00:22:18.640 --> 00:22:23.520
+strings are passed by value since
+they can never be modified. You can
+
+00:22:23.520 --> 00:22:28.220
+learn more with a bit of web research
+but the easy way is to imagine in
+
+00:22:28.220 --> 00:22:29.120
+Python that
+
+00:22:29.120 --> 00:22:32.960
+strings are passed by value with a
+clever trick to avoid requiring a
+
+00:22:32.960 --> 00:22:37.960
+copy for every function call. PHP
+follows the same pattern of passing
+
+00:22:37.960 --> 00:22:38.480
+numbers and
+
+00:22:38.480 --> 00:22:43.640
+strings by value and passing arrays
+as reference. PHP passes strings by
+
+00:22:43.640 --> 00:22:50.600
+value without requiring a copy again
+using clever runtime code because
+
+00:22:50.600 --> 00:22:55.294
+in Java JavaScript and PHP strings
+are objects of course which we
+
+00:22:55.294 --> 00:22:55.800
+haven't
+
+00:22:55.800 --> 00:23:00.370
+discussed much yet. Those languages
+can make sure that strings act as
+
+00:23:00.370 --> 00:23:00.880
+if they
+
+00:23:00.880 --> 00:23:04.170
+were passed by value and not passed
+by reference the way they are
+
+00:23:04.170 --> 00:23:04.760
+always passed
+
+00:23:04.760 --> 00:23:10.440
+in C. C made decisions on its
+runtime based on getting the maximum
+
+00:23:10.440 --> 00:23:10.960
+performance
+
+00:23:10.960 --> 00:23:15.270
+out of the hardware of the 1970s at
+the expense of making it too easy
+
+00:23:15.270 --> 00:23:15.720
+to write
+
+00:23:15.720 --> 00:23:19.080
+code that overwrites memory and
+leads to corrupted programs that have
+
+00:23:19.080 --> 00:23:19.440
+dangerous
+
+00:23:19.440 --> 00:23:25.080
+and undefined behavior. Languages
+like PHP Java and JavaScript add a
+
+00:23:25.080 --> 00:23:25.560
+small
+
+00:23:25.560 --> 00:23:29.200
+amount of runtime overhead to do
+things like store the length of an
+
+00:23:29.200 --> 00:23:29.840
+array and
+
+00:23:29.840 --> 00:23:34.660
+make sure we programmers don't over
+reference the array and overwrite
+
+00:23:34.660 --> 00:23:40.370
+random bits of our programs code or
+data. The creators of C placed more
+
+00:23:40.370 --> 00:23:41.360
+priority on
+
+00:23:41.360 --> 00:23:45.890
+speed and efficient use of memory
+than safety. It is like driving an
+
+00:23:45.890 --> 00:23:46.600
+automobile
+
+00:23:46.600 --> 00:23:52.080
+in the rain without ABS, automatic
+braking system. It is fast but
+
+00:23:52.080 --> 00:23:56.760
+dangerous and should be reserved
+by highly skilled and very careful
+
+00:23:56.760 --> 00:24:01.320
+programmers and drivers and those
+drivers should probably be on a race
+
+00:24:01.320 --> 00:24:07.440
+course. By the way, back to the text,
+by the way there is no entirely
+
+00:24:07.440 --> 00:24:08.520
+satisfactory
+
+00:24:08.520 --> 00:24:11.810
+way to write a portable function
+that accepts a variable number of
+
+00:24:11.810 --> 00:24:12.160
+arguments
+
+00:24:12.160 --> 00:24:15.710
+because there is no portable way
+for the called function to determine
+
+00:24:15.710 --> 00:24:16.080
+how many
+
+00:24:16.080 --> 00:24:21.280
+arguments were actually passed in a
+given call. Thus you can't write a
+
+00:24:21.280 --> 00:24:21.600
+truly
+
+00:24:21.600 --> 00:24:25.560
+portable function that will compute
+the maximum of an arbitrary number
+
+00:24:25.560 --> 00:24:25.760
+of
+
+00:24:25.760 --> 00:24:30.520
+arguments as well the max functions
+that are built in to Fortran and
+
+00:24:30.520 --> 00:24:30.800
+PL1.
+
+00:24:30.800 --> 00:24:31.940
+It is
+
+00:24:31.940 --> 00:24:35.280
+generally safe to deal with a variable
+number of arguments if the called
+
+00:24:35.280 --> 00:24:38.890
+function doesn't use an argument
+that was not actually supplied and if
+
+00:24:38.890 --> 00:24:43.720
+the types are consistent. Printf,
+the most common C function with a
+
+00:24:43.720 --> 00:24:44.240
+variable number
+
+00:24:44.240 --> 00:24:48.550
+of arguments uses information from
+the first argument which is the
+
+00:24:48.550 --> 00:24:49.000
+formatting
+
+00:24:49.000 --> 00:24:53.240
+string to determine how many other
+arguments are present and what their
+
+00:24:53.240 --> 00:24:56.840
+types are. It fails badly if the
+caller does not supply enough
+
+00:24:56.840 --> 00:24:58.120
+arguments or if
+
+00:24:58.120 --> 00:25:03.000
+types are not what the first argument
+says. It is also non-portable and
+
+00:25:03.000 --> 00:25:07.760
+therefore must be a modified for
+different programming environments.
+
+00:25:07.760 --> 00:25:11.620
+Alternatively, if arguments are of
+known types it is possible to mark
+
+00:25:11.620 --> 00:25:12.200
+the end of
+
+00:25:12.200 --> 00:25:16.340
+the argument list in some agreed-upon
+way such as a special argument
+
+00:25:16.340 --> 00:25:16.740
+value
+
+00:25:16.740 --> 00:25:21.280
+often zero that stands for the end
+of the arguments. Interestingly,
+
+00:25:21.280 --> 00:25:25.590
+modern languages like Python, PHP,
+and Java go to great lengths to make
+
+00:25:25.590 --> 00:25:26.440
+variable length
+
+00:25:26.440 --> 00:25:31.080
+argument lists work predictably and
+portably. The syntax for variable
+
+00:25:31.080 --> 00:25:31.240
+length
+
+00:25:31.240 --> 00:25:34.610
+argument lists in these language
+can be a bit obtuse at times but at
+
+00:25:34.610 --> 00:25:35.200
+least it's
+
+00:25:35.200 --> 00:25:41.540
+allowed, documented, reliable,
+and portable. Section 4, external
+
+00:25:41.540 --> 00:25:43.640
+variables. A C
+
+00:25:43.640 --> 00:25:47.510
+program consists of a set of
+external objects which are either
+
+00:25:47.510 --> 00:25:48.480
+variables or
+
+00:25:48.480 --> 00:25:53.675
+functions. The adjective "external"
+is used primarily in contrast to
+
+00:25:53.675 --> 00:25:54.440
+"internal"
+
+00:25:54.440 --> 00:25:58.670
+which describes arguments and
+automatic variables defined inside
+
+00:25:58.670 --> 00:25:59.360
+functions.
+
+00:25:59.360 --> 00:26:03.180
+External variables are defined
+outside any function and are thus
+
+00:26:03.180 --> 00:26:04.240
+potentially
+
+00:26:04.240 --> 00:26:08.800
+available to many functions. Functions
+themselves are always external
+
+00:26:08.800 --> 00:26:09.760
+because C
+
+00:26:09.760 --> 00:26:13.510
+does not allow functions to be
+defined inside other functions. By
+
+00:26:13.510 --> 00:26:14.480
+default,
+
+00:26:14.480 --> 00:26:18.660
+external variables are also global
+so that all references to such a
+
+00:26:18.660 --> 00:26:19.320
+variable
+
+00:26:19.320 --> 00:26:23.440
+by the same name even from functions
+that are compiled separately are
+
+00:26:23.440 --> 00:26:27.800
+references to the same thing. In
+this sense, external variables are
+
+00:26:27.800 --> 00:26:28.400
+analogous
+
+00:26:28.400 --> 00:26:33.920
+to Fortran common or PL1 external.
+We will later see how to define
+
+00:26:33.920 --> 00:26:34.360
+external
+
+00:26:34.360 --> 00:26:38.080
+variables and functions that are not
+globally available but instead only
+
+00:26:38.080 --> 00:26:43.670
+visible within a single source file.
+Because external variables are
+
+00:26:43.670 --> 00:26:44.280
+globally
+
+00:26:44.280 --> 00:26:47.810
+accessible, they provide an
+alternative to function arguments and
+
+00:26:47.810 --> 00:26:48.600
+return values
+
+00:26:48.600 --> 00:26:52.990
+for communicating data between
+function. Any function may access an
+
+00:26:52.990 --> 00:26:53.240
+external
+
+00:26:53.240 --> 00:26:58.380
+variable by referring it to by
+name if the name has been declared
+
+00:26:58.380 --> 00:27:00.040
+somehow. If a
+
+00:27:00.040 --> 00:27:03.330
+large number of variables must be
+shared among functions, external
+
+00:27:03.330 --> 00:27:03.840
+variables are
+
+00:27:03.840 --> 00:27:08.320
+a more convenient and efficient
+than long argument lists. As pointed
+
+00:27:08.320 --> 00:27:08.880
+out in
+
+00:27:08.880 --> 00:27:12.480
+Chapter 1, however, this reasoning
+should be applied with some caution
+
+00:27:12.480 --> 00:27:13.440
+for it can
+
+00:27:13.440 --> 00:27:17.600
+have a bad effect on program structure
+and lead to programs with many
+
+00:27:17.600 --> 00:27:23.760
+data connections between functions.
+A second reason for using external
+
+00:27:23.760 --> 00:27:24.240
+variables
+
+00:27:24.240 --> 00:27:28.248
+concerns initialization. In
+particular, external arrays may be
+
+00:27:28.248 --> 00:27:28.960
+initialized
+
+00:27:28.960 --> 00:27:29.240
+but
+
+00:27:29.240 --> 00:27:34.160
+automatic, i.e. internal, arrays may
+not. We will treat initialization
+
+00:27:34.160 --> 00:27:34.760
+near the end
+
+00:27:34.760 --> 00:27:39.750
+of this chapter. The third reason
+for using external variables is their
+
+00:27:39.750 --> 00:27:40.040
+scope
+
+00:27:40.040 --> 00:27:44.720
+and lifetime. Automatic variables
+are internal to a function. They come
+
+00:27:44.720 --> 00:27:49.480
+into existence when the routine is
+entered and disappear when it's left.
+
+00:27:49.480 --> 00:27:50.360
+External
+
+00:27:50.360 --> 00:27:54.200
+variables, on the other hand, are
+permanent. They do not come and go, so
+
+00:27:54.200 --> 00:27:58.440
+they retain values from one function
+invocation to the next. Thus, if
+
+00:27:58.440 --> 00:27:58.920
+two
+
+00:27:58.920 --> 00:28:02.640
+functions must share some data yet
+neither calls the other, it is often
+
+00:28:02.640 --> 00:28:02.920
+most
+
+00:28:02.920 --> 00:28:07.250
+convenient if the shared data is kept
+in external variables rather than
+
+00:28:07.250 --> 00:28:08.000
+passed in
+
+00:28:08.000 --> 00:28:12.910
+and out by arguments. Let's examine
+this issue further with a larger
+
+00:28:12.910 --> 00:28:14.080
+example. The
+
+00:28:14.080 --> 00:28:18.290
+problem is to write another calculator
+program better than the previous
+
+00:28:18.290 --> 00:28:18.600
+one.
+
+00:28:18.600 --> 00:28:25.540
+This one permits plus, minus,
+asterisk, and slash, and equals. Equals
+
+00:28:25.540 --> 00:28:26.320
+will print our
+
+00:28:26.320 --> 00:28:30.520
+answer. Because it is somewhat easier
+to implement, the calculator will
+
+00:28:30.520 --> 00:28:36.440
+use reverse polish notation instead
+of infix notation. Reverse polish
+
+00:28:36.440 --> 00:28:37.440
+notation is the
+
+00:28:37.440 --> 00:28:42.120
+scheme used by, for example,
+Hewlett-Packard pocket calculators. In
+
+00:28:42.120 --> 00:28:49.280
+reverse polish notation, each operator
+follows its operands. An infix
+
+00:28:49.280 --> 00:28:54.680
+expression like open parenthesis 1
+minus 2 close parenthesis star open
+
+00:28:54.680 --> 00:29:03.360
+parenthesis 4 plus 5 close parenthesis
+equals is entered as 1 2 minus 4
+
+00:29:03.360 --> 00:29:06.040
+5 plus star
+
+00:29:06.040 --> 00:29:11.600
+equals. Parentheses are not needed
+in reverse polish notation. The
+
+00:29:11.600 --> 00:29:16.920
+implementation is quite simple.
+Each operand is pushed onto a stack.
+
+00:29:16.920 --> 00:29:18.040
+When an
+
+00:29:18.040 --> 00:29:22.320
+operator arrives, the proper number
+of operands, 2 for binary operators,
+
+00:29:22.320 --> 00:29:22.560
+are
+
+00:29:22.560 --> 00:29:26.750
+popped. The operator applied to them
+and the result is pushed back onto
+
+00:29:26.750 --> 00:29:27.240
+the stack.
+
+00:29:27.240 --> 00:29:32.240
+In the example above, 1 and 2 are
+pushed, then replaced by their
+
+00:29:32.240 --> 00:29:33.000
+difference negative
+
+00:29:33.000 --> 00:29:38.680
+1, next 4 and 5 are pushed, then
+replaced by their sum 9, and then the
+
+00:29:38.680 --> 00:29:39.120
+product of
+
+00:29:39.120 --> 00:29:43.400
+negative 1 and 9, which is negative
+9, replaces them on the stack, and
+
+00:29:43.400 --> 00:29:44.160
+then the
+
+00:29:44.160 --> 00:29:49.560
+equal sign operator prints the top
+element without removing it. So
+
+00:29:49.560 --> 00:29:54.000
+intermediate steps in a calculation
+can be checked. The operations of
+
+00:29:54.000 --> 00:29:54.480
+pushing
+
+00:29:54.480 --> 00:29:58.350
+and popping a stack are trivial,
+but by the time error detection and
+
+00:29:58.350 --> 00:29:58.920
+recovery are
+
+00:29:58.920 --> 00:30:02.210
+added, they're long enough so it's
+better to put each in a separate
+
+00:30:02.210 --> 00:30:02.600
+function than
+
+00:30:02.600 --> 00:30:06.270
+to repeat the code throughout the
+whole program, and there should be a
+
+00:30:06.270 --> 00:30:06.840
+separate
+
+00:30:06.840 --> 00:30:11.080
+function for fetching the next
+input operator or operand. Thus the
+
+00:30:11.080 --> 00:30:16.170
+overall structure of the program is
+while next operator or operand is
+
+00:30:16.170 --> 00:30:16.520
+not
+
+00:30:16.520 --> 00:30:21.600
+end-of-file, if it's a number, push
+it, else if it's an operator, pop
+
+00:30:21.600 --> 00:30:22.520
+operands, do
+
+00:30:22.520 --> 00:30:27.560
+the operation and push the result,
+else error. The main design
+
+00:30:27.560 --> 00:30:31.480
+decision that has not yet been discussed
+is where the stack is. That is,
+
+00:30:31.480 --> 00:30:32.160
+what
+
+00:30:32.160 --> 00:30:36.880
+routines access it directly. One
+possibility is to keep it in main and
+
+00:30:36.880 --> 00:30:40.400
+pass the stack and current stack
+position to the routines that push and
+
+00:30:40.400 --> 00:30:44.230
+pop it. But main doesn't need to
+know about the variables that control
+
+00:30:44.230 --> 00:30:47.930
+the stack, it should only think
+about pushing and popping. So we have
+
+00:30:47.930 --> 00:30:49.440
+decided to make
+
+00:30:49.440 --> 00:30:54.680
+the stack and its associated information
+external variables accessible
+
+00:30:54.680 --> 00:30:55.040
+to push
+
+00:30:55.040 --> 00:30:59.830
+and pop, but not to main. Translating
+this outline to code is easy
+
+00:30:59.830 --> 00:31:01.200
+enough. The main
+
+00:31:01.200 --> 00:31:06.000
+program is primarily a big switch
+on the type of operator or operand.
+
+00:31:06.000 --> 00:31:06.800
+This is a
+
+00:31:06.800 --> 00:31:13.120
+more typical use of switch than the
+one shown in Chapter 3. This sample
+
+00:31:13.120 --> 00:31:13.640
+code is
+
+00:31:13.640 --> 00:31:23.240
+from page 74 of the textbook. Pound
+include stdio.h, pound define max op
+
+00:31:23.240 --> 00:31:28.480
+20, pound define number quote zero
+quote, this is going to be a single
+
+00:31:28.480 --> 00:31:28.920
+we found a
+
+00:31:28.920 --> 00:31:32.460
+number and pound define two big
+quote nine quote, a signal that the
+
+00:31:32.460 --> 00:31:33.040
+string is
+
+00:31:33.040 --> 00:31:40.000
+too big. Main open parentheses
+closed parentheses, open curly brace,
+
+00:31:40.000 --> 00:31:41.800
+int type
+
+00:31:41.800 --> 00:31:47.400
+semicolon, char s open square
+bracket max op closed square bracket
+
+00:31:47.400 --> 00:31:48.480
+semicolon,
+
+00:31:48.480 --> 00:31:55.160
+double op two, a to f open parentheses
+closed parentheses, comma pop
+
+00:31:55.160 --> 00:31:59.430
+open parentheses closed parentheses,
+comma push open parentheses closed
+
+00:31:59.430 --> 00:31:59.920
+parentheses
+
+00:31:59.920 --> 00:32:06.960
+semicolon, while open parentheses
+open parentheses type equals get op
+
+00:32:06.960 --> 00:32:07.400
+open
+
+00:32:07.400 --> 00:32:11.640
+parentheses s comma max op closed
+parentheses closed parentheses not
+
+00:32:11.640 --> 00:32:17.800
+equal e o f closed parentheses,
+switch open parentheses type closed
+
+00:32:17.800 --> 00:32:18.600
+parentheses open
+
+00:32:18.600 --> 00:32:24.840
+curly brace, case number colon,
+note that number is a predefined
+
+00:32:24.840 --> 00:32:25.600
+constant above
+
+00:32:25.600 --> 00:32:30.480
+push open parentheses a to f open
+parentheses s closed parentheses
+
+00:32:30.480 --> 00:32:30.680
+closed
+
+00:32:30.680 --> 00:32:39.080
+parentheses semicolon break, case
+quote plus quote colon, push open
+
+00:32:39.080 --> 00:32:39.520
+parentheses
+
+00:32:39.520 --> 00:32:43.160
+pop open parentheses closed
+parentheses plus pop open parentheses
+
+00:32:43.160 --> 00:32:44.560
+closed parentheses
+
+00:32:44.560 --> 00:32:53.080
+semicolon, break semicolon, case
+quote asterisk quote colon, push open
+
+00:32:53.080 --> 00:32:58.080
+parentheses pop open parentheses
+closed parentheses asterisk pop open
+
+00:32:58.080 --> 00:32:59.000
+parentheses closed
+
+00:32:59.000 --> 00:33:02.240
+parentheses closed parentheses
+semicolon, break semicolon, that was the
+
+00:33:02.240 --> 00:33:10.900
+multiplication, case quote minus
+quote colon, op two equals pop open
+
+00:33:10.900 --> 00:33:11.200
+parentheses
+
+00:33:11.200 --> 00:33:16.900
+closed parentheses, push open
+parentheses pop minus op two closed
+
+00:33:16.900 --> 00:33:22.920
+parentheses semicolon, break semicolon,
+that was subtraction, case open
+
+00:33:22.920 --> 00:33:28.840
+parentheses slash closed parentheses
+colon, op two equals pop open
+
+00:33:28.840 --> 00:33:29.160
+parentheses
+
+00:33:29.160 --> 00:33:38.510
+semicolon, if op two not equal
+0.0 push open parentheses pop open
+
+00:33:38.510 --> 00:33:38.760
+parentheses
+
+00:33:38.760 --> 00:33:43.850
+closed parentheses slash op two
+closed parentheses semicolon, else
+
+00:33:43.850 --> 00:33:44.760
+printf
+
+00:33:44.760 --> 00:33:50.160
+double quote zero divisor popped
+backslash and double quote closed
+
+00:33:50.160 --> 00:33:59.780
+parentheses semicolon break, case
+quote equal quote colon, printf open
+
+00:33:59.780 --> 00:34:00.040
+parentheses
+
+00:34:00.040 --> 00:34:05.600
+double quote backslash t percent f
+backslash n double quote comma, push
+
+00:34:05.600 --> 00:34:06.160
+open
+
+00:34:06.160 --> 00:34:09.970
+parentheses pop open parentheses
+closed parentheses closed parentheses
+
+00:34:09.970 --> 00:34:11.360
+semicolon, so to
+
+00:34:11.360 --> 00:34:16.560
+print it we pop it and push it and
+then print the residual value of the
+
+00:34:16.560 --> 00:34:16.760
+push
+
+00:34:16.760 --> 00:34:23.200
+function, the next line is break
+semicolon, case quote c quote colon
+
+00:34:23.200 --> 00:34:24.160
+clear
+
+00:34:24.160 --> 00:34:31.000
+open paren close paren semicolon,
+break semicolon, case too big colon
+
+00:34:31.000 --> 00:34:32.920
+printf
+
+00:34:32.920 --> 00:34:40.040
+double quote percent dot 20 s space
+dot dot dot is too long backslash n
+
+00:34:40.040 --> 00:34:40.520
+double
+
+00:34:40.520 --> 00:34:47.130
+quote comma s close paren semicolon,
+break semicolon, default colon
+
+00:34:47.130 --> 00:34:47.800
+printf
+
+00:34:47.800 --> 00:34:53.240
+open paren double quote unknown
+command percent c backslash n double
+
+00:34:53.240 --> 00:34:53.840
+quote comma
+
+00:34:53.840 --> 00:34:59.680
+type open paren close paren semicolon,
+break semicolon close paren
+
+00:34:59.680 --> 00:34:59.960
+close curly
+
+00:34:59.960 --> 00:35:04.120
+brace to finish the switch statement
+and then close curly brace to
+
+00:35:04.120 --> 00:35:06.080
+finish the
+
+00:35:06.080 --> 00:35:10.840
+main, so now we're going to have a
+separate file that has some of these
+
+00:35:10.840 --> 00:35:19.080
+functions defined, this file is on
+page 75 of the textbook, this file
+
+00:35:19.080 --> 00:35:19.680
+will be
+
+00:35:19.680 --> 00:35:23.230
+compiled separately but then later
+linked altogether with the main
+
+00:35:23.230 --> 00:35:30.240
+program but we're going to define
+push pop and clear in this file, pound
+
+00:35:30.240 --> 00:35:32.080
+include stdio.h
+
+00:35:32.080 --> 00:35:37.840
+pound define maxval 100, maximum
+value that'd be the maximum value of
+
+00:35:37.840 --> 00:35:38.000
+our
+
+00:35:38.000 --> 00:35:42.150
+stack, the maximum size of our stack,
+maximum depth of our stack, now
+
+00:35:42.150 --> 00:35:42.840
+we are
+
+00:35:42.840 --> 00:35:46.760
+declaring variables outside of any
+function, these are the external
+
+00:35:46.760 --> 00:35:53.370
+variables int sp equals zero double
+val open square bracket maxval
+
+00:35:53.370 --> 00:35:54.120
+close square
+
+00:35:54.120 --> 00:35:59.840
+bracket semicolon and so those
+variables are external variables and
+
+00:35:59.840 --> 00:35:59.920
+they're
+
+00:35:59.920 --> 00:36:03.210
+outside of all of the functions but
+we can use them in any function and
+
+00:36:03.210 --> 00:36:03.400
+there's
+
+00:36:03.400 --> 00:36:06.980
+just one copy no matter what function
+we're using it, so now we define
+
+00:36:06.980 --> 00:36:07.180
+our
+
+00:36:07.180 --> 00:36:14.760
+functions, double push open paren f
+close paren double f semicolon open
+
+00:36:14.760 --> 00:36:15.080
+curly
+
+00:36:15.080 --> 00:36:22.000
+brace if open paren sp less than
+maxval close paren return open paren
+
+00:36:22.000 --> 00:36:23.280
+val open
+
+00:36:23.280 --> 00:36:30.000
+square bracket sp++ close square
+bracket equals f close paren semicolon
+
+00:36:30.000 --> 00:36:31.180
+else open
+
+00:36:31.180 --> 00:36:37.000
+curly brace printf double quote
+error colon stack full backslash and
+
+00:36:37.000 --> 00:36:37.400
+double
+
+00:36:37.400 --> 00:36:42.320
+quote close paren semicolon clear
+open paren close paren semicolon
+
+00:36:42.320 --> 00:36:43.560
+return open
+
+00:36:43.560 --> 00:36:49.280
+paren zero close paren semicolon
+close curly brace to finish the else
+
+00:36:49.280 --> 00:36:49.920
+and then
+
+00:36:49.920 --> 00:36:55.350
+close curly brace to finish the
+double function the push function and
+
+00:36:55.350 --> 00:36:55.960
+now we
+
+00:36:55.960 --> 00:37:02.680
+define the pop double pop open paren
+close paren open curly brace if
+
+00:37:02.680 --> 00:37:08.840
+open paren sp greater than zero close
+paren return open paren val open
+
+00:37:08.840 --> 00:37:09.080
+square
+
+00:37:09.080 --> 00:37:14.800
+bracket minus minus sp close square
+bracket close curly brace semicolon
+
+00:37:14.800 --> 00:37:15.760
+else
+
+00:37:15.760 --> 00:37:22.920
+open curly brace printf open paren
+double quote error colon stack empty
+
+00:37:22.920 --> 00:37:29.240
+backslash n close quote close double
+quote close paren semicolon clear
+
+00:37:29.240 --> 00:37:29.760
+open
+
+00:37:29.760 --> 00:37:34.720
+paren close paren semicolon return
+open paren zero close paren semicolon
+
+00:37:34.720 --> 00:37:35.360
+close
+
+00:37:35.360 --> 00:37:39.090
+curly brace to finish the else and
+then close curly brace to finish the
+
+00:37:39.090 --> 00:37:39.440
+double
+
+00:37:39.440 --> 00:37:43.930
+and the last function we're going to
+define is the clear function which
+
+00:37:43.930 --> 00:37:49.290
+is quite simple clear open paren
+close paren open curly brace sp equals
+
+00:37:49.290 --> 00:37:49.640
+zero
+
+00:37:49.640 --> 00:37:56.600
+semicolon close paren I would note
+that just read this one carefully
+
+00:37:56.600 --> 00:37:57.520
+they're
+
+00:37:57.520 --> 00:38:01.390
+very good at using side effect
+operators and side effect assignments
+
+00:38:01.390 --> 00:38:02.440
+and to keep
+
+00:38:02.440 --> 00:38:07.240
+this code very simple and succinct
+and you really have to understand a
+
+00:38:07.240 --> 00:38:07.720
+lot of
+
+00:38:07.720 --> 00:38:12.160
+the other stuff that you've covered
+in the book up to this point back
+
+00:38:12.160 --> 00:38:12.840
+to the
+
+00:38:12.840 --> 00:38:17.780
+text the command C clears the stack
+with a function clear which can
+
+00:38:17.780 --> 00:38:18.400
+also be used
+
+00:38:18.400 --> 00:38:23.640
+by push and pop in case of error
+we'll return to get up in a moment as
+
+00:38:23.640 --> 00:38:29.640
+discussed in chapter 1 a variable
+is external if it is defined outside
+
+00:38:29.640 --> 00:38:34.320
+the body of any function thus the
+stack and stack pointer which must be
+
+00:38:34.320 --> 00:38:34.800
+shared by
+
+00:38:34.800 --> 00:38:39.830
+push pop and clear are defined outside
+the three functions but if main
+
+00:38:39.830 --> 00:38:40.440
+itself
+
+00:38:40.440 --> 00:38:44.200
+does not refer to the stack or stack
+pointer their representation is
+
+00:38:44.200 --> 00:38:49.880
+carefully hidden thus the code for
+the equal operator must use push
+
+00:38:49.880 --> 00:38:51.200
+open print
+
+00:38:51.200 --> 00:38:54.713
+pop parentheses parentheses closed
+parentheses closed parentheses
+
+00:38:54.713 --> 00:38:55.200
+semicolon
+
+00:38:55.200 --> 00:38:59.200
+to examine the top of the stack
+without disturbing it notice also that
+
+00:38:59.200 --> 00:38:59.520
+because
+
+00:38:59.520 --> 00:39:03.170
+plus and multiplication are commutative
+operators the order in which
+
+00:39:03.170 --> 00:39:03.800
+the popped
+
+00:39:03.800 --> 00:39:07.240
+operands are combined is irrelevant
+but for the minus and slash
+
+00:39:07.240 --> 00:39:07.960
+operators the
+
+00:39:07.960 --> 00:39:13.560
+left and right operands must be
+distinguished this example code above
+
+00:39:13.560 --> 00:39:17.307
+shows why it's important to
+remember the K and R see arrange
+
+00:39:17.307 --> 00:39:18.120
+rearrangement
+
+00:39:18.120 --> 00:39:21.410
+license as it applies to operators
+that are associative and commutative
+
+00:39:21.410 --> 00:39:22.400
+if the
+
+00:39:22.400 --> 00:39:26.840
+code for the - operator were written
+written push open print pop open
+
+00:39:26.840 --> 00:39:27.280
+print
+
+00:39:27.280 --> 00:39:33.200
+closed print - pop open print closed
+print closed print semicolon there
+
+00:39:33.200 --> 00:39:33.640
+is no
+
+00:39:33.640 --> 00:39:39.240
+guarantee that the left pop will
+run before the right pop and since
+
+00:39:39.240 --> 00:39:39.460
+these
+
+00:39:39.460 --> 00:39:43.360
+functions access global variables
+and have side effects import it is
+
+00:39:43.360 --> 00:39:44.080
+important
+
+00:39:44.080 --> 00:39:47.950
+to force the compiler not to rearrange
+the order of the function calls
+
+00:39:47.950 --> 00:39:48.440
+to force
+
+00:39:48.440 --> 00:39:52.140
+the evaluation order the code is
+broken into two statements up to
+
+00:39:52.140 --> 00:39:53.360
+equals pop
+
+00:39:53.360 --> 00:39:59.320
+open print closed print semicolon
+push open print open print closed
+
+00:39:59.320 --> 00:39:59.560
+print
+
+00:39:59.560 --> 00:40:03.960
+minus up to closed print semicolon
+now you might think that the lesson
+
+00:40:03.960 --> 00:40:04.480
+here is
+
+00:40:04.480 --> 00:40:08.550
+that the KNRC arrangement license
+which was done to allow optimization
+
+00:40:08.550 --> 00:40:08.680
+and
+
+00:40:08.680 --> 00:40:13.680
+performance is a bad idea but the
+more important lesson is that writing
+
+00:40:13.680 --> 00:40:14.120
+low
+
+00:40:14.120 --> 00:40:18.240
+level utility functions like push
+and pop that use global variables and
+
+00:40:18.240 --> 00:40:18.600
+high
+
+00:40:18.600 --> 00:40:24.080
+side effects is a dangerous pattern
+in any programming language section
+
+00:40:24.080 --> 00:40:24.360
+four
+
+00:40:24.360 --> 00:40:29.440
+point five scope rules the functions
+and external variables that make
+
+00:40:29.440 --> 00:40:29.840
+up a C
+
+00:40:29.840 --> 00:40:34.210
+program need not all be compiled
+at the same time the source text of
+
+00:40:34.210 --> 00:40:34.880
+the program
+
+00:40:34.880 --> 00:40:39.120
+may be kept in several files and
+previously compiled routines may be
+
+00:40:39.120 --> 00:40:43.353
+loaded from libraries the two
+questions of interest are how are
+
+00:40:43.353 --> 00:40:44.160
+declarations
+
+00:40:44.160 --> 00:40:48.980
+written so that variables are properly
+declared during compilation and
+
+00:40:48.980 --> 00:40:49.520
+how are
+
+00:40:49.520 --> 00:40:53.760
+declarations set up so that all the
+pieces will be properly linked or
+
+00:40:53.760 --> 00:40:59.470
+connected when the program is loaded
+the scope of a name is the part of
+
+00:40:59.470 --> 00:41:04.650
+the program over which the name is
+defined for an automatic variable
+
+00:41:04.650 --> 00:41:05.600
+declared at
+
+00:41:05.600 --> 00:41:08.590
+the beginning of a function the scope
+is the function in which the name
+
+00:41:08.590 --> 00:41:12.840
+is declared and variables of the
+same name in different functions are
+
+00:41:12.840 --> 00:41:14.280
+unrelated the
+
+00:41:14.280 --> 00:41:18.640
+same is true of the arguments of the
+function the scope of an external
+
+00:41:18.640 --> 00:41:22.570
+variable last from the point at
+which is it is declared in a source
+
+00:41:22.570 --> 00:41:23.200
+file to the
+
+00:41:23.200 --> 00:41:29.560
+end of that file. For example,
+if val, sp, push, pop, and clear are
+
+00:41:29.560 --> 00:41:32.000
+defined in one file in the order
+
+00:41:32.000 --> 00:41:36.730
+shown above, that is int sp equals
+zero, double val open square bracket
+
+00:41:36.730 --> 00:41:38.720
+max val close square bracket
+
+00:41:38.720 --> 00:41:43.570
+semicolon, double push open paren
+f close paren open curly brace dot
+
+00:41:43.570 --> 00:41:45.440
+dot dot close curly brace,
+
+00:41:45.440 --> 00:41:49.450
+double pop open paren close paren
+open curly brace dot dot dot close
+
+00:41:49.450 --> 00:41:51.680
+curly brace, clear open paren
+
+00:41:51.680 --> 00:41:56.470
+close paren open curly brace dot
+dot dot close curly brace, then the
+
+00:41:56.470 --> 00:41:58.240
+variables val and sp may be
+
+00:41:58.240 --> 00:42:02.340
+used in push, pop, and clear simply
+by naming them and no further
+
+00:42:02.340 --> 00:42:04.000
+declarations are needed.
+
+00:42:04.000 --> 00:42:09.460
+On the other hand, if an external
+variable is to be referenced before
+
+00:42:09.460 --> 00:42:11.440
+it is defined or it is defined
+
+00:42:11.440 --> 00:42:15.040
+in a different source file from the
+one in which it's being used, then
+
+00:42:15.040 --> 00:42:16.480
+an extern declaration is
+
+00:42:16.480 --> 00:42:21.540
+mandatory. It is very important to
+distinguish between the declaration
+
+00:42:21.540 --> 00:42:23.120
+of an external variable
+
+00:42:23.120 --> 00:42:27.220
+and its definition. A declaration
+announces the property of the
+
+00:42:27.220 --> 00:42:29.360
+variable, its type, its size,
+
+00:42:29.360 --> 00:42:36.740
+etc. A definition also causes storage
+to be allocated. If the lines int
+
+00:42:36.740 --> 00:42:39.520
+sp semicolon double
+
+00:42:39.520 --> 00:42:43.940
+val open square bracket max val
+close square bracket semicolon appear
+
+00:42:43.940 --> 00:42:45.760
+outside any function,
+
+00:42:45.760 --> 00:42:50.570
+they define the external variables
+sp and val and cause the storage to
+
+00:42:50.570 --> 00:42:52.560
+be allocated and also serve
+
+00:42:52.560 --> 00:42:58.070
+as the declaration for the rest of
+that source file. On the other hand,
+
+00:42:58.070 --> 00:43:00.000
+the lines extern int sp
+
+00:43:00.000 --> 00:43:05.200
+extern double val open square bracket
+close square bracket semicolon
+
+00:43:05.200 --> 00:43:06.960
+declare for the rest
+
+00:43:06.960 --> 00:43:11.320
+of the source file that sp is an
+int and val is a double array whose
+
+00:43:11.320 --> 00:43:12.720
+size is determined
+
+00:43:12.720 --> 00:43:17.510
+and allocated elsewhere, but they
+do not create variables or allocate
+
+00:43:17.510 --> 00:43:18.560
+storage for them.
+
+00:43:18.560 --> 00:43:25.170
+There must be only one definition of
+an external variable among all the
+
+00:43:25.170 --> 00:43:26.000
+files that make up the
+
+00:43:26.000 --> 00:43:30.540
+source program. Other files may
+contain extern declarations to access
+
+00:43:30.540 --> 00:43:33.120
+it. There may also be an
+
+00:43:33.120 --> 00:43:37.560
+extern declaration in the file
+containing the definition. Any
+
+00:43:37.560 --> 00:43:38.580
+initialization
+
+00:43:38.580 --> 00:43:39.360
+of an external
+
+00:43:39.360 --> 00:43:44.960
+variable goes only with the definition.
+Array sizes must be specified
+
+00:43:44.960 --> 00:43:46.960
+with the definition,
+
+00:43:46.960 --> 00:43:52.380
+but are optional with the extern
+declaration. Although it is not a
+
+00:43:52.380 --> 00:43:53.600
+likely organization for
+
+00:43:53.600 --> 00:43:59.110
+this program, val and sp could be
+defined and initialized in one file
+
+00:43:59.110 --> 00:44:01.120
+and the functions push,
+
+00:44:01.120 --> 00:44:06.066
+pop, and clear defined in another.
+Then these definitions and
+
+00:44:06.066 --> 00:44:07.040
+declarations
+
+00:44:07.040 --> 00:44:08.080
+would be necessary
+
+00:44:08.080 --> 00:44:13.370
+to tie them together. In file one,
+we would see int sp equals zero
+
+00:44:13.370 --> 00:44:16.880
+semicolon double val open square
+
+00:44:16.880 --> 00:44:22.150
+bracket max val close square bracket
+semicolon and then in file two,
+
+00:44:22.150 --> 00:44:24.080
+extern int sp semicolon
+
+00:44:24.080 --> 00:44:28.160
+extern double val open square bracket
+close square bracket semicolon
+
+00:44:28.160 --> 00:44:30.240
+double push open
+
+00:44:30.240 --> 00:44:35.280
+paren f close paren open curly
+brace dot dot dot close curly brace
+
+00:44:35.280 --> 00:44:38.000
+double pop open paren close paren
+
+00:44:38.000 --> 00:44:43.212
+open curly brace dot dot dot close
+curly brace clear open paren close
+
+00:44:43.212 --> 00:44:43.590
+paren
+
+00:44:43.590 --> 00:44:44.960
+open curly brace dot
+
+00:44:44.960 --> 00:44:50.240
+dot dot close curly brace. Because
+the extern declarations in file two
+
+00:44:50.240 --> 00:44:51.680
+lie ahead and outside
+
+00:44:51.680 --> 00:44:57.190
+the three functions, they apply to
+all. One set of declarations suffices
+
+00:44:57.190 --> 00:44:58.560
+for all of file two.
+
+00:45:00.720 --> 00:45:04.380
+For larger programs, the pound
+include file inclusion facility
+
+00:45:04.380 --> 00:45:06.560
+discussed later in this
+
+00:45:06.560 --> 00:45:11.540
+chapter allows one to keep only a
+single copy of the extern declarations
+
+00:45:11.540 --> 00:45:12.720
+for the program
+
+00:45:12.720 --> 00:45:17.970
+and have that inserted in each source
+file as it's being compiled. Let
+
+00:45:17.970 --> 00:45:19.360
+us now turn to the
+
+00:45:19.360 --> 00:45:24.510
+implementation of getup, the function
+that fetches the next operator or
+
+00:45:24.510 --> 00:45:26.640
+operand. The basic task is
+
+00:45:26.640 --> 00:45:32.550
+easy. Skip blanks, tabs and new lines.
+If the character is not a digit
+
+00:45:32.550 --> 00:45:33.920
+or a decimal point,
+
+00:45:33.920 --> 00:45:38.250
+return it. Otherwise, collect a
+string of digits that might include a
+
+00:45:38.250 --> 00:45:40.000
+decimal point and return
+
+00:45:40.000 --> 00:45:46.550
+number a single signal that a number
+has been collected. Routine is
+
+00:45:46.550 --> 00:45:48.640
+substantially complicated
+
+00:45:48.640 --> 00:45:51.990
+by an attempt to handle the situation
+properly when the input number is
+
+00:45:51.990 --> 00:45:55.040
+too long. Getup reads
+
+00:45:55.040 --> 00:45:59.170
+digits perhaps with an intervening
+decimal point until it doesn't see
+
+00:45:59.170 --> 00:46:00.800
+anymore but only stores the
+
+00:46:00.800 --> 00:46:04.560
+ones that fit. If there was no
+overflow, it returns number in the
+
+00:46:04.560 --> 00:46:06.640
+string of digits. If the
+
+00:46:06.640 --> 00:46:10.900
+number was too long, however, getup
+discards the rest of the input line
+
+00:46:10.900 --> 00:46:12.240
+so the user can simply
+
+00:46:12.240 --> 00:46:16.060
+retype the line from the point of
+error. It returns too big as the
+
+00:46:16.060 --> 00:46:17.360
+overflow signal.
+
+00:46:21.760 --> 00:46:28.240
+This example code is from page 78
+of the textbook and you can view it
+
+00:46:28.240 --> 00:46:35.680
+at www.cc4e.com/code, page 78.
+
+00:46:35.680 --> 00:46:42.720
+Getup, operand s comma limb close
+operand char s open square bracket
+
+00:46:42.720 --> 00:46:44.160
+close square bracket semicolon
+
+00:46:44.800 --> 00:46:52.856
+int lim semicolon open curly brace
+int i comma c semicolon while open
+
+00:46:52.856 --> 00:46:53.440
+paren
+
+00:46:53.440 --> 00:46:54.720
+open paren c equals
+
+00:46:54.720 --> 00:46:59.440
+get ch open paren close paren close
+paren double equals quote space
+
+00:46:59.440 --> 00:47:02.160
+quote or c double equals quote
+
+00:47:02.160 --> 00:47:07.980
+backslash t quote or c double equals
+quote backslash n quote close paren
+
+00:47:07.980 --> 00:47:10.320
+semicolon. Skip all the
+
+00:47:10.320 --> 00:47:19.130
+blanks. If c is not equal quote dot
+quote and open paren c less than
+
+00:47:19.130 --> 00:47:22.320
+quote zero quote vertical bar
+
+00:47:22.320 --> 00:47:26.500
+vertical bar c greater than quote
+nine quote close paren close paren
+
+00:47:26.500 --> 00:47:29.440
+return return open paren c close
+
+00:47:29.440 --> 00:47:36.050
+paren s sub zero equals c four paren
+i equals one semicolon open paren
+
+00:47:36.050 --> 00:47:38.560
+c equals get chart open paren
+
+00:47:38.560 --> 00:47:42.930
+close paren close paren greater than
+or equal to quote zero quote and c
+
+00:47:42.930 --> 00:47:44.720
+less than or equal to quote
+
+00:47:44.720 --> 00:47:51.870
+nine quote semicolon i plus plus.
+Inside the for loop if i less than
+
+00:47:51.870 --> 00:47:56.720
+limb s sub i equals c if open
+
+00:47:56.720 --> 00:48:01.980
+paren c double equals quote dot
+quote close paren open curly brace we
+
+00:48:01.980 --> 00:48:03.920
+begin to collect the fraction.
+
+00:48:04.720 --> 00:48:12.581
+If open paren i less than limb close
+paren s sub i equals c for open
+
+00:48:12.581 --> 00:48:13.160
+paren
+
+00:48:13.160 --> 00:48:15.040
+i plus plus
+
+00:48:15.040 --> 00:48:19.770
+c equals get chart open paren close
+paren close paren greater than or
+
+00:48:19.770 --> 00:48:21.520
+equal to quote zero quote
+
+00:48:21.520 --> 00:48:27.380
+ampersand ampersand c less than or
+equal to quote nine quote semicolon
+
+00:48:27.380 --> 00:48:29.360
+i plus plus close paren
+
+00:48:30.240 --> 00:48:36.850
+if open paren i less than limb close
+paren s sub i equals c close curly
+
+00:48:36.850 --> 00:48:37.920
+brace to close the if
+
+00:48:37.920 --> 00:48:42.990
+statement where we're collecting
+the fraction. If open paren i less
+
+00:48:42.990 --> 00:48:44.880
+than limb close paren open
+
+00:48:44.880 --> 00:48:51.560
+curly brace this means the number is
+good ungetch ch open paren c close
+
+00:48:51.560 --> 00:48:54.720
+paren semicolon s sub i
+
+00:48:55.360 --> 00:49:00.880
+equals quote backslash zero quote
+semicolon return open paren number
+
+00:49:00.880 --> 00:49:02.240
+close paren and recall
+
+00:49:02.240 --> 00:49:07.270
+that number is a predefined constant
+close curly brace else open curly
+
+00:49:07.270 --> 00:49:09.920
+brace if it's too big we're
+
+00:49:09.920 --> 00:49:15.190
+going to skip to the end of the line
+while open paren c not equal quote
+
+00:49:15.190 --> 00:49:18.000
+backslash end quote and
+
+00:49:18.000 --> 00:49:23.750
+c not equal eof open paren c equals
+get char open paren close paren
+
+00:49:23.750 --> 00:49:26.480
+semicolon s sub limb minus one
+
+00:49:26.480 --> 00:49:32.570
+equals quote backslash zero quote
+semicolon return too big semicolon
+
+00:49:32.570 --> 00:49:34.880
+close curly brace to finish the
+
+00:49:34.880 --> 00:49:39.440
+if and then close curly brace to
+finish the function. Recall that too
+
+00:49:39.440 --> 00:49:40.640
+big is a a constant
+
+00:49:40.640 --> 00:49:45.646
+that indicates that we've read too
+much. Back to the text. What are
+
+00:49:45.646 --> 00:49:46.020
+getch
+
+00:49:46.020 --> 00:49:47.760
+and ungetch ch?
+
+00:49:47.760 --> 00:49:51.580
+Well it is often the case that a
+programming reading input cannot
+
+00:49:51.580 --> 00:49:52.960
+determine that is read enough
+
+00:49:52.960 --> 00:49:57.350
+until it is read too much. One
+instance is collecting characters that
+
+00:49:57.350 --> 00:49:58.400
+make up a number
+
+00:49:58.400 --> 00:50:03.130
+until the first non-getch is seen
+the number is not complete but then
+
+00:50:03.130 --> 00:50:04.800
+the program has read one
+
+00:50:04.800 --> 00:50:08.620
+character too far and that is a
+character it is not prepared for. The
+
+00:50:08.620 --> 00:50:10.160
+problem would be solved if
+
+00:50:10.160 --> 00:50:13.510
+it were possible to unread the
+unwanted character then every time the
+
+00:50:13.510 --> 00:50:14.880
+program reads one character
+
+00:50:14.880 --> 00:50:18.360
+too many it could push it back on
+the input so that the rest of the
+
+00:50:18.360 --> 00:50:19.840
+code would behave as if it
+
+00:50:19.840 --> 00:50:24.190
+never been read. Fortunately it
+is easy to simulate ungetting a
+
+00:50:24.190 --> 00:50:26.160
+character by writing a pair of
+
+00:50:26.160 --> 00:50:30.260
+cooperating functions getch delivers
+the next input character to be
+
+00:50:30.260 --> 00:50:33.120
+considered ungetch ch puts the
+
+00:50:33.120 --> 00:50:36.950
+character back on the input so the
+next call to getch will return it
+
+00:50:36.950 --> 00:50:38.720
+again. How they work together
+
+00:50:38.720 --> 00:50:43.880
+is simple ungetch ch puts puts the
+pushed back characters into a shared
+
+00:50:43.880 --> 00:50:46.080
+buffer a character array
+
+00:50:46.080 --> 00:50:49.380
+getch reads from the buffer as there's
+anything there and then it calls
+
+00:50:49.380 --> 00:50:50.640
+getchar if the buffer is
+
+00:50:50.640 --> 00:50:54.180
+empty there must be an index variable
+which records the position of the
+
+00:50:54.180 --> 00:50:55.120
+current character
+
+00:50:55.120 --> 00:50:59.840
+in the buffer since the buffer and
+index are shared by getch and ungetch
+
+00:50:59.840 --> 00:51:01.120
+ch and must retain
+
+00:51:01.120 --> 00:51:05.840
+their values between calls they must
+be external to both routines thus
+
+00:51:05.840 --> 00:51:07.280
+we can write getch and
+
+00:51:07.280 --> 00:51:13.090
+ungetch ch and their shared variables
+as follows this is on page 79 of
+
+00:51:13.090 --> 00:51:14.800
+the textbook we can see the
+
+00:51:14.800 --> 00:51:24.210
+code at www.cc4e.com/code and go to
+page 79 pound include stdi.h pound
+
+00:51:24.210 --> 00:51:28.080
+to find buff size 100 char
+
+00:51:28.080 --> 00:51:33.010
+buff open square bracket buff size
+closed square bracket semicolon int
+
+00:51:33.010 --> 00:51:35.280
+buff p equals zero semicolon
+
+00:51:35.280 --> 00:51:39.630
+those were the external variables
+outside any function here's the first
+
+00:51:39.630 --> 00:51:41.760
+function getch open
+
+00:51:41.760 --> 00:51:46.720
+paren closed paren open curly
+brace return open parentheses open
+
+00:51:46.720 --> 00:51:48.960
+parentheses buff p greater than
+
+00:51:48.960 --> 00:51:54.860
+zero closed parentheses question
+mark buff open square bracket minus
+
+00:51:54.860 --> 00:51:56.480
+minus buff p closed square
+
+00:51:56.480 --> 00:52:01.670
+bracket colon getchar open paren
+closed paren closed paren semicolon
+
+00:52:01.670 --> 00:52:03.280
+close curly brace to
+
+00:52:03.280 --> 00:52:08.280
+finish the getch function the ungetch
+function pushes a character back
+
+00:52:08.280 --> 00:52:11.360
+on input ungetch open
+
+00:52:11.360 --> 00:52:17.790
+paren c closed paren int c semicolon
+open curly brace if open paren
+
+00:52:17.790 --> 00:52:20.000
+buff p greater than buff size
+
+00:52:20.000 --> 00:52:26.005
+printf open paren double quote
+ungetch colon too many characters
+
+00:52:26.005 --> 00:52:26.850
+backslash
+
+00:52:26.850 --> 00:52:28.240
+n double quote
+
+00:52:28.240 --> 00:52:34.850
+close paren semicolon else buff
+open square bracket buff p plus plus
+
+00:52:34.850 --> 00:52:35.920
+close square bracket
+
+00:52:35.920 --> 00:52:40.960
+equals c semicolon and then close
+curly brace to finish the ungetch ch
+
+00:52:40.960 --> 00:52:43.040
+function we have used an
+
+00:52:43.040 --> 00:52:46.850
+array for pushback rather than a
+single character since the generality
+
+00:52:46.850 --> 00:52:48.160
+may come in handy later
+
+00:52:48.160 --> 00:52:56.000
+section 4.6 static variables static
+variables are a third class of
+
+00:52:56.000 --> 00:52:57.760
+storage in addition to the
+
+00:52:57.760 --> 00:53:03.470
+extern and automatic that we've
+already met static variables may either
+
+00:53:03.470 --> 00:53:05.360
+be internal or external
+
+00:53:05.360 --> 00:53:09.600
+internal static variables are local
+to a particular function just like
+
+00:53:09.600 --> 00:53:11.600
+automatic variables are but
+
+00:53:11.600 --> 00:53:15.740
+unlike automatics they remain in
+existence rather than coming and going
+
+00:53:15.740 --> 00:53:16.560
+each time the
+
+00:53:16.560 --> 00:53:21.140
+function is activated this means that
+internal static variables provide
+
+00:53:21.140 --> 00:53:22.960
+private permanent storage
+
+00:53:22.960 --> 00:53:26.830
+in a function character strings that
+appear within a function such as
+
+00:53:26.830 --> 00:53:28.800
+the arguments of printf are
+
+00:53:28.800 --> 00:53:33.950
+internal static an external static
+variable is known within the
+
+00:53:33.950 --> 00:53:36.160
+remainder of the source file in
+
+00:53:36.160 --> 00:53:41.000
+which it's declared but not in any
+other file external static thus
+
+00:53:41.000 --> 00:53:43.040
+provides a way to hide names
+
+00:53:43.040 --> 00:53:48.200
+like buff and buff p in the getch
+ungetch ch combination which must be
+
+00:53:48.200 --> 00:53:49.440
+external so they can
+
+00:53:49.440 --> 00:53:53.860
+be shared yet which should not be
+visible to users of getch and ungetch
+
+00:53:53.860 --> 00:53:55.760
+so there's no possibility of
+
+00:53:55.760 --> 00:54:02.100
+conflict if the two routines are
+compiled in one file as in static char
+
+00:54:02.100 --> 00:54:04.080
+buff open square bracket
+
+00:54:04.080 --> 00:54:09.510
+buff size close square bracket
+semicolon static int buff p equals zero
+
+00:54:09.510 --> 00:54:11.920
+semicolon getch open
+
+00:54:11.920 --> 00:54:17.570
+friend close paren open curly brace
+dot dot close curly brace ungetch
+
+00:54:17.570 --> 00:54:20.000
+open paren c close paren open
+
+00:54:20.000 --> 00:54:24.880
+curly brace then no other routine
+will be able to access buff and buff
+
+00:54:24.880 --> 00:54:27.840
+p in fact they will not
+
+00:54:27.840 --> 00:54:32.810
+conflict with the same names in other
+files of the same program static
+
+00:54:32.810 --> 00:54:34.880
+storage whether internal or
+
+00:54:34.880 --> 00:54:40.060
+external is specified by prefixing
+the normal declaration with the word
+
+00:54:40.060 --> 00:54:41.760
+static the variable is
+
+00:54:41.760 --> 00:54:45.620
+external if it's defined outside
+of any function and internal if
+
+00:54:45.620 --> 00:54:48.800
+defined inside a function normally
+
+00:54:48.800 --> 00:54:53.020
+functions are external objects
+their names are known globally it is
+
+00:54:53.020 --> 00:54:54.560
+possible for a function
+
+00:54:54.560 --> 00:54:59.600
+however to be declared static this
+makes its name unknown outside the
+
+00:54:59.600 --> 00:55:01.600
+file in which it's declared
+
+00:55:02.800 --> 00:55:10.080
+in c static connotates not only
+permanence but also a degree of what
+
+00:55:10.080 --> 00:55:12.480
+might be called privacy
+
+00:55:12.480 --> 00:55:18.350
+internal static objects are known
+only inside one function external
+
+00:55:18.350 --> 00:55:20.400
+static objects variables or
+
+00:55:20.400 --> 00:55:25.200
+function are are known only within
+the source file in which they appear
+
+00:55:25.200 --> 00:55:27.200
+their names do not interfere
+
+00:55:27.200 --> 00:55:33.070
+with variables or functions of the
+same name in other files external
+
+00:55:33.070 --> 00:55:35.600
+static variables and functions
+
+00:55:35.600 --> 00:55:40.750
+provide a way to conceal data objects
+and any internal routines that
+
+00:55:40.750 --> 00:55:42.240
+manipulate them so that
+
+00:55:42.240 --> 00:55:47.340
+other routines and data cannot
+conflict even inadvertently for example
+
+00:55:47.340 --> 00:55:49.200
+getch and ungetch form
+
+00:55:49.200 --> 00:55:53.860
+a module for character input and
+pushback buff and buff p should be
+
+00:55:53.860 --> 00:55:56.000
+static so they are inaccessible
+
+00:55:56.000 --> 00:56:01.030
+from the outside in the same way
+push pop and clear form a module for
+
+00:56:01.030 --> 00:56:04.080
+stack manipulations val
+
+00:56:04.080 --> 00:56:12.560
+and sp should also be external static
+4.7 register variables the fourth
+
+00:56:12.560 --> 00:56:14.000
+and final storage class is
+
+00:56:14.000 --> 00:56:18.390
+called register a registered declaration
+advises the compiler that the
+
+00:56:18.390 --> 00:56:19.920
+variable in question will
+
+00:56:19.920 --> 00:56:25.140
+be heavily used when possible register
+variables are placed in machine
+
+00:56:25.140 --> 00:56:27.200
+registers which may result
+
+00:56:27.200 --> 00:56:32.900
+in smaller and faster programs the
+register declaration looks like
+
+00:56:32.900 --> 00:56:35.040
+register int x semicolon
+
+00:56:35.040 --> 00:56:40.490
+register char c semicolon and so
+on the end part may be omitted
+
+00:56:40.490 --> 00:56:42.800
+register can only be applied to
+
+00:56:42.800 --> 00:56:46.610
+automatic variables and the formal
+parameters of a function in this
+
+00:56:46.610 --> 00:56:48.080
+latter case the function
+
+00:56:48.080 --> 00:56:54.490
+declaration looks like f open paren
+c comma n close paren register int
+
+00:56:54.490 --> 00:56:56.400
+c comma n semicolon open
+
+00:56:56.400 --> 00:57:01.780
+curly brace register int i semicolon
+and then dot dot dot close curly
+
+00:57:01.780 --> 00:57:04.960
+brace in practice there
+
+00:57:04.960 --> 00:57:08.790
+are some restrictions on register
+variables reflecting the realities of
+
+00:57:08.790 --> 00:57:09.680
+the underlying
+
+00:57:09.680 --> 00:57:13.640
+hardware only a few variables in each
+function may be kept in registers
+
+00:57:13.640 --> 00:57:14.960
+and only certain types
+
+00:57:14.960 --> 00:57:19.300
+are allowed the word register is
+ignored for excess or disallowed
+
+00:57:19.300 --> 00:57:21.600
+declarations and it is not
+
+00:57:21.600 --> 00:57:24.970
+possible to take the address of a
+register variable a topic that will
+
+00:57:24.970 --> 00:57:26.960
+be covered in chapter five the
+
+00:57:26.960 --> 00:57:32.360
+specific restrictions vary from
+machine to machine as an example on the
+
+00:57:32.360 --> 00:57:34.720
+pdp 11 only the first three
+
+00:57:34.720 --> 00:57:40.000
+register declarations in a function
+are effective and the types must be
+
+00:57:40.000 --> 00:57:41.520
+int char or pointer
+
+00:57:43.440 --> 00:57:47.080
+as a quick aside the description of
+the details of the implementation
+
+00:57:47.080 --> 00:57:48.320
+of the register model
+
+00:57:48.320 --> 00:57:53.760
+modifier on the pdp 11 is a delightful
+peek into how the c compiler
+
+00:57:53.760 --> 00:57:55.760
+generated runtime code on that
+
+00:57:55.760 --> 00:57:59.950
+particular system in the 1970s
+as compilers have become more
+
+00:57:59.950 --> 00:58:02.480
+sophisticated the
+compiler could decide
+
+00:58:02.480 --> 00:58:05.520
+which variables to keep in registers
+far better than the programmer
+
+00:58:05.520 --> 00:58:09.360
+could and since how variables
+
+00:58:09.360 --> 00:58:12.100
+would be allocated to registers
+might be different on different
+
+00:58:12.100 --> 00:58:13.760
+hardware architectures the register
+
+00:58:13.760 --> 00:58:17.260
+indication is generally ignored by
+modern c compilers so you should
+
+00:58:17.260 --> 00:58:18.640
+probably never use it
+
+00:58:18.640 --> 00:58:23.190
+in your code as a matter of fact i
+wrote the following sample c program
+
+00:58:23.190 --> 00:58:24.400
+and compiled it with
+
+00:58:24.400 --> 00:58:28.270
+the minus capital s option so i
+could see the generated assembly
+
+00:58:28.270 --> 00:58:29.840
+language with and without the
+
+00:58:29.840 --> 00:58:34.620
+register declaration with optimization
+there was no difference between
+
+00:58:34.620 --> 00:58:36.240
+the code generated with or
+
+00:58:36.240 --> 00:58:40.580
+without the register declaration the
+reason the generated assembly code
+
+00:58:40.580 --> 00:58:41.920
+was identical once you
+
+00:58:41.920 --> 00:58:45.840
+take a look at it was regardless of
+the use the register keyboard was
+
+00:58:45.840 --> 00:58:47.520
+that the c optimizer on my
+
+00:58:47.520 --> 00:58:51.990
+arm based computer in 2022 realized
+the best way to implement the code
+
+00:58:51.990 --> 00:58:53.440
+was to keep both of the
+
+00:58:53.440 --> 00:58:57.310
+variables in registers because the
+loop code was so simple and the cpu
+
+00:58:57.310 --> 00:58:58.800
+in my computer has plenty
+
+00:58:58.800 --> 00:59:02.740
+registers and optimized any loading
+and storing of the data for these
+
+00:59:02.740 --> 00:59:04.320
+variables right out of the
+
+00:59:04.320 --> 00:59:11.280
+program in 1978 the authors likely
+included the register function as a
+
+00:59:11.280 --> 00:59:13.200
+feature to convince the
+
+00:59:13.200 --> 00:59:17.700
+experienced assembly language
+programmers that they should write all
+
+00:59:17.700 --> 00:59:19.600
+but the lowest lowest level
+
+00:59:19.600 --> 00:59:24.260
+code in c so write a little tiny
+bit in c and then i mean write a
+
+00:59:24.260 --> 00:59:26.400
+little tiny bit in assembly
+
+00:59:26.400 --> 00:59:30.580
+language and write everything else
+in c so here's an example that's not
+
+00:59:30.580 --> 00:59:32.160
+in the textbook it's on
+
+00:59:32.160 --> 00:59:38.743
+page 81 if it were in the
+textbook you can see this code at
+
+00:59:38.743 --> 00:59:40.640
+www.cc4e.com/code
+
+00:59:40.640 --> 00:59:41.680
+page 81
+
+00:59:41.680 --> 00:59:47.100
+and this is code that i wrote to
+play with the register keyword to
+
+00:59:47.100 --> 00:59:49.040
+mostly convince myself it was
+
+00:59:49.040 --> 00:59:55.960
+pointless to use it but here we go
+pound include stdio.h int main open
+
+00:59:55.960 --> 00:59:58.480
+print close print open curly
+
+00:59:58.480 --> 01:00:05.930
+brace int compute semicolon register
+int iter semicolon scan f open
+
+01:00:05.930 --> 01:00:08.640
+print double quote percent d
+
+01:00:08.640 --> 01:00:15.520
+close quote comma ampersand compute
+close parentheses semicolon print f
+
+01:00:15.520 --> 01:00:16.320
+open parentheses
+
+01:00:16.320 --> 01:00:20.520
+double quote compute space percent
+d backslash n double quote comma
+
+01:00:20.520 --> 01:00:22.320
+compute close parentheses
+
+01:00:22.320 --> 01:00:28.320
+semicolon for open print iter equals
+zero semicolon iter less than one
+
+01:00:28.320 --> 01:00:30.960
+thousand semicolon iter plus
+
+01:00:30.960 --> 01:00:35.320
+plus close parentheses open curly
+brace compute equals open parentheses
+
+01:00:35.320 --> 01:00:37.040
+compute times 22 close
+
+01:00:37.040 --> 01:00:43.090
+parentheses times seven if compute
+greater than one thousand compute
+
+01:00:43.090 --> 01:00:45.280
+equals compute modulo one
+
+01:00:45.280 --> 01:00:50.900
+thousand close curly brace print
+f open print double quote compute
+
+01:00:50.900 --> 01:00:53.840
+space percent d backslash n
+
+01:00:53.840 --> 01:00:59.240
+close quote comma compute semicolon
+close curly brace now some of these
+
+01:00:59.240 --> 01:01:01.200
+i wrote this code in a way
+
+01:01:01.200 --> 01:01:06.580
+that tries to convince the the
+optimizer that i'm actually going to use
+
+01:01:06.580 --> 01:01:08.240
+these values that's why i
+
+01:01:08.240 --> 01:01:12.550
+read the value from input as compared
+to a constant it would actually
+
+01:01:12.550 --> 01:01:14.400
+optimize the optimizer so so so
+
+01:01:14.400 --> 01:01:18.960
+smart that it would just eliminate
+all the constant calculations so but
+
+01:01:18.960 --> 01:01:20.080
+that's my sample
+
+01:01:20.080 --> 01:01:27.570
+playing with register section 4.8
+block structure c is not a block
+
+01:01:27.570 --> 01:01:29.920
+structured language in the sense
+
+01:01:29.920 --> 01:01:34.260
+of pl1 or algal in that functions
+may not be defined within other
+
+01:01:34.260 --> 01:01:37.040
+functions on the other hand
+
+01:01:37.040 --> 01:01:40.980
+variables can be defined in a block
+structured fashion declarations of
+
+01:01:40.980 --> 01:01:42.240
+variables including
+
+01:01:42.240 --> 01:01:46.870
+initializations may follow the left
+brace that introduces any compound
+
+01:01:46.870 --> 01:01:48.160
+statement not just the
+
+01:01:48.160 --> 01:01:52.930
+one that begins a function variables
+declared this this way supersede
+
+01:01:52.930 --> 01:01:54.560
+any identically named
+
+01:01:54.560 --> 01:01:59.480
+variables in outer blocks and remain
+in existence until the matching
+
+01:01:59.480 --> 01:02:03.200
+right brace for example if open
+
+01:02:03.200 --> 01:02:09.230
+parenthesis n greater than 0 close
+parenthesis open curly brace int i
+
+01:02:09.230 --> 01:02:12.000
+semicolon declare a new i for open
+
+01:02:12.000 --> 01:02:17.500
+parenthesis i equals 0 semicolon i
+less than n semicolon i plus plus
+
+01:02:17.500 --> 01:02:19.600
+close parenthesis and dot
+
+01:02:19.600 --> 01:02:23.020
+dot dot the rest of the for loop
+and then a close curly brace for the
+
+01:02:23.020 --> 01:02:24.720
+if the scope of the variable
+
+01:02:24.720 --> 01:02:30.960
+i is in the true branch of the if
+this i is unrelated to any other i in
+
+01:02:30.960 --> 01:02:32.240
+the program
+
+01:02:32.960 --> 01:02:36.493
+block structure also applies
+to external variables given the
+
+01:02:36.493 --> 01:02:37.200
+declarations
+
+01:02:37.200 --> 01:02:39.840
+int x semicolon
+
+01:02:39.840 --> 01:02:46.040
+f open parenthesis close parenthesis
+open curly brace double x semicolon
+
+01:02:46.040 --> 01:02:47.520
+dot dot dot close parenthesis
+
+01:02:47.520 --> 01:02:52.980
+then within the function f
+occurrences of x refer to the internal
+
+01:02:52.980 --> 01:02:55.840
+double variable outside of f
+
+01:02:55.840 --> 01:03:01.000
+they refer to the external integer
+this is same is true of the names of
+
+01:03:01.000 --> 01:03:02.160
+formal parameters
+
+01:03:03.920 --> 01:03:09.370
+for example in z semicolon outside
+of any function f open parenthesis
+
+01:03:09.370 --> 01:03:11.440
+close parenthesis
+
+01:03:11.440 --> 01:03:17.390
+double z semicolon open curly
+brace dot dot dot close curly brace
+
+01:03:17.390 --> 01:03:20.160
+within function f z refers to
+
+01:03:20.160 --> 01:03:25.235
+the formal parameter not the
+external variable section 4.9
+
+01:03:25.235 --> 01:03:26.460
+initialization
+
+01:03:26.460 --> 01:03:28.080
+initialization has
+
+01:03:28.080 --> 01:03:32.480
+been mentioned in passing many times
+so far but always peripherally to
+
+01:03:32.480 --> 01:03:33.840
+some other topic
+
+01:03:33.840 --> 01:03:37.130
+this section summarized some of the
+rules now that we have discussed
+
+01:03:37.130 --> 01:03:38.640
+the various storage classes
+
+01:03:38.640 --> 01:03:43.860
+in absence of explicit initialization
+external and static variables are
+
+01:03:43.860 --> 01:03:44.720
+guaranteed to be
+
+01:03:44.720 --> 01:03:49.960
+initialized to zero automatic and
+register variables have undefined or
+
+01:03:49.960 --> 01:03:51.280
+garbage values
+
+01:03:51.280 --> 01:03:56.240
+simple variables not arrays or
+structures may be initialized when they
+
+01:03:56.240 --> 01:03:57.840
+are declared by following
+
+01:03:57.840 --> 01:04:04.140
+the name with an equal sign and a
+constant expression int x equals 1
+
+01:04:04.140 --> 01:04:06.320
+semicolon char s quote
+
+01:04:06.320 --> 01:04:11.540
+equals single quote backslash single
+quote single quote semicolon a
+
+01:04:11.540 --> 01:04:13.760
+constant of a single character
+
+01:04:13.760 --> 01:04:19.830
+that is a single quote itself long
+day equals 60 times 24 semicolon
+
+01:04:19.830 --> 01:04:22.080
+which is the minutes in a day
+
+01:04:22.720 --> 01:04:26.530
+for external and static variables
+the initialization is done once
+
+01:04:26.530 --> 01:04:28.080
+conceptually at compile
+
+01:04:28.080 --> 01:04:31.650
+time for automatic and register
+variables it is done each time the
+
+01:04:31.650 --> 01:04:33.280
+function or block is entered
+
+01:04:33.280 --> 01:04:37.590
+for automatic and register variables
+the initializer is not restricted
+
+01:04:37.590 --> 01:04:39.200
+to being a constant
+
+01:04:39.200 --> 01:04:44.070
+it may in fact be any valid expression
+involving previously defined
+
+01:04:44.070 --> 01:04:46.400
+values even function calls
+
+01:04:46.400 --> 01:04:51.130
+for example the initializations of
+the binary search program that we
+
+01:04:51.130 --> 01:04:52.080
+wrote in chapter three
+
+01:04:52.080 --> 01:04:58.540
+could be written as binary open
+parentheses x comma v comma n close
+
+01:04:58.540 --> 01:05:02.000
+parentheses int x comma
+
+01:05:02.000 --> 01:05:07.400
+v open square bracket close square
+bracket comma n semicolon open curly
+
+01:05:07.400 --> 01:05:10.320
+brace int low equals zero
+
+01:05:10.320 --> 01:05:15.480
+semicolon int high equals n minus
+one semicolon and int mid followed by
+
+01:05:15.480 --> 01:05:16.880
+the rest of the function
+
+01:05:16.880 --> 01:05:23.710
+and then close curly brace instead
+of initializing these as the first
+
+01:05:23.710 --> 01:05:25.920
+executable statements and we
+
+01:05:25.920 --> 01:05:32.280
+would do this with binary open paren
+x comma v comma n close paren int
+
+01:05:32.280 --> 01:05:34.320
+x comma v open square
+
+01:05:34.320 --> 01:05:40.670
+bracket close square bracket comma
+n semicolon open curly brace int low
+
+01:05:40.670 --> 01:05:42.560
+comma mid comma high
+
+01:05:43.280 --> 01:05:48.740
+semicolon low equals zero semicolon
+high equals n minus one semicolon
+
+01:05:48.740 --> 01:05:49.760
+and so forth
+
+01:05:49.760 --> 01:05:54.550
+in effect initializations of automatic
+variables are just shorthand for
+
+01:05:54.550 --> 01:05:56.080
+assignment statements
+
+01:05:56.080 --> 01:06:00.480
+which form to prefer is largely a
+matter of taste we have generally
+
+01:06:00.480 --> 01:06:02.320
+used explicit assignments
+
+01:06:02.320 --> 01:06:06.440
+because initializers and declarations
+are harder to see automatic
+
+01:06:06.440 --> 01:06:09.280
+arrays may not be initialized
+
+01:06:09.280 --> 01:06:12.660
+external and static arrays may
+be initialized by following the
+
+01:06:12.660 --> 01:06:14.960
+declaration with a list of
+
+01:06:14.960 --> 01:06:20.020
+initializers enclosed in braces and
+separated by commas for example the
+
+01:06:20.020 --> 01:06:22.000
+character counting program
+
+01:06:22.000 --> 01:06:26.410
+of chapter one which originally
+was main open parentheses closed
+
+01:06:26.410 --> 01:06:28.480
+parentheses open curly brace
+
+01:06:28.480 --> 01:06:35.150
+int c comma i comma n white comma
+n other int n digit open square
+
+01:06:35.150 --> 01:06:37.280
+bracket 10 close square bracket
+
+01:06:37.280 --> 01:06:44.390
+semicolon n white equals n other
+equals zero for open parentheses i
+
+01:06:44.390 --> 01:06:47.360
+equals zero semicolon i less
+
+01:06:47.360 --> 01:06:52.500
+than 10 semicolon i plus plus close
+parentheses n digits of i equals
+
+01:06:52.500 --> 01:06:54.400
+zero and then the rest of the
+
+01:06:54.400 --> 01:06:59.560
+code followed by a close curly
+brace finishing main this could be
+
+01:06:59.560 --> 01:07:02.160
+written instead using initializers
+
+01:07:02.160 --> 01:07:07.550
+as follows int and white equals
+zero semicolon int and other equals
+
+01:07:07.550 --> 01:07:10.080
+zero semicolon int n digit
+
+01:07:10.080 --> 01:07:14.760
+open square bracket 10 close square
+bracket equals open curly brace
+
+01:07:14.760 --> 01:07:17.040
+zero comma zero comma zero comma
+
+01:07:17.040 --> 01:07:21.680
+zero comma zero comma zero comma
+zero comma zero comma zero comma zero
+
+01:07:21.680 --> 01:07:23.680
+close curly brace
+
+01:07:23.680 --> 01:07:28.960
+10 zeros in a row and separated
+by commas and in braces
+
+01:07:31.840 --> 01:07:36.100
+and then the main code is simply main
+open paren close paren open curly
+
+01:07:36.100 --> 01:07:37.840
+brace int comma c comma i
+
+01:07:37.840 --> 01:07:41.130
+and then the rest of the main code
+close curly brace the idea is is
+
+01:07:41.130 --> 01:07:42.880
+that with the initializers
+
+01:07:42.880 --> 01:07:46.490
+with the external variables outside
+of the main function you do not
+
+01:07:46.490 --> 01:07:47.920
+need to initialize them even
+
+01:07:47.920 --> 01:07:52.353
+with a for loop in the beginning
+of the main program these
+
+01:07:52.353 --> 01:07:53.500
+initializations
+
+01:07:53.500 --> 01:07:54.560
+are actually all
+
+01:07:54.560 --> 01:07:58.390
+unnecessary since they're all zero
+anyways but it's a good form to make
+
+01:07:58.390 --> 01:07:59.600
+them explicit anyway
+
+01:08:00.320 --> 01:08:03.670
+if there are fewer initializers
+than the specialized size the others
+
+01:08:03.670 --> 01:08:04.480
+will be zero
+
+01:08:04.480 --> 01:08:09.470
+it is an error to have too many
+initializers regrettably there is no
+
+01:08:09.470 --> 01:08:11.360
+way to specify the
+
+01:08:11.360 --> 01:08:14.970
+repetition of an initializer nor to
+initialize an element in the middle
+
+01:08:14.970 --> 01:08:16.080
+of the array without
+
+01:08:16.080 --> 01:08:20.800
+supplying all the intervening
+intervening values as well character
+
+01:08:20.800 --> 01:08:22.960
+arrays are a special case of
+
+01:08:22.960 --> 01:08:29.800
+initialization a string may be used
+instead of the braces and commas
+
+01:08:29.800 --> 01:08:32.400
+notation as in char pattern
+
+01:08:32.400 --> 01:08:36.400
+open square bracket close square
+bracket equals double quote t h e
+
+01:08:36.400 --> 01:08:39.120
+double quote semicolon this is
+
+01:08:39.120 --> 01:08:43.910
+a shorthand for the longer but
+equivalent char pattern open square
+
+01:08:43.910 --> 01:08:46.080
+bracket close square bracket
+
+01:08:46.080 --> 01:08:51.650
+equals open curly brace single quote
+t single quote comma single quote
+
+01:08:51.650 --> 01:08:53.360
+h single quote comma
+
+01:08:53.360 --> 01:08:58.000
+single quote e single quote comma
+single quote backslash zero single
+
+01:08:58.000 --> 01:08:59.760
+quote close curly brace
+
+01:08:59.760 --> 01:09:05.830
+semicolon when the size of an array
+of any type is omitted the compiler
+
+01:09:05.830 --> 01:09:07.200
+will compute the length
+
+01:09:07.200 --> 01:09:11.600
+of the array by counting the initials
+initializers in this specific
+
+01:09:11.600 --> 01:09:14.560
+case the size of pattern is four
+
+01:09:15.120 --> 01:09:19.750
+three actual characters plus the
+terminating backslash zero i would
+
+01:09:19.750 --> 01:09:22.400
+note that the primary
+
+01:09:22.400 --> 01:09:27.780
+difference between c and c influence
+like languages like java php and
+
+01:09:27.780 --> 01:09:28.560
+javascript
+
+01:09:28.560 --> 01:09:30.080
+the key is that c
+
+01:09:30.080 --> 01:09:34.870
+strings are character arrays while
+in the other languages strings are
+
+01:09:34.870 --> 01:09:37.760
+objects these string objects
+
+01:09:37.760 --> 01:09:41.920
+do have inside themselves an array
+of bytes or characters but they also
+
+01:09:41.920 --> 01:09:43.280
+keep track of things like
+
+01:09:43.280 --> 01:09:47.206
+the length of the string and
+provide functionality like extract a
+
+01:09:47.206 --> 01:09:47.750
+substring
+
+01:09:47.750 --> 01:09:49.120
+in the methods in these
+
+01:09:49.120 --> 01:09:53.910
+objects in c there is a set of
+library functions that perform string
+
+01:09:53.910 --> 01:09:55.520
+operations like compare two
+
+01:09:55.520 --> 01:09:59.340
+strings while string comparison is
+built into the string objects in
+
+01:09:59.340 --> 01:10:00.960
+each of the other languages
+
+01:10:00.960 --> 01:10:05.843
+strings as character arrays allow
+programmers to build very fast
+
+01:10:05.843 --> 01:10:06.530
+low-level
+
+01:10:06.530 --> 01:10:08.080
+code in libraries and
+
+01:10:08.080 --> 01:10:12.020
+operating systems but to write the
+code well you need to understand
+
+01:10:12.020 --> 01:10:13.440
+what is really going on
+
+01:10:13.440 --> 01:10:20.387
+at the low level section 4.10
+recursion c functions may be used
+
+01:10:20.387 --> 01:10:21.600
+recursively
+
+01:10:21.600 --> 01:10:23.040
+that is a function may
+
+01:10:23.040 --> 01:10:27.490
+call itself either directly or
+indirectly one traditional example
+
+01:10:27.490 --> 01:10:29.280
+involves printing of a number
+
+01:10:29.280 --> 01:10:33.360
+as a character string as we mentioned
+before the digits are generated
+
+01:10:33.360 --> 01:10:34.480
+in the wrong order
+
+01:10:35.600 --> 01:10:39.760
+low order digits are available
+before for high order digits but they
+
+01:10:39.760 --> 01:10:40.960
+have to be printed in the
+
+01:10:40.960 --> 01:10:45.140
+other way around there are two
+solutions to this problem one is to
+
+01:10:45.140 --> 01:10:47.280
+store the digits in an array as
+
+01:10:47.280 --> 01:10:50.570
+they are generated and then print
+them in first order as we did in
+
+01:10:50.570 --> 01:10:52.960
+chapter 3 with i2a the first
+
+01:10:52.960 --> 01:10:58.610
+version of printd follows this
+pattern this is sample code on page 85
+
+01:10:58.610 --> 01:11:00.240
+of the textbook you can
+
+01:11:00.240 --> 01:11:09.420
+view the sample code at www.cc4e.com/code
+page 85 example one pound
+
+01:11:09.420 --> 01:11:13.520
+include std out dot h print d
+
+01:11:13.520 --> 01:11:20.670
+open paren and close paren int n
+open curly brace char s open square
+
+01:11:20.670 --> 01:11:23.200
+bracket 10 close square bracket
+
+01:11:23.200 --> 01:11:29.710
+semicolon and i semicolon if
+parenthesis n less than zero parenthesis
+
+01:11:29.710 --> 01:11:32.400
+open curly brace put char
+
+01:11:32.400 --> 01:11:38.220
+open paren single quote dash single
+quote close paren semicolon n
+
+01:11:38.220 --> 01:11:40.880
+equals minus n semicolon close
+
+01:11:40.880 --> 01:11:49.470
+curly brace i equals zero semicolon
+do open curly brace s sub i plus
+
+01:11:49.470 --> 01:11:53.760
+plus equals n modulo 10 plus
+
+01:11:53.760 --> 01:12:00.240
+quote zero quote which gets the
+next character while parenthesis n
+
+01:12:00.240 --> 01:12:03.760
+slash equal 10 close parenthesis
+
+01:12:03.760 --> 01:12:09.190
+greater than zero close parenthesis
+semicolon then we reverse the
+
+01:12:09.190 --> 01:12:12.000
+string while open paren minus minus
+
+01:12:12.000 --> 01:12:17.940
+i greater than equal to zero close
+paren put char open paren s sub i
+
+01:12:17.940 --> 01:12:20.400
+close paren semicolon close
+
+01:12:20.400 --> 01:12:26.530
+curly brace to end the printd function
+the alternative is a recursive
+
+01:12:26.530 --> 01:12:27.920
+solution in which
+
+01:12:27.920 --> 01:12:32.360
+each call of printd first it calls
+itself to cope with any leading
+
+01:12:32.360 --> 01:12:34.320
+digits then prints the trailing
+
+01:12:34.320 --> 01:12:39.480
+digit after that call returns this
+is an example on page 85 of the
+
+01:12:39.480 --> 01:12:41.680
+textbook and it's example two
+
+01:12:41.680 --> 01:12:50.220
+pound include stdio dot h print d
+open paren and close paren int n
+
+01:12:50.220 --> 01:12:52.960
+semicolon open curly brace
+
+01:12:53.600 --> 01:12:59.530
+int i semicolon if open paren n less
+than zero close paren open curly
+
+01:12:59.530 --> 01:13:02.880
+brace put chair open paren
+
+01:13:02.880 --> 01:13:08.820
+single quote dash single quote close
+paren semicolon n equals minus n
+
+01:13:08.820 --> 01:13:11.120
+semicolon close curly brace to
+
+01:13:11.120 --> 01:13:20.070
+finish the if if open paren open
+paren i equals n over 10 close paren
+
+01:13:20.070 --> 01:13:23.520
+not equal zero close paren
+
+01:13:23.520 --> 01:13:28.320
+print d open paren i close paren
+semicolon that's the recursive call
+
+01:13:28.320 --> 01:13:30.160
+and after the recursive call
+
+01:13:30.160 --> 01:13:35.960
+comes back we do put char open paren
+n modulo 10 plus single quote zero
+
+01:13:35.960 --> 01:13:38.000
+single quote close paren
+
+01:13:38.000 --> 01:13:43.100
+semicolon close curly brace to end
+the printd function when a function
+
+01:13:43.100 --> 01:13:45.120
+calls itself recursively
+
+01:13:45.120 --> 01:13:48.760
+each invocation gets a fresh set of
+all the automatic variables quite
+
+01:13:48.760 --> 01:13:49.760
+independent of the
+
+01:13:49.760 --> 01:13:57.930
+previous set thus in printd 123 the
+first printd has n equals 123 it
+
+01:13:57.930 --> 01:14:01.200
+passes 12 to a second printd
+
+01:14:01.200 --> 01:14:04.590
+then prints three when that one
+returns in the same way the second
+
+01:14:04.590 --> 01:14:06.560
+printd passes one to a third
+
+01:14:06.560 --> 01:14:11.600
+which prints it and then prints
+two recursion generally provides no
+
+01:14:11.600 --> 01:14:13.040
+saving and storage since
+
+01:14:13.040 --> 01:14:17.180
+somewhere a stack of values is being
+processed or has to be maintained
+
+01:14:17.180 --> 01:14:18.480
+nor will it be faster
+
+01:14:18.480 --> 01:14:22.290
+but recursive code is more compact
+and often much easier to write and
+
+01:14:22.290 --> 01:14:25.040
+understand recursion is
+
+01:14:25.040 --> 01:14:28.850
+especially convenient for recursively
+defined data structures like
+
+01:14:28.850 --> 01:14:30.880
+trees we will see a nice example
+
+01:14:30.880 --> 01:14:38.930
+in chapter six as an aside ah
+recursion recursion recursion recursion
+
+01:14:38.930 --> 01:14:41.200
+is a beloved concept
+
+01:14:41.200 --> 01:14:45.330
+in computer science it is often
+taught early in most programming
+
+01:14:45.330 --> 01:14:47.600
+courses because it is just so
+
+01:14:47.600 --> 01:14:52.640
+cool most examples are sadly like
+computing factorial or the example
+
+01:14:52.640 --> 01:14:54.240
+above converting an
+
+01:14:54.240 --> 01:14:58.440
+integer to a string and they're not
+good uses of recursion actually but
+
+01:14:58.440 --> 01:15:00.240
+when you do finally find
+
+01:15:00.240 --> 01:15:04.190
+yourself in need of traversing a
+tree-based structure like an xml
+
+01:15:04.190 --> 01:15:05.600
+document or parsing a
+
+01:15:05.600 --> 01:15:09.820
+mathematical expression with
+parentheses recursion is the ideal
+
+01:15:09.820 --> 01:15:12.000
+solution so the problem in a sense
+
+01:15:12.000 --> 01:15:17.140
+is not recursion but when it is
+taught and what examples are used
+
+01:15:17.140 --> 01:15:19.920
+interestingly kerning and richie
+
+01:15:19.920 --> 01:15:25.120
+include the correct warning about
+using recursion when it is not the
+
+01:15:25.120 --> 01:15:27.200
+best solution in the above text
+
+01:15:28.000 --> 01:15:31.280
+and it bears another
+read back to the book
+
+01:15:31.280 --> 01:15:38.090
+recursion generally provides no
+saving and storage since somewhere a
+
+01:15:38.090 --> 01:15:39.280
+stack of values is being
+
+01:15:39.280 --> 01:15:43.680
+processed or has to be maintained
+nor will it be faster but recursive
+
+01:15:43.680 --> 01:15:45.120
+code is more compact
+
+01:15:45.120 --> 01:15:50.080
+and often much easier to write and
+understand recursion is especially
+
+01:15:50.080 --> 01:15:51.440
+convenient for recursively
+
+01:15:51.440 --> 01:15:57.060
+defined data structures like trees
+we will see a nice example in
+
+01:15:57.060 --> 01:15:59.840
+chapter six i couldn't have said
+
+01:15:59.840 --> 01:16:10.590
+it better section 4.11 the c
+preprocessor c provides certain language
+
+01:16:10.590 --> 01:16:12.640
+extensions by means
+
+01:16:12.640 --> 01:16:17.340
+of a simple macro preprocessor the
+pound define capability which we
+
+01:16:17.340 --> 01:16:18.960
+have used is the most common
+
+01:16:18.960 --> 01:16:22.630
+of these extensions another is
+the ability to include the entire
+
+01:16:22.630 --> 01:16:24.320
+contents of other files during
+
+01:16:24.320 --> 01:16:30.230
+compilation file inclusion to
+facilitate handling of pound defines and
+
+01:16:30.230 --> 01:16:32.000
+declarations among other
+
+01:16:32.000 --> 01:16:36.860
+things c provides a file inclusion
+feature any line that looks like
+
+01:16:36.860 --> 01:16:38.720
+pound include space double
+
+01:16:38.720 --> 01:16:42.640
+quote file name double quote is
+replaced by the contents of the file
+
+01:16:42.640 --> 01:16:44.160
+name the quotes are indeed
+
+01:16:44.160 --> 01:16:47.570
+mandatory often a line or two
+of this form appears at the very
+
+01:16:47.570 --> 01:16:49.600
+beginning of each source file to
+
+01:16:49.600 --> 01:16:53.410
+include common pound defined statements
+and external declarations for
+
+01:16:53.410 --> 01:16:54.400
+global variables
+
+01:16:54.400 --> 01:16:58.510
+pound includes may be nested pound
+include is the preferred way to tie
+
+01:16:58.510 --> 01:17:00.080
+declarations together for a
+
+01:17:00.080 --> 01:17:04.440
+large problem and in a large program
+it guarantees that all the source
+
+01:17:04.440 --> 01:17:06.000
+files will be supplied with
+
+01:17:06.000 --> 01:17:09.810
+the same definitions and variable
+declarations thus eliminating a
+
+01:17:09.810 --> 01:17:11.680
+particularly nasty kind of bug
+
+01:17:12.320 --> 01:17:16.140
+of course when an include file is
+changed all the files that depend on
+
+01:17:16.140 --> 01:17:17.440
+it must be recompiled
+
+01:17:17.440 --> 01:17:26.530
+macro substitution a definition of
+the form pound define yes one calls
+
+01:17:26.530 --> 01:17:28.320
+for a macro substitution of
+
+01:17:28.320 --> 01:17:35.520
+the simplest kind replacing a logical
+name by a string of characters
+
+01:17:35.520 --> 01:17:36.960
+names in the pound define
+
+01:17:36.960 --> 01:17:41.060
+have the same forms of as the c
+identifiers the replacement text is
+
+01:17:41.060 --> 01:17:42.720
+arbitrarily normally the
+
+01:17:42.720 --> 01:17:46.790
+replacement text is the rest of
+the line a long definition may be
+
+01:17:46.790 --> 01:17:49.040
+continued by placing a backslash
+
+01:17:49.040 --> 01:17:52.670
+at the end of the line to be continued
+the scope of the name defined
+
+01:17:52.670 --> 01:17:54.560
+with pound define is from from
+
+01:17:54.560 --> 01:17:58.380
+its point of definition to the end
+of the source file names may be
+
+01:17:58.380 --> 01:18:00.400
+redefined and a definition may
+
+01:18:00.400 --> 01:18:06.040
+use previous definitions substitutions
+do not place take place within
+
+01:18:06.040 --> 01:18:08.640
+quoted strings so for example
+
+01:18:08.640 --> 01:18:13.450
+if yes is a defined name there would
+be no substitution in printf open
+
+01:18:13.450 --> 01:18:14.640
+print double quote
+
+01:18:14.640 --> 01:18:20.460
+yes double quote close print since
+implementation of pound define is a
+
+01:18:20.460 --> 01:18:22.480
+macro pre-pass not part of
+
+01:18:22.480 --> 01:18:26.420
+the compiler proper there are very
+few grammatical restrictions on what
+
+01:18:26.420 --> 01:18:28.400
+can be defined for example
+
+01:18:28.960 --> 01:18:35.500
+alcohol fans can say pound define
+then and then nothing pound define
+
+01:18:35.500 --> 01:18:38.000
+begin open curly brace
+
+01:18:38.000 --> 01:18:44.670
+pound define end semicolon close
+curly brace and then write approximate
+
+01:18:44.670 --> 01:18:47.600
+algal if paren i greater
+
+01:18:47.600 --> 01:18:57.120
+than zero close paren then begin a
+equals one semicolon b equals two
+
+01:18:57.120 --> 01:18:59.440
+end it is also possible
+
+01:18:59.440 --> 01:19:03.440
+to define macular macros with arguments
+so the replacement text depends
+
+01:19:03.440 --> 01:19:04.640
+on the way the macros
+
+01:19:04.640 --> 01:19:11.000
+called as an example define a macro
+called max like this pound define
+
+01:19:11.000 --> 01:19:13.200
+max open paren a comma b
+
+01:19:15.520 --> 01:19:20.526
+open paren open paren a close paren
+greater than open paren b close
+
+01:19:20.526 --> 01:19:20.900
+paren
+
+01:19:20.900 --> 01:19:22.640
+question mark open paren
+
+01:19:22.640 --> 01:19:29.640
+a close paren colon open paren b
+close paren close paren now the line x
+
+01:19:29.640 --> 01:19:32.000
+equals max open paren p plus
+
+01:19:32.000 --> 01:19:37.353
+q comma r plus s close paren
+semicolon will be replaced in the
+
+01:19:37.353 --> 01:19:38.390
+preprocessor
+
+01:19:38.390 --> 01:19:40.880
+by the line x
+
+01:19:40.880 --> 01:19:45.476
+equals open paren open paren p plus
+q close paren greater than open
+
+01:19:45.476 --> 01:19:45.820
+paren
+
+01:19:45.820 --> 01:19:47.200
+r plus s close paren
+
+01:19:47.200 --> 01:19:52.720
+question mark open paren p plus q
+close paren colon open paren r plus s
+
+01:19:52.720 --> 01:19:54.640
+close paren close paren
+
+01:19:54.640 --> 01:19:59.690
+semicolon this provides a maximum
+function that expands into inline
+
+01:19:59.690 --> 01:20:01.440
+code rather than a function
+
+01:20:01.440 --> 01:20:06.310
+call so long as the arguments are
+treated consistently this macro will
+
+01:20:06.310 --> 01:20:07.280
+serve for any
+
+01:20:07.280 --> 01:20:10.580
+data type there is no need for
+different kinds of max for different
+
+01:20:10.580 --> 01:20:12.320
+data types as there would be
+
+01:20:12.320 --> 01:20:16.960
+with functions of course if you
+examine the expansion of max above you
+
+01:20:16.960 --> 01:20:18.000
+will notice some
+
+01:20:18.000 --> 01:20:22.670
+pitfalls the expressions are evaluated
+twice it is bad if they involve
+
+01:20:22.670 --> 01:20:23.920
+side effects like
+
+01:20:23.920 --> 01:20:27.680
+function calls increment operators
+or perhaps push and pop like we've
+
+01:20:27.680 --> 01:20:30.320
+used before some care has to be
+
+01:20:30.320 --> 01:20:35.250
+taken with parentheses to make
+sure the order of evaluation is
+
+01:20:35.250 --> 01:20:38.000
+preserved consider the macro pound
+
+01:20:38.000 --> 01:20:45.605
+defined square open paren x close
+paren equals x times x when it is
+
+01:20:45.605 --> 01:20:46.400
+invoked
+
+01:20:46.400 --> 01:20:48.880
+as square open paren
+
+01:20:48.880 --> 01:20:54.120
+z plus one close paren there are
+even some purely lexical problems
+
+01:20:54.120 --> 01:20:56.240
+there can be no space between the
+
+01:20:56.240 --> 01:20:59.840
+macro name and the left parentheses
+that introduces the argument list
+
+01:20:59.840 --> 01:21:01.520
+nevertheless macros are quite
+
+01:21:01.520 --> 01:21:05.610
+valuable one practical example
+is the standard i/o library to be
+
+01:21:05.610 --> 01:21:07.920
+described in chapter 7 in which get
+
+01:21:07.920 --> 01:21:12.880
+char and put char are defined as
+macros obviously put char needs an
+
+01:21:12.880 --> 01:21:15.040
+argument thus avoiding the
+
+01:21:15.040 --> 01:21:18.780
+overhead of a function call per
+care to profit process other
+
+01:21:18.780 --> 01:21:21.120
+capabilities of the macro processor
+
+01:21:21.120 --> 01:21:28.640
+are described in appendix a as a bit
+of a long aside in this section we
+
+01:21:28.640 --> 01:21:30.560
+are talking about the
+
+01:21:30.560 --> 01:21:34.550
+pre-processor it's probably a good
+time to talk a bit about why we use
+
+01:21:34.550 --> 01:21:35.680
+this terminology
+
+01:21:35.680 --> 01:21:39.860
+for those of you with a computer
+science degree from back in the day
+
+01:21:39.860 --> 01:21:41.360
+many of you wrote a compiler
+
+01:21:41.360 --> 01:21:45.370
+as a senior project just like i
+did building a compiler was a great
+
+01:21:45.370 --> 01:21:46.880
+project because part of
+
+01:21:46.880 --> 01:21:50.170
+the goal of computer science is to
+understand the technologies that
+
+01:21:50.170 --> 01:21:52.320
+make programming process possible
+
+01:21:52.320 --> 01:21:55.930
+from the language syntax down to
+the hardware the compiler that
+
+01:21:55.930 --> 01:21:57.760
+translates our source code into
+
+01:21:57.760 --> 01:22:02.650
+machine code is an essential part
+of the technology stack that we use
+
+01:22:02.650 --> 01:22:04.480
+early compilers for languages
+
+01:22:04.480 --> 01:22:07.770
+like the early Fortran variants
+tended to be translators they just
+
+01:22:07.770 --> 01:22:08.880
+translated code one line
+
+01:22:08.880 --> 01:22:12.490
+at a time from a high level language
+to assembly language you could
+
+01:22:12.490 --> 01:22:14.240
+think of early Fortran programs
+
+01:22:14.240 --> 01:22:18.440
+in the 1950s and the 1960s as
+just more convenient ways to write
+
+01:22:18.440 --> 01:22:20.240
+assembly language for programmers
+
+01:22:20.240 --> 01:22:24.150
+that knew assembly language you
+always needed to be aware of assembly
+
+01:22:24.150 --> 01:22:25.920
+language and the translation
+
+01:22:25.920 --> 01:22:31.240
+that it was going to write fast
+Fortran programs were small and
+
+01:22:31.240 --> 01:22:32.800
+optimization was
+
+01:22:32.800 --> 01:22:36.400
+done at the Fortran level often
+leading to some hard to understand code
+
+01:22:36.400 --> 01:22:40.320
+by the mid 1970s programming
+
+01:22:40.320 --> 01:22:43.630
+languages were based on parsing
+theory and we used what is called a
+
+01:22:43.630 --> 01:22:45.280
+grammar to define the language
+
+01:22:45.280 --> 01:22:49.290
+Kernigan and Ritchie kept io statements
+out of the c language to keep
+
+01:22:49.290 --> 01:22:51.040
+its formal definition
+
+01:22:51.040 --> 01:22:55.420
+i.e. its grammar as simple as possible
+as these new languages emerged
+
+01:22:55.420 --> 01:22:56.560
+they allowed for more
+
+01:22:56.560 --> 01:23:00.270
+theoretical and powerful approach
+to converting source code to machine
+
+01:23:00.270 --> 01:23:02.720
+language the theoretical
+
+01:23:02.720 --> 01:23:06.160
+advances in compiler and language
+design meant that parts of the
+
+01:23:06.160 --> 01:23:08.000
+compiler might be reusable
+
+01:23:08.000 --> 01:23:12.600
+across multiple programming languages
+each language could have its own
+
+01:23:12.600 --> 01:23:14.400
+syntax and grammar rules
+
+01:23:14.400 --> 01:23:17.450
+and they could be plugged into the
+compiler and poof you would have a
+
+01:23:17.450 --> 01:23:18.720
+new programming language
+
+01:23:18.720 --> 01:23:23.790
+it got to the point where unix
+system unix systems had a tool called
+
+01:23:23.790 --> 01:23:25.920
+yak which stood for yet another
+
+01:23:25.920 --> 01:23:29.500
+compiler compiler you would give it
+a grammar for your new language and
+
+01:23:29.500 --> 01:23:31.040
+it would make a compiler for
+
+01:23:31.040 --> 01:23:35.660
+you as a matter of fact the javascript
+language that was created in 10
+
+01:23:35.660 --> 01:23:37.680
+days back in 1995 was
+
+01:23:37.680 --> 01:23:41.040
+possible because brendan ike had
+a lot of experience with compiler
+
+01:23:41.040 --> 01:23:43.760
+generators he defined a grammar for
+
+01:23:43.760 --> 01:23:48.370
+javascript and generate his first
+compiler part of what made a compiler
+
+01:23:48.370 --> 01:23:50.240
+generate generator possible
+
+01:23:50.240 --> 01:23:54.060
+is the idea of a multi-step compiler
+or the tasks of a compiler were
+
+01:23:54.060 --> 01:23:55.920
+broken down into a series of
+
+01:23:55.920 --> 01:24:00.190
+simpler and more well-defined steps
+here are the steps of a typical c
+
+01:24:00.190 --> 01:24:02.240
+compiler in the 1970s
+
+01:24:03.360 --> 01:24:06.940
+first a preprocessor step that
+takes c code with syntax like pound
+
+01:24:06.940 --> 01:24:08.720
+define and powd include as its
+
+01:24:08.720 --> 01:24:13.860
+input and produces raw c code output
+with those instructions processed
+
+01:24:13.860 --> 01:24:15.200
+and or expanded the
+
+01:24:15.200 --> 01:24:22.040
+processor was a c to c transformation
+next a parser step that took the
+
+01:24:22.040 --> 01:24:23.520
+raw c code applied the
+
+01:24:23.520 --> 01:24:27.260
+grammar to the language and created
+what is called a parse tree think
+
+01:24:27.260 --> 01:24:28.880
+of the tree as a hierarchy of
+
+01:24:28.880 --> 01:24:32.860
+statements grouped into blocks grouped
+into functions etc things like a
+
+01:24:32.860 --> 01:24:33.840
+loop or just one
+
+01:24:33.840 --> 01:24:38.200
+node in a parse tree after that a
+code generation would turn the parse
+
+01:24:38.200 --> 01:24:39.680
+tree into some kind of
+
+01:24:39.680 --> 01:24:43.620
+simplistic portable internal code
+that expanded things like loops and
+
+01:24:43.620 --> 01:24:45.120
+if-then-else statements
+
+01:24:45.120 --> 01:24:49.950
+into code after that a code
+optimization that looked at the internal
+
+01:24:49.950 --> 01:24:51.920
+code and moved things around
+
+01:24:52.480 --> 01:24:56.920
+eliminating any redundant computations
+say don't compute the same
+
+01:24:56.920 --> 01:24:58.880
+things twice this step is why
+
+01:24:58.880 --> 01:25:02.170
+the authors make such a big fuss
+about how there are times where c
+
+01:25:02.170 --> 01:25:03.680
+might do things in a slightly
+
+01:25:03.680 --> 01:25:08.000
+different order in an expression
+even in the presence of parentheses
+
+01:25:08.000 --> 01:25:09.680
+remember the k and r c
+
+01:25:09.680 --> 01:25:13.910
+arrangement license back in chapter
+2 that rule removes constraints on
+
+01:25:13.910 --> 01:25:15.600
+the compiler's optimization
+
+01:25:15.600 --> 01:25:20.440
+steps so it can generate the most
+efficient code i would note that all
+
+01:25:20.440 --> 01:25:22.320
+the steps up to this point
+
+01:25:22.320 --> 01:25:25.760
+did not depend in any way on the
+actual machine language of the system
+
+01:25:25.760 --> 01:25:27.360
+that they were running on
+
+01:25:27.360 --> 01:25:32.640
+this meant a pre-processor parser
+code generator and code optimizer
+
+01:25:32.640 --> 01:25:33.840
+could literally be written in
+
+01:25:33.840 --> 01:25:39.800
+c and used on any architecture the
+final step is a code generator that
+
+01:25:39.800 --> 01:25:41.840
+takes the optimized
+
+01:25:41.840 --> 01:25:45.240
+intermediate code and generates
+the actual assembly and machine
+
+01:25:45.240 --> 01:25:46.720
+language for the processor
+
+01:25:46.720 --> 01:25:50.600
+for fun you can add the minus capital
+s parameter to your c compiler
+
+01:25:50.600 --> 01:25:52.080
+and see the resulting assembly
+
+01:25:52.080 --> 01:25:55.780
+language output for your system if
+you look at the machine language
+
+01:25:55.780 --> 01:25:57.600
+generated on an intel or amd
+
+01:25:57.600 --> 01:26:01.480
+processor and compare it to the
+machine language on an arm processor it
+
+01:26:01.480 --> 01:26:02.960
+will look very different
+
+01:26:02.960 --> 01:26:07.680
+because all but the final compiler
+steps did not depend on the computer
+
+01:26:07.680 --> 01:26:09.040
+where the program is being
+
+01:26:09.040 --> 01:26:12.330
+run you could actually create
+a c compiler on a new computer
+
+01:26:12.330 --> 01:26:14.400
+architecture by writing
+a code generator
+
+01:26:14.400 --> 01:26:18.070
+on the new computer then running all
+but the last step of the compiler
+
+01:26:18.070 --> 01:26:19.600
+on one computer then copying
+
+01:26:19.600 --> 01:26:22.890
+the internal code generated by the
+compiler to the new compiler and
+
+01:26:22.890 --> 01:26:24.960
+running the code generation step
+
+01:26:24.960 --> 01:26:29.970
+on the new computer then you actually
+have a working c compiler on the
+
+01:26:29.970 --> 01:26:31.280
+new computer and the
+
+01:26:31.280 --> 01:26:34.760
+first step is usually to recompile
+the c compiler itself from source
+
+01:26:34.760 --> 01:26:36.400
+code to produce a fully native
+
+01:26:36.400 --> 01:26:40.410
+c compiler on the new computer that
+can compile all the rest of the c
+
+01:26:40.410 --> 01:26:41.760
+code you have including
+
+01:26:41.760 --> 01:26:46.040
+possibly the mostly portable elements
+of the unix operating system on
+
+01:26:46.040 --> 01:26:48.720
+the new compiler yes
+
+01:26:48.720 --> 01:26:52.010
+describing how to cross compile and
+bootstrap a c compiler onto a new
+
+01:26:52.010 --> 01:26:53.360
+computer hardware architecture
+
+01:26:53.360 --> 01:26:56.890
+can give you a headache if you think
+about it too much but this notion
+
+01:26:56.890 --> 01:26:58.320
+of bootstrapping a c
+
+01:26:58.320 --> 01:27:02.770
+compiler onto a new architecture
+was an important technique to move c
+
+01:27:02.770 --> 01:27:04.720
+and then unix to a wide range
+
+01:27:04.720 --> 01:27:09.630
+of very different computer architectures
+we see this in action as the
+
+01:27:09.630 --> 01:27:11.120
+unix like mac os operating
+
+01:27:11.120 --> 01:27:15.480
+system over the past 20 years was
+delivered initially on a motorola 68
+
+01:27:15.480 --> 01:27:17.200
+000 family processors
+
+01:27:17.200 --> 01:27:21.990
+then on power pc processors and
+then on intel processors and most
+
+01:27:21.990 --> 01:27:23.520
+recently on arm-based
+
+01:27:23.520 --> 01:27:28.290
+processors built by apple using the
+software portability patterns that
+
+01:27:28.290 --> 01:27:29.600
+come from c and unix
+
+01:27:29.600 --> 01:27:34.180
+and described by kerning and richey
+in this book apple now makes their
+
+01:27:34.180 --> 01:27:35.760
+own hardware that can be
+
+01:27:35.760 --> 01:27:39.290
+tuned and evolved over time as
+their operating system and their
+
+01:27:39.290 --> 01:27:42.160
+applications requirements dictate
+
+01:27:42.160 --> 01:27:46.600
+the use of a grammar by the way is
+to define a programming language is
+
+01:27:46.600 --> 01:27:47.440
+one of the reasons
+
+01:27:47.440 --> 01:27:51.860
+that syntax errors are so obtuse
+the compiler is not looking at your
+
+01:27:51.860 --> 01:27:54.320
+code like a human it is
+
+01:27:54.320 --> 01:27:58.370
+following a very set of simple rules
+to parser code and it's stuck with
+
+01:27:58.370 --> 01:27:59.680
+something illogical and
+
+01:27:59.680 --> 01:28:04.870
+gives you a message like unexpected
+unexpected statement block or
+
+01:28:04.870 --> 01:28:07.120
+constant on line 17 and the
+
+01:28:07.120 --> 01:28:12.500
+error is nowhere near line 17 modern
+compilers are more sophisticated
+
+01:28:12.500 --> 01:28:14.240
+of course than the steps
+
+01:28:14.240 --> 01:28:17.580
+above but these steps give you a
+sense that the compiler does many
+
+01:28:17.580 --> 01:28:19.120
+things to make it so your code
+
+01:28:19.120 --> 01:28:23.150
+can actually run very efficiently
+and given that kerning and richey
+
+01:28:23.150 --> 01:28:24.960
+were building a programming
+
+01:28:24.960 --> 01:28:28.660
+language c a more mostly portable
+operating system written in c unix
+
+01:28:28.660 --> 01:28:31.120
+and a mostly portable c compiler
+
+01:28:31.120 --> 01:28:36.140
+written in c some of their innovative
+work and research into compiler
+
+01:28:36.140 --> 01:28:38.320
+design finds its way into
+
+01:28:38.320 --> 01:28:42.390
+this book so we have a section in
+this chapter called the c preprocessor
+
+01:28:42.390 --> 01:28:45.120
+so here we are at the
+
+01:28:45.120 --> 01:28:50.330
+end of chapter four and it's a good
+time to talk about the word address
+
+01:28:50.330 --> 01:28:51.760
+up to this point in the
+
+01:28:51.760 --> 01:28:55.420
+book if you count them the word
+address has been used 10 times without
+
+01:28:55.420 --> 01:28:56.880
+a precise definition beyond
+
+01:28:56.880 --> 01:29:00.870
+the notion that data is stored in
+memory and the address of the data is
+
+01:29:00.870 --> 01:29:02.320
+where the data is stored in
+
+01:29:02.320 --> 01:29:08.120
+memory in the next chapter this notion
+of the address where the data is
+
+01:29:08.120 --> 01:29:09.840
+stored becomes very
+
+01:29:09.840 --> 01:29:14.616
+real and tangible as we explore
+pointers as well as the ampersand and
+
+01:29:14.616 --> 01:29:15.170
+asterisk
+
+01:29:15.170 --> 01:29:16.000
+operators
+
+01:29:16.000 --> 01:29:22.670
+up to now an experienced javascript
+php or java programmer can view c
+
+01:29:22.670 --> 01:29:24.560
+as just another set of
+
+01:29:24.560 --> 01:29:29.110
+similar syntax rules with a few
+quirky runtime bits but in the next
+
+01:29:29.110 --> 01:29:31.360
+chapter we will deeply
+
+01:29:31.360 --> 01:29:36.840
+explore the concept of data allocation
+and location it turns out that
+
+01:29:36.840 --> 01:29:38.400
+every programming
+
+01:29:38.400 --> 01:29:42.260
+language pays a lot of attention
+to data allocation and location but
+
+01:29:42.260 --> 01:29:43.760
+the runtime environments of
+
+01:29:43.760 --> 01:29:48.920
+modern languages work very hard not
+to expose you to those details just
+
+01:29:48.920 --> 01:29:50.880
+because modern languages
+
+01:29:50.880 --> 01:29:55.020
+hide the difficult bits from us it
+does not mean that those languages
+
+01:29:55.020 --> 01:29:56.880
+solve the problem using
+
+01:29:56.880 --> 01:30:02.450
+magic eventually the problem needs
+to be solved and that is why the
+
+01:30:02.450 --> 01:30:04.560
+compiler and low-level runtime
+
+01:30:04.560 --> 01:30:09.200
+elements of language like php
+javascript and java are usually written
+
+01:30:09.200 --> 01:30:11.280
+in c so the builders
+
+01:30:11.280 --> 01:30:15.260
+of those languages can solve the
+difficult data storage and allocation
+
+01:30:15.260 --> 01:30:16.800
+problems for you
+
+01:30:16.800 --> 01:30:23.520
+this work is based on the 1978 c
+programming book written by brian w
+
+01:30:23.520 --> 01:30:26.000
+kerningan and denis m richie
+
+01:30:26.000 --> 01:30:31.190
+their book is copyright all rights
+reserved by at&t but is used in this
+
+01:30:31.190 --> 01:30:32.880
+work under fair use
+
+01:30:32.880 --> 01:30:37.320
+because of the book's historical and
+scholarly significance its lack of
+
+01:30:37.320 --> 01:30:38.560
+availability and the
+
+01:30:38.560 --> 01:30:41.940
+lack of an accessible version of
+the book the book is augmented in
+
+01:30:41.940 --> 01:30:43.280
+places to help understand
+
+01:30:43.280 --> 01:30:47.550
+its right place in a historical
+context amidst the major changes of the
+
+01:30:47.550 --> 01:30:50.000
+1970s and 1980s as
+
+01:30:50.000 --> 01:30:53.830
+computer science evolved from a
+hardware-first vendor-centered approach
+
+01:30:53.830 --> 01:30:55.120
+to a software-centered
+
+01:30:55.120 --> 01:30:59.040
+approach where portable operating
+systems and applications written in c
+
+01:30:59.040 --> 01:31:00.480
+could run on any hardware
+
+01:31:01.840 --> 01:31:05.840
+this is not the ideal book to learn
+c programming because the 1978
+
+01:31:05.840 --> 01:31:07.360
+edition does not reflect the
+
+01:31:07.360 --> 01:31:11.390
+modern c language using an obsolete
+book gives us an opportunity to
+
+01:31:11.390 --> 01:31:13.360
+take students back in time
+
+01:31:13.360 --> 01:31:17.830
+and understand how the c language was
+evolving as it laid the groundwork
+
+01:31:17.830 --> 01:31:19.360
+for a future with portable
+
+01:31:19.360 --> 01:31:36.640
+applications you

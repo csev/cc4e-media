@@ -1,0 +1,611 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.160
+Hello and welcome to the lecture in
+C Programming for Everybody that I
+
+00:00:04.160 --> 00:00:06.160
+call the epilogue. That's
+
+00:00:06.160 --> 00:00:11.080
+because this lecture happened after
+the course was completely finished.
+
+00:00:11.080 --> 00:00:13.520
+I have a saying in my life
+
+00:00:13.520 --> 00:00:17.630
+that basically says that when you
+think you are finished with a journey,
+
+00:00:17.630 --> 00:00:18.720
+often that's when you
+
+00:00:18.720 --> 00:00:22.320
+finally know where the journey
+actually begins. And that applies in C
+
+00:00:22.320 --> 00:00:23.760
+Programming for Everybody
+
+00:00:23.760 --> 00:00:28.640
+because C Programming for Everybody
+for me was a four and a half year
+
+00:00:28.640 --> 00:00:30.480
+project to create the book,
+
+00:00:30.480 --> 00:00:33.790
+create the auto graders, create the
+lectures, get it up on Coursera,
+
+00:00:33.790 --> 00:00:34.880
+get it out on the internet,
+
+00:00:34.880 --> 00:00:39.800
+etc. And so I just was going through
+the class and at some point I ran
+
+00:00:39.800 --> 00:00:43.200
+into Chapter 6 of Kernighan
+
+00:00:43.200 --> 00:00:48.420
+and Ritchie and I'm like what will some good examples to use, what are
+
+00:00:48.420 --> 00:00:50.000
+some good examples
+
+00:00:50.000 --> 00:00:54.110
+that I can use that will be relevant
+to the students who perhaps have
+
+00:00:54.110 --> 00:00:55.120
+taken Python for
+
+00:00:55.120 --> 00:00:57.790
+everybody. And I'm like well why
+don't we just implement some Python
+
+00:00:57.790 --> 00:00:58.960
+classes. We'll see how
+
+00:00:58.960 --> 00:01:03.310
+complex they get and if they get, if
+what works out well it talks about
+
+00:01:03.310 --> 00:01:05.280
+the concept of interfaces
+
+00:01:05.280 --> 00:01:09.030
+and implementations. You know and
+so I think it worked out really,
+
+00:01:09.030 --> 00:01:10.880
+really well. And so as we are
+
+00:01:10.880 --> 00:01:14.540
+going through Chapter 6 of Kernighan and Ritchie, I built us a Python
+
+00:01:14.540 --> 00:01:16.000
+string class. And you can go
+
+00:01:16.000 --> 00:01:19.930
+back and you can watch those other
+ones as an extendable character
+
+00:01:19.930 --> 00:01:21.520
+array with some chunking
+
+00:01:21.520 --> 00:01:25.630
+where it would allocate some space
+and then fill that space up and as
+
+00:01:25.630 --> 00:01:27.440
+that space filled up it would
+
+00:01:27.440 --> 00:01:31.769
+extend it. And I made a list class
+and I used the linked list from
+
+00:01:31.769 --> 00:01:32.360
+Kernighan
+
+00:01:32.360 --> 00:01:33.600
+and Ritchie Chapter 6.
+
+00:01:33.600 --> 00:01:38.450
+If you recall I made an extra little
+bonus section 6.5.1 where I talked
+
+00:01:38.450 --> 00:01:40.320
+about linked list explicitly
+
+00:01:40.320 --> 00:01:43.410
+because in the original Kernighan and Ritchie 1978 book, and I believe
+
+00:01:43.410 --> 00:01:45.040
+it's the same in the '84,
+
+00:01:45.040 --> 00:01:48.190
+and but I'm like I'm going to show
+you linked lists first. And so I
+
+00:01:48.190 --> 00:01:49.680
+added this little piece to
+
+00:01:49.680 --> 00:01:53.540
+the the cannon, the Kernighan and Ritchie cannon, I added that. I
+
+00:01:53.540 --> 00:01:56.480
+implemented the Python dictionary
+
+00:01:56.480 --> 00:02:01.110
+using the technique of Kernighan and Ritchie 6.6 pretty much straight
+
+00:02:01.110 --> 00:02:02.640
+on. When I built the Python
+
+00:02:02.640 --> 00:02:07.350
+string class you'll notice that
+there's a structure that has a length
+
+00:02:07.350 --> 00:02:08.800
+and an alloc and the alloc is
+
+00:02:08.800 --> 00:02:11.641
+how many characters we allocated
+and the length is how many of those
+
+00:02:11.641 --> 00:02:11.850
+we've
+
+00:02:11.850 --> 00:02:12.880
+used and we're putting
+
+00:02:13.520 --> 00:02:18.110
+automatically a zero byte at the end
+of it. As you add things together
+
+00:02:18.110 --> 00:02:19.440
+eventually you get the length
+
+00:02:19.440 --> 00:02:23.320
+to be 9 with a zero byte and the
+alloc is 10 which means we can't add
+
+00:02:23.320 --> 00:02:25.920
+the letter d. And so we
+
+00:02:25.920 --> 00:02:30.840
+use realloc to extend it and make
+it be 20 and then we have space to
+
+00:02:30.840 --> 00:02:32.400
+put both the letter d
+
+00:02:32.400 --> 00:02:36.560
+and the end of string. We built
+the Python list class. It was so
+
+00:02:36.560 --> 00:02:38.400
+natural to just make it be a
+
+00:02:38.400 --> 00:02:41.820
+linked list and linked list has
+two structs. One is the linked list
+
+00:02:41.820 --> 00:02:43.440
+itself that has a head pointer
+
+00:02:43.440 --> 00:02:47.670
+and a tail pointer and a number of
+items that like lets us give back
+
+00:02:47.670 --> 00:02:48.960
+len when we need to give
+
+00:02:48.960 --> 00:02:53.540
+len back. But then every node
+we're going to just have a list of
+
+00:02:53.540 --> 00:02:55.440
+character strings or character
+
+00:02:55.440 --> 00:02:58.940
+arrays and so we have a pointer to
+some to a character array and then
+
+00:02:58.940 --> 00:03:00.000
+we have a pointer to
+
+00:03:00.000 --> 00:03:05.060
+the next. And so when we sort of
+do our constructor we allocate the
+
+00:03:05.060 --> 00:03:06.960
+object and then we set the head
+
+00:03:06.960 --> 00:03:10.160
+and the tail to null to indicate
+that the list is currently empty and
+
+00:03:10.160 --> 00:03:11.520
+set the count to zero and we're
+
+00:03:11.520 --> 00:03:15.820
+done. And then as we add things
+to the list right we have these
+
+00:03:15.820 --> 00:03:18.080
+pointers and we point to the head
+
+00:03:18.080 --> 00:03:22.940
+to the beginning of the list the
+tail to the last item that we added
+
+00:03:22.940 --> 00:03:25.040
+and we store using malloc the
+
+00:03:25.040 --> 00:03:29.480
+strings so that we get a pointer to
+a string that the list owns rather
+
+00:03:29.480 --> 00:03:31.040
+than the parameter which
+
+00:03:31.040 --> 00:03:35.170
+doesn't belong to us. And then we
+hook the next up and there's a little
+
+00:03:35.170 --> 00:03:37.040
+tricky stuff right if the string
+
+00:03:37.040 --> 00:03:41.620
+is empty which means head is null
+then we just point head at the newly
+
+00:03:41.620 --> 00:03:42.960
+allocated node. If the
+
+00:03:42.960 --> 00:03:47.370
+tail is not null we take the last
+thing and point it to the one we just
+
+00:03:47.370 --> 00:03:49.760
+made and set tail to new and
+
+00:03:49.760 --> 00:03:55.870
+then we allocate the string and then
+copy the text from the parameter
+
+00:03:55.870 --> 00:03:59.200
+into text and then we store that
+
+00:03:59.200 --> 00:04:03.430
+as a pointer and then we update our
+count. Like if we add another one
+
+00:04:03.430 --> 00:04:05.200
+you have to kind of graph the
+
+00:04:05.200 --> 00:04:10.320
+new one in beyond the tail so the
+tail instead of being null now points
+
+00:04:10.320 --> 00:04:12.240
+to the one we just created
+
+00:04:12.240 --> 00:04:17.090
+the fun and then we update tail to
+point to that and then the next on
+
+00:04:17.090 --> 00:04:18.480
+that one is zero because
+
+00:04:18.480 --> 00:04:21.660
+that's our way of ending the list.
+And if we're going to iterate
+
+00:04:21.660 --> 00:04:23.280
+through this list we start at the
+
+00:04:23.280 --> 00:04:26.740
+head look at the item then we go
+to next and then we'll look at that
+
+00:04:26.740 --> 00:04:28.240
+item and then go to next and
+
+00:04:28.240 --> 00:04:31.390
+look at that item and go to next and
+it's null and we're done. Again we
+
+00:04:31.390 --> 00:04:32.720
+were able to build a quite
+
+00:04:32.720 --> 00:04:39.260
+competent python list object from
+that and as you might expect when we
+
+00:04:39.260 --> 00:04:41.280
+switch to building the
+
+00:04:41.280 --> 00:04:47.300
+dictionary class we just go into
+section 6.6 and go in and make a hash
+
+00:04:47.300 --> 00:04:49.280
+table with buckets and it's
+
+00:04:49.280 --> 00:04:54.450
+literally the hash the bucket
+based hash map is probably the most
+
+00:04:54.450 --> 00:04:56.880
+common programming interview
+
+00:04:56.880 --> 00:05:00.410
+question and perhaps it's less
+common now because every no everyone
+
+00:05:00.410 --> 00:05:01.680
+knows that it's a programming
+
+00:05:01.680 --> 00:05:06.260
+interview question right and so you
+know I just figured of course the
+
+00:05:06.260 --> 00:05:08.480
+dictionary is going to be
+
+00:05:08.480 --> 00:05:12.320
+a set of buckets that are a set of
+pointers to lists you know recall
+
+00:05:12.320 --> 00:05:13.840
+that hashes are some function
+
+00:05:13.840 --> 00:05:18.860
+that takes the key and creates a
+large pseudo random number which means
+
+00:05:18.860 --> 00:05:20.400
+it's deterministic
+
+00:05:20.400 --> 00:05:24.160
+but it's widely distributed with
+the idea of to limit collisions so
+
+00:05:24.160 --> 00:05:26.240
+John Smith and Joe Smith
+
+00:05:26.240 --> 00:05:29.910
+hopefully will hash differently
+even though they're very close right
+
+00:05:29.910 --> 00:05:31.920
+and so the way we did this again
+
+00:05:31.920 --> 00:05:35.880
+following Kernighan and Ritchie is
+we use the key computed a hash which
+
+00:05:35.880 --> 00:05:37.280
+is a large integer generally
+
+00:05:37.280 --> 00:05:42.220
+but then we modulo it based on the
+number of buckets and so the buckets
+
+00:05:42.220 --> 00:05:43.840
+are in a sense four
+
+00:05:43.840 --> 00:05:48.440
+linked lists and if we wanted to
+write this code in a way we could have
+
+00:05:48.440 --> 00:05:50.800
+kind of used the list object
+
+00:05:50.800 --> 00:05:55.570
+and said here and and and be a little
+bit less repetitive but we just
+
+00:05:55.570 --> 00:05:57.520
+implemented the whole thing
+
+00:05:57.520 --> 00:06:02.100
+so if you look we start with a
+struct kr dict which has a number of
+
+00:06:02.100 --> 00:06:03.840
+buckets it has four heads
+
+00:06:03.840 --> 00:06:08.030
+and four tails and a count and so
+it's just heads and tails of the way
+
+00:06:08.030 --> 00:06:09.200
+you do link lists
+
+00:06:09.200 --> 00:06:12.860
+and if you look at the node we're
+going to do key and value and I'm
+
+00:06:12.860 --> 00:06:15.120
+going to make it be a string key
+
+00:06:15.120 --> 00:06:20.580
+and an integer value again to simplify
+right and the and the char star
+
+00:06:20.580 --> 00:06:21.920
+key is a pointer
+
+00:06:21.920 --> 00:06:25.680
+to a key that we're going to save
+and if we look at the new operation
+
+00:06:25.680 --> 00:06:28.720
+we allocate the actual
+
+00:06:28.720 --> 00:06:32.850
+dictionary object we decide how
+many buckets we're going to have the
+
+00:06:32.850 --> 00:06:34.880
+way I define struct kr dict it's
+
+00:06:34.880 --> 00:06:38.570
+just a four element array then we
+set them all to null so that we know
+
+00:06:38.570 --> 00:06:40.000
+that they're empty because
+
+00:06:40.000 --> 00:06:44.590
+it's important to know if the heads
+and tails are and each of the link
+
+00:06:44.590 --> 00:06:45.920
+lists are are empty
+
+00:06:45.920 --> 00:06:50.510
+now one thing is this is doesn't
+have any expansion mechanism and so I
+
+00:06:50.510 --> 00:06:51.040
+just wanted to
+
+00:06:51.040 --> 00:06:54.550
+keep it really simple to show you
+the data structure so I kind of like
+
+00:06:54.550 --> 00:06:55.760
+punted on rehashing
+
+00:06:55.760 --> 00:07:00.510
+an expansion and then we set the
+count to zero and then we return it as
+
+00:07:00.510 --> 00:07:02.320
+we're inserting things
+
+00:07:02.320 --> 00:07:06.560
+in right we use the hash to figure
+it out and then we simply have four
+
+00:07:06.560 --> 00:07:08.240
+linked lists so if you were
+
+00:07:08.240 --> 00:07:12.650
+to compare the kr list code to the
+kr dict code you would see that a
+
+00:07:12.650 --> 00:07:14.960
+lot of it looks the same except
+
+00:07:14.960 --> 00:07:20.980
+we're starting with a head that has
+been chosen by a hash computation
+
+00:07:20.980 --> 00:07:22.320
+along with
+
+00:07:22.320 --> 00:07:26.900
+modulo based on the number of buckets
+as I finished all that up and I
+
+00:07:26.900 --> 00:07:28.400
+finished the class up
+
+00:07:28.400 --> 00:07:32.720
+I wondered I began to really wonder
+I looked I started looking at it
+
+00:07:32.720 --> 00:07:34.560
+less from a c and k and r
+
+00:07:34.560 --> 00:07:38.297
+kernighan and ritchie perspective and more from a python perspective and
+
+00:07:38.297 --> 00:07:38.460
+I'm
+
+00:07:38.460 --> 00:07:39.680
+like did I just
+
+00:07:39.680 --> 00:07:46.060
+inadvertently do exactly what Guido
+van Rossum did did Guido van Rossum
+
+00:07:46.060 --> 00:07:48.080
+read this book like most of
+
+00:07:48.080 --> 00:07:51.770
+us did in the 70s and 80s and did
+he just say you know what I'm going
+
+00:07:51.770 --> 00:07:53.120
+to make a list object and it's
+
+00:07:53.120 --> 00:07:56.960
+going to be a linked list and I'm
+going to make a hash object and it's
+
+00:07:56.960 --> 00:07:58.720
+going to be a set of buckets
+
+00:07:58.720 --> 00:08:04.820
+linked lists and buckets like
+everybody would do so I decided I would
+
+00:08:04.820 --> 00:08:06.480
+ask Guido if I could come out
+
+00:08:06.480 --> 00:08:11.770
+to him and see him and talk to him about the influence that kernighan and
+
+00:08:11.770 --> 00:08:13.360
+ritchie chapter six
+
+00:08:13.360 --> 00:08:20.420
+had on his design of python and in
+particular was my guess because I
+
+00:08:20.420 --> 00:08:21.440
+didn't look at the python code
+
+00:08:21.440 --> 00:08:27.140
+to do this I was really teaching kernighan and ritchie chapter six and so
+
+00:08:27.140 --> 00:08:28.960
+up next we have the
+
+00:08:28.960 --> 00:08:33.070
+first of two interviews with Guido
+asking about how he built his
+
+00:08:33.070 --> 00:08:35.440
+structures and whether or not
+
+00:08:35.440 --> 00:08:40.450
+my structures that I had just guessed
+and assumed were even close and
+
+00:08:40.450 --> 00:08:42.080
+so we started the interview
+
+00:08:42.080 --> 00:08:47.070
+with me handing him a copy of the kernighan and ritchie c book which was
+
+00:08:47.070 --> 00:08:49.360
+signed and I left it with him
+
+00:08:49.920 --> 00:08:55.770
+and saying you know skim through
+chapter six and tell me how chapter
+
+00:08:55.770 --> 00:09:11.280
+six affected how you built
+the original version of python

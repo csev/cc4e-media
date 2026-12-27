@@ -1,305 +1,705 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.440
- So the next class that we're going to build in C is an emulation of what you would do if
+00:00:00.000 --> 00:00:04.670
+So the next class that we're going
+to build in C is an emulation of
 
-00:00:05.440 --> 00:00:10.880
- you were building the Python list class in C. So let's just start by taking a look at sort of a
+00:00:04.670 --> 00:00:05.440
+what you would do if
 
-00:00:10.880 --> 00:00:19.200
- Python and C version of this thing. In Python we create a new list, then we append a whole string,
+00:00:05.440 --> 00:00:09.330
+you were building the Python list
+class in C. So let's just start by
 
-00:00:19.200 --> 00:00:25.200
- then we print it, then we have another string, then we print it, we have another string,
+00:00:09.330 --> 00:00:10.880
+taking a look at sort of a
 
-00:00:25.200 --> 00:00:30.480
- we print that, we ask how long is the list, we do an index, which is a positional lookup saying
+00:00:10.880 --> 00:00:17.760
+Python and C version of this thing.
+In Python, we create a new list,
 
-00:00:30.480 --> 00:00:37.440
- where is the string Brian, then we say if Bob's in the list where's it, or we say we can't find Bob.
+00:00:17.760 --> 00:00:19.200
+then we append a whole string,
 
-00:00:37.440 --> 00:00:41.840
- So we have to do an if then else and use in because otherwise we'd have to use a try catch
+00:00:19.200 --> 00:00:24.320
+then we print it, then we have
+another string, then we print it, we
 
-00:00:41.840 --> 00:00:47.360
- because if you do an index to a with a string that's not there in Python it's going to blow
+00:00:24.320 --> 00:00:25.200
+have another string,
 
-00:00:47.360 --> 00:00:51.520
- up. So we can either do an if then else or we can do a try catch. It's sort of six in one, half a
+00:00:25.200 --> 00:00:28.960
+we print that, we ask how long is
+the list, we do an index, which is a
 
-00:00:51.520 --> 00:00:58.080
- dozen in the other. But in C we're going to effectively call pylist new to create a new list.
+00:00:28.960 --> 00:00:30.480
+positional lookup saying
 
-00:00:58.080 --> 00:01:02.320
- We're going to call pylist append and again remember all the time we're calling these things
+00:00:30.480 --> 00:00:35.250
+where is the string Brian, then we
+say if Bob's in the list, where's it,
 
-00:01:02.320 --> 00:01:06.080
- that are like methods we're always putting the instance as the first parameter. In this case
+00:00:35.250 --> 00:00:37.440
+or we say we can't find Bob.
 
-00:01:06.080 --> 00:01:10.720
- LST is the instance. So we're going to append hello world, we're going to print it, we're going to
+00:00:37.440 --> 00:00:40.720
+So we have to do an if-then-else and
+use in because otherwise we'd have
 
-00:01:10.720 --> 00:01:14.960
- append append catchphrase, we're going to print it, we're going to append Brian, we're going to
+00:00:40.720 --> 00:00:41.840
+to use a try-catch
 
-00:01:14.960 --> 00:01:18.720
- print it, then we're going to look at the list, length of the list, then we're going to look up
+00:00:41.840 --> 00:00:46.618
+because if you do an index with a
+string that's not there in Python,
 
-00:01:18.720 --> 00:01:23.360
- Brian and we're going to look up Bob. And in this case I made it so that the index just gives us
+00:00:46.618 --> 00:00:47.760
+it's going to blow up. So
 
-00:01:23.360 --> 00:01:28.080
- back negative one to say I didn't find Bob so that I didn't have to try catch because it's like a
+00:00:47.760 --> 00:00:50.710
+we can either do an if-then-else or
+we can do a try-catch. It's sort of
 
-00:01:28.080 --> 00:01:34.800
- little bit more C-like. And then we do a pylist underscore del to clear up the memory. We are
+00:00:50.710 --> 00:00:51.840
+six in one, half a dozen
 
-00:01:34.800 --> 00:01:40.480
- about to switch from being the consumer of the list object to the builder of the list object.
+00:00:51.840 --> 00:00:56.620
+in the other. But in C, we're going
+to effectively call PyList_new to
 
-00:01:40.480 --> 00:01:46.480
- And our job as the builder of list object is to dynamically allocate all the data that we need
+00:00:56.620 --> 00:00:58.400
+create a new list. We're going
 
-00:01:46.480 --> 00:01:51.680
- to make this thing work. And so we don't get to see the details of that. All we know is there's
+00:00:58.400 --> 00:01:01.470
+to call PyList_append and again
+remember all the time we're calling
 
-00:01:51.680 --> 00:01:55.680
- these functions that we can call and this structure that we can use and if we call the functions right
+00:01:01.470 --> 00:01:02.800
+these things that are like
 
-00:01:55.680 --> 00:02:01.440
- somebody else is going to deal with all of the dynamic memory that makes this work.
+00:01:02.800 --> 00:01:05.630
+methods. We're always putting the
+instance as the first parameter. In
 
-00:02:01.440 --> 00:02:06.400
- And you've done linked lists in previous assignments. So linked lists should not be
+00:01:05.630 --> 00:01:07.760
+this case, LST is the instance.
 
-00:02:06.400 --> 00:02:11.440
- completely foreign to you but now we're taking an object-oriented approach to implementing a
+00:01:07.760 --> 00:01:10.480
+So we're going to append hello world,
+we're going to print it, we're
 
-00:02:11.440 --> 00:02:17.200
- linked list and hiding the implementation detail within the object which is an important part
+00:01:10.480 --> 00:01:11.920
+going to append append catch
 
-00:02:17.200 --> 00:02:21.520
- of the object-oriented programming. So here's like some basic stuff and some of this should
+00:01:11.920 --> 00:01:14.690
+phrase, we're going to print it,
+we're going to append Brian, we're
 
-00:02:21.520 --> 00:02:26.480
- start looking pretty familiar. We got a l node which is short for list node. We got a pointer
+00:01:14.690 --> 00:01:15.920
+going to print it, then we're
 
-00:02:26.480 --> 00:02:33.200
- to a character string and then we have a pointer to the next one. So we call that one next by
+00:01:15.920 --> 00:01:18.550
+going to look at the list, length of
+the list, then we're going to look
 
-00:02:33.200 --> 00:02:38.640
- convention. Next is not a keyword. Next is just a really common convention when we're making
+00:01:18.550 --> 00:01:19.520
+up Brian, and we're going to
 
-00:02:38.640 --> 00:02:44.000
- linked lists and then we and that's just the node. So linked list is a list of nodes but then there's
+00:01:19.520 --> 00:01:23.510
+look up Bob. And in this case, I
+made it so that the index just gives
 
-00:02:44.000 --> 00:02:48.400
- kind of the list itself and that's what the structure pylist is and it's got a pointer to
+00:01:23.510 --> 00:01:25.120
+us back negative one to say
 
-00:02:48.400 --> 00:02:54.160
- the head and a pointer to the tail and just a counter. And so if we create the new list,
+00:01:25.120 --> 00:01:28.050
+I didn't find Bob so that I didn't
+have to try-catch because it's like
 
-00:02:54.160 --> 00:03:02.960
- pylist new, we are going to allocate the the pylist object which is a pointer which is 8,
+00:01:28.050 --> 00:01:29.600
+a little bit more C-like. And
 
-00:03:02.960 --> 00:03:09.040
- 2 pointer 16 and 4 should be 20 bytes and then we're going to that's what star p is going to be.
+00:01:29.600 --> 00:01:34.680
+then we do a PyList_del to clear
+up the memory. We are about
 
-00:03:09.040 --> 00:03:12.720
- Then we're going to set the head to null and the tail to null to indicate that we have an empty
+00:01:34.680 --> 00:01:36.320
+to switch from being the
 
-00:03:12.720 --> 00:03:16.800
- list. We're just we're not creating a list with things in it and set the count to zero and we're
+00:01:36.320 --> 00:01:40.990
+consumer of the list object to the
+builder of the list object. And our
 
-00:03:16.800 --> 00:03:22.960
- done. So it's it's pretty straightforward. In some ways it is this list is easier in some ways than
+00:01:40.990 --> 00:01:42.560
+job as the builder of list
 
-00:03:22.960 --> 00:03:29.520
- the python string was. Now the destructor is a little trickier because we actually have to go
+00:01:42.560 --> 00:01:46.510
+object is to dynamically allocate
+all the data that we need to make
 
-00:03:29.520 --> 00:03:37.360
- through the list and we have to free up all of the text areas not just the um not just the the
+00:01:46.510 --> 00:01:48.880
+this thing work. And so we
 
-00:03:37.360 --> 00:03:41.760
- struct L nodes but we've also got the char star text that we've got to get rid of. So what we'll
+00:01:48.880 --> 00:01:52.350
+don't get to see the details of
+that. All we know is these functions
 
-00:03:41.760 --> 00:03:45.920
- see here is we're going to in the pylist del we're going to carefully start at the head
+00:01:52.350 --> 00:01:53.280
+that we can call and this
 
-00:03:45.920 --> 00:03:53.600
- and then loop through and remember that a free curr has got to be the last thing we do with
+00:01:53.280 --> 00:01:57.300
+structure that we can use. And if we
+call the functions right, somebody
 
-00:03:53.600 --> 00:04:01.200
- curr. Once we say free curr for the that's the L nodes we got to do the free curr we're not supposed
+00:01:57.300 --> 00:01:58.480
+else is going to deal
 
-00:04:01.200 --> 00:04:07.200
- to touch curr ever again. So you'll see I say free curr text which is the string that's pointed to
+00:01:58.480 --> 00:02:02.120
+with all of the dynamic memory that
+makes this work. And you've done
 
-00:04:07.200 --> 00:04:14.080
- in the current node then I look up next and I I'm looking up next before I call free curr
+00:02:02.120 --> 00:02:03.520
+linked lists in previous
 
-00:04:14.080 --> 00:04:18.800
- because I'm not supposed to use curr afterwards. So I say next equals curr next give me the next
+00:02:03.520 --> 00:02:08.080
+assignments. So linked lists should
+not be completely foreign to you,
 
-00:04:18.800 --> 00:04:25.920
- pointer before I wipe out curr I wipe out curr and then I say curr equals next and so I just I created
+00:02:08.080 --> 00:02:08.960
+but now we're taking
 
-00:04:25.920 --> 00:04:31.520
- that next variable inside that function just to kind of get past the free curr so I didn't have
+00:02:08.960 --> 00:02:12.680
+an object-oriented approach to
+implementing a linked list and hiding
 
-00:04:31.520 --> 00:04:37.040
- to say curr equals curr next after I called free curr and then loop goes through and it slowly but
+00:02:12.680 --> 00:02:14.640
+the implementation detail
 
-00:04:37.040 --> 00:04:42.080
- surely cleans up all of the L nodes it might be zero there might be no L nodes and head will be
+00:02:14.640 --> 00:02:18.150
+within the object, which is an
+important part of the object-oriented
 
-00:04:42.080 --> 00:04:48.240
- null at that point and while won't even run but you got to free the text then you got to know where
+00:02:18.150 --> 00:02:19.200
+programming. So here's like
 
-00:04:48.240 --> 00:04:52.960
- the next pointer is then you free the the current one and then you advance to the next pointer and
+00:02:19.200 --> 00:02:23.390
+some basic stuff. And some of this
+should start looking pretty familiar.
 
-00:04:52.960 --> 00:04:58.960
- jump up to the while loop and then do the rest and then and only then afterwards do you free the self
+00:02:23.390 --> 00:02:24.640
+We got a lNode, which is
 
-00:04:58.960 --> 00:05:03.840
- which is the actual pylist object these structures tend to point to structures that tend to point to
+00:02:24.640 --> 00:02:29.760
+short for listNode. We got a pointer
+to a character string. And then we
 
-00:05:03.840 --> 00:05:07.920
- structures and you got to when you're deling them when you're freeing them you got to free them from
+00:02:29.760 --> 00:02:31.920
+have a pointer to the next one.
 
-00:05:07.920 --> 00:05:13.520
- the outside of the think of it as a tree you've got the leaves and the branches and then the trunk
+00:02:31.920 --> 00:02:35.820
+So we call that one next by convention.
+Next is not a keyword. Next is
 
-00:05:13.520 --> 00:05:19.840
- and then the roots you gotta you gotta free them from the leaves inwards and so just be real careful
+00:02:35.820 --> 00:02:38.000
+just a really common convention
 
-00:05:19.840 --> 00:05:24.720
- about this that's part of the reason that I give you so much sample code where I do the dell for
+00:02:38.000 --> 00:02:41.780
+when we're making linked lists. And
+then we, and that's just the node.
 
-00:05:24.720 --> 00:05:30.560
- you because I just don't want it to mess up if we take a look at the step of freeing the dynamic
+00:02:41.780 --> 00:02:43.120
+So linked list is a list of
 
-00:05:30.560 --> 00:05:36.960
- memory you're going to see that it's going to if we have a head and we have a tail here the first
+00:02:43.120 --> 00:02:45.820
+nodes, but then there's kind of the
+list itself. And that's what the
 
-00:05:36.960 --> 00:05:42.800
- thing it's going to do is it's going to to the L node that is the head and then it's going to the
+00:02:45.820 --> 00:02:47.680
+struct PyList is. And it's
 
-00:05:42.800 --> 00:05:48.080
- first thing that's actually going to be freed is the text and then it's going to free the L node
+00:02:47.680 --> 00:02:52.050
+got a pointer to the head and a
+pointer to the tail and just a counter.
 
-00:05:48.080 --> 00:05:53.040
- then it's going to advance to the next L node which has is it's going to free the is then it's
+00:02:52.050 --> 00:02:53.440
+And so if we create the
 
-00:05:53.040 --> 00:05:59.040
- going to free the fourth thing which is the second L node and then it's going to advance to the third
+00:02:53.440 --> 00:03:00.770
+new list, PyList_new, we are going
+to allocate the PyList object, which
 
-00:05:59.040 --> 00:06:04.080
- L node and then it's going to free the fun which is the fifth thing freed and then it's going to
+00:03:00.770 --> 00:03:02.960
+is a pointer, which is 8,
 
-00:06:04.080 --> 00:06:09.440
- free the last L node and it'll notice that next is is is null and so we're done when there's a
+00:03:02.960 --> 00:03:07.260
+2 pointer 16 and 4 should be 20 bytes.
+And then we're going to, that's
 
-00:06:09.440 --> 00:06:17.360
- three node list and then the last thing we do is we free the the pi list itself so that the order
+00:03:07.260 --> 00:03:09.040
+what star p is going to be.
 
-00:06:17.360 --> 00:06:22.160
- in which we free these things is really really important and you think of it as the leaves
+00:03:09.040 --> 00:03:11.470
+Then we're going to set the head
+to null and the tail to null to
 
-00:06:22.160 --> 00:06:27.360
- outwards right the C is fun those are three strings that have been allocated
+00:03:11.470 --> 00:03:12.720
+indicate that we have an empty
 
-00:06:27.360 --> 00:06:33.920
- those have to be freed first before we free the L node that happens to point to them
+00:03:12.720 --> 00:03:15.890
+list. We're just, we're not creating
+a list with things in it and set
 
-00:06:33.920 --> 00:06:39.280
- so every little bit of order matters the one thing I want you to do in this one is I want
+00:03:15.890 --> 00:03:16.800
+the count to zero and we're
 
-00:06:39.280 --> 00:06:43.680
- you to make the list output instead of it being dumped by you'll notice I called this one print
+00:03:16.800 --> 00:03:20.710
+done. So it's, it's pretty
+straightforward. In some ways it is, this
 
-00:06:43.680 --> 00:06:49.760
- not dump and I want it to look exactly like Python's list output which means it's got an
+00:03:20.710 --> 00:03:22.320
+list is easier in some ways
 
-00:06:49.760 --> 00:06:54.960
- open square brace it's got the strings in double quotes single quotes comma space in between them
+00:03:22.320 --> 00:03:27.760
+than the Python string was. Now
+the destructor is a little trickier
 
-00:06:54.960 --> 00:07:02.160
- etc and don't try to use string concatenation to do this because you're in C you're not in Python
+00:03:27.760 --> 00:03:29.520
+because we actually have to go
 
-00:07:02.160 --> 00:07:06.320
- you don't even know how long these strings are going to be what you need to do is you need to
+00:03:29.520 --> 00:03:34.330
+through the list and we have to free
+up all of the text areas, not just
 
-00:07:06.320 --> 00:07:14.160
- cleverly write a loop that uses printf so think of this as you can only use printf don't use
+00:03:34.330 --> 00:03:37.360
+the, not just the, the
 
-00:07:14.160 --> 00:07:23.280
- the string because you don't have strings just use printf and remember that printf doesn't add
+00:03:37.360 --> 00:03:40.510
+struct LNodes, but we've also got
+the char star text that we've got to
 
-00:07:23.280 --> 00:07:28.480
- a new line unless you actually put the new line in so it's pretty easy to do printf open bracket
+00:03:40.510 --> 00:03:41.760
+get rid of. So what we'll
 
-00:07:28.480 --> 00:07:36.080
- then printf single quote printf the string printf single quote printf comma etc etc so you gotta
+00:03:41.760 --> 00:03:45.270
+see here is we're going to, in the
+PyList_del, we're going to carefully
 
-00:07:37.040 --> 00:07:42.320
- it's about 10 lines of code and you know enjoy yourself I think you'll do a pretty good job of
+00:03:45.270 --> 00:03:45.920
+start at the head
 
-00:07:42.320 --> 00:07:47.040
- this and you'll be impressed when you're all done and then you'll think oh I'm walking down
+00:03:45.920 --> 00:03:52.010
+and then loop through and remember
+that free curr has got to be the
 
-00:07:47.040 --> 00:07:52.240
- the path of Guido van Rossum because Guido van Rossum had to write exactly these lines of code
+00:03:52.010 --> 00:03:54.240
+last thing we do with curr.
 
-00:07:52.240 --> 00:07:59.360
- now he actually was probably using a string class which I just told you not to use because he didn't
+00:03:54.240 --> 00:03:59.760
+Once we say free curr for the, that's
+the LNodes, we got to do the free
 
-00:07:59.360 --> 00:08:04.800
- want to uh he didn't want to call printf directly so he wanted to make it so you can convert to a
+00:03:59.760 --> 00:04:01.280
+curr. We're not supposed to
 
-00:08:04.800 --> 00:08:13.200
- string but whatever you're walking the path that Guido van Rossum walked while he was building the
+00:04:01.280 --> 00:04:05.480
+touch curr ever again. So you'll see
+I say free curr text, which is the
 
-00:08:13.200 --> 00:08:17.440
- list object that's what I want you to do here's some more methods some are easier some are hard
+00:04:05.480 --> 00:04:07.200
+string that's pointed to
 
-00:08:17.440 --> 00:08:24.080
- len is really easy index is not too bad it's a for loop once you loop through you look for a value
+00:04:07.920 --> 00:04:12.590
+in the current node. Then I look
+up next and I, I'm looking up next
 
-00:08:24.080 --> 00:08:28.080
- and then you just return negative one if you don't find it you just return the position you
+00:04:12.590 --> 00:04:14.080
+before I call free curr
 
-00:08:28.080 --> 00:08:36.160
- gotta kind of add to go 0 1 2 3 4 5 6 7 and return the 7 if you find it append is a bit tricky but
+00:04:14.080 --> 00:04:17.590
+because I'm not supposed to use curr
+afterwards. So I say next equals
 
-00:08:36.160 --> 00:08:41.280
- hey that was chapter 6 you should know how to do that you've actually by this point in chapter 6
+00:04:17.590 --> 00:04:18.800
+curr next, give me the next
 
-00:08:41.280 --> 00:08:46.320
- you would have written one of these things so go consult your own code at that point and so here is
+00:04:18.800 --> 00:04:23.220
+pointer before I wipe out curr.
+I wipe out curr and then I say curr
 
-00:08:46.320 --> 00:08:53.120
- the ultimate test case of our list class you we're just going to mimic that python code we're going
+00:04:23.220 --> 00:04:25.200
+equals next. And so I just,
 
-00:08:53.120 --> 00:08:58.240
- to append a hello world string append a catchphrase string append a brian string print them all the
+00:04:25.200 --> 00:04:29.460
+I created that next variable inside
+that function just to kind of get
 
-00:08:58.240 --> 00:09:02.400
- time we're going to print the length and we're going to do a index lookup for brian and bob and
+00:04:29.460 --> 00:04:31.360
+past the free curr so I didn't
 
-00:09:02.400 --> 00:09:06.480
- then we're going to delete it we almost delete it because we're not in python so we're carefully
+00:04:31.360 --> 00:04:35.170
+have to say curr equals curr next
+after I called free curr. And then
 
-00:09:06.480 --> 00:09:12.960
- deleting it and other than the negative one for bob being 404 in the python because that was kind
+00:04:35.170 --> 00:04:36.880
+loop goes through and it slowly
 
-00:09:12.960 --> 00:09:22.560
- of a joke um it is identical right we're really starting to build what looks like a python list
+00:04:36.880 --> 00:04:40.780
+but surely cleans up all of the
+LNodes. It might be zero, there might
 
-00:09:22.560 --> 00:09:28.960
- so up next it's pretty much you guessed it we did a string we did a list
+00:04:40.780 --> 00:04:42.000
+be no LNodes and head will
 
-00:09:28.960 --> 00:09:35.920
- yep it's a dictionary we're going to actually build a dictionary in our next bit
+00:04:42.000 --> 00:04:45.510
+be null at that point and while won't
+even run. But you got to free the
 
+00:04:45.510 --> 00:04:47.040
+text, then you got to
+
+00:04:47.040 --> 00:04:51.530
+know where the next pointer is, then
+you free the current one and then
+
+00:04:51.530 --> 00:04:52.320
+you advance to the
+
+00:04:52.320 --> 00:04:55.830
+next pointer and jump up to the
+while loop and then do the rest. And
+
+00:04:55.830 --> 00:04:57.200
+then and only then afterwards
+
+00:04:57.200 --> 00:05:01.130
+do you free the self, which is
+the actual pylist object. These
+
+00:05:01.130 --> 00:05:03.120
+structures tend to
+point to structures
+
+00:05:03.120 --> 00:05:05.410
+that tend to point to structures
+and you got to, when you're deling
+
+00:05:05.410 --> 00:05:06.560
+them, when you're freeing them,
+
+00:05:06.880 --> 00:05:10.780
+you got to free them from the outside.
+Think of it as a tree, you've
+
+00:05:10.780 --> 00:05:12.400
+got the leaves and the branches
+
+00:05:12.400 --> 00:05:16.720
+and then the trunk and then the
+roots. You got to free them from the
+
+00:05:16.720 --> 00:05:18.800
+leaves inwards and so just
+
+00:05:18.800 --> 00:05:22.560
+be real careful about this. That's
+part of the reason that I give you
+
+00:05:22.560 --> 00:05:23.680
+so much sample code where
+
+00:05:23.680 --> 00:05:27.720
+I do the del for you because I just
+don't want it to mess up. If we
+
+00:05:27.720 --> 00:05:29.840
+take a look at the step of freeing
+
+00:05:29.840 --> 00:05:33.500
+the dynamic memory, you're going to
+see that it's going to, if we have
+
+00:05:33.500 --> 00:05:35.200
+a head and we have a tail here,
+
+00:05:36.400 --> 00:05:40.190
+the first thing it's going to do
+is it's going to the L node that is
+
+00:05:40.190 --> 00:05:42.320
+the head and then it's going
+
+00:05:42.320 --> 00:05:45.840
+to, the first thing that's actually
+going to be freed is the text and
+
+00:05:45.840 --> 00:05:47.200
+then it's going to free the
+
+00:05:47.200 --> 00:05:51.034
+L node, then it's going to advance
+to the next L node, which has is,
+
+00:05:51.034 --> 00:05:52.720
+it's going to free the is,
+
+00:05:52.720 --> 00:05:56.920
+then it's going to free the fourth
+thing, which is the second L node
+
+00:05:56.920 --> 00:05:58.400
+and then it's going to advance
+
+00:05:58.400 --> 00:06:02.300
+to the third L node and then it's
+going to free the fun, which is the
+
+00:06:02.300 --> 00:06:03.680
+fifth thing freed and then
+
+00:06:03.680 --> 00:06:07.600
+it's going to free the last L node
+and it'll notice that next is is is
+
+00:06:07.600 --> 00:06:09.120
+null and so we're done when
+
+00:06:09.120 --> 00:06:14.850
+there's a three node list and then
+the last thing we do is we free the
+
+00:06:14.850 --> 00:06:16.800
+the pi list itself. So that
+
+00:06:16.800 --> 00:06:20.580
+the order in which we free these
+things is really really important and
+
+00:06:20.580 --> 00:06:22.160
+you think of it as the leaves
+
+00:06:22.160 --> 00:06:26.610
+outwards, right? The C is fun, those
+are three strings that have been
+
+00:06:26.610 --> 00:06:27.360
+allocated.
+
+00:06:28.880 --> 00:06:32.920
+Those have to be freed first before
+we free the L node that happens to
+
+00:06:32.920 --> 00:06:33.840
+point to them.
+
+00:06:33.840 --> 00:06:38.380
+So every little bit of order matters.
+The one thing I want you to do in
+
+00:06:38.380 --> 00:06:39.280
+this one is I want
+
+00:06:39.280 --> 00:06:42.120
+you to make the list output instead
+of it being dumped by, you'll
+
+00:06:42.120 --> 00:06:43.680
+notice I called this one print
+
+00:06:43.680 --> 00:06:48.720
+not dump and I want it to look exactly
+like Python's list output, which
+
+00:06:48.720 --> 00:06:49.760
+means it's got an
+
+00:06:49.760 --> 00:06:53.270
+open square brace, it's got the strings
+in double quotes, single quotes,
+
+00:06:53.270 --> 00:06:54.960
+comma space in between them,
+
+00:06:54.960 --> 00:07:00.810
+etc. And don't try to use string
+concatenation to do this because you're
+
+00:07:00.810 --> 00:07:02.160
+in C, you're not in Python,
+
+00:07:02.160 --> 00:07:05.150
+you don't even know how long these
+strings are going to be. What you
+
+00:07:05.150 --> 00:07:06.320
+need to do is you need to
+
+00:07:06.320 --> 00:07:11.920
+cleverly write a loop that uses
+printf. So think of this as you can
+
+00:07:11.920 --> 00:07:14.400
+only use printf, don't use a
+
+00:07:14.400 --> 00:07:21.110
+string because you don't have strings,
+just use printf. And remember
+
+00:07:21.110 --> 00:07:23.360
+that printf doesn't add a
+
+00:07:23.360 --> 00:07:27.000
+new line unless you actually put
+the new line in. So it's pretty easy
+
+00:07:27.000 --> 00:07:28.480
+to do printf open bracket,
+
+00:07:28.480 --> 00:07:33.300
+then printf single quote, printf the
+string, printf single quote, printf
+
+00:07:33.300 --> 00:07:35.760
+comma, etc. etc. So you've
+
+00:07:35.760 --> 00:07:40.220
+got to, it's about 10 lines of
+code and you know enjoy yourself. I
+
+00:07:40.220 --> 00:07:42.000
+think you'll do a pretty good
+
+00:07:42.000 --> 00:07:45.590
+job of this and you'll be impressed
+when you're all done and then you
+
+00:07:45.590 --> 00:07:47.040
+think oh I'm walking down
+
+00:07:47.040 --> 00:07:50.630
+the path of Guido van Rossum because
+Guido van Rossum had to write
+
+00:07:50.630 --> 00:07:52.240
+exactly these lines of code
+
+00:07:53.600 --> 00:07:57.260
+now he actually was probably using
+a string class which I just told you
+
+00:07:57.260 --> 00:07:59.360
+not to use because he didn't
+
+00:07:59.360 --> 00:08:03.430
+want to, he didn't want to call printf
+directly so he wanted to make it
+
+00:08:03.430 --> 00:08:04.800
+so you can convert to a
+
+00:08:04.800 --> 00:08:10.440
+string but whatever. You're walking
+the path that Guido van Rossum
+
+00:08:10.440 --> 00:08:13.200
+walked while he was building the
+
+00:08:13.200 --> 00:08:15.970
+list object. That's what I want you
+to do. Here's some more methods,
+
+00:08:15.970 --> 00:08:17.440
+some are easier, some are hard.
+
+00:08:19.200 --> 00:08:22.710
+Len is really easy. Index is not
+too bad. It's a for loop. Once you
+
+00:08:22.710 --> 00:08:23.760
+loop through you look for a
+
+00:08:23.760 --> 00:08:26.680
+value and then you just return
+negative one if you don't find it. You
+
+00:08:26.680 --> 00:08:27.920
+just return the position.
+
+00:08:27.920 --> 00:08:31.040
+You got to kind of add to go zero,
+one, two, three, four, five, six,
+
+00:08:31.040 --> 00:08:32.480
+seven and return the seven if you
+
+00:08:32.480 --> 00:08:37.150
+find it. Append is a bit tricky
+but hey that was chapter six. You
+
+00:08:37.150 --> 00:08:39.120
+should know how to do that. You've
+
+00:08:39.120 --> 00:08:42.680
+actually by this point in chapter
+six you would have written one of
+
+00:08:42.680 --> 00:08:44.240
+these things so go consult
+
+00:08:44.240 --> 00:08:48.140
+your own code at that point. And so
+here is the ultimate test case of
+
+00:08:48.140 --> 00:08:50.640
+our list class. You, we're
+
+00:08:50.640 --> 00:08:54.150
+just going to mimic that Python
+code. We're going to append a hello
+
+00:08:54.150 --> 00:08:55.920
+world string, append a catchphrase
+
+00:08:55.920 --> 00:08:58.790
+string, append a Brian string, print
+them all the time. We're going to
+
+00:08:58.790 --> 00:08:59.760
+print the length and we're
+
+00:08:59.760 --> 00:09:02.950
+going to do an index lookup for
+Brian and Bob and then we're going to
+
+00:09:02.950 --> 00:09:04.480
+delete it. We always delete it
+
+00:09:04.480 --> 00:09:08.490
+because we're not in Python so we're
+carefully deleting it and other
+
+00:09:08.490 --> 00:09:10.080
+than the negative one for
+
+00:09:10.080 --> 00:09:15.270
+Bob being 404 in the Python because
+that was kind of a joke. It is
+
+00:09:15.270 --> 00:09:18.160
+identical, right? We're really
+
+00:09:18.160 --> 00:09:24.650
+starting to build what looks like a
+Python list. So up next it's pretty
+
+00:09:24.650 --> 00:09:27.440
+much you guessed it. We did
+
+00:09:27.440 --> 00:09:31.990
+a string. We did a list. Yep,
+it's a dictionary. We're going to
+
+00:09:31.990 --> 00:09:34.800
+actually build a dictionary in our
+
+00:09:34.800 --> 00:09:46.720
+next bit.
