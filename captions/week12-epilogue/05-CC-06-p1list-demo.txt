@@ -111,27 +111,27 @@ Guido mentioned chunking in the video.
 We're going to chunk it to add 10. And so we're going to basically
 extend from two to 10.
 So we're going to add 10. We're going to increase the alloc size and
-then we're going to call Realloc.
-And Realloc is going to take the array of items and say however big
+then we're going to call realloc.
+And realloc is going to take the array of items and say however big
 that was, free it, move it, whatever.
-Extend it depending on what Realloc is, how Realloc is working.
+Extend it depending on what realloc is, how realloc is working.
 And we're going to say, OK, we want to have 12 of these things now, 12
 and that becomes our new items.
-Now, Realloc will also so there's two things in it and we extended 12.
-Realloc will copy the two things.
-So we don't have to do any copying because Realloc copies the first two
+Now, realloc will also so there's two things in it and we extended 12.
+realloc will copy the two things.
+So we don't have to do any copying because realloc copies the first two
 things because it knows that items is too long.
 And so it copies the first two things and then gives us 10 more.
 So there's no copy code here.
-And so I think Guido really liked the Realloc and a lot of C
-programmers don't like Realloc.
-And he did. He's like, look, Realloc says it's going to do this and I
+And so I think Guido really liked the realloc and a lot of C
+programmers don't like realloc.
+And he did. He's like, look, realloc says it's going to do this and I
 want to do this.
-So Realloc, do your job.
+So realloc, do your job.
 And so I think back to my own time as a software developer, I just felt
 because again, we were taught linkless, linkless, linkless.
-I just didn't think about Realloc as a useful thing.
-And Guido clearly felt like Realloc is the answer.
+I just didn't think about realloc as a useful thing.
+And Guido clearly felt like realloc is the answer.
 And it lets him have this simple array mentality.
 So you just realloc it and say, look, here's an array that's two, I
 want it to be 12.

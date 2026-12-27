@@ -4300,3168 +4300,3160 @@ code at www.cc4e.com/code and go
 to page 79 pound include stdio.h
 
 945
-00:51:23,295 --> 00:51:24,210
-#define
+00:51:23,295 --> 00:51:28,080
+#define buff size 100 char
 
 946
-00:51:24,210 --> 00:51:28,080
-buff size 100 char
-
-947
 00:51:28,080 --> 00:51:33,010
 buff open square bracket buff size
 closed square bracket semicolon int
 
-948
+947
 00:51:33,010 --> 00:51:35,280
 buff p equals zero semicolon
 
-949
+948
 00:51:35,280 --> 00:51:39,630
 those were the external variables
 outside any function here's the first
 
-950
+949
 00:51:39,630 --> 00:51:41,760
 function getch open
 
-951
+950
 00:51:41,760 --> 00:51:46,720
 paren closed paren open curly
 brace return open parentheses open
 
-952
+951
 00:51:46,720 --> 00:51:48,960
 parentheses buff p greater than
 
-953
+952
 00:51:48,960 --> 00:51:54,860
 zero closed parentheses question
 mark buff open square bracket minus
 
-954
+953
 00:51:54,860 --> 00:51:56,480
 minus buff p closed square
 
-955
+954
 00:51:56,480 --> 00:52:01,670
 bracket colon getchar open paren
 closed paren closed paren semicolon
 
-956
+955
 00:52:01,670 --> 00:52:03,280
 close curly brace to
 
-957
+956
 00:52:03,280 --> 00:52:08,280
 finish the getch function the ungetch
 function pushes a character back
 
-958
+957
 00:52:08,280 --> 00:52:11,360
 on input ungetch open
 
-959
+958
 00:52:11,360 --> 00:52:17,790
 paren c closed paren int c semicolon
 open curly brace if open paren
 
-960
+959
 00:52:17,790 --> 00:52:20,000
 buff p greater than buff size
 
-961
+960
 00:52:20,000 --> 00:52:26,005
 printf open paren double quote
 ungetch colon too many characters
 
-962
+961
 00:52:26,005 --> 00:52:28,240
 backslash n double quote
 
-963
+962
 00:52:28,240 --> 00:52:34,850
 close paren semicolon else buff
 open square bracket buff p plus plus
 
-964
+963
 00:52:34,850 --> 00:52:35,920
 close square bracket
 
-965
+964
 00:52:35,920 --> 00:52:40,960
 equals c semicolon and then close
 curly brace to finish the ungetch ch
 
-966
+965
 00:52:40,960 --> 00:52:43,040
 function we have used an
 
-967
+966
 00:52:43,040 --> 00:52:46,850
 array for pushback rather than a
 single character since the generality
 
-968
+967
 00:52:46,850 --> 00:52:48,160
 may come in handy later
 
-969
+968
 00:52:48,160 --> 00:52:56,000
 section 4.6 static variables static
 variables are a third class of
 
-970
+969
 00:52:56,000 --> 00:52:57,760
 storage in addition to the
 
-971
+970
 00:52:57,760 --> 00:53:03,470
 extern and automatic that we've
 already met static variables may either
 
-972
+971
 00:53:03,470 --> 00:53:05,360
 be internal or external
 
-973
+972
 00:53:05,360 --> 00:53:09,600
 internal static variables are local
 to a particular function just like
 
-974
+973
 00:53:09,600 --> 00:53:11,600
 automatic variables are but
 
-975
+974
 00:53:11,600 --> 00:53:15,740
 unlike automatics they remain in
 existence rather than coming and going
 
-976
+975
 00:53:15,740 --> 00:53:16,560
 each time the
 
-977
+976
 00:53:16,560 --> 00:53:21,140
 function is activated this means that
 internal static variables provide
 
-978
+977
 00:53:21,140 --> 00:53:22,960
 private permanent storage
 
-979
+978
 00:53:22,960 --> 00:53:26,830
 in a function character strings that
 appear within a function such as
 
-980
+979
 00:53:26,830 --> 00:53:28,800
 the arguments of printf are
 
-981
+980
 00:53:28,800 --> 00:53:33,950
 internal static an external static
 variable is known within the
 
-982
+981
 00:53:33,950 --> 00:53:36,160
 remainder of the source file in
 
-983
+982
 00:53:36,160 --> 00:53:41,000
 which it's declared but not in any
 other file external static thus
 
-984
+983
 00:53:41,000 --> 00:53:43,040
 provides a way to hide names
 
-985
+984
 00:53:43,040 --> 00:53:48,200
 like buff and buff p in the getch
 ungetch ch combination which must be
 
-986
+985
 00:53:48,200 --> 00:53:49,440
 external so they can
 
-987
+986
 00:53:49,440 --> 00:53:53,860
 be shared yet which should not be
 visible to users of getch and ungetch
 
-988
+987
 00:53:53,860 --> 00:53:55,760
 so there's no possibility of
 
-989
+988
 00:53:55,760 --> 00:54:02,100
 conflict if the two routines are
 compiled in one file as in static char
 
-990
+989
 00:54:02,100 --> 00:54:04,080
 buff open square bracket
 
-991
+990
 00:54:04,080 --> 00:54:09,510
 buff size close square bracket
 semicolon static int buff p equals zero
 
-992
+991
 00:54:09,510 --> 00:54:11,920
 semicolon getch open paren
 
-993
+992
 00:54:11,920 --> 00:54:17,570
 close paren open curly brace dot
 dot close curly brace ungetch
 
-994
+993
 00:54:17,570 --> 00:54:20,000
 open paren c close paren open
 
-995
+994
 00:54:20,000 --> 00:54:24,880
 curly brace then no other routine
 will be able to access buff and buff
 
-996
+995
 00:54:24,880 --> 00:54:27,840
 p in fact they will not
 
-997
+996
 00:54:27,840 --> 00:54:32,810
 conflict with the same names in other
 files of the same program static
 
-998
+997
 00:54:32,810 --> 00:54:34,880
 storage whether internal or
 
-999
+998
 00:54:34,880 --> 00:54:40,060
 external is specified by prefixing
 the normal declaration with the word
 
-1000
+999
 00:54:40,060 --> 00:54:41,760
 static the variable is
 
-1001
+1000
 00:54:41,760 --> 00:54:45,620
 external if it's defined outside
 of any function and internal if
 
-1002
+1001
 00:54:45,620 --> 00:54:48,800
 defined inside a function normally
 
-1003
+1002
 00:54:48,800 --> 00:54:53,020
 functions are external objects
 their names are known globally it is
 
-1004
+1003
 00:54:53,020 --> 00:54:54,560
 possible for a function
 
-1005
+1004
 00:54:54,560 --> 00:54:59,600
 however to be declared static this
 makes its name unknown outside the
 
-1006
+1005
 00:54:59,600 --> 00:55:01,600
 file in which it's declared
 
-1007
+1006
 00:55:02,800 --> 00:55:10,080
 in c static connotates not only
 permanence but also a degree of what
 
-1008
+1007
 00:55:10,080 --> 00:55:12,480
 might be called privacy
 
-1009
+1008
 00:55:12,480 --> 00:55:18,350
 internal static objects are known
 only inside one function external
 
-1010
+1009
 00:55:18,350 --> 00:55:20,400
 static objects variables or
 
-1011
+1010
 00:55:20,400 --> 00:55:25,200
 function are are known only within
 the source file in which they appear
 
-1012
+1011
 00:55:25,200 --> 00:55:27,200
 their names do not interfere
 
-1013
+1012
 00:55:27,200 --> 00:55:33,070
 with variables or functions of the
 same name in other files external
 
-1014
+1013
 00:55:33,070 --> 00:55:35,600
 static variables and functions
 
-1015
+1014
 00:55:35,600 --> 00:55:40,750
 provide a way to conceal data objects
 and any internal routines that
 
-1016
+1015
 00:55:40,750 --> 00:55:42,240
 manipulate them so that
 
-1017
+1016
 00:55:42,240 --> 00:55:47,340
 other routines and data cannot
 conflict even inadvertently for example
 
-1018
+1017
 00:55:47,340 --> 00:55:49,200
 getch and ungetch form
 
-1019
+1018
 00:55:49,200 --> 00:55:53,860
 a module for character input and
 pushback buff and buff p should be
 
-1020
+1019
 00:55:53,860 --> 00:55:56,000
 static so they are inaccessible
 
-1021
+1020
 00:55:56,000 --> 00:56:01,030
 from the outside in the same way
 push pop and clear form a module for
 
-1022
+1021
 00:56:01,030 --> 00:56:04,080
 stack manipulations val
 
-1023
+1022
 00:56:04,080 --> 00:56:12,560
 and sp should also be external static
 4.7 register variables the fourth
 
-1024
+1023
 00:56:12,560 --> 00:56:14,000
 and final storage class is
 
-1025
+1024
 00:56:14,000 --> 00:56:18,390
 called register a registered declaration
 advises the compiler that the
 
-1026
+1025
 00:56:18,390 --> 00:56:19,920
 variable in question will
 
-1027
+1026
 00:56:19,920 --> 00:56:25,140
 be heavily used when possible register
 variables are placed in machine
 
-1028
+1027
 00:56:25,140 --> 00:56:27,200
 registers which may result
 
-1029
+1028
 00:56:27,200 --> 00:56:32,900
 in smaller and faster programs the
 register declaration looks like
 
-1030
+1029
 00:56:32,900 --> 00:56:35,040
 register int x semicolon
 
-1031
+1030
 00:56:35,040 --> 00:56:40,490
 register char c semicolon and so
 on the end part may be omitted
 
-1032
+1031
 00:56:40,490 --> 00:56:42,800
 register can only be applied to
 
-1033
+1032
 00:56:42,800 --> 00:56:46,610
 automatic variables and the formal
 parameters of a function in this
 
-1034
+1033
 00:56:46,610 --> 00:56:48,080
 latter case the function
 
-1035
+1034
 00:56:48,080 --> 00:56:54,490
 declaration looks like f open paren
 c comma n close paren register int
 
-1036
+1035
 00:56:54,490 --> 00:56:56,400
 c comma n semicolon open
 
-1037
+1036
 00:56:56,400 --> 00:57:01,780
 curly brace register int i semicolon
 and then dot dot dot close curly
 
-1038
+1037
 00:57:01,780 --> 00:57:04,960
 brace in practice there
 
-1039
+1038
 00:57:04,960 --> 00:57:08,790
 are some restrictions on register
 variables reflecting the realities of
 
-1040
+1039
 00:57:08,790 --> 00:57:09,680
 the underlying
 
-1041
+1040
 00:57:09,680 --> 00:57:13,640
 hardware only a few variables in each
 function may be kept in registers
 
-1042
+1041
 00:57:13,640 --> 00:57:14,960
 and only certain types
 
-1043
+1042
 00:57:14,960 --> 00:57:19,300
 are allowed the word register is
 ignored for excess or disallowed
 
-1044
+1043
 00:57:19,300 --> 00:57:21,600
 declarations and it is not
 
-1045
+1044
 00:57:21,600 --> 00:57:24,970
 possible to take the address of a
 register variable a topic that will
 
-1046
+1045
 00:57:24,970 --> 00:57:26,960
 be covered in chapter five the
 
-1047
+1046
 00:57:26,960 --> 00:57:32,360
 specific restrictions vary from
 machine to machine as an example on the
 
-1048
+1047
 00:57:32,360 --> 00:57:34,720
 pdp 11 only the first three
 
-1049
+1048
 00:57:34,720 --> 00:57:40,000
 register declarations in a function
 are effective and the types must be
 
-1050
+1049
 00:57:40,000 --> 00:57:41,520
 int char or pointer
 
-1051
+1050
 00:57:43,440 --> 00:57:47,080
 as a quick aside the description of
 the details of the implementation
 
-1052
+1051
 00:57:47,080 --> 00:57:48,320
 of the register model
 
-1053
+1052
 00:57:48,320 --> 00:57:53,760
 modifier on the pdp 11 is a delightful
 peek into how the c compiler
 
-1054
+1053
 00:57:53,760 --> 00:57:55,760
 generated runtime code on that
 
-1055
+1054
 00:57:55,760 --> 00:57:59,950
 particular system in the 1970s
 as compilers have become more
 
-1056
+1055
 00:57:59,950 --> 00:58:02,480
 sophisticated the
 compiler could decide
 
-1057
+1056
 00:58:02,480 --> 00:58:05,520
 which variables to keep in registers
 far better than the programmer
 
-1058
+1057
 00:58:05,520 --> 00:58:09,360
 could and since how variables
 
-1059
+1058
 00:58:09,360 --> 00:58:12,100
 would be allocated to registers
 might be different on different
 
-1060
+1059
 00:58:12,100 --> 00:58:13,760
 hardware architectures the register
 
-1061
+1060
 00:58:13,760 --> 00:58:17,260
 indication is generally ignored by
 modern c compilers so you should
 
-1062
+1061
 00:58:17,260 --> 00:58:18,640
 probably never use it
 
-1063
+1062
 00:58:18,640 --> 00:58:23,190
 in your code as a matter of fact i
 wrote the following sample c program
 
-1064
+1063
 00:58:23,190 --> 00:58:24,400
 and compiled it with
 
-1065
+1064
 00:58:24,400 --> 00:58:28,270
 the minus capital s option so i
 could see the generated assembly
 
-1066
+1065
 00:58:28,270 --> 00:58:29,840
 language with and without the
 
-1067
+1066
 00:58:29,840 --> 00:58:34,620
 register declaration with optimization
 there was no difference between
 
-1068
+1067
 00:58:34,620 --> 00:58:36,240
 the code generated with or
 
-1069
+1068
 00:58:36,240 --> 00:58:40,580
 without the register declaration the
 reason the generated assembly code
 
-1070
+1069
 00:58:40,580 --> 00:58:41,920
 was identical once you
 
-1071
+1070
 00:58:41,920 --> 00:58:45,840
 take a look at it was regardless of
 the use the register keyboard was
 
-1072
+1071
 00:58:45,840 --> 00:58:47,520
 that the c optimizer on my
 
-1073
+1072
 00:58:47,520 --> 00:58:51,990
 arm based computer in 2022 realized
 the best way to implement the code
 
-1074
+1073
 00:58:51,990 --> 00:58:53,440
 was to keep both of the
 
-1075
+1074
 00:58:53,440 --> 00:58:57,310
 variables in registers because the
 loop code was so simple and the cpu
 
-1076
+1075
 00:58:57,310 --> 00:58:58,800
 in my computer has plenty
 
-1077
+1076
 00:58:58,800 --> 00:59:02,740
 registers and optimized any loading
 and storing of the data for these
 
-1078
+1077
 00:59:02,740 --> 00:59:04,320
 variables right out of the
 
-1079
+1078
 00:59:04,320 --> 00:59:11,280
 program in 1978 the authors likely
 included the register function as a
 
-1080
+1079
 00:59:11,280 --> 00:59:13,200
 feature to convince the
 
-1081
+1080
 00:59:13,200 --> 00:59:17,700
 experienced assembly language
 programmers that they should write all
 
-1082
+1081
 00:59:17,700 --> 00:59:19,600
 but the lowest lowest level
 
-1083
+1082
 00:59:19,600 --> 00:59:24,260
 code in c so write a little tiny
 bit in c and then i mean write a
 
-1084
+1083
 00:59:24,260 --> 00:59:26,400
 little tiny bit in assembly
 
-1085
+1084
 00:59:26,400 --> 00:59:30,580
 language and write everything else
 in c so here's an example that's not
 
-1086
+1085
 00:59:30,580 --> 00:59:32,160
 in the textbook it's on
 
-1087
+1086
 00:59:32,160 --> 00:59:38,743
 page 81 if it were in the
 textbook you can see this code at
 
-1088
+1087
 00:59:38,743 --> 00:59:40,640
 www.cc4e.com/code
 
-1089
+1088
 00:59:40,640 --> 00:59:41,680
 page 81
 
-1090
+1089
 00:59:41,680 --> 00:59:47,100
 and this is code that i wrote to
 play with the register keyword to
 
-1091
+1090
 00:59:47,100 --> 00:59:49,040
 mostly convince myself it was
 
-1092
+1091
 00:59:49,040 --> 00:59:55,498
 pointless to use it but here we go
 pound include stdio.h int main open
 
+1092
+00:59:55,498 --> 00:59:58,480
+paren close paren open curly
+
 1093
-00:59:55,498 --> 00:59:55,960
-paren
-
-1094
-00:59:55,960 --> 00:59:58,480
-close paren open curly
-
-1095
 00:59:58,480 --> 01:00:05,930
 brace int compute semicolon register
 int iter semicolon scanf open paren
 
-1096
+1094
 01:00:05,930 --> 01:00:08,640
 double quote percent d
 
-1097
+1095
 01:00:08,640 --> 01:00:15,520
 close quote comma ampersand compute
 close parentheses semicolon printf
 
-1098
+1096
 01:00:15,520 --> 01:00:16,320
 open parentheses
 
-1099
+1097
 01:00:16,320 --> 01:00:20,520
 double quote compute space percent
 d backslash n double quote comma
 
-1100
+1098
 01:00:20,520 --> 01:00:22,320
 compute close parentheses
 
-1101
+1099
 01:00:22,320 --> 01:00:28,320
 semicolon for open paren iter equals
 zero semicolon iter less than one
 
-1102
+1100
 01:00:28,320 --> 01:00:30,960
 thousand semicolon iter plus
 
-1103
+1101
 01:00:30,960 --> 01:00:35,320
 plus close parentheses open curly
 brace compute equals open parentheses
 
-1104
+1102
 01:00:35,320 --> 01:00:37,040
 compute times 22 close
 
-1105
+1103
 01:00:37,040 --> 01:00:43,090
 parentheses times seven if compute
 greater than one thousand compute
 
-1106
+1104
 01:00:43,090 --> 01:00:45,280
 equals compute modulo one
 
-1107
+1105
 01:00:45,280 --> 01:00:50,900
 thousand close curly brace printf
 open paren double quote compute
 
-1108
+1106
 01:00:50,900 --> 01:00:53,840
 space percent d backslash n
 
-1109
+1107
 01:00:53,840 --> 01:00:59,240
 close quote comma compute semicolon
 close curly brace now some of these
 
-1110
+1108
 01:00:59,240 --> 01:01:01,200
 i wrote this code in a way
 
-1111
+1109
 01:01:01,200 --> 01:01:06,580
 that tries to convince the the
 optimizer that i'm actually going to use
 
-1112
+1110
 01:01:06,580 --> 01:01:08,240
 these values that's why i
 
-1113
+1111
 01:01:08,240 --> 01:01:12,550
 read the value from input as compared
 to a constant it would actually
 
-1114
+1112
 01:01:12,550 --> 01:01:14,400
 optimize the optimizer so so so
 
-1115
+1113
 01:01:14,400 --> 01:01:18,960
 smart that it would just eliminate
 all the constant calculations so but
 
-1116
+1114
 01:01:18,960 --> 01:01:20,080
 that's my sample
 
-1117
+1115
 01:01:20,080 --> 01:01:27,570
 playing with register section 4.8
 block structure c is not a block
 
-1118
+1116
 01:01:27,570 --> 01:01:29,920
 structured language in the sense
 
-1119
+1117
 01:01:29,920 --> 01:01:34,260
 of pl1 or algal in that functions
 may not be defined within other
 
-1120
+1118
 01:01:34,260 --> 01:01:37,040
 functions on the other hand
 
-1121
+1119
 01:01:37,040 --> 01:01:40,980
 variables can be defined in a block
 structured fashion declarations of
 
-1122
+1120
 01:01:40,980 --> 01:01:42,240
 variables including
 
-1123
+1121
 01:01:42,240 --> 01:01:46,870
 initializations may follow the left
 brace that introduces any compound
 
-1124
+1122
 01:01:46,870 --> 01:01:48,160
 statement not just the
 
-1125
+1123
 01:01:48,160 --> 01:01:52,930
 one that begins a function variables
 declared this this way supersede
 
-1126
+1124
 01:01:52,930 --> 01:01:54,560
 any identically named
 
-1127
+1125
 01:01:54,560 --> 01:01:59,480
 variables in outer blocks and remain
 in existence until the matching
 
-1128
+1126
 01:01:59,480 --> 01:02:03,200
 right brace for example if open
 
-1129
+1127
 01:02:03,200 --> 01:02:09,230
 parenthesis n greater than 0 close
 parenthesis open curly brace int i
 
-1130
+1128
 01:02:09,230 --> 01:02:12,000
 semicolon declare a new i for open
 
-1131
+1129
 01:02:12,000 --> 01:02:17,500
 parenthesis i equals 0 semicolon i
 less than n semicolon i plus plus
 
-1132
+1130
 01:02:17,500 --> 01:02:19,600
 close parenthesis and dot
 
-1133
+1131
 01:02:19,600 --> 01:02:23,020
 dot dot the rest of the for loop
 and then a close curly brace for the
 
-1134
+1132
 01:02:23,020 --> 01:02:24,720
 if the scope of the variable
 
-1135
+1133
 01:02:24,720 --> 01:02:30,960
 i is in the true branch of the if
 this i is unrelated to any other i in
 
-1136
+1134
 01:02:30,960 --> 01:02:32,240
 the program
 
-1137
+1135
 01:02:32,960 --> 01:02:36,493
 block structure also applies
 to external variables given the
 
-1138
+1136
 01:02:36,493 --> 01:02:39,840
 declarations int x semicolon
 
-1139
+1137
 01:02:39,840 --> 01:02:46,040
 f open parenthesis close parenthesis
 open curly brace double x semicolon
 
-1140
+1138
 01:02:46,040 --> 01:02:47,520
 dot dot dot close parenthesis
 
-1141
+1139
 01:02:47,520 --> 01:02:52,980
 then within the function f
 occurrences of x refer to the internal
 
-1142
+1140
 01:02:52,980 --> 01:02:55,840
 double variable outside of f
 
-1143
+1141
 01:02:55,840 --> 01:03:01,000
 they refer to the external integer
 this is same is true of the names of
 
-1144
+1142
 01:03:01,000 --> 01:03:02,160
 formal parameters
 
-1145
+1143
 01:03:03,920 --> 01:03:09,370
 for example in z semicolon outside
 of any function f open parenthesis
 
-1146
+1144
 01:03:09,370 --> 01:03:11,440
 close parenthesis
 
-1147
+1145
 01:03:11,440 --> 01:03:17,390
 double z semicolon open curly
 brace dot dot dot close curly brace
 
-1148
+1146
 01:03:17,390 --> 01:03:20,160
 within function f z refers to
 
-1149
+1147
 01:03:20,160 --> 01:03:25,235
 the formal parameter not the
 external variable section 4.9
 
-1150
+1148
 01:03:25,235 --> 01:03:26,460
 initialization
 
-1151
+1149
 01:03:26,460 --> 01:03:28,080
 initialization has
 
-1152
+1150
 01:03:28,080 --> 01:03:32,480
 been mentioned in passing many times
 so far but always peripherally to
 
-1153
+1151
 01:03:32,480 --> 01:03:33,840
 some other topic
 
-1154
+1152
 01:03:33,840 --> 01:03:37,130
 this section summarized some of the
 rules now that we have discussed
 
-1155
+1153
 01:03:37,130 --> 01:03:38,640
 the various storage classes
 
-1156
+1154
 01:03:38,640 --> 01:03:43,860
 in absence of explicit initialization
 external and static variables are
 
-1157
+1155
 01:03:43,860 --> 01:03:44,720
 guaranteed to be
 
-1158
+1156
 01:03:44,720 --> 01:03:49,960
 initialized to zero automatic and
 register variables have undefined or
 
-1159
+1157
 01:03:49,960 --> 01:03:51,280
 garbage values
 
-1160
+1158
 01:03:51,280 --> 01:03:56,240
 simple variables not arrays or
 structures may be initialized when they
 
-1161
+1159
 01:03:56,240 --> 01:03:57,840
 are declared by following
 
-1162
+1160
 01:03:57,840 --> 01:04:04,140
 the name with an equal sign and a
 constant expression int x equals 1
 
-1163
+1161
 01:04:04,140 --> 01:04:06,320
 semicolon char s quote
 
-1164
+1162
 01:04:06,320 --> 01:04:11,540
 equals single quote backslash single
 quote single quote semicolon a
 
-1165
+1163
 01:04:11,540 --> 01:04:13,760
 constant of a single character
 
-1166
+1164
 01:04:13,760 --> 01:04:19,830
 that is a single quote itself long
 day equals 60 times 24 semicolon
 
-1167
+1165
 01:04:19,830 --> 01:04:22,080
 which is the minutes in a day
 
-1168
+1166
 01:04:22,720 --> 01:04:26,530
 for external and static variables
 the initialization is done once
 
-1169
+1167
 01:04:26,530 --> 01:04:28,080
 conceptually at compile
 
-1170
+1168
 01:04:28,080 --> 01:04:31,650
 time for automatic and register
 variables it is done each time the
 
-1171
+1169
 01:04:31,650 --> 01:04:33,280
 function or block is entered
 
-1172
+1170
 01:04:33,280 --> 01:04:37,590
 for automatic and register variables
 the initializer is not restricted
 
-1173
+1171
 01:04:37,590 --> 01:04:39,200
 to being a constant
 
-1174
+1172
 01:04:39,200 --> 01:04:44,070
 it may in fact be any valid expression
 involving previously defined
 
-1175
+1173
 01:04:44,070 --> 01:04:46,400
 values even function calls
 
-1176
+1174
 01:04:46,400 --> 01:04:51,130
 for example the initializations of
 the binary search program that we
 
-1177
+1175
 01:04:51,130 --> 01:04:52,080
 wrote in chapter three
 
-1178
+1176
 01:04:52,080 --> 01:04:58,540
 could be written as binary open
 parentheses x comma v comma n close
 
-1179
+1177
 01:04:58,540 --> 01:05:02,000
 parentheses int x comma
 
-1180
+1178
 01:05:02,000 --> 01:05:07,400
 v open square bracket close square
 bracket comma n semicolon open curly
 
-1181
+1179
 01:05:07,400 --> 01:05:10,320
 brace int low equals zero
 
-1182
+1180
 01:05:10,320 --> 01:05:15,480
 semicolon int high equals n minus
 one semicolon and int mid followed by
 
-1183
+1181
 01:05:15,480 --> 01:05:16,880
 the rest of the function
 
-1184
+1182
 01:05:16,880 --> 01:05:23,710
 and then close curly brace instead
 of initializing these as the first
 
-1185
+1183
 01:05:23,710 --> 01:05:25,920
 executable statements and we
 
-1186
+1184
 01:05:25,920 --> 01:05:32,280
 would do this with binary open paren
 x comma v comma n close paren int
 
-1187
+1185
 01:05:32,280 --> 01:05:34,320
 x comma v open square
 
-1188
+1186
 01:05:34,320 --> 01:05:40,670
 bracket close square bracket comma
 n semicolon open curly brace int low
 
-1189
+1187
 01:05:40,670 --> 01:05:42,560
 comma mid comma high
 
-1190
+1188
 01:05:43,280 --> 01:05:48,740
 semicolon low equals zero semicolon
 high equals n minus one semicolon
 
-1191
+1189
 01:05:48,740 --> 01:05:49,760
 and so forth
 
-1192
+1190
 01:05:49,760 --> 01:05:54,550
 in effect initializations of automatic
 variables are just shorthand for
 
-1193
+1191
 01:05:54,550 --> 01:05:56,080
 assignment statements
 
-1194
+1192
 01:05:56,080 --> 01:06:00,480
 which form to prefer is largely a
 matter of taste we have generally
 
-1195
+1193
 01:06:00,480 --> 01:06:02,320
 used explicit assignments
 
-1196
+1194
 01:06:02,320 --> 01:06:06,440
 because initializers and declarations
 are harder to see automatic
 
-1197
+1195
 01:06:06,440 --> 01:06:09,280
 arrays may not be initialized
 
-1198
+1196
 01:06:09,280 --> 01:06:12,660
 external and static arrays may
 be initialized by following the
 
-1199
+1197
 01:06:12,660 --> 01:06:14,960
 declaration with a list of
 
-1200
+1198
 01:06:14,960 --> 01:06:20,020
 initializers enclosed in braces and
 separated by commas for example the
 
-1201
+1199
 01:06:20,020 --> 01:06:22,000
 character counting program
 
-1202
+1200
 01:06:22,000 --> 01:06:26,410
 of chapter one which originally
 was main open parentheses closed
 
-1203
+1201
 01:06:26,410 --> 01:06:28,480
 parentheses open curly brace
 
-1204
+1202
 01:06:28,480 --> 01:06:35,150
 int c comma i comma n white comma
 n other int n digit open square
 
-1205
+1203
 01:06:35,150 --> 01:06:37,280
 bracket 10 close square bracket
 
-1206
+1204
 01:06:37,280 --> 01:06:44,390
 semicolon n white equals n other
 equals zero for open parentheses i
 
-1207
+1205
 01:06:44,390 --> 01:06:47,360
 equals zero semicolon i less
 
-1208
+1206
 01:06:47,360 --> 01:06:52,500
 than 10 semicolon i plus plus close
 parentheses n digits of i equals
 
-1209
+1207
 01:06:52,500 --> 01:06:54,400
 zero and then the rest of the
 
-1210
+1208
 01:06:54,400 --> 01:06:59,560
 code followed by a close curly
 brace finishing main this could be
 
-1211
+1209
 01:06:59,560 --> 01:07:02,160
 written instead using initializers
 
-1212
+1210
 01:07:02,160 --> 01:07:07,550
 as follows int and white equals
 zero semicolon int and other equals
 
-1213
+1211
 01:07:07,550 --> 01:07:10,080
 zero semicolon int n digit
 
-1214
+1212
 01:07:10,080 --> 01:07:14,760
 open square bracket 10 close square
 bracket equals open curly brace
 
-1215
+1213
 01:07:14,760 --> 01:07:17,040
 zero comma zero comma zero comma
 
-1216
+1214
 01:07:17,040 --> 01:07:21,680
 zero comma zero comma zero comma
 zero comma zero comma zero comma zero
 
-1217
+1215
 01:07:21,680 --> 01:07:23,680
 close curly brace
 
-1218
+1216
 01:07:23,680 --> 01:07:28,960
 10 zeros in a row and separated
 by commas and in braces
 
-1219
+1217
 01:07:31,840 --> 01:07:36,100
 and then the main code is simply main
 open paren close paren open curly
 
-1220
+1218
 01:07:36,100 --> 01:07:37,840
 brace int comma c comma i
 
-1221
+1219
 01:07:37,840 --> 01:07:41,130
 and then the rest of the main code
 close curly brace the idea is is
 
-1222
+1220
 01:07:41,130 --> 01:07:42,880
 that with the initializers
 
-1223
+1221
 01:07:42,880 --> 01:07:46,490
 with the external variables outside
 of the main function you do not
 
-1224
+1222
 01:07:46,490 --> 01:07:47,920
 need to initialize them even
 
-1225
+1223
 01:07:47,920 --> 01:07:52,353
 with a for loop in the beginning
 of the main program these
 
-1226
+1224
 01:07:52,353 --> 01:07:53,500
 initializations
 
-1227
+1225
 01:07:53,500 --> 01:07:54,560
 are actually all
 
-1228
+1226
 01:07:54,560 --> 01:07:58,390
 unnecessary since they're all zero
 anyways but it's a good form to make
 
-1229
+1227
 01:07:58,390 --> 01:07:59,600
 them explicit anyway
 
-1230
+1228
 01:08:00,320 --> 01:08:03,670
 if there are fewer initializers
 than the specialized size the others
 
-1231
+1229
 01:08:03,670 --> 01:08:04,480
 will be zero
 
-1232
+1230
 01:08:04,480 --> 01:08:09,470
 it is an error to have too many
 initializers regrettably there is no
 
-1233
+1231
 01:08:09,470 --> 01:08:11,360
 way to specify the
 
-1234
+1232
 01:08:11,360 --> 01:08:14,970
 repetition of an initializer nor to
 initialize an element in the middle
 
-1235
+1233
 01:08:14,970 --> 01:08:16,080
 of the array without
 
-1236
+1234
 01:08:16,080 --> 01:08:20,800
 supplying all the intervening
 intervening values as well character
 
-1237
+1235
 01:08:20,800 --> 01:08:22,960
 arrays are a special case of
 
-1238
+1236
 01:08:22,960 --> 01:08:29,800
 initialization a string may be used
 instead of the braces and commas
 
-1239
+1237
 01:08:29,800 --> 01:08:32,400
 notation as in char pattern
 
-1240
+1238
 01:08:32,400 --> 01:08:36,400
 open square bracket close square
 bracket equals double quote t h e
 
-1241
+1239
 01:08:36,400 --> 01:08:39,120
 double quote semicolon this is
 
-1242
+1240
 01:08:39,120 --> 01:08:43,910
 a shorthand for the longer but
 equivalent char pattern open square
 
-1243
+1241
 01:08:43,910 --> 01:08:46,080
 bracket close square bracket
 
-1244
+1242
 01:08:46,080 --> 01:08:51,650
 equals open curly brace single quote
 t single quote comma single quote
 
-1245
+1243
 01:08:51,650 --> 01:08:53,360
 h single quote comma
 
-1246
+1244
 01:08:53,360 --> 01:08:58,000
 single quote e single quote comma
 single quote backslash zero single
 
-1247
+1245
 01:08:58,000 --> 01:08:59,760
 quote close curly brace
 
-1248
+1246
 01:08:59,760 --> 01:09:05,830
 semicolon when the size of an array
 of any type is omitted the compiler
 
-1249
+1247
 01:09:05,830 --> 01:09:07,200
 will compute the length
 
-1250
+1248
 01:09:07,200 --> 01:09:11,600
 of the array by counting the initials
 initializers in this specific
 
-1251
+1249
 01:09:11,600 --> 01:09:14,560
 case the size of pattern is four
 
-1252
+1250
 01:09:15,120 --> 01:09:19,750
 three actual characters plus the
 terminating backslash zero i would
 
-1253
+1251
 01:09:19,750 --> 01:09:22,400
 note that the primary
 
-1254
+1252
 01:09:22,400 --> 01:09:27,780
 difference between c and c influence
 like languages like java php and
 
-1255
+1253
 01:09:27,780 --> 01:09:30,080
 javascript the key is that c
 
-1256
+1254
 01:09:30,080 --> 01:09:34,870
 strings are character arrays while
 in the other languages strings are
 
-1257
+1255
 01:09:34,870 --> 01:09:37,760
 objects these string objects
 
-1258
+1256
 01:09:37,760 --> 01:09:41,920
 do have inside themselves an array
 of bytes or characters but they also
 
-1259
+1257
 01:09:41,920 --> 01:09:43,280
 keep track of things like
 
-1260
+1258
 01:09:43,280 --> 01:09:47,206
 the length of the string and
 provide functionality like extract a
 
-1261
+1259
 01:09:47,206 --> 01:09:49,120
 substring in the methods in these
 
-1262
+1260
 01:09:49,120 --> 01:09:53,910
 objects in c there is a set of
 library functions that perform string
 
-1263
+1261
 01:09:53,910 --> 01:09:55,520
 operations like compare two
 
-1264
+1262
 01:09:55,520 --> 01:09:59,340
 strings while string comparison is
 built into the string objects in
 
-1265
+1263
 01:09:59,340 --> 01:10:00,960
 each of the other languages
 
-1266
+1264
 01:10:00,960 --> 01:10:05,843
 strings as character arrays allow
 programmers to build very fast
 
-1267
+1265
 01:10:05,843 --> 01:10:08,080
 low-level code in libraries and
 
-1268
+1266
 01:10:08,080 --> 01:10:12,020
 operating systems but to write the
 code well you need to understand
 
-1269
+1267
 01:10:12,020 --> 01:10:13,440
 what is really going on
 
-1270
+1268
 01:10:13,440 --> 01:10:20,387
 at the low level section 4.10
 recursion c functions may be used
 
-1271
+1269
 01:10:20,387 --> 01:10:21,600
 recursively
 
-1272
+1270
 01:10:21,600 --> 01:10:23,040
 that is a function may
 
-1273
+1271
 01:10:23,040 --> 01:10:27,490
 call itself either directly or
 indirectly one traditional example
 
-1274
+1272
 01:10:27,490 --> 01:10:29,280
 involves printing of a number
 
-1275
+1273
 01:10:29,280 --> 01:10:33,360
 as a character string as we mentioned
 before the digits are generated
 
-1276
+1274
 01:10:33,360 --> 01:10:34,480
 in the wrong order
 
-1277
+1275
 01:10:35,600 --> 01:10:39,760
 low order digits are available
 before for high order digits but they
 
-1278
+1276
 01:10:39,760 --> 01:10:40,960
 have to be printed in the
 
-1279
+1277
 01:10:40,960 --> 01:10:45,140
 other way around there are two
 solutions to this problem one is to
 
-1280
+1278
 01:10:45,140 --> 01:10:47,280
 store the digits in an array as
 
-1281
+1279
 01:10:47,280 --> 01:10:50,570
 they are generated and then print
 them in first order as we did in
 
-1282
+1280
 01:10:50,570 --> 01:10:52,960
 chapter 3 with i2a the first
 
-1283
+1281
 01:10:52,960 --> 01:10:58,610
 version of printd follows this
 pattern this is sample code on page 85
 
-1284
+1282
 01:10:58,610 --> 01:11:00,240
 of the textbook you can
 
-1285
+1283
 01:11:00,240 --> 01:11:09,420
 view the sample code at www.cc4e.com/code
 page 85 example one pound
 
-1286
+1284
 01:11:09,420 --> 01:11:13,520
 include std out dot h print d
 
-1287
+1285
 01:11:13,520 --> 01:11:20,670
 open paren and close paren int n
 open curly brace char s open square
 
-1288
+1286
 01:11:20,670 --> 01:11:23,200
 bracket 10 close square bracket
 
-1289
+1287
 01:11:23,200 --> 01:11:29,710
 semicolon and i semicolon if
 parenthesis n less than zero parenthesis
 
-1290
+1288
 01:11:29,710 --> 01:11:32,400
 open curly brace put char
 
-1291
+1289
 01:11:32,400 --> 01:11:38,220
 open paren single quote dash single
 quote close paren semicolon n
 
-1292
+1290
 01:11:38,220 --> 01:11:40,880
 equals minus n semicolon close
 
-1293
+1291
 01:11:40,880 --> 01:11:49,470
 curly brace i equals zero semicolon
 do open curly brace s sub i plus
 
-1294
+1292
 01:11:49,470 --> 01:11:53,760
 plus equals n modulo 10 plus
 
-1295
+1293
 01:11:53,760 --> 01:12:00,240
 quote zero quote which gets the
 next character while parenthesis n
 
-1296
+1294
 01:12:00,240 --> 01:12:03,760
 slash equal 10 close parenthesis
 
-1297
+1295
 01:12:03,760 --> 01:12:09,190
 greater than zero close parenthesis
 semicolon then we reverse the
 
-1298
+1296
 01:12:09,190 --> 01:12:12,000
 string while open paren minus minus
 
-1299
+1297
 01:12:12,000 --> 01:12:17,940
 i greater than equal to zero close
 paren put char open paren s sub i
 
-1300
+1298
 01:12:17,940 --> 01:12:20,400
 close paren semicolon close
 
-1301
+1299
 01:12:20,400 --> 01:12:26,530
 curly brace to end the printd function
 the alternative is a recursive
 
-1302
+1300
 01:12:26,530 --> 01:12:27,920
 solution in which
 
-1303
+1301
 01:12:27,920 --> 01:12:32,360
 each call of printd first it calls
 itself to cope with any leading
 
-1304
+1302
 01:12:32,360 --> 01:12:34,320
 digits then prints the trailing
 
-1305
+1303
 01:12:34,320 --> 01:12:39,480
 digit after that call returns this
 is an example on page 85 of the
 
-1306
+1304
 01:12:39,480 --> 01:12:41,680
 textbook and it's example two
 
-1307
+1305
 01:12:41,680 --> 01:12:50,220
 pound include stdio dot h print d
 open paren and close paren int n
 
-1308
+1306
 01:12:50,220 --> 01:12:52,960
 semicolon open curly brace
 
-1309
+1307
 01:12:53,600 --> 01:12:59,530
 int i semicolon if open paren n less
 than zero close paren open curly
 
-1310
+1308
 01:12:59,530 --> 01:13:02,880
 brace put chair open paren
 
-1311
+1309
 01:13:02,880 --> 01:13:08,820
 single quote dash single quote close
 paren semicolon n equals minus n
 
-1312
+1310
 01:13:08,820 --> 01:13:11,120
 semicolon close curly brace to
 
-1313
+1311
 01:13:11,120 --> 01:13:20,070
 finish the if if open paren open
 paren i equals n over 10 close paren
 
-1314
+1312
 01:13:20,070 --> 01:13:23,520
 not equal zero close paren
 
-1315
+1313
 01:13:23,520 --> 01:13:28,320
 print d open paren i close paren
 semicolon that's the recursive call
 
-1316
+1314
 01:13:28,320 --> 01:13:30,160
 and after the recursive call
 
-1317
+1315
 01:13:30,160 --> 01:13:35,960
 comes back we do put char open paren
 n modulo 10 plus single quote zero
 
-1318
+1316
 01:13:35,960 --> 01:13:38,000
 single quote close paren
 
-1319
+1317
 01:13:38,000 --> 01:13:43,100
 semicolon close curly brace to end
 the printd function when a function
 
-1320
+1318
 01:13:43,100 --> 01:13:45,120
 calls itself recursively
 
-1321
+1319
 01:13:45,120 --> 01:13:48,760
 each invocation gets a fresh set of
 all the automatic variables quite
 
-1322
+1320
 01:13:48,760 --> 01:13:49,760
 independent of the
 
-1323
+1321
 01:13:49,760 --> 01:13:57,930
 previous set thus in printd 123 the
 first printd has n equals 123 it
 
-1324
+1322
 01:13:57,930 --> 01:14:01,200
 passes 12 to a second printd
 
-1325
+1323
 01:14:01,200 --> 01:14:04,590
 then prints three when that one
 returns in the same way the second
 
-1326
+1324
 01:14:04,590 --> 01:14:06,560
 printd passes one to a third
 
-1327
+1325
 01:14:06,560 --> 01:14:11,600
 which prints it and then prints
 two recursion generally provides no
 
-1328
+1326
 01:14:11,600 --> 01:14:13,040
 saving and storage since
 
-1329
+1327
 01:14:13,040 --> 01:14:17,180
 somewhere a stack of values is being
 processed or has to be maintained
 
-1330
+1328
 01:14:17,180 --> 01:14:18,480
 nor will it be faster
 
-1331
+1329
 01:14:18,480 --> 01:14:22,290
 but recursive code is more compact
 and often much easier to write and
 
-1332
+1330
 01:14:22,290 --> 01:14:25,040
 understand recursion is
 
-1333
+1331
 01:14:25,040 --> 01:14:28,850
 especially convenient for recursively
 defined data structures like
 
-1334
+1332
 01:14:28,850 --> 01:14:30,880
 trees we will see a nice example
 
-1335
+1333
 01:14:30,880 --> 01:14:38,930
 in chapter six as an aside ah
 recursion recursion recursion recursion
 
-1336
+1334
 01:14:38,930 --> 01:14:41,200
 is a beloved concept
 
-1337
+1335
 01:14:41,200 --> 01:14:45,330
 in computer science it is often
 taught early in most programming
 
-1338
+1336
 01:14:45,330 --> 01:14:47,600
 courses because it is just so
 
-1339
+1337
 01:14:47,600 --> 01:14:52,640
 cool most examples are sadly like
 computing factorial or the example
 
-1340
+1338
 01:14:52,640 --> 01:14:54,240
 above converting an
 
-1341
+1339
 01:14:54,240 --> 01:14:58,440
 integer to a string and they're not
 good uses of recursion actually but
 
-1342
+1340
 01:14:58,440 --> 01:15:00,240
 when you do finally find
 
-1343
+1341
 01:15:00,240 --> 01:15:04,190
 yourself in need of traversing a
 tree-based structure like an xml
 
-1344
+1342
 01:15:04,190 --> 01:15:05,600
 document or parsing a
 
-1345
+1343
 01:15:05,600 --> 01:15:09,820
 mathematical expression with
 parentheses recursion is the ideal
 
-1346
+1344
 01:15:09,820 --> 01:15:12,000
 solution so the problem in a sense
 
-1347
+1345
 01:15:12,000 --> 01:15:17,140
 is not recursion but when it is
 taught and what examples are used
 
-1348
+1346
 01:15:17,140 --> 01:15:19,920
 interestingly kerning and richie
 
-1349
+1347
 01:15:19,920 --> 01:15:25,120
 include the correct warning about
 using recursion when it is not the
 
-1350
+1348
 01:15:25,120 --> 01:15:27,200
 best solution in the above text
 
-1351
+1349
 01:15:28,000 --> 01:15:31,280
 and it bears another
 read back to the book
 
-1352
+1350
 01:15:31,280 --> 01:15:38,090
 recursion generally provides no
 saving and storage since somewhere a
 
-1353
+1351
 01:15:38,090 --> 01:15:39,280
 stack of values is being
 
-1354
+1352
 01:15:39,280 --> 01:15:43,680
 processed or has to be maintained
 nor will it be faster but recursive
 
-1355
+1353
 01:15:43,680 --> 01:15:45,120
 code is more compact
 
-1356
+1354
 01:15:45,120 --> 01:15:50,080
 and often much easier to write and
 understand recursion is especially
 
-1357
+1355
 01:15:50,080 --> 01:15:51,440
 convenient for recursively
 
-1358
+1356
 01:15:51,440 --> 01:15:57,060
 defined data structures like trees
 we will see a nice example in
 
-1359
+1357
 01:15:57,060 --> 01:15:59,840
 chapter six i couldn't have said
 
-1360
+1358
 01:15:59,840 --> 01:16:10,590
 it better section 4.11 the c
 preprocessor c provides certain language
 
-1361
+1359
 01:16:10,590 --> 01:16:12,640
 extensions by means
 
-1362
+1360
 01:16:12,640 --> 01:16:17,340
 of a simple macro preprocessor the
 pound define capability which we
 
-1363
+1361
 01:16:17,340 --> 01:16:18,960
 have used is the most common
 
-1364
+1362
 01:16:18,960 --> 01:16:22,630
 of these extensions another is
 the ability to include the entire
 
-1365
+1363
 01:16:22,630 --> 01:16:24,320
 contents of other files during
 
-1366
+1364
 01:16:24,320 --> 01:16:30,230
 compilation file inclusion to
 facilitate handling of pound defines and
 
-1367
+1365
 01:16:30,230 --> 01:16:32,000
 declarations among other
 
-1368
+1366
 01:16:32,000 --> 01:16:36,860
 things c provides a file inclusion
 feature any line that looks like
 
-1369
+1367
 01:16:36,860 --> 01:16:38,720
 pound include space double
 
-1370
+1368
 01:16:38,720 --> 01:16:42,640
 quote file name double quote is
 replaced by the contents of the file
 
-1371
+1369
 01:16:42,640 --> 01:16:44,160
 name the quotes are indeed
 
-1372
+1370
 01:16:44,160 --> 01:16:47,570
 mandatory often a line or two
 of this form appears at the very
 
-1373
+1371
 01:16:47,570 --> 01:16:49,600
 beginning of each source file to
 
-1374
+1372
 01:16:49,600 --> 01:16:53,410
 include common pound define statements
 and external declarations for
 
-1375
+1373
 01:16:53,410 --> 01:16:54,400
 global variables
 
-1376
+1374
 01:16:54,400 --> 01:16:58,510
 pound includes may be nested pound
 include is the preferred way to tie
 
-1377
+1375
 01:16:58,510 --> 01:17:00,080
 declarations together for a
 
-1378
+1376
 01:17:00,080 --> 01:17:04,440
 large problem and in a large program
 it guarantees that all the source
 
-1379
+1377
 01:17:04,440 --> 01:17:06,000
 files will be supplied with
 
-1380
+1378
 01:17:06,000 --> 01:17:09,810
 the same definitions and variable
 declarations thus eliminating a
 
-1381
+1379
 01:17:09,810 --> 01:17:11,680
 particularly nasty kind of bug
 
-1382
+1380
 01:17:12,320 --> 01:17:16,140
 of course when an include file is
 changed all the files that depend on
 
-1383
+1381
 01:17:16,140 --> 01:17:17,440
 it must be recompiled
 
-1384
+1382
 01:17:17,440 --> 01:17:26,530
 macro substitution a definition of
 the form pound define yes one calls
 
-1385
+1383
 01:17:26,530 --> 01:17:28,320
 for a macro substitution of
 
-1386
+1384
 01:17:28,320 --> 01:17:35,520
 the simplest kind replacing a logical
 name by a string of characters
 
-1387
+1385
 01:17:35,520 --> 01:17:36,960
 names in the pound define
 
-1388
+1386
 01:17:36,960 --> 01:17:41,060
 have the same forms of as the c
 identifiers the replacement text is
 
-1389
+1387
 01:17:41,060 --> 01:17:42,720
 arbitrarily normally the
 
-1390
+1388
 01:17:42,720 --> 01:17:46,790
 replacement text is the rest of
 the line a long definition may be
 
-1391
+1389
 01:17:46,790 --> 01:17:49,040
 continued by placing a backslash
 
-1392
+1390
 01:17:49,040 --> 01:17:52,670
 at the end of the line to be continued
 the scope of the name defined
 
-1393
+1391
 01:17:52,670 --> 01:17:54,560
 with pound define is from from
 
-1394
+1392
 01:17:54,560 --> 01:17:58,380
 its point of definition to the end
 of the source file names may be
 
-1395
+1393
 01:17:58,380 --> 01:18:00,400
 redefined and a definition may
 
-1396
+1394
 01:18:00,400 --> 01:18:06,040
 use previous definitions substitutions
 do not place take place within
 
-1397
+1395
 01:18:06,040 --> 01:18:08,640
 quoted strings so for example
 
-1398
+1396
 01:18:08,640 --> 01:18:13,129
 if yes is a defined name there would
 be no substitution in printf open
 
-1399
-01:18:13,129 --> 01:18:13,450
-paren
+1397
+01:18:13,129 --> 01:18:14,640
+paren double quote
 
-1400
-01:18:13,450 --> 01:18:14,640
-double quote
-
-1401
+1398
 01:18:14,640 --> 01:18:20,460
 yes double quote close paren since
 implementation of pound define is a
 
-1402
+1399
 01:18:20,460 --> 01:18:22,480
 macro pre-pass not part of
 
-1403
+1400
 01:18:22,480 --> 01:18:26,420
 the compiler proper there are very
 few grammatical restrictions on what
 
-1404
+1401
 01:18:26,420 --> 01:18:28,400
 can be defined for example
 
-1405
+1402
 01:18:28,960 --> 01:18:35,500
 alcohol fans can say pound define
 then and then nothing pound define
 
-1406
+1403
 01:18:35,500 --> 01:18:38,000
 begin open curly brace
 
-1407
+1404
 01:18:38,000 --> 01:18:44,670
 pound define end semicolon close
 curly brace and then write approximate
 
-1408
+1405
 01:18:44,670 --> 01:18:47,600
 algal if paren i greater
 
-1409
+1406
 01:18:47,600 --> 01:18:57,120
 than zero close paren then begin a
 equals one semicolon b equals two
 
-1410
+1407
 01:18:57,120 --> 01:18:59,440
 end it is also possible
 
-1411
+1408
 01:18:59,440 --> 01:19:03,440
 to define macular macros with arguments
 so the replacement text depends
 
-1412
+1409
 01:19:03,440 --> 01:19:04,640
 on the way the macros
 
-1413
+1410
 01:19:04,640 --> 01:19:11,000
 called as an example define a macro
 called max like this pound define
 
-1414
+1411
 01:19:11,000 --> 01:19:13,200
 max open paren a comma b
 
-1415
+1412
 01:19:15,520 --> 01:19:20,526
 open paren open paren a close paren
 greater than open paren b close
 
-1416
+1413
 01:19:20,526 --> 01:19:22,640
 paren question mark open paren
 
-1417
+1414
 01:19:22,640 --> 01:19:29,640
 a close paren colon open paren b
 close paren close paren now the line x
 
-1418
+1415
 01:19:29,640 --> 01:19:32,000
 equals max open paren p plus
 
-1419
+1416
 01:19:32,000 --> 01:19:37,353
 q comma r plus s close paren
 semicolon will be replaced in the
 
-1420
+1417
 01:19:37,353 --> 01:19:38,390
 preprocessor
 
-1421
+1418
 01:19:38,390 --> 01:19:40,880
 by the line x
 
-1422
+1419
 01:19:40,880 --> 01:19:45,476
 equals open paren open paren p plus
 q close paren greater than open
 
-1423
+1420
 01:19:45,476 --> 01:19:47,200
 paren r plus s close paren
 
-1424
+1421
 01:19:47,200 --> 01:19:52,720
 question mark open paren p plus q
 close paren colon open paren r plus s
 
-1425
+1422
 01:19:52,720 --> 01:19:54,640
 close paren close paren
 
-1426
+1423
 01:19:54,640 --> 01:19:59,690
 semicolon this provides a maximum
 function that expands into inline
 
-1427
+1424
 01:19:59,690 --> 01:20:01,440
 code rather than a function
 
-1428
+1425
 01:20:01,440 --> 01:20:06,310
 call so long as the arguments are
 treated consistently this macro will
 
-1429
+1426
 01:20:06,310 --> 01:20:07,280
 serve for any
 
-1430
+1427
 01:20:07,280 --> 01:20:10,580
 data type there is no need for
 different kinds of max for different
 
-1431
+1428
 01:20:10,580 --> 01:20:12,320
 data types as there would be
 
-1432
+1429
 01:20:12,320 --> 01:20:16,960
 with functions of course if you
 examine the expansion of max above you
 
-1433
+1430
 01:20:16,960 --> 01:20:18,000
 will notice some
 
-1434
+1431
 01:20:18,000 --> 01:20:22,670
 pitfalls the expressions are evaluated
 twice it is bad if they involve
 
-1435
+1432
 01:20:22,670 --> 01:20:23,920
 side effects like
 
-1436
+1433
 01:20:23,920 --> 01:20:27,680
 function calls increment operators
 or perhaps push and pop like we've
 
-1437
+1434
 01:20:27,680 --> 01:20:30,320
 used before some care has to be
 
-1438
+1435
 01:20:30,320 --> 01:20:35,250
 taken with parentheses to make
 sure the order of evaluation is
 
-1439
+1436
 01:20:35,250 --> 01:20:38,000
 preserved consider
 the macro pound define
 
-1440
+1437
 01:20:38,000 --> 01:20:46,400
 square open paren x close paren
 equals x times x when it is invoked
 
-1441
+1438
 01:20:46,400 --> 01:20:48,880
 as square open paren
 
-1442
+1439
 01:20:48,880 --> 01:20:54,120
 z plus one close paren there are
 even some purely lexical problems
 
-1443
+1440
 01:20:54,120 --> 01:20:56,240
 there can be no space between the
 
-1444
+1441
 01:20:56,240 --> 01:20:59,840
 macro name and the left parentheses
 that introduces the argument list
 
-1445
+1442
 01:20:59,840 --> 01:21:01,520
 nevertheless macros are quite
 
-1446
+1443
 01:21:01,520 --> 01:21:05,610
 valuable one practical example
 is the standard i/o library to be
 
-1447
+1444
 01:21:05,610 --> 01:21:07,920
 described in chapter 7 in which get
 
-1448
+1445
 01:21:07,920 --> 01:21:12,880
 char and put char are defined as
 macros obviously put char needs an
 
-1449
+1446
 01:21:12,880 --> 01:21:15,040
 argument thus avoiding the
 
-1450
+1447
 01:21:15,040 --> 01:21:18,780
 overhead of a function call per
 care to profit process other
 
-1451
+1448
 01:21:18,780 --> 01:21:21,120
 capabilities of the macro processor
 
-1452
+1449
 01:21:21,120 --> 01:21:28,640
 are described in appendix a as a bit
 of a long aside in this section we
 
-1453
+1450
 01:21:28,640 --> 01:21:30,560
 are talking about the
 
-1454
+1451
 01:21:30,560 --> 01:21:34,550
 pre-processor it's probably a good
 time to talk a bit about why we use
 
-1455
+1452
 01:21:34,550 --> 01:21:35,680
 this terminology
 
-1456
+1453
 01:21:35,680 --> 01:21:39,860
 for those of you with a computer
 science degree from back in the day
 
-1457
+1454
 01:21:39,860 --> 01:21:41,360
 many of you wrote a compiler
 
-1458
+1455
 01:21:41,360 --> 01:21:45,370
 as a senior project just like i
 did building a compiler was a great
 
-1459
+1456
 01:21:45,370 --> 01:21:46,880
 project because part of
 
-1460
+1457
 01:21:46,880 --> 01:21:50,170
 the goal of computer science is to
 understand the technologies that
 
-1461
+1458
 01:21:50,170 --> 01:21:52,320
 make programming process possible
 
-1462
+1459
 01:21:52,320 --> 01:21:55,930
 from the language syntax down to
 the hardware the compiler that
 
-1463
+1460
 01:21:55,930 --> 01:21:57,760
 translates our source code into
 
-1464
+1461
 01:21:57,760 --> 01:22:02,650
 machine code is an essential part
 of the technology stack that we use
 
-1465
+1462
 01:22:02,650 --> 01:22:04,480
 early compilers for languages
 
-1466
+1463
 01:22:04,480 --> 01:22:07,770
 like the early Fortran variants
 tended to be translators they just
 
-1467
+1464
 01:22:07,770 --> 01:22:08,880
 translated code one line
 
-1468
+1465
 01:22:08,880 --> 01:22:12,490
 at a time from a high level language
 to assembly language you could
 
-1469
+1466
 01:22:12,490 --> 01:22:14,240
 think of early Fortran programs
 
-1470
+1467
 01:22:14,240 --> 01:22:18,440
 in the 1950s and the 1960s as
 just more convenient ways to write
 
-1471
+1468
 01:22:18,440 --> 01:22:20,240
 assembly language for programmers
 
-1472
+1469
 01:22:20,240 --> 01:22:24,150
 that knew assembly language you
 always needed to be aware of assembly
 
-1473
+1470
 01:22:24,150 --> 01:22:25,920
 language and the translation
 
-1474
+1471
 01:22:25,920 --> 01:22:31,240
 that it was going to write fast
 Fortran programs were small and
 
-1475
+1472
 01:22:31,240 --> 01:22:32,800
 optimization was
 
-1476
+1473
 01:22:32,800 --> 01:22:36,400
 done at the Fortran level often
 leading to some hard to understand code
 
-1477
+1474
 01:22:36,400 --> 01:22:40,320
 by the mid 1970s programming
 
-1478
+1475
 01:22:40,320 --> 01:22:43,630
 languages were based on parsing
 theory and we used what is called a
 
-1479
+1476
 01:22:43,630 --> 01:22:45,280
 grammar to define the language
 
-1480
+1477
 01:22:45,280 --> 01:22:49,290
 Kernighan and Ritchie kept io
 statements out of the c language to keep
 
-1481
+1478
 01:22:49,290 --> 01:22:51,040
 its formal definition
 
-1482
+1479
 01:22:51,040 --> 01:22:55,420
 i.e. its grammar as simple as possible
 as these new languages emerged
 
-1483
+1480
 01:22:55,420 --> 01:22:56,560
 they allowed for more
 
-1484
+1481
 01:22:56,560 --> 01:23:00,270
 theoretical and powerful approach
 to converting source code to machine
 
-1485
+1482
 01:23:00,270 --> 01:23:02,720
 language the theoretical
 
-1486
+1483
 01:23:02,720 --> 01:23:06,160
 advances in compiler and language
 design meant that parts of the
 
-1487
+1484
 01:23:06,160 --> 01:23:08,000
 compiler might be reusable
 
-1488
+1485
 01:23:08,000 --> 01:23:12,600
 across multiple programming languages
 each language could have its own
 
-1489
+1486
 01:23:12,600 --> 01:23:14,400
 syntax and grammar rules
 
-1490
+1487
 01:23:14,400 --> 01:23:17,450
 and they could be plugged into the
 compiler and poof you would have a
 
-1491
+1488
 01:23:17,450 --> 01:23:18,720
 new programming language
 
-1492
+1489
 01:23:18,720 --> 01:23:23,790
 it got to the point where unix
 system unix systems had a tool called
 
-1493
+1490
 01:23:23,790 --> 01:23:25,920
 yak which stood for yet another
 
-1494
+1491
 01:23:25,920 --> 01:23:29,500
 compiler compiler you would give it
 a grammar for your new language and
 
-1495
+1492
 01:23:29,500 --> 01:23:31,040
 it would make a compiler for
 
-1496
+1493
 01:23:31,040 --> 01:23:35,660
 you as a matter of fact the javascript
 language that was created in 10
 
-1497
+1494
 01:23:35,660 --> 01:23:37,680
 days back in 1995 was
 
-1498
+1495
 01:23:37,680 --> 01:23:41,040
 possible because brendan ike had
 a lot of experience with compiler
 
-1499
+1496
 01:23:41,040 --> 01:23:43,760
 generators he defined a grammar for
 
-1500
+1497
 01:23:43,760 --> 01:23:48,370
 javascript and generate his first
 compiler part of what made a compiler
 
-1501
+1498
 01:23:48,370 --> 01:23:50,240
 generate generator possible
 
-1502
+1499
 01:23:50,240 --> 01:23:54,060
 is the idea of a multi-step compiler
 or the tasks of a compiler were
 
-1503
+1500
 01:23:54,060 --> 01:23:55,920
 broken down into a series of
 
-1504
+1501
 01:23:55,920 --> 01:24:00,190
 simpler and more well-defined steps
 here are the steps of a typical c
 
-1505
+1502
 01:24:00,190 --> 01:24:02,240
 compiler in the 1970s
 
-1506
+1503
 01:24:03,360 --> 01:24:06,940
 first a preprocessor step that
 takes c code with syntax like pound
 
-1507
+1504
 01:24:06,940 --> 01:24:08,720
 define and powd include as its
 
-1508
+1505
 01:24:08,720 --> 01:24:13,860
 input and produces raw c code output
 with those instructions processed
 
-1509
+1506
 01:24:13,860 --> 01:24:15,200
 and or expanded the
 
-1510
+1507
 01:24:15,200 --> 01:24:22,040
 processor was a c to c transformation
 next a parser step that took the
 
-1511
+1508
 01:24:22,040 --> 01:24:23,520
 raw c code applied the
 
-1512
+1509
 01:24:23,520 --> 01:24:27,260
 grammar to the language and created
 what is called a parse tree think
 
-1513
+1510
 01:24:27,260 --> 01:24:28,880
 of the tree as a hierarchy of
 
-1514
+1511
 01:24:28,880 --> 01:24:32,860
 statements grouped into blocks grouped
 into functions etc things like a
 
-1515
+1512
 01:24:32,860 --> 01:24:33,840
 loop or just one
 
-1516
+1513
 01:24:33,840 --> 01:24:38,200
 node in a parse tree after that a
 code generation would turn the parse
 
-1517
+1514
 01:24:38,200 --> 01:24:39,680
 tree into some kind of
 
-1518
+1515
 01:24:39,680 --> 01:24:43,620
 simplistic portable internal code
 that expanded things like loops and
 
-1519
+1516
 01:24:43,620 --> 01:24:45,120
 if-then-else statements
 
-1520
+1517
 01:24:45,120 --> 01:24:49,950
 into code after that a code
 optimization that looked at the internal
 
-1521
+1518
 01:24:49,950 --> 01:24:51,920
 code and moved things around
 
-1522
+1519
 01:24:52,480 --> 01:24:56,920
 eliminating any redundant computations
 say don't compute the same
 
-1523
+1520
 01:24:56,920 --> 01:24:58,880
 things twice this step is why
 
-1524
+1521
 01:24:58,880 --> 01:25:02,170
 the authors make such a big fuss
 about how there are times where c
 
-1525
+1522
 01:25:02,170 --> 01:25:03,680
 might do things in a slightly
 
-1526
+1523
 01:25:03,680 --> 01:25:08,000
 different order in an expression
 even in the presence of parentheses
 
-1527
+1524
 01:25:08,000 --> 01:25:09,680
 remember the k and r c
 
-1528
+1525
 01:25:09,680 --> 01:25:13,910
 arrangement license back in chapter
 2 that rule removes constraints on
 
-1529
+1526
 01:25:13,910 --> 01:25:15,600
 the compiler's optimization
 
-1530
+1527
 01:25:15,600 --> 01:25:20,440
 steps so it can generate the most
 efficient code i would note that all
 
-1531
+1528
 01:25:20,440 --> 01:25:22,320
 the steps up to this point
 
-1532
+1529
 01:25:22,320 --> 01:25:25,760
 did not depend in any way on the
 actual machine language of the system
 
-1533
+1530
 01:25:25,760 --> 01:25:27,360
 that they were running on
 
-1534
+1531
 01:25:27,360 --> 01:25:32,640
 this meant a pre-processor parser
 code generator and code optimizer
 
-1535
+1532
 01:25:32,640 --> 01:25:33,840
 could literally be written in
 
-1536
+1533
 01:25:33,840 --> 01:25:39,800
 c and used on any architecture the
 final step is a code generator that
 
-1537
+1534
 01:25:39,800 --> 01:25:41,840
 takes the optimized
 
-1538
+1535
 01:25:41,840 --> 01:25:45,240
 intermediate code and generates
 the actual assembly and machine
 
-1539
+1536
 01:25:45,240 --> 01:25:46,720
 language for the processor
 
-1540
+1537
 01:25:46,720 --> 01:25:50,600
 for fun you can add the minus capital
 s parameter to your c compiler
 
-1541
+1538
 01:25:50,600 --> 01:25:52,080
 and see the resulting assembly
 
-1542
+1539
 01:25:52,080 --> 01:25:55,780
 language output for your system if
 you look at the machine language
 
-1543
+1540
 01:25:55,780 --> 01:25:57,600
 generated on an intel or amd
 
-1544
+1541
 01:25:57,600 --> 01:26:01,480
 processor and compare it to the
 machine language on an arm processor it
 
-1545
+1542
 01:26:01,480 --> 01:26:02,960
 will look very different
 
-1546
+1543
 01:26:02,960 --> 01:26:07,680
 because all but the final compiler
 steps did not depend on the computer
 
-1547
+1544
 01:26:07,680 --> 01:26:09,040
 where the program is being
 
-1548
+1545
 01:26:09,040 --> 01:26:12,330
 run you could actually create
 a c compiler on a new computer
 
-1549
+1546
 01:26:12,330 --> 01:26:14,400
 architecture by writing
 a code generator
 
-1550
+1547
 01:26:14,400 --> 01:26:18,070
 on the new computer then running all
 but the last step of the compiler
 
-1551
+1548
 01:26:18,070 --> 01:26:19,600
 on one computer then copying
 
-1552
+1549
 01:26:19,600 --> 01:26:22,890
 the internal code generated by the
 compiler to the new compiler and
 
-1553
+1550
 01:26:22,890 --> 01:26:24,960
 running the code generation step
 
-1554
+1551
 01:26:24,960 --> 01:26:29,970
 on the new computer then you actually
 have a working c compiler on the
 
-1555
+1552
 01:26:29,970 --> 01:26:31,280
 new computer and the
 
-1556
+1553
 01:26:31,280 --> 01:26:34,760
 first step is usually to recompile
 the c compiler itself from source
 
-1557
+1554
 01:26:34,760 --> 01:26:36,400
 code to produce a fully native
 
-1558
+1555
 01:26:36,400 --> 01:26:40,410
 c compiler on the new computer that
 can compile all the rest of the c
 
-1559
+1556
 01:26:40,410 --> 01:26:41,760
 code you have including
 
-1560
+1557
 01:26:41,760 --> 01:26:46,040
 possibly the mostly portable elements
 of the unix operating system on
 
-1561
+1558
 01:26:46,040 --> 01:26:48,720
 the new compiler yes
 
-1562
+1559
 01:26:48,720 --> 01:26:52,010
 describing how to cross compile and
 bootstrap a c compiler onto a new
 
-1563
+1560
 01:26:52,010 --> 01:26:53,360
 computer hardware architecture
 
-1564
+1561
 01:26:53,360 --> 01:26:56,890
 can give you a headache if you think
 about it too much but this notion
 
-1565
+1562
 01:26:56,890 --> 01:26:58,320
 of bootstrapping a c
 
-1566
+1563
 01:26:58,320 --> 01:27:02,770
 compiler onto a new architecture
 was an important technique to move c
 
-1567
+1564
 01:27:02,770 --> 01:27:04,720
 and then unix to a wide range
 
-1568
+1565
 01:27:04,720 --> 01:27:09,630
 of very different computer architectures
 we see this in action as the
 
-1569
+1566
 01:27:09,630 --> 01:27:11,120
 unix like mac os operating
 
-1570
+1567
 01:27:11,120 --> 01:27:15,480
 system over the past 20 years was
 delivered initially on a motorola 68
 
-1571
+1568
 01:27:15,480 --> 01:27:17,200
 000 family processors
 
-1572
+1569
 01:27:17,200 --> 01:27:21,990
 then on power pc processors and
 then on intel processors and most
 
-1573
+1570
 01:27:21,990 --> 01:27:23,520
 recently on arm-based
 
-1574
+1571
 01:27:23,520 --> 01:27:28,290
 processors built by apple using the
 software portability patterns that
 
-1575
+1572
 01:27:28,290 --> 01:27:29,600
 come from c and unix
 
-1576
-01:27:29,600 --> 01:27:34,180
-and described by kerning and richey
-in this book apple now makes their
+1573
+01:27:29,600 --> 01:27:33,861
+and described by Kernighan and
+Ritchie in this book apple now makes
 
-1577
+1574
+01:27:33,861 --> 01:27:34,180
+their
+
+1575
 01:27:34,180 --> 01:27:35,760
 own hardware that can be
 
-1578
+1576
 01:27:35,760 --> 01:27:39,290
 tuned and evolved over time as
 their operating system and their
 
-1579
+1577
 01:27:39,290 --> 01:27:42,160
 applications requirements dictate
 
-1580
+1578
 01:27:42,160 --> 01:27:46,600
 the use of a grammar by the way is
 to define a programming language is
 
-1581
+1579
 01:27:46,600 --> 01:27:47,440
 one of the reasons
 
-1582
+1580
 01:27:47,440 --> 01:27:51,860
 that syntax errors are so obtuse
 the compiler is not looking at your
 
-1583
+1581
 01:27:51,860 --> 01:27:54,320
 code like a human it is
 
-1584
+1582
 01:27:54,320 --> 01:27:58,370
 following a very set of simple rules
 to parser code and it's stuck with
 
-1585
+1583
 01:27:58,370 --> 01:27:59,680
 something illogical and
 
-1586
+1584
 01:27:59,680 --> 01:28:04,870
 gives you a message like unexpected
 unexpected statement block or
 
-1587
+1585
 01:28:04,870 --> 01:28:07,120
 constant on line 17 and the
 
-1588
+1586
 01:28:07,120 --> 01:28:12,500
 error is nowhere near line 17 modern
 compilers are more sophisticated
 
-1589
+1587
 01:28:12,500 --> 01:28:14,240
 of course than the steps
 
-1590
+1588
 01:28:14,240 --> 01:28:17,580
 above but these steps give you a
 sense that the compiler does many
 
-1591
+1589
 01:28:17,580 --> 01:28:19,120
 things to make it so your code
 
-1592
+1590
 01:28:19,120 --> 01:28:23,150
 can actually run very efficiently
-and given that kerning and richey
+and given that Kernighan and Ritchie
 
-1593
+1591
 01:28:23,150 --> 01:28:24,960
 were building a programming
 
-1594
+1592
 01:28:24,960 --> 01:28:28,660
 language c a more mostly portable
 operating system written in c unix
 
-1595
+1593
 01:28:28,660 --> 01:28:31,120
 and a mostly portable c compiler
 
-1596
+1594
 01:28:31,120 --> 01:28:36,140
 written in c some of their innovative
 work and research into compiler
 
-1597
+1595
 01:28:36,140 --> 01:28:38,320
 design finds its way into
 
-1598
+1596
 01:28:38,320 --> 01:28:42,390
 this book so we have a section in
 this chapter called the c preprocessor
 
-1599
+1597
 01:28:42,390 --> 01:28:45,120
 so here we are at the
 
-1600
+1598
 01:28:45,120 --> 01:28:50,330
 end of chapter four and it's a good
 time to talk about the word address
 
-1601
+1599
 01:28:50,330 --> 01:28:51,760
 up to this point in the
 
-1602
+1600
 01:28:51,760 --> 01:28:55,420
 book if you count them the word
 address has been used 10 times without
 
-1603
+1601
 01:28:55,420 --> 01:28:56,880
 a precise definition beyond
 
-1604
+1602
 01:28:56,880 --> 01:29:00,870
 the notion that data is stored in
 memory and the address of the data is
 
-1605
+1603
 01:29:00,870 --> 01:29:02,320
 where the data is stored in
 
-1606
+1604
 01:29:02,320 --> 01:29:08,120
 memory in the next chapter this notion
 of the address where the data is
 
-1607
+1605
 01:29:08,120 --> 01:29:09,840
 stored becomes very
 
-1608
+1606
 01:29:09,840 --> 01:29:14,616
 real and tangible as we explore
 pointers as well as the ampersand and
 
-1609
+1607
 01:29:14,616 --> 01:29:16,000
 asterisk operators
 
-1610
+1608
 01:29:16,000 --> 01:29:22,670
 up to now an experienced javascript
 php or java programmer can view c
 
-1611
+1609
 01:29:22,670 --> 01:29:24,560
 as just another set of
 
-1612
+1610
 01:29:24,560 --> 01:29:29,110
 similar syntax rules with a few
 quirky runtime bits but in the next
 
-1613
+1611
 01:29:29,110 --> 01:29:31,360
 chapter we will deeply
 
-1614
+1612
 01:29:31,360 --> 01:29:36,840
 explore the concept of data allocation
 and location it turns out that
 
-1615
+1613
 01:29:36,840 --> 01:29:38,400
 every programming
 
-1616
+1614
 01:29:38,400 --> 01:29:42,260
 language pays a lot of attention
 to data allocation and location but
 
-1617
+1615
 01:29:42,260 --> 01:29:43,760
 the runtime environments of
 
-1618
+1616
 01:29:43,760 --> 01:29:48,920
 modern languages work very hard not
 to expose you to those details just
 
-1619
+1617
 01:29:48,920 --> 01:29:50,880
 because modern languages
 
-1620
+1618
 01:29:50,880 --> 01:29:55,020
 hide the difficult bits from us it
 does not mean that those languages
 
-1621
+1619
 01:29:55,020 --> 01:29:56,880
 solve the problem using
 
-1622
+1620
 01:29:56,880 --> 01:30:02,450
 magic eventually the problem needs
 to be solved and that is why the
 
-1623
+1621
 01:30:02,450 --> 01:30:04,560
 compiler and low-level runtime
 
-1624
+1622
 01:30:04,560 --> 01:30:09,200
 elements of language like php
 javascript and java are usually written
 
-1625
+1623
 01:30:09,200 --> 01:30:11,280
 in c so the builders
 
-1626
+1624
 01:30:11,280 --> 01:30:15,260
 of those languages can solve the
 difficult data storage and allocation
 
-1627
+1625
 01:30:15,260 --> 01:30:16,800
 problems for you
 
-1628
+1626
 01:30:16,800 --> 01:30:23,520
 this work is based on the 1978 c
 programming book written by brian w
 
-1629
+1627
 01:30:23,520 --> 01:30:26,000
 Kernighan and denis m richie
 
-1630
+1628
 01:30:26,000 --> 01:30:31,190
 their book is copyright all rights
 reserved by at&t but is used in this
 
-1631
+1629
 01:30:31,190 --> 01:30:32,880
 work under fair use
 
-1632
+1630
 01:30:32,880 --> 01:30:37,320
 because of the book's historical and
 scholarly significance its lack of
 
-1633
+1631
 01:30:37,320 --> 01:30:38,560
 availability and the
 
-1634
+1632
 01:30:38,560 --> 01:30:41,940
 lack of an accessible version of
 the book the book is augmented in
 
-1635
+1633
 01:30:41,940 --> 01:30:43,280
 places to help understand
 
-1636
+1634
 01:30:43,280 --> 01:30:47,550
 its right place in a historical
 context amidst the major changes of the
 
-1637
+1635
 01:30:47,550 --> 01:30:50,000
 1970s and 1980s as
 
-1638
+1636
 01:30:50,000 --> 01:30:53,830
 computer science evolved from a
 hardware-first vendor-centered approach
 
-1639
+1637
 01:30:53,830 --> 01:30:55,120
 to a software-centered
 
-1640
+1638
 01:30:55,120 --> 01:30:59,040
 approach where portable operating
 systems and applications written in c
 
-1641
+1639
 01:30:59,040 --> 01:31:00,480
 could run on any hardware
 
-1642
+1640
 01:31:01,840 --> 01:31:05,840
 this is not the ideal book to learn
 c programming because the 1978
 
-1643
+1641
 01:31:05,840 --> 01:31:07,360
 edition does not reflect the
 
-1644
+1642
 01:31:07,360 --> 01:31:11,390
 modern c language using an obsolete
 book gives us an opportunity to
 
-1645
+1643
 01:31:11,390 --> 01:31:13,360
 take students back in time
 
-1646
+1644
 01:31:13,360 --> 01:31:17,830
 and understand how the c language was
 evolving as it laid the groundwork
 
-1647
+1645
 01:31:17,830 --> 01:31:19,360
 for a future with portable
 
-1648
+1646
 01:31:19,360 --> 01:31:36,640
 applications you

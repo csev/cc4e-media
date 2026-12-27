@@ -254,7 +254,7 @@ And now in append, we're going to have to call realloc to say,
 ooh, I asked for ten characters.
 But now I want to extend that from ten to twenty characters.
 And realloc does that.
-Realloc says, here's a pointer.
+realloc says, here's a pointer.
 And it knows how many characters it is.
 Please reallocate this pointer.
 Take this date in this pointer and give me, make it twenty long instead

@@ -942,8 +942,7 @@ we can write getch and
 ungetch ch and their shared variables as follows this is on page 79 of
 the textbook we can see the
 code at www.cc4e.com/code and go to page 79 pound include stdio.h
-#define
-buff size 100 char
+#define buff size 100 char
 buff open square bracket buff size closed square bracket semicolon int
 buff p equals zero semicolon
 those were the external variables outside any function here's the first
@@ -1090,8 +1089,7 @@ page 81
 and this is code that i wrote to play with the register keyword to
 mostly convince myself it was
 pointless to use it but here we go pound include stdio.h int main open
-paren
-close paren open curly
+paren close paren open curly
 brace int compute semicolon register int iter semicolon scanf open paren
 double quote percent d
 close quote comma ampersand compute close parentheses semicolon printf
@@ -1396,8 +1394,7 @@ redefined and a definition may
 use previous definitions substitutions do not place take place within
 quoted strings so for example
 if yes is a defined name there would be no substitution in printf open
-paren
-double quote
+paren double quote
 yes double quote close paren since implementation of pound define is a
 macro pre-pass not part of
 the compiler proper there are very few grammatical restrictions on what
@@ -1573,7 +1570,8 @@ then on power pc processors and then on intel processors and most
 recently on arm-based
 processors built by apple using the software portability patterns that
 come from c and unix
-and described by kerning and richey in this book apple now makes their
+and described by Kernighan and Ritchie in this book apple now makes
+their
 own hardware that can be
 tuned and evolved over time as their operating system and their
 applications requirements dictate
@@ -1589,7 +1587,7 @@ error is nowhere near line 17 modern compilers are more sophisticated
 of course than the steps
 above but these steps give you a sense that the compiler does many
 things to make it so your code
-can actually run very efficiently and given that kerning and richey
+can actually run very efficiently and given that Kernighan and Ritchie
 were building a programming
 language c a more mostly portable operating system written in c unix
 and a mostly portable c compiler

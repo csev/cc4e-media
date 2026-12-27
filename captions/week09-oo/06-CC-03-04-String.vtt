@@ -952,7 +952,7 @@ from ten to twenty characters.
 And realloc does that.
 
 00:12:38.480 --> 00:12:39.920
-Realloc says, here's a pointer.
+realloc says, here's a pointer.
 
 00:12:39.920 --> 00:12:44.000
 And it knows how many

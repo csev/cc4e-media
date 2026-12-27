@@ -304,7 +304,7 @@ for Unix portability.
 66
 00:03:06,000 --> 00:03:11,000
 And so by 1978,
-this KNRC book was published,
+this K&R book was published,
 
 67
 00:03:11,000 --> 00:03:14,880

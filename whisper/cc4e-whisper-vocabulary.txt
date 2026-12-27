@@ -1,32 +1,39 @@
 # Priority terms first: Whisper consumes only the prefix that fits its prompt budget.
-# The full list is available to caption cleanup.
+# The full list is available to caption cleanup; newly observed identifiers are prioritized.
 Kernighan
 Ritchie
-Bjarne Stroustrup
+K&R
+pystr
+pylist
+pydict
+p1str
+p1dict
+p3dict
+dnode
+lnode
+tnode
+realloc
+malloc
+elif
 stdio.h
 stdlib.h
 strcpy
 strcmp
 strcat
-strlen
 printf
 scanf
+PDP-11
+Bjarne Stroustrup
+Guido van Rossum
+
+# Extended course vocabulary
+strlen
 sscanf
 sprintf
 fgets
 fputs
-realloc
-malloc
-pystr
-dnode
-p1str
-p1dict
-p3dict
-PDP-11
 PL/I
 MapEntry
-lnode
-tnode
 Andrew Tanenbaum
 COBOL
 C Programming for Everybody
@@ -39,7 +46,6 @@ Brian Kernighan
 Dennis Ritchie
 Kernighan and Ritchie
 K and R
-Guido van Rossum
 Niklaus Wirth
 Donald Knuth
 Alan Turing
@@ -250,7 +256,6 @@ GCC
 Clang
 cc command
 MAXLINE
-K&R
 Brian W. Kernighan
 Dennis M. Ritchie
 Warshall
@@ -324,8 +329,6 @@ pystr_str
 pystr_append
 pystr_appends
 pystr_assign
-pylist
-pydict
 pydict_find
 pydict_put
 pydict_get
@@ -381,3 +384,15 @@ format specifier
 conversion specification
 variadic function
 null-terminated string
+pylist_new
+pylist_append
+pylist_del
+pylist_len
+pylist_print
+pylist_index
+pydict_new
+pydict_del
+pydict_len
+pydict_print
+__str__
+object-oriented theory

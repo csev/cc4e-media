@@ -2051,7 +2051,7 @@ the key and the value and
 
 00:36:16.080 --> 00:36:21.060
 increment the length. And so this
-whole Realloc thing is kind of new. I
+whole realloc thing is kind of new. I
 
 00:36:21.060 --> 00:36:22.640
 don't think I did this
@@ -2060,11 +2060,8 @@ don't think I did this
 when I did the Kernighan and Ritchie.
 Because the way Kernighan and
 
-00:36:25.808 --> 00:36:26.140
-Ritchie
-
-00:36:26.140 --> 00:36:27.360
-does it, you can just
+00:36:25.808 --> 00:36:27.360
+Ritchie does it, you can just
 
 00:36:27.360 --> 00:36:31.310
 keep extending those linked lists.

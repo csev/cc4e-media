@@ -3357,11 +3357,8 @@ the textbook we can see the
 code at www.cc4e.com/code and go
 to page 79 pound include stdio.h
 
-00:51:23.295 --> 00:51:24.210
-#define
-
-00:51:24.210 --> 00:51:28.080
-buff size 100 char
+00:51:23.295 --> 00:51:28.080
+#define buff size 100 char
 
 00:51:28.080 --> 00:51:33.010
 buff open square bracket buff size
@@ -3875,11 +3872,8 @@ mostly convince myself it was
 pointless to use it but here we go
 pound include stdio.h int main open
 
-00:59:55.498 --> 00:59:55.960
-paren
-
-00:59:55.960 --> 00:59:58.480
-close paren open curly
+00:59:55.498 --> 00:59:58.480
+paren close paren open curly
 
 00:59:58.480 --> 01:00:05.930
 brace int compute semicolon register
@@ -4945,11 +4939,8 @@ quoted strings so for example
 if yes is a defined name there would
 be no substitution in printf open
 
-01:18:13.129 --> 01:18:13.450
-paren
-
-01:18:13.450 --> 01:18:14.640
-double quote
+01:18:13.129 --> 01:18:14.640
+paren double quote
 
 01:18:14.640 --> 01:18:20.460
 yes double quote close paren since
@@ -5565,9 +5556,12 @@ software portability patterns that
 01:27:28.290 --> 01:27:29.600
 come from c and unix
 
-01:27:29.600 --> 01:27:34.180
-and described by kerning and richey
-in this book apple now makes their
+01:27:29.600 --> 01:27:33.861
+and described by Kernighan and
+Ritchie in this book apple now makes
+
+01:27:33.861 --> 01:27:34.180
+their
 
 01:27:34.180 --> 01:27:35.760
 own hardware that can be
@@ -5623,7 +5617,7 @@ things to make it so your code
 
 01:28:19.120 --> 01:28:23.150
 can actually run very efficiently
-and given that kerning and richey
+and given that Kernighan and Ritchie
 
 01:28:23.150 --> 01:28:24.960
 were building a programming

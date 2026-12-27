@@ -2634,7 +2634,7 @@ the key and the value and
 585
 00:36:16,080 --> 00:36:21,060
 increment the length. And so this
-whole Realloc thing is kind of new. I
+whole realloc thing is kind of new. I
 
 586
 00:36:21,060 --> 00:36:22,640
@@ -2646,200 +2646,196 @@ when I did the Kernighan and Ritchie.
 Because the way Kernighan and
 
 588
-00:36:25,808 --> 00:36:26,140
-Ritchie
+00:36:25,808 --> 00:36:27,360
+Ritchie does it, you can just
 
 589
-00:36:26,140 --> 00:36:27,360
-does it, you can just
-
-590
 00:36:27,360 --> 00:36:31,310
 keep extending those linked lists.
 Like if you look, so if we look at
 
-591
+590
 00:36:31,310 --> 00:36:32,640
 the underscore put in the
 
-592
+591
 00:36:32,640 --> 00:36:38,290
 Kernighan and Ritchie code, you'll
 see I do a get bucket, right? And I
 
-593
+592
 00:36:38,290 --> 00:36:39,680
 find the bucket.
 
-594
+593
 00:36:41,280 --> 00:36:47,040
 And if I, if it matches, there's
 always a bucket in this one, because
 
-595
+594
 00:36:47,040 --> 00:36:48,160
 it's the buckets are pointers
 
-596
+595
 00:36:48,160 --> 00:36:51,590
 to link lists. So there's always
 a bucket. There's no resolution by
 
-597
+596
 00:36:51,590 --> 00:36:53,120
 linear collision resolution.
 
-598
+597
 00:36:53,120 --> 00:36:57,520
 So old is, if we find it, we just
 copy the value. And this I had
 
-599
+598
 00:36:57,520 --> 00:37:00,640
 integer values. And then otherwise,
 
-600
+599
 00:37:00,640 --> 00:37:06,680
 you just append to the end of the
 tail of the bucket, using, you know,
 
-601
+600
 00:37:06,680 --> 00:37:08,320
 self head sub bucket
 
-602
+601
 00:37:08,320 --> 00:37:12,530
 equals all new. And then it's just,
 at that point, this is just
 
-603
+602
 00:37:12,530 --> 00:37:14,640
 semantic and P in the KR dict,
 
-604
+603
 00:37:14,640 --> 00:37:19,160
 we don't have to reallocate. Now
 you would want to reallocate at some
 
-605
+604
 00:37:19,160 --> 00:37:20,480
 point, because then these
 
-606
+605
 00:37:20,480 --> 00:37:24,820
 chains get too long. And that's, and
 so it's not like you don't have to
 
-607
+606
 00:37:24,820 --> 00:37:26,400
 reallocate with these chains.
 
-608
+607
 00:37:26,400 --> 00:37:31,700
 I didn't write it. So the reallocation
 would be sort of in the middle
 
-609
+608
 00:37:31,700 --> 00:37:33,680
 of put, and it'd be very
 
-610
+609
 00:37:33,680 --> 00:37:37,620
 complex code. And it would be
 actually probably about the same
 
-611
+610
 00:37:37,620 --> 00:37:39,200
 complexity, maybe a little bit
 
-612
+611
 00:37:39,200 --> 00:37:46,360
 more complex than what the Python
 one implementation was. And so with
 
-613
+612
 00:37:46,360 --> 00:37:49,040
 that, I think I pretty much have
 
-614
+613
 00:37:49,040 --> 00:37:54,340
 covered the essential differences
 between the Kernighan and Ritchie
 
-615
+614
 00:37:54,340 --> 00:37:55,840
 dictionary code that I wrote,
 
-616
+615
 00:37:56,480 --> 00:38:04,800
 and the basic approach, you know,
 the basic approach using an array of
 
-617
+616
 00:38:04,800 --> 00:38:06,560
 D node items. And
 
-618
+617
 00:38:06,560 --> 00:38:12,690
 if we look at find a linear
 collision resolution, and the linear
 
-619
+618
 00:38:12,690 --> 00:38:14,240
 collision resolution,
 
-620
+619
 00:38:14,240 --> 00:38:19,760
 let's do this. I'll put a comment
 in here. Linear and underscore find.
 
-621
+620
 00:38:23,680 --> 00:38:30,640
 I can't, I gotta figure
 out how to spell collision.
 
-622
+621
 00:38:30,640 --> 00:38:40,240
 Well, the version you see will have
 how many S's? No, how many L's?
 
-623
+622
 00:38:40,240 --> 00:38:49,020
 Okay, I'll fix that for you. And so
 this linear collision resolution,
 
-624
+623
 00:38:49,020 --> 00:38:50,080
 and that that's tricky
 
-625
+624
 00:38:50,080 --> 00:38:54,510
 stuff. And so you want to take a
 look at that and understand that very
 
-626
+625
 00:38:54,510 --> 00:38:58,720
 carefully. So I hope that you
 
-627
+626
 00:38:58,720 --> 00:39:03,150
 found this lecture useful. I think
 the next thing we're going to talk
 
-628
+627
 00:39:03,150 --> 00:39:05,200
 about is how dictionaries
 
-629
+628
 00:39:05,200 --> 00:39:10,500
 changed from Python one through 3.6,
 all the way up through Python 3.7,
 
-630
+629
 00:39:10,500 --> 00:39:12,080
 because the dictionaries
 
-631
+630
 00:39:12,080 --> 00:39:23,360
 did change and got a lot better. So
 we'll talk about that soon. Cheers.

@@ -231,7 +231,7 @@ constructor for the list.
 
 50
 00:02:45,000 --> 00:02:50,170
-We allocate the dict py dict structure
+We allocate the dict pydict structure
 and we set the head and tail to
 
 51
@@ -274,12 +274,12 @@ value.
 
 59
 00:03:15,000 --> 00:03:18,120
-And then when it's all said and
-done, we free self, which is the py
+And then when it's all said and done,
+we free self, which is the pydict
 
 60
 00:03:18,120 --> 00:03:19,000
-dict value.
+value.
 
 61
 00:03:19,000 --> 00:03:24,150

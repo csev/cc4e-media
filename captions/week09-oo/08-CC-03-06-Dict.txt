@@ -47,7 +47,7 @@ It looks a lot like a linked list. We're going to have a key value pair.
 The pydict has a head and a tail and a count, just like the py list.
 And if you look at the constructor, it's pretty much like the
 constructor for the list.
-We allocate the dict py dict structure and we set the head and tail to
+We allocate the dict pydict structure and we set the head and tail to
 null to indicate empty and we set the count to zero and we're done.
 And the same with the del. The del is very much like the linked list
 del. Because we've allocated the key, the key is also going to be a
@@ -56,8 +56,8 @@ So we got a free curr key along with curr value. But then everything
 else is the same.
 We preload the next value, then we free curr, then we move to the next
 value.
-And then when it's all said and done, we free self, which is the py
-dict value.
+And then when it's all said and done, we free self, which is the pydict
+value.
 When it's all said and done, we can call the new and then we can set a
 key like catch froze.
 And the key thing there is the key and value are both malloced bits of

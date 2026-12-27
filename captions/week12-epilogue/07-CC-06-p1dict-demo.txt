@@ -582,11 +582,10 @@ this in, you know, just to make sure like, oh man, that is impossible,
 should never happen. But I'm
 going to say very bad news. So it finds a slot, and then we just copy
 the key and the value and
-increment the length. And so this whole Realloc thing is kind of new. I
+increment the length. And so this whole realloc thing is kind of new. I
 don't think I did this
 when I did the Kernighan and Ritchie. Because the way Kernighan and
-Ritchie
-does it, you can just
+Ritchie does it, you can just
 keep extending those linked lists. Like if you look, so if we look at
 the underscore put in the
 Kernighan and Ritchie code, you'll see I do a get bucket, right? And I

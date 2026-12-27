@@ -183,7 +183,7 @@ it's pretty much like the
 constructor for the list.
 
 00:02:45.000 --> 00:02:50.170
-We allocate the dict py dict structure
+We allocate the dict pydict structure
 and we set the head and tail to
 
 00:02:50.170 --> 00:02:54.000
@@ -217,11 +217,11 @@ free curr, then we move to the next
 value.
 
 00:03:15.000 --> 00:03:18.120
-And then when it's all said and
-done, we free self, which is the py
+And then when it's all said and done,
+we free self, which is the pydict
 
 00:03:18.120 --> 00:03:19.000
-dict value.
+value.
 
 00:03:19.000 --> 00:03:24.150
 When it's all said and done, we can

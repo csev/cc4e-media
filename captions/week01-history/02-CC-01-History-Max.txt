@@ -63,7 +63,7 @@ And what happened was is they were
 carefully rewriting Unix in C,
 but then fixing C, laying the groundwork
 for Unix portability.
-And so by 1978, this KNRC book was published,
+And so by 1978, this K&R book was published,
 and at that point you could think of it as a summary
 of over a decade of research
 in how to build a portable programming language,

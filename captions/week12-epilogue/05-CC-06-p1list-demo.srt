@@ -545,11 +545,11 @@ going to increase the alloc size and
 
 114
 00:07:25,840 --> 00:07:27,800
-then we're going to call Realloc.
+then we're going to call realloc.
 
 115
 00:07:27,800 --> 00:07:33,890
-And Realloc is going to take the
+And realloc is going to take the
 array of items and say however big
 
 116
@@ -560,7 +560,7 @@ move it, whatever.
 117
 00:07:37,000 --> 00:07:41,080
 Extend it depending on what
-Realloc is, how Realloc is working.
+realloc is, how realloc is working.
 
 118
 00:07:41,080 --> 00:07:46,540
@@ -573,17 +573,17 @@ and that becomes our new items.
 
 120
 00:07:48,840 --> 00:07:54,880
-Now, Realloc will also so there's
+Now, realloc will also so there's
 two things in it and we extended 12.
 
 121
 00:07:54,880 --> 00:07:57,200
-Realloc will copy the two things.
+realloc will copy the two things.
 
 122
 00:07:57,200 --> 00:08:00,990
 So we don't have to do any copying
-because Realloc copies the first two
+because realloc copies the first two
 
 123
 00:08:00,990 --> 00:08:04,000
@@ -602,15 +602,15 @@ So there's no copy code here.
 126
 00:08:10,320 --> 00:08:13,260
 And so I think Guido really
-liked the Realloc and a lot of C
+liked the realloc and a lot of C
 
 127
 00:08:13,260 --> 00:08:15,280
-programmers don't like Realloc.
+programmers don't like realloc.
 
 128
 00:08:15,280 --> 00:08:20,170
-And he did. He's like, look, Realloc
+And he did. He's like, look, realloc
 says it's going to do this and I
 
 129
@@ -619,7 +619,7 @@ want to do this.
 
 130
 00:08:21,560 --> 00:08:24,240
-So Realloc, do your job.
+So realloc, do your job.
 
 131
 00:08:24,240 --> 00:08:30,200
@@ -634,12 +634,12 @@ linkless, linkless, linkless.
 133
 00:08:33,480 --> 00:08:36,360
 I just didn't think about
-Realloc as a useful thing.
+realloc as a useful thing.
 
 134
 00:08:36,360 --> 00:08:40,360
 And Guido clearly felt
-like Realloc is the answer.
+like realloc is the answer.
 
 135
 00:08:40,360 --> 00:08:44,360
